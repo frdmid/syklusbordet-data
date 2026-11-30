@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 30.11.2026 15:10.
+Sist oppdatert 30.11.2026 14:41.
 
 - **Dashbord:** versjon 90, https://claude.ai/artifact/5fSPzKWdZhhV1vWB6DNZbF
 - **DRAM-bordet:** eget dashbord for korte handler, **versjon 6** fra
@@ -46,12 +46,24 @@ Sist oppdatert 30.11.2026 15:10.
   fra dagens: `etf.paagaar` og `simulering.aapen` står for seg på siden,
   utenfor alle tallene. Det tok sonden fra 44 til 43 handler og
   simuleringen fra 17 til 16.
-- **DRAM-rutinen `trig_01MyQsq5HuWfv8tEAAAng8Dp`** kjører hverdager kl. 08:45
-  norsk tid i skyen: den kjører `dram_dashbord.py` fra det offentlige repoet
-  og skriver resultatet til `data/dram`. Den commiter ingenting. Første
-  kjøring 01.12.2026 08:45; den kunne ikke prøvefyres herfra, så den første
-  planlagte kjøringen er også testen. Merk at nattvinduet lukkes 09:00, så
-  kl. 08:45 er tallet nesten, men ikke helt, endelig.
+- **DRAM-bordet har TO rutiner** i skyen, begge hverdager, begge kjører
+  `dram_dashbord.py` fra det offentlige repoet og skriver til `data/dram`
+  med versjonslås. Ingen av dem commiter eller publiserer.
+  - `trig_01MyQsq5HuWfv8tEAAAng8Dp` kl. **08:45**, før åpning. Nattvinduet
+    lukkes 09:00, så tallet er nesten, men ikke helt, endelig, og
+    `etf.paagaar` er tom fordi Xetra ikke har åpnet.
+  - `trig_01FL7jBNedu3k5QeNd1DN9mD` kl. **17:45**, etter Xetra-lukk 17:30
+    (Frodes bestilling 30.11.2026). Den lukker dagen: dagens handel går fra
+    å stå som åpen til å bli en ferdig handel i simuleringen. Den sjekker at
+    `etf.paagaar` er tom og sier fra hvis Yahoo ikke har lagt ut sluttkursen.
+  Kveldsrutinen fyrer første gang **30.11.2026 17:45**, altså før
+  morgenrutinens første gang 01.12 08:45. Ingen av dem er prøvefyrt, så de
+  første planlagte kjøringene er også testene.
+  **Rutinene er alt som holder databasen fersk.** Hent-knappen leser bare
+  databasen, og siden kan ikke hente fra markedet. Går en rutine ikke, står
+  gårsdagens tall, og aldersfeltet øverst blir gult og så rødt. Det er den
+  eneste sikringen mot å handle på gamle tall, og den er passiv: den varsler
+  ingen, den vises bare på siden.
 - **PASS PÅ:** kilden til dashbordet er `dashbord/index.html` i repoet, IKKE
   artifacten. Kjør `git pull` før du endrer eller publiserer, og
   `py -X utf8 dashbord/kontroller.py` før hver publisering. Publiserer du
@@ -170,7 +182,38 @@ Sist oppdatert 30.11.2026 15:10.
 
 ---
 
-### 30.11.2026 15:10, Claude Code
+### 30.11.2026 14:41, Claude Code (DRAM-økten)
+
+**Arbeidet med DRAM-bordet er flyttet til en egen økt** (Frodes beslutning).
+Den eier `dashbord/dram.html`, `dram_dashbord.py`, de to DRAM-sondene,
+`dashbord/dram_data.json`, artifacten og rutinene. Syklusbordets filer rører
+den ikke. Samlingspunkt i Notion: siden «DRAM-bordet» med mappe under,
+https://app.notion.com/p/42865d3cd34581478d3dfbe17bce01ff
+
+**Ny kveldsrutine `trig_01FL7jBNedu3k5QeNd1DN9mD`, hverdager 17:45**
+(Frodes bestilling). Xetra lukker 17:30, og `ferdige()` i samleren regner en
+dag som avsluttet først etter 17:35. En kjøring 17:45 gjør derfor dagens
+handel om fra åpen til ferdig i simuleringen, i stedet for at den står åpen
+til neste morgen. Rutinen sjekker selv at `etf.paagaar` er tom og sier fra
+hvis Yahoo ikke har lagt ut sluttkursen ennå; da retter morgenrutinen tallet,
+fordi hver kjøring bygger hele serien på nytt fra Yahoos historikk.
+
+Den fyrer første gang **i dag 17:45**, før morgenrutinen går for første gang
+i morgen. Kveldsrutinen blir dermed den første faktiske testen av at en
+DRAM-rutine klarer å skrive til databasen.
+
+**Klokkeslettene i de tre innslagene under er rettet** til tidspunktet for
+commitene de hører til (14:10, 14:19 og 14:31, mot 14:05, 14:40 og 15:10 før).
+Rekkefølgen var riktig, men minuttene lå opptil 39 for tidlig, og en logg
+som ikke kan etterprøves mot `git log` er mindre verdt. Stemplene settes nå
+fra Python med `zoneinfo`, ikke anslås.
+
+Filer: `notater/LOGG.md`. Rutinene lever på kontoen, ikke i repoet, og står
+beskrevet i «Status nå».
+
+---
+
+### 30.11.2026 14:31, Claude Code
 
 **HELE HELGEN SOM NATT TIL MANDAG: målt og forkastet** (Frodes spørsmål).
 Ny sonde `sonde_kjor_dram_helg.py`, kriteriene skrevet før kjøring. Den
@@ -223,7 +266,7 @@ Publisert som **versjon 6**. Filer: `dram_dashbord.py`, `dashbord/dram.html`,
 
 ---
 
-### 30.11.2026 14:40, Claude Code
+### 30.11.2026 14:19, Claude Code
 
 **Frode fant en feil i simuleringen: dagens uferdige økt var regnet som en
 avsluttet handel.** Han spurte hvordan 30.11 kunne ha en forventet verdi når
@@ -265,12 +308,12 @@ Publisert som **versjon 5**. Filer: `dram_dashbord.py`,
 `sonde_kjor_dram_natt.py`, `dashbord/dram.html`, `dashbord/dram_data.json`,
 `sonder/dram_natt.json`, `sonder/sonde_kjor_dram_natt.txt`.
 
-Den andre økten må vite: tallene i innslaget 14:05 under er fra før
+Den andre økten må vite: tallene i innslaget 14:10 under er fra før
 rettelsen. Det som gjelder er 43 handler i sonden og 16 i simuleringen.
 
 ---
 
-### 30.11.2026 14:05, Claude Code
+### 30.11.2026 14:10, Claude Code
 
 **DRAM-bordet er lagt om til den europeiske ETFen, har fått en simulering,
 en trendsplitt og en Hent-knapp, og oppdaterer seg selv hverdager 08:45.**
