@@ -1,0 +1,78 @@
+==============================================================================================
+FINNES DET EN BEDRE UTGANG ENN SALG PAA LUKK?
+==============================================================================================
+   115 boersdager med timesbarer, 43 signaldager, 16 av dem lange
+   median antall barer per oekt: 9
+   kostnad 0.25 % tur og retur, lik for alle utganger
+
+ALLE SIGNALDAGER (lang paa signal opp, kort paa signal ned)
+   lukk 17:30 (dagens regel)     43 handler, snitt  +1.69 %, median  +1.52 %, treff  67.4 %, verste  -4.49 %
+   tid 10:00                     43 handler, snitt  +0.76 %, median  +0.49 %, treff  74.4 %, verste  -1.38 %, mot lukk  -0.92 pp
+   tid 11:00                     43 handler, snitt  +0.70 %, median  +0.46 %, treff  74.4 %, verste  -4.30 %, mot lukk  -0.98 pp
+   tid 12:00                     43 handler, snitt  +0.63 %, median  +0.47 %, treff  67.4 %, verste  -2.64 %, mot lukk  -1.05 pp
+   tid 13:00                     43 handler, snitt  +0.75 %, median  +0.85 %, treff  69.8 %, verste  -3.18 %, mot lukk  -0.94 pp
+   tid 14:00                     43 handler, snitt  +1.00 %, median  +0.80 %, treff  69.8 %, verste  -3.25 %, mot lukk  -0.69 pp
+   tid 15:00                     43 handler, snitt  +1.36 %, median  +0.88 %, treff  69.8 %, verste  -3.10 %, mot lukk  -0.33 pp
+   tid 16:00                     43 handler, snitt  +1.62 %, median  +1.12 %, treff  65.1 %, verste  -5.15 %, mot lukk  -0.07 pp
+   tid 17:00                     43 handler, snitt  +1.69 %, median  +1.52 %, treff  67.4 %, verste  -4.49 %, mot lukk  +0.00 pp
+   gevinstmaal +0.5              43 handler, snitt  +0.22 %, median  +0.25 %, treff  97.7 %, verste  -1.21 %, mot lukk  -1.47 pp
+   gevinstmaal +1                43 handler, snitt  +0.67 %, median  +0.75 %, treff  95.3 %, verste  -1.21 %, mot lukk  -1.02 pp
+   gevinstmaal +2                43 handler, snitt  +1.34 %, median  +1.75 %, treff  88.4 %, verste  -2.84 %, mot lukk  -0.35 pp
+   gevinstmaal +3                43 handler, snitt  +1.54 %, median  +2.75 %, treff  79.1 %, verste  -2.84 %, mot lukk  -0.15 pp
+   stopp -1                      43 handler, snitt  +1.29 %, median  -1.25 %, treff  46.5 %, verste  -1.25 %, mot lukk  -0.40 pp
+   stopp -2                      43 handler, snitt  +1.34 %, median  +0.94 %, treff  58.1 %, verste  -2.25 %, mot lukk  -0.35 pp
+   stopp -3                      43 handler, snitt  +1.37 %, median  +1.45 %, treff  62.8 %, verste  -3.25 %, mot lukk  -0.31 pp
+   maal +1 og stopp -1           43 handler, snitt  +0.33 %, median  +0.75 %, treff  79.1 %, verste  -1.25 %, mot lukk  -1.36 pp
+   maal +2 og stopp -2           43 handler, snitt  +1.02 %, median  +1.75 %, treff  81.4 %, verste  -2.25 %, mot lukk  -0.67 pp
+   maal +2 og stopp -1           43 handler, snitt  +0.82 %, median  +1.75 %, treff  69.8 %, verste  -1.25 %, mot lukk  -0.86 pp
+   maal +3 og stopp -2           43 handler, snitt  +1.05 %, median  +2.75 %, treff  69.8 %, verste  -2.25 %, mot lukk  -0.64 pp
+   glidende stopp 1              43 handler, snitt  +0.11 %, median  -0.04 %, treff  46.5 %, verste  -1.17 %, mot lukk  -1.57 pp
+   glidende stopp 2              43 handler, snitt  +0.59 %, median  +0.44 %, treff  60.5 %, verste  -2.18 %, mot lukk  -1.09 pp
+   nullstopp etter +1            43 handler, snitt  +1.57 %, median  -0.25 %, treff  41.9 %, verste  -1.21 %, mot lukk  -0.11 pp
+   nullstopp etter +2            43 handler, snitt  +2.06 %, median  +1.52 %, treff  62.8 %, verste  -2.84 %, mot lukk  +0.37 pp
+   halv gevinst gitt tilbake     43 handler, snitt  +0.31 %, median  +0.19 %, treff  81.4 %, verste  -0.21 %, mot lukk  -1.38 pp
+   foerste bar mot deg           43 handler, snitt  +0.49 %, median  +0.23 %, treff  67.4 %, verste  -4.30 %, mot lukk  -1.20 pp
+
+BARE LANGE HANDLER (den Frode simulerer)
+   lukk 17:30 (dagens regel)     16 handler, snitt  +1.49 %, median  +0.85 %, treff  62.5 %, verste  -4.49 %
+   tid 10:00                     16 handler, snitt  +0.38 %, median  +0.37 %, treff  62.5 %, verste  -1.38 %, mot lukk  -1.11 pp
+   tid 11:00                     16 handler, snitt  +0.44 %, median  +0.40 %, treff  81.2 %, verste  -1.60 %, mot lukk  -1.05 pp
+   tid 12:00                     16 handler, snitt  +0.42 %, median  +0.41 %, treff  75.0 %, verste  -1.75 %, mot lukk  -1.07 pp
+   tid 13:00                     16 handler, snitt  +0.35 %, median  +0.51 %, treff  68.8 %, verste  -2.98 %, mot lukk  -1.15 pp
+   tid 14:00                     16 handler, snitt  +0.54 %, median  +0.67 %, treff  62.5 %, verste  -3.25 %, mot lukk  -0.95 pp
+   tid 15:00                     16 handler, snitt  +0.70 %, median  +0.22 %, treff  56.2 %, verste  -3.10 %, mot lukk  -0.79 pp
+   tid 16:00                     16 handler, snitt  +1.28 %, median  +0.69 %, treff  68.8 %, verste  -3.26 %, mot lukk  -0.21 pp
+   tid 17:00                     16 handler, snitt  +1.49 %, median  +0.85 %, treff  62.5 %, verste  -4.49 %, mot lukk  +0.00 pp
+   gevinstmaal +0.5              16 handler, snitt  +0.16 %, median  +0.25 %, treff  93.8 %, verste  -1.21 %, mot lukk  -1.33 pp
+   gevinstmaal +1                16 handler, snitt  +0.53 %, median  +0.75 %, treff  87.5 %, verste  -1.21 %, mot lukk  -0.96 pp
+   gevinstmaal +2                16 handler, snitt  +1.00 %, median  +1.75 %, treff  81.2 %, verste  -2.84 %, mot lukk  -0.49 pp
+   gevinstmaal +3                16 handler, snitt  +1.26 %, median  +1.98 %, treff  75.0 %, verste  -2.84 %, mot lukk  -0.24 pp
+   stopp -1                      16 handler, snitt  +1.33 %, median  -0.43 %, treff  50.0 %, verste  -1.25 %, mot lukk  -0.16 pp
+   stopp -2                      16 handler, snitt  +1.30 %, median  +0.85 %, treff  62.5 %, verste  -2.25 %, mot lukk  -0.19 pp
+   stopp -3                      16 handler, snitt  +1.08 %, median  +0.85 %, treff  62.5 %, verste  -3.25 %, mot lukk  -0.41 pp
+   maal +1 og stopp -1           16 handler, snitt  +0.13 %, median  +0.75 %, treff  68.8 %, verste  -1.25 %, mot lukk  -1.37 pp
+   maal +2 og stopp -2           16 handler, snitt  +0.89 %, median  +1.75 %, treff  81.2 %, verste  -2.25 %, mot lukk  -0.60 pp
+   maal +2 og stopp -1           16 handler, snitt  +0.57 %, median  +1.75 %, treff  62.5 %, verste  -1.25 %, mot lukk  -0.92 pp
+   maal +3 og stopp -2           16 handler, snitt  +0.71 %, median  +1.28 %, treff  68.8 %, verste  -2.25 %, mot lukk  -0.79 pp
+   glidende stopp 1              16 handler, snitt  -0.11 %, median  -0.16 %, treff  43.8 %, verste  -1.17 %, mot lukk  -1.60 pp
+   glidende stopp 2              16 handler, snitt  +0.11 %, median  +0.30 %, treff  56.2 %, verste  -2.18 %, mot lukk  -1.38 pp
+   nullstopp etter +1            16 handler, snitt  +1.84 %, median  +0.26 %, treff  50.0 %, verste  -1.21 %, mot lukk  +0.35 pp
+   nullstopp etter +2            16 handler, snitt  +1.79 %, median  +0.85 %, treff  62.5 %, verste  -2.84 %, mot lukk  +0.30 pp
+   halv gevinst gitt tilbake     16 handler, snitt  +0.15 %, median  +0.11 %, treff  62.5 %, verste  -0.21 %, mot lukk  -1.34 pp
+   foerste bar mot deg           16 handler, snitt  +0.28 %, median  +0.24 %, treff  68.8 %, verste  -1.38 %, mot lukk  -1.22 pp
+
+NULLFAMILIEN: hva en TILFELDIG utgang gir (500 trekninger)
+   snitt -0.71 pp, 95. persentil -0.32 pp mot lukk
+
+==============================================================================================
+MOT KRITERIENE
+==============================================================================================
+   INGEN utgang bestod alle fire kriteriene.
+
+   Beste snitt hadde «nullstopp etter +2», +0.37 pp mot lukk: K1 nei, K2 ja, K3 ja, K4 ja
+
+   Uansett utfall: den registrerte regelen (kjoep 09:00, salg 17:30)
+   staar laast og krever 30 nye handler. En utgang som bestaar her er
+   en NY regel med egen startdato, ikke en endring av den gamle.
+
+Lagret sonder\dram_utgang.json

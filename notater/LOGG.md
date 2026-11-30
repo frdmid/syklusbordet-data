@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 30.11.2026 14:49.
+Sist oppdatert 30.11.2026 15:02.
 
 - **Dashbord:** versjon 90, https://claude.ai/artifact/5fSPzKWdZhhV1vWB6DNZbF
 - **DRAM-bordet:** eget dashbord for korte handler, **versjon 6** fra
@@ -46,6 +46,19 @@ Sist oppdatert 30.11.2026 14:49.
   fra dagens: `etf.paagaar` og `simulering.aapen` står for seg på siden,
   utenfor alle tallene. Det tok sonden fra 44 til 43 handler og
   simuleringen fra 17 til 16.
+- **UTGANGEN ER MÅLT 30.11.2026 og står uendret** (`sonde_kjor_dram_utgang.py`).
+  Alle tidlige utganger er dårligere enn salg på lukk: 10:00 gir +0,76 % mot
+  +1,69 %, og kurven stiger jevnt gjennom økten. Nær halve resultatet kommer
+  etter klokka 14. Gevinstmål på +0,5 % gir 98 prosent treff og +0,22 % i
+  snitt, altså den dyreste gode følelsen man kan kjøpe. Ingen av rundt tjue
+  utganger besto kriteriene.
+- **RENTERS RENTE i utvalget, regnet 30.11.2026** på Frodes forutsetning om
+  10 000 euro og full reinvestering: bare lange handler gir 11 889 euro
+  (+18,9 %) over 16 handler, verste fall underveis 4,8 %. Tar man også de
+  korte, 43 handler, blir det 18 192 euro (+81,9 %), verste fall 9,1 %.
+  MEN: uten den beste dagen alene (23.11, +14,3 %) blir de lange 10 448 euro,
+  altså +4,5 %. Tallene er fra de samme dagene regelen ble funnet i, og
+  korte handler krever marginkonto og lån.
 - **DRAM-bordet har TRE rutiner** i skyen, alle hverdager, alle kjører
   `dram_dashbord.py` fra det offentlige repoet og skriver til `data/dram`
   med versjonslås. Ingen av dem commiter eller publiserer.
@@ -188,6 +201,76 @@ Sist oppdatert 30.11.2026 14:49.
   Avgjort 18.11: onsdagsrutinen er en kopi fra repoet og er eneste vei inn. Championens evalueringsprotokoll er
   skrevet (`notater/champion_evaluering.md`, 12.11.2026). Se `notater/2026-11-11_prompt_forbedringer.md`.
 - **Eldre innslag:** `notater/logg/<år>-<mnd>.md`, en fil per måned.
+
+---
+
+### 30.11.2026 15:02, Claude Code (DRAM-økten)
+
+**UTGANGSREGLER: målt og forkastet, men funnet er nyttig** (Frodes spørsmål
+om salg på prosentstigning, på klokkeslett eller på mønster). Ny sonde
+`sonde_kjor_dram_utgang.py`, kriteriene skrevet før kjøring. Inngangen ligger
+fast (signal i natt, kjøp i åpningen); bare utgangen varieres, på de samme 43
+handlene, med timesbarer for DRAM.DE over hele utvalget på 115 dager.
+
+**Hovedfunnet er at bevegelsen varer hele dagen.** Går man ut tidlig, taper
+man penger, og kurven er monoton:
+
+| Utgang | Snitt netto | Mot lukk |
+|---|---|---|
+| 10:00 | +0,76 % | −0,92 pp |
+| 12:00 | +0,63 % | −1,05 pp |
+| 14:00 | +1,00 % | −0,69 pp |
+| 15:00 | +1,36 % | −0,33 pp |
+| 16:00 | +1,62 % | −0,07 pp |
+| lukk 17:30 | **+1,69 %** | |
+
+Nær halve resultatet kommer etter klokka 14. Det passer med premisset for
+regelen: informasjonen fra natten er ikke priset inn i åpningen, og den
+prises inn gjennom dagen, ikke i den første timen.
+
+**Gevinstmål er den dyreste gode følelsen.** Et mål på +0,5 % gir **98
+prosent treff**, altså nesten bare vinnere, og et snitt på +0,22 % mot
++1,69 % på lukk. Man kapper vinnerne og beholder taperne. +1 gir 95 % treff
+og +0,67 %. Verdt å huske neste gang et gevinstmål frister.
+
+**Stopp, glidende stopp og mønstre er alle dårligere.** Glidende stopp på
+1 % er verst av alt (+0,11 %). Stopp på −1 % gir en median på −1,25 %, altså
+stoppes man ut på de fleste dagene.
+
+**Den ene kandidaten, og hvorfor den faller.** «Nullstopp etter +2», altså
+flytt stoppen til inngangen når handelen er 2 % i pluss, var den eneste som
+slo lukk på snitt: +2,06 % mot +1,69 %, +0,37 pp. Den besto K2, K3 og K4, og
+K1 falt bare på at medianen ble lik og ikke høyere. Men den endrer 11 av 43
+handler, og **fire dager i juli og august står for 14,40 av de 16,03
+prosentpoengene** (17.07, 22.07, 31.07 og 06.08, alle dager der ETFen åpnet
+sterkt og falt sammen). Uten de fire er regelen verdt +0,04 pp. Det er ingen
+regel, det er fire dager i ett regime.
+
+**Egenkritikk av kriteriene, ført fordi de ikke flyttes:** K3 tar vekk den
+BESTE enkelthandelen, og fanget ikke dette, fordi effekten lå i fire handler
+og ikke i én. K4 var også et svakt vern her: nullfamilien trekker tilfeldige
+barer, og tilfeldige barer er stort sett tidlige utganger, som vi nå vet er
+dårlige. K4 besto derfor nesten automatisk. Neste utgangssonde bør ha et
+kriterium om klynger i tid, ikke bare om enkelthandler.
+
+**RENTERS RENTE** (Frodes andre spørsmål): 10 000 euro, full reinvestering av
+kapital og gevinst på hvert signal, 60 euro i kostnad per handel.
+
+| | Handler | Slutt | Avkastning | Verste fall underveis |
+|---|---|---|---|---|
+| Bare lange | 16 | 11 889 € | +18,9 % | −4,8 % |
+| Alle signaler, også korte | 43 | 18 192 € | +81,9 % | −9,1 % |
+
+Uten den beste dagen alene (23.11, +14,3 %) faller de lange til 10 448 euro,
+altså +4,5 % i stedet for +18,9. Hele forskjellen er én økt. De korte krever
+marginkonto og at papiret kan lånes. Og alt er fra de samme dagene regelen
+ble funnet i: dette er et regnestykke på historikken, ikke en prognose.
+
+Regelen er uendret: kjøp 09:00, salg 17:30, 30 nye handler. Et bytte av
+utgang ville uansett vært en NY regel med egen startdato.
+
+Filer: `sonde_kjor_dram_utgang.py` (ny), `sonder/dram_utgang.json` (ny),
+`sonder/sonde_kjor_dram_utgang.txt` (ny).
 
 ---
 
