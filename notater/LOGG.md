@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 30.11.2026 10:02.
+Sist oppdatert 30.11.2026 10:07.
 
 - **Dashbord:** versjon 89, https://claude.ai/artifact/5fSPzKWdZhhV1vWB6DNZbF
 - **PASS PÅ:** kilden til dashbordet er `dashbord/index.html` i repoet, IKKE
@@ -103,12 +103,12 @@ Sist oppdatert 30.11.2026 10:02.
   målt 30.11, korrelasjonene står stille i tredje desimal, fordi en glatt
   proxy bare legger en konstant til månedsendringene. AI compute er vurdert
   og ikke målt: prisindeksene starter i 2023 og er bak betalingsmur.
-- **DRAM-indeksen samles fra 30.11.2026.** `kontekst_dram.py` i ukekjeden
-  skriver `serier/dram_dag.csv` (en rad per dag, 210 backfylt fra 04.05.2026)
-  og `serier/dram_uke.csv` (orakelpris per uke). Kilden er xyz:DRAM på
-  Hyperliquid, offentlig API uten nøkkel. Den gir INGEN skår: sju måneders
-  historikk mot bordets tiår. Samme situasjon som kurveformen. Det som må
-  avklares før serien brukes til noe: hva orakelet faktisk måler.
+- **DRAM-innhentingen er fjernet igjen 30.11.2026, samme dag.** Orakelet
+  viste seg å måle Roundhill Memory ETF, altså en aksjekurv og ikke en
+  DRAM-pris: nivåforhold 1,0012 og korrelasjon 0,91 mot ETFen på 145 felles
+  dager. `io:DRAM` er det samme (korrelasjon 1,000 mot xyz:DRAM). Begge
+  Hyperliquid-markedene er aksjeperper. Det finnes ingen fysisk DRAM-pris
+  der, og halvledersegmentet står derfor som forkastet.
 - **Åpne avgjørelser for Frode:** om `GH_DISPATCH_TOKEN`
   skal settes på vakthunden, slik at den kan starte innhentingen selv.
   Avgjort 18.11: onsdagsrutinen er en kopi fra repoet og er eneste vei inn. Championens evalueringsprotokoll er
@@ -116,6 +116,57 @@ Sist oppdatert 30.11.2026 10:02.
 - **Eldre innslag:** `notater/logg/<år>-<mnd>.md`, en fil per måned.
 
 ---
+
+### 30.11.2026 10:07, Claude Code
+
+**Jeg tok feil i innslaget over, og retter det her.** Frode ba meg finne ut
+hva orakelet bak `xyz:DRAM` måler. Det måler **Roundhill Memory ETF**, en
+børsnotert aksjekurv av minneselskaper, ikke en DRAM-pris.
+
+**Slik ble det avgjort, med data og ikke med påstander.** Yahoo har ETFen
+under tickeren DRAM (Roundhill Memory ETF, Cboe US, fra 02.04.2026). Mot de
+210 dagene jeg hadde hentet:
+
+- nivåforhold, median: **1,0012**
+- korrelasjon i daglige logendringer: **0,91** over 144 felles dager
+- de fem siste dagene: 34,35 mot 33,36; 39,70 mot 39,57; 36,05 mot 35,92;
+  35,10 mot 34,83; 37,41 mot 37,57
+
+Avviket fra 1,00 i korrelasjon er at perpen handles døgnet rundt mens ETFen
+ikke gjør det, ikke at den måler noe annet.
+
+`io:DRAM` er samme vare: korrelasjon **1,000** mot `xyz:DRAM` og 0,93 mot
+ETFen, nivåforhold 1,0003. Begge HIP-3-markedene er altså aksjeperper på den
+samme ETFen.
+
+**Konsekvensen er at innhentingen er fjernet igjen**, samme dag som den ble
+satt opp. `kontekst_dram.py`, `serier/dram_dag.csv` og `serier/dram_uke.csv`
+er slettet, og modulen er ute av ukekjeden. Grunnen er ikke at serien er
+dårlig, men at den er **feil type**: en aksjekurv av minneselskaper er
+papirene, ikke råvaren. Bordets instrumenttest dekker allerede den siden, og
+Yahoo gir ETFen gratis med lengre historikk hvis vi noen gang vil ha den.
+Å samle den som «DRAM-pris» ville vært nøyaktig den forvekslingen metodikken
+finnes for å hindre.
+
+**Ett spor står igjen, umålt:** et tredjepartsprodukt kalt AIMEM beskriver
+seg som en vektet kurv av minnepriser hentet fra TrendForce DRAMeXchange,
+med orakel hvert tredje sekund og basis 01.01.2026. Det er en helt annen
+konstruksjon enn de to markedene over. Jeg fant det ikke blant markedene på
+de elleve HIP-3-dexene som er live nå (søkte på DRAM, MEM og NAND i alle
+navnene). Dukker det opp, er det den serien som faktisk ville vært en
+DRAM-pris.
+
+**Lærdommen, som er verdt mer enn sonden:** at et marked heter DRAM og
+handles for 47 millioner dollar i døgnet sier ingenting om hva orakelet
+måler. Spørsmålet Frode stilte, «finn ut hva orakelet måler», burde vært
+besvart før innhentingen ble satt opp, ikke etter. Det tok tjue minutter å
+avgjøre med to kursserier.
+
+`test_shadow_oos.py`: 23 av 23.
+
+Filer: `kontekst_dram.py` (slettet), `serier/dram_dag.csv` og
+`serier/dram_uke.csv` (slettet), `shadow_challenger.py` (tatt ut av kjeden),
+`notater/LOGG.md`.
 
 ### 30.11.2026 10:02, Claude Code
 
