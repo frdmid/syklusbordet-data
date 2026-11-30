@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 30.11.2026 10:16.
+Sist oppdatert 30.11.2026 10:26.
 
 - **Dashbord:** versjon 89, https://claude.ai/artifact/5fSPzKWdZhhV1vWB6DNZbF
 - **PASS PÅ:** kilden til dashbordet er `dashbord/index.html` i repoet, IKKE
@@ -117,6 +117,12 @@ Sist oppdatert 30.11.2026 10:16.
   NYE handler etter 30.11.2026 før den kan sies noe om. Ikke bordets
   maskineri, ikke satt i drift. Kjør sonden minst hvert halvår, ellers går
   netter tapt (timescandles rekker 208 dager).
+- **MemoryIndex samles privat fra 30.11.2026** (`memoryindex_privat.py`,
+  kjøres for hånd eller fra en lokal planlagt oppgave). Ti kontrakter med
+  fast spesifikasjon, pris per die eller stack. Lisensen sier intern bruk, så
+  tallene ligger i `data_privat/` og ALDRI i repoet, som IAI-tallene. Vi
+  starter på null: om tre år rundt 150 punkter, nok til et kontekstfelt, ikke
+  til en bunnsone.
 - **Åpne avgjørelser for Frode:** om `GH_DISPATCH_TOKEN`
   skal settes på vakthunden, slik at den kan starte innhentingen selv.
   Avgjort 18.11: onsdagsrutinen er en kopi fra repoet og er eneste vei inn. Championens evalueringsprotokoll er
@@ -124,6 +130,40 @@ Sist oppdatert 30.11.2026 10:16.
 - **Eldre innslag:** `notater/logg/<år>-<mnd>.md`, en fil per måned.
 
 ---
+
+### 30.11.2026 10:26, Claude Code
+
+Privat innhenting fra MemoryIndex er satt opp (`memoryindex_privat.py`).
+Den gir det hverken PPI-en, Stanford-datasettet eller Hyperliquid-perpene
+ga: **fast spesifikasjon og pris per die**, altså en ekte råvarepris.
+
+**Hvorfor den ligger utenfor ukekjeden.** Gratisnivået svarer «MemoryIndex
+Free (no key)» og «internal use only», og repoet er offentlig. Tallene går
+derfor i `data_privat/`, som står i `.gitignore`, og fila i repoet
+inneholder bare kode. Nøyaktig samme ordning som IAI-tallene for aluminium.
+Attribusjonen lagres sammen med tallene.
+
+**Første henting, ti kontrakter:** DDR4 8Gb 43,35 USD/die (+803 % på et år),
+DDR4 16Gb 84,20 (+686 %), DDR5 16Gb 60,69 (+484 %), RDIMM 64 GB 2 051
+(+455 %), HBM3E 36 GB 2 087 (+14 %), eSSD 30 TB 4 680 (+165 %).
+
+**En datakvirk som er dokumentert og ikke rettet bort:** `as_of` har ulikt
+format per kontrakt. DDR4-8G sto på «2026-11-03», HBM3-24G på «2026-07» og
+eSSD-30T på «2026-Q2». Ferskheten varierer altså fra 26 dager til et helt
+kvartal. Datoen slik kilden oppgir den ER informasjon om hvor gammelt tallet
+er, så den lagres som den kommer. Nøkkelen for å unngå dubletter er
+(ticker, as_of), ikke kjøredatoen; kjøres skriptet flere ganger i samme
+periode skriver det ingenting. Prøvd to ganger: andre kjøring skrev null.
+
+**Kilden bak kilden** oppgis i svaret selv: TrendForce sin ukentlige
+spot-oppdatering, med lenke per rad. Endrer MemoryIndex gjengivelsen, endres
+serien vår, så `source` og `source_url` lagres per rad.
+
+Kontrollert at ingenting lekker: `git status` viser bare skriptet, og
+`git check-ignore` bekrefter at `data_privat/memoryindex.csv` er ignorert.
+
+Filer: `memoryindex_privat.py` (ny), `notater/LOGG.md`. Dataene ligger i
+`data_privat/` og er ikke i repoet.
 
 ### 30.11.2026 10:16, Claude Code
 
