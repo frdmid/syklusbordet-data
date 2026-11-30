@@ -6,6 +6,35 @@
 # Memory ETF og ikke en DRAM-pris.
 #
 # ===========================================================================
+# RETTELSE 30.11.2026, SAMME DAG SOM REGELEN BLE REGISTRERT
+# ===========================================================================
+# Regel v1 var IKKE HANDLBAR og er trukket. Vinduet var definert i faste
+# UTC-timer, 21:00 til 14:00. Men den amerikanske boersen flytter seg med
+# sommertid: i sommertid aapner den 13:30 UTC, ikke 14:30. For 123 av de 142
+# nettene i utvalget sluttet «natten» altsaa en halvtime ETTER at oekten den
+# skulle forutsi hadde begynt. Det er innsyn i fasiten, ikke et signal.
+#
+# Maalt da feilen ble oppdaget:
+#   gammelt vindu (til 14:00 UTC): korr 0,457, 66 handler, 73 % riktige,
+#                                  netto +1,56 % per handel
+#   rettet vindu (en halvtime foer faktisk aapning):
+#                                  korr 0,363, 63 handler, 68 % riktige,
+#                                  netto +1,06 % per handel
+# Omtrent en tredel av fordelen var altsaa innsyn.
+#
+# REGEL V2 bruker NORSK TID og ikke UTC, fordi begge land flytter sommertid
+# omtrent samtidig: boersoekten ligger fast paa 15:30 til 22:00 norsk hele
+# aaret. Vinduet er derfor 22:00 til 15:00 norsk tid, og det er handlbart:
+# tallet leses 15:00, ordren legges foer 15:30.
+#
+# Dette er en IMPLEMENTASJONSFEIL som gjorde dataene feil, ikke en terskel
+# som flyttes for aa treffe bedre. Prosjektet behandler slikt som en ny
+# versjon fra en ny dato (som Champion v1.0 til v1.1 12.10.2026), og de gamle
+# tallene blir staaende her for sammenligning. Kravet om 30 nye handler
+# gjelder v2 og teller fra 30.11.2026.
+# ===========================================================================
+#
+# ===========================================================================
 # KRITERIENE
 # ===========================================================================
 # PROVENIENS, foerst og tydelig: de utforskende tallene ble maalt 30.11.2026
@@ -18,10 +47,11 @@
 # defineres her, foer noen ny natt, og som maales ut av utvalget etterpaa.
 #
 # REGELEN, satt naa og uten aa flyttes siden:
-#   inngang   Perpens bevegelse fra 21:00 UTC (rett etter amerikansk
-#             stengning) til 14:00 UTC dagen etter (rett foer aapning) er
-#             3,0 % eller mer i absoluttverdi. Tre prosent er et rundt tall
-#             valgt foran medianen paa 2,86 %, ikke etter den.
+#   inngang   Perpens bevegelse fra 22:00 til 15:00 NORSK TID er 3,0 % eller
+#             mer i absoluttverdi. Norsk tid og ikke UTC, slik at vinduet
+#             foelger boersen gjennom sommertid og alltid slutter en halvtime
+#             foer aapning. Tre prosent er et rundt tall valgt foran medianen
+#             paa 2,86 %, ikke etter den.
 #   handel    Kjoep ETFen (DRAM) i aapningen hvis natten var positiv, selg
 #             kort hvis den var negativ. Ut i samme dags lukk. Ingen
 #             posisjon over natten.
@@ -55,6 +85,7 @@
 # satt opp, og det er Frodes valg om den skal bli det.
 # ===========================================================================
 
+import datetime as dt
 import json
 import os
 import time
@@ -62,11 +93,16 @@ import time
 import numpy as np
 import pandas as pd
 import requests
+from zoneinfo import ZoneInfo
 
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
                     "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"}
 PERP, ETF = "xyz:DRAM", "DRAM"
-UT_TIME, INN_TIME = 21, 14          # UTC: etter amerikansk lukk, foer aapning
+# Norsk tid: 22:00 er amerikansk stengning, 15:00 er en halvtime foer
+# aapning. Begge ligger fast gjennom aaret fordi USA og Norge flytter
+# sommertid omtrent samtidig. Se rettelsen i toppen.
+UT_TIME, INN_TIME = 22, 15          # norsk tid
+OSLO = ZoneInfo("Europe/Oslo")
 GRENSE_PST = 3.0
 KOST_PST = 0.25
 MIN_HANDLER, MIN_TREFF = 30, 55.0
@@ -108,9 +144,12 @@ print("=" * 78)
 
 time_h = hl(PERP, "1h")
 natt = {}
-for d0 in sorted({x.date() for x in time_h.index}):
-    t0 = pd.Timestamp(d0, tz="UTC") + pd.Timedelta(hours=UT_TIME)
-    t1 = pd.Timestamp(d0, tz="UTC") + pd.Timedelta(days=1, hours=INN_TIME)
+for d0 in sorted({x.tz_convert(OSLO).date() for x in time_h.index}):
+    # Timene finnes i UTC, men vinduet er definert i norsk tid. Konverteres
+    # endepunktene, foelger de boersen gjennom sommertid av seg selv.
+    t0 = pd.Timestamp(dt.datetime.combine(d0, dt.time(UT_TIME)), tz=OSLO).tz_convert("UTC")
+    t1 = pd.Timestamp(dt.datetime.combine(d0 + dt.timedelta(days=1), dt.time(INN_TIME)),
+                      tz=OSLO).tz_convert("UTC")
     if t0 in time_h.index and t1 in time_h.index:
         natt[pd.Timestamp(d0) + pd.Timedelta(days=1)] = 100 * (float(time_h.loc[t1]) / float(time_h.loc[t0]) - 1)
 natt = pd.Series(natt, name="natt")
@@ -133,8 +172,8 @@ print(f"   natt mot oekt: korr {np.corrcoef(d.natt, d.okt)[0, 1]:+.3f}")
 print(f"   median absolutt: natt {d.natt.abs().median():.2f} %, "
       f"gap {d.gap.abs().median():.2f} %, oekt {d.okt.abs().median():.2f} %")
 
-print(f"\nREGELEN: natt 3,0 % eller mer, handel i aapningen, ut i lukk, "
-      f"{KOST_PST} % kostnad")
+print(f"\nREGEL V2: natt 3,0 % eller mer maalt 22:00 til 15:00 norsk tid,"
+      f" handel i aapningen 15:30, ut i lukk 22:00, {KOST_PST} % kostnad")
 sig = d[d.natt.abs() >= GRENSE_PST].copy()
 sig["retning"] = np.sign(sig.natt)
 sig["brutto"] = sig.retning * sig.okt
@@ -163,6 +202,57 @@ for navn, bit in (("lange", sig[sig.retning > 0]), ("korte", sig[sig.retning < 0
               f"riktig fortegn {100*(bit.brutto > 0).mean():3.0f} %")
 
 print("\n" + "=" * 78)
+# ----------------------------------------------------- EU-VARIANTEN
+# Lagt til 30.11.2026 etter at Frode spurte om en europeisk UCITS-ekvivalent
+# finnes. Den gjoer det: Defiance Memory UCITS ETF, ISIN IE000CEUZ052,
+# Xetra-ticker DRAM.DE, notert 19.06.2026. To ting gjoer den til den som
+# gjelder (Frodes valg samme dag):
+#   1. En norsk privatkunde kan i praksis ikke kjoepe amerikanske ETFer: EU
+#      krever noekkelinformasjonsdokument, og amerikanske fond lager det ikke.
+#   2. Informasjonen spises opp av den europeiske formiddagen. Vinduet 22:00
+#      til 09:00 norsk korrelerer +0,285 med den EUROPEISKE oekten og +0,022
+#      med den amerikanske. Naar New York aapner 15:30 er signalet borte.
+# Vinduet slutter derfor naar Xetra aapner, ikke naar New York gjoer det.
+EU_LINJE = "=" * 78
+print("")
+print(EU_LINJE)
+print("EU-VARIANTEN: vindu 22:00 til 09:00 norsk, handel paa Xetra")
+print(EU_LINJE)
+eu_rad = {}
+try:
+    eu = yahoo("DRAM.DE")
+    eu["okt"] = 100 * (eu.close / eu.open - 1)
+    natt_eu = {}
+    for d0 in sorted({x.tz_convert(OSLO).date() for x in time_h.index}):
+        a = pd.Timestamp(dt.datetime.combine(d0, dt.time(22)), tz=OSLO).tz_convert("UTC")
+        b = pd.Timestamp(dt.datetime.combine(d0 + dt.timedelta(days=1), dt.time(9)),
+                         tz=OSLO).tz_convert("UTC")
+        if a in time_h.index and b in time_h.index:
+            natt_eu[pd.Timestamp(d0) + pd.Timedelta(days=1)] = 100 * (float(time_h.loc[b]) / float(time_h.loc[a]) - 1)
+    de = pd.concat({"natt": pd.Series(natt_eu), "okt": eu.okt}, axis=1).dropna()
+    sig_eu = de[de.natt.abs() >= GRENSE_PST].copy()
+    sig_eu["br"] = np.sign(sig_eu.natt) * sig_eu.okt
+    sig_eu["netto"] = sig_eu.br - KOST_PST
+    tr = int((sig_eu.br > 0).sum())
+    lange, korte = sig_eu[sig_eu.natt > 0], sig_eu[sig_eu.natt < 0]
+    print(f"   {len(de)} dager, {len(sig_eu)} handler")
+    print(f"   korr natt mot EUs oekt {np.corrcoef(de.natt, de.okt)[0,1]:+.3f}")
+    print(f"   riktig fortegn {tr} ({100*tr/max(len(sig_eu),1):.0f} %), "
+          f"netto snitt {sig_eu.netto.mean():+.2f} %, median {sig_eu.netto.median():+.2f} %")
+    print(f"   lange {len(lange)} ({100*(lange.br>0).mean():.0f} % riktige, {lange.netto.mean():+.2f} %), "
+          f"korte {len(korte)} ({100*(korte.br>0).mean():.0f} %, {korte.netto.mean():+.2f} %)")
+    print(f"   verste {sig_eu.netto.min():+.2f} %, beste {sig_eu.netto.max():+.2f} %")
+    eu_rad = {"handler": len(sig_eu), "riktig_fortegn": tr,
+              "netto_snitt": round(float(sig_eu.netto.mean()), 2),
+              "netto_median": round(float(sig_eu.netto.median()), 2),
+              "lange": len(lange), "korte": len(korte), "netter": len(de),
+              "fra": str(de.index[0].date()), "til": str(de.index[-1].date()),
+              "korr_okt": round(float(np.corrcoef(de.natt, de.okt)[0, 1]), 3)}
+except Exception as e:
+    print(f"   EU-varianten feilet: {type(e).__name__}: {str(e)[:80]}")
+
+print("")
+print(EU_LINJE)
 print("HVA DETTE BETYR, etter beslutningsregelen i toppen")
 print("=" * 78)
 print(f"   Beslutningsregelen krever {MIN_HANDLER} NYE handler etter 30.11.2026,")
@@ -182,9 +272,19 @@ with open(os.path.join(ROT, "sonder", "dram_natt.json"), "w", encoding="utf-8") 
                    "handler": len(sig), "riktig_fortegn": treff, "p": round(p, 4),
                    "netto_snitt": round(float(sig.netto.mean()), 3),
                    "netto_median": round(float(sig.netto.median()), 3)},
+               "eu": eu_rad,
                "beslutning": {"min_handler": MIN_HANDLER, "min_treff_pst": MIN_TREFF,
-                              "registrert": "2026-11-30"},
-               "merknad": ("Utforskende tall maalt foer fila ble skrevet, i utvalget og fra "
+                              "registrert": "2026-11-30", "versjon": "EU",
+                              "instrument": "DRAM.DE (Defiance Memory UCITS ETF)",
+                              "vindu": "22:00 til 09:00 norsk tid"},
+               "v1_trukket": {"grunn": ("vinduet var i faste UTC-timer og sluttet en halvtime "
+                                        "etter amerikansk aapning i sommertid, altsaa innsyn i "
+                                        "fasiten for 123 av 142 netter"),
+                              "gamle_tall": {"korr": 0.457, "handler": 66, "treff_pst": 73,
+                                             "netto_snitt": 1.56}},
+               "merknad": ("Regel v2: vinduet er 22:00 til 15:00 NORSK tid. v1 brukte faste "
+                           "UTC-timer og var ikke handlbar; se rettelsen i toppen av fila. "
+                           "Utforskende tall maalt foer fila ble skrevet, i utvalget og fra "
                            "ett regime (minneboom og krakk 2026). Bare nye handler etter "
                            "30.11.2026 teller mot beslutningsregelen. Ikke bordets maskineri.")},
               f, ensure_ascii=False, indent=1)

@@ -15,14 +15,27 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 30.11.2026 10:32.
+Sist oppdatert 30.11.2026 14:05.
 
 - **Dashbord:** versjon 90, https://claude.ai/artifact/5fSPzKWdZhhV1vWB6DNZbF
-- **DRAM-bordet:** eget dashbord for korte handler, versjon 1 fra
+- **DRAM-bordet:** eget dashbord for korte handler, **versjon 4** fra
   30.11.2026, https://claude.ai/artifact/5k3ksWYG7HybsCUJR4qTzd . Kilden er
   `dashbord/dram.html`, tallene fylles av `dram_dashbord.py` til samlingen
   `data`, dokumentet `dram`. Lenket fra Syklusbordet. Siden henter ingenting
   selv; alderen på tallene vises stort og blir rød etter et døgn.
+  Instrumentet er **den europeiske UCITS-ETFen DRAM.DE** (Defiance Memory,
+  ISIN IE000CEUZ052, Xetra), ikke den amerikanske: en norsk privatkunde kan
+  i praksis ikke kjøpe amerikanske ETFer, og signalet treffer den europeiske
+  økten (+0,285) og ikke den amerikanske (+0,022). Nederst står en
+  **simulering** med Frodes forutsetninger, og øverst en **Hent-knapp** som
+  leser databasen om igjen. Knappen henter IKKE fra markedet; det kan en
+  publisert artifact ikke.
+- **DRAM-rutinen `trig_01MyQsq5HuWfv8tEAAAng8Dp`** kjører hverdager kl. 08:45
+  norsk tid i skyen: den kjører `dram_dashbord.py` fra det offentlige repoet
+  og skriver resultatet til `data/dram`. Den commiter ingenting. Første
+  kjøring 01.12.2026 08:45; den kunne ikke prøvefyres herfra, så den første
+  planlagte kjøringen er også testen. Merk at nattvinduet lukkes 09:00, så
+  kl. 08:45 er tallet nesten, men ikke helt, endelig.
 - **PASS PÅ:** kilden til dashbordet er `dashbord/index.html` i repoet, IKKE
   artifacten. Kjør `git pull` før du endrer eller publiserer, og
   `py -X utf8 dashbord/kontroller.py` før hver publisering. Publiserer du
@@ -114,14 +127,18 @@ Sist oppdatert 30.11.2026 10:32.
   dager. `io:DRAM` er det samme (korrelasjon 1,000 mot xyz:DRAM). Begge
   Hyperliquid-markedene er aksjeperper. Det finnes ingen fysisk DRAM-pris
   der, og halvledersegmentet står derfor som forkastet.
-- **Dagshorisont for DRAM-perpen, registrert 30.11.2026**
-  (`sonde_kjor_dram_natt.py`). Perpens nattbevegelse mot ETFens økt neste
-  dag: 66 handler i utvalget, 73 % riktig fortegn, netto +1,56 % per handel.
-  Holder i begge regimer og begge retninger. MEN alt er ett vindu på sju
-  måneder i en historisk minneboom og et krakk. Regelen er låst og krever 30
-  NYE handler etter 30.11.2026 før den kan sies noe om. Ikke bordets
-  maskineri, ikke satt i drift. Kjør sonden minst hvert halvår, ellers går
-  netter tapt (timescandles rekker 208 dager).
+- **Dagshorisont for DRAM-perpen, registrert 30.11.2026 og RETTET samme dag**
+  (`sonde_kjor_dram_natt.py`). Første utgave målte nattvinduet i faste
+  UTC-timer og endte 14:00 UTC, altså en halvtime etter at New York hadde
+  åpnet: innsyn i fasiten for 123 av 142 netter. Vinduet er nå i norsk tid.
+  Den registrerte regelen er **EU-formen**: perpens bevegelse 22:00 til 09:00
+  norsk tid mot DRAM.DE sin egen økt samme dag, grense 3 %. 44 handler i
+  utvalget, 31 riktig fortegn (70 %), netto +1,77 % i snitt og +1,47 % i
+  median, 17 lange og 27 korte. MEN alt er ett vindu på fem måneder i en
+  historisk minneboom og et krakk, med et fond som er like gammelt som
+  utvalget. Regelen er låst og krever 30 NYE handler etter 30.11.2026. Ikke
+  bordets maskineri. Kjør sonden minst hvert halvår, ellers går netter tapt
+  (timescandles rekker 208 dager).
 - **MemoryIndex samles privat fra 30.11.2026** (`memoryindex_privat.py`,
   kjøres for hånd eller fra en lokal planlagt oppgave). Ti kontrakter med
   fast spesifikasjon, pris per die eller stack. Lisensen sier intern bruk, så
@@ -133,6 +150,76 @@ Sist oppdatert 30.11.2026 10:32.
   Avgjort 18.11: onsdagsrutinen er en kopi fra repoet og er eneste vei inn. Championens evalueringsprotokoll er
   skrevet (`notater/champion_evaluering.md`, 12.11.2026). Se `notater/2026-11-11_prompt_forbedringer.md`.
 - **Eldre innslag:** `notater/logg/<år>-<mnd>.md`, en fil per måned.
+
+---
+
+### 30.11.2026 14:05, Claude Code
+
+**DRAM-bordet er lagt om til den europeiske ETFen, har fått en simulering,
+en trendsplitt og en Hent-knapp, og oppdaterer seg selv hverdager 08:45.**
+Publisert som **versjon 4**. Fire ting skjedde, og det første er det
+viktigste.
+
+**1. En look-ahead-feil i regelen, funnet og rettet samme dag den ble låst.**
+Nattvinduet var definert i faste UTC-timer, 21:00 til 14:00. Amerikansk
+sommertid gjør at børsen åpner 13:30 UTC, så for 123 av 142 netter inneholdt
+nattbevegelsen de første tretti minuttene av den økten den skulle forutsi.
+Vinduet er nå i norsk tid og følger børsene gjennom sommertid. Korrelasjonen
+falt fra 0,457 til 0,363, treffraten fra 73 til 68 %, netto fra +1,56 til
++1,06 %. Lærdommen er notert i sonden: et vindu som skal slutte når en børs
+åpner, må måles i børsens tid, ikke i UTC.
+
+**2. Instrumentet er den europeiske UCITS-ETFen** (Frodes spørsmål om det
+finnes en EU-ekvivalent, og det gjorde det): Defiance Memory UCITS ETF,
+ISIN IE000CEUZ052, DRAM.DE på Xetra. To grunner. Den amerikanske er i
+praksis ikke kjøpbar for en norsk privatkunde (PRIIPs krever
+nøkkelinformasjonsdokument, amerikanske fond lager det ikke). Og viktigere:
+**informasjonen spises opp av den europeiske formiddagen.** Målt over 111
+dager korrelerer nattbevegelsen +0,285 med den europeiske økten og +0,022
+med den amerikanske. Når New York åpner 15:30 er signalet borte. EU-formen
+er altså ikke en nødløsning, den er den riktige. 44 handler, 70 % riktig
+fortegn, netto +1,77 % i snitt.
+
+**3. Simulering med Frodes forutsetninger** (bare lange handler, kjøp på
+åpning, salg på lukk, 10 000 euro per handel, 60 euro i kostnad): 17 handler,
+sum **+1 865 euro**, 10 av 17 i pluss. Siden sier like tydelig hva som ikke
+tåler vekt: **den beste handelen alene sto for 73 % av resultatet**
+(+1 353 euro den 23.11, en økt på +14,1 %). Uten den: +511 euro over 16
+handler, altså 32 euro per handel. Og kostnaden på 60 euro flytter
+treffraten fra 71 til 59 %, fordi den spiser de små gevinstene.
+
+**4. Trendsplitt, etter Frodes spørsmål** om forventet verdi endrer seg i
+positiv mot negativ trend i ETFen. Delt på hvor ETFen sto ved inngang mot
+sitt eget 20-dagers snitt, regnet bare av dager FØR handelen: i stigende
+trend 3 handler og **minus 309 euro**, i fallende trend 12 handler og
+**pluss 1 895 euro**. Det peker motsatt av magefølelsen, og det er for få
+handler til å bruke som filter. Siden sier det slik: et spørsmål å måle
+videre, ikke et filter å handle etter.
+
+**Hent-knappen** (Frodes bestilling, hvis den ville fungere): den virker,
+men bare for det den faktisk kan gjøre. Den leser **databasen** om igjen og
+tegner siden på nytt, uten å laste den, og sier om tallene var nye eller de
+samme. Den kan ikke hente fra markedet: en publisert artifact får ikke hente
+fra et eksternt nettsted (målt 18.11.2026). Det står i klartekst under
+knappen, slik at den ikke leses som en live-oppdatering. Jeg kunne ikke måle
+dette i selve artifacten denne gangen, for nettleserpanelet er ikke logget
+inn på claude.ai; målingen fra 18.11 gjaldt to ulike verter med åpne
+CORS-headere, altså sandkassens CSP, som ikke avhenger av verten.
+
+**Rutinen** `trig_01MyQsq5HuWfv8tEAAAng8Dp`, hverdager kl. 08:45 norsk tid:
+kjører `dram_dashbord.py` i skyen fra det offentlige repoet, sjekker at filen
+er fra i dag og at prisene er tall over null, og skriver den så til
+`data/dram` med versjonslås. Den commiter ingenting, publiserer ingenting og
+foreslår ingen handel. Den kunne ikke prøvefyres herfra, så den første
+planlagte kjøringen er også testen.
+
+Filer: `dashbord/dram.html`, `dram_dashbord.py`, `dashbord/dram_data.json`,
+`sonde_kjor_dram_natt.py`, `sonder/dram_natt.json`,
+`sonder/sonde_kjor_dram_natt.txt`.
+
+Den andre økten må vite: tallene på DRAM-bordet skrives nå av en rutine
+hverdager 08:45. Skriver du til `data/dram` for hånd, les dokumentet først og
+send versjonen med, ellers kan du overskrive rutinens skriving.
 
 ---
 

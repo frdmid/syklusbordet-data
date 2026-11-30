@@ -57,6 +57,15 @@ header.top{border-bottom:1px solid var(--rule); background:color-mix(in srgb,var
 .alder.gul{border-left-color:var(--warn)} .alder.rod{border-left-color:var(--crit)}
 .alder b{color:var(--ink)}
 
+.hentrad{display:flex; flex-wrap:wrap; gap:8px 12px; align-items:center; margin:9px 0 0}
+.hentrad button{font:inherit; font-size:12.5px; font-weight:600; color:var(--ink);
+  background:var(--surface); border:1px solid var(--rule-strong); border-radius:3px;
+  padding:5px 12px; cursor:pointer; box-shadow:var(--shadow)}
+.hentrad button:hover:not(:disabled){border-color:var(--accent); color:var(--accent)}
+.hentrad button:disabled{cursor:default; color:var(--muted)}
+.hentrad .svar{font-size:12px; color:var(--muted)}
+.hentrad .svar.ny{color:var(--good)}
+.hentforklar{font-size:11.5px; color:var(--muted); margin:5px 0 0; max-width:78ch}
 .hero{margin:16px 0 8px; border:1px solid var(--rule-strong); border-radius:3px;
   background:var(--surface); box-shadow:var(--shadow); padding:18px}
 .hero .k{font-size:10.5px; letter-spacing:.09em; text-transform:uppercase; color:var(--muted)}
@@ -87,6 +96,30 @@ h2.sec{font-size:11px; text-transform:uppercase; letter-spacing:.09em; font-weig
 .fire .l{font-size:10px; letter-spacing:.07em; text-transform:uppercase; color:var(--muted); font-weight:600; margin-bottom:3px}
 .fire .t{font-size:12.5px; color:var(--ink-2); line-height:1.45}
 .fire .t b{color:var(--ink)}
+.sim{border:1px solid var(--rule); border-radius:3px; background:var(--surface);
+  box-shadow:var(--shadow); padding:15px 17px}
+.sim .sum{display:flex; flex-wrap:wrap; gap:10px 26px; margin:10px 0 4px; padding-bottom:10px; border-bottom:1px solid var(--rule)}
+.sim .sum div{font-size:12px; color:var(--muted)}
+.sim .sum b{display:block; font-size:19px; color:var(--ink); font-weight:650;
+  font-family:"IBM Plex Mono",monospace}
+.sim .sum b.pluss{color:var(--good)} .sim .sum b.minus{color:var(--crit)}
+.sim .vit{margin:10px 0 0; padding:10px 12px; border-left:3px solid var(--warn);
+  background:color-mix(in srgb,var(--warn) 7%,var(--surface)); font-size:12.5px; color:var(--ink-2)}
+.sim .vit b{color:var(--ink)}
+.sim .trend{display:flex; flex-wrap:wrap; gap:10px; margin-top:12px}
+.sim .trend > div{flex:1 1 200px; border:1px solid var(--rule); border-radius:3px; padding:9px 11px}
+.sim .trend .n{font-size:10px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); font-weight:600}
+.sim .trend .v{font-size:17px; font-weight:650; font-family:"IBM Plex Mono",monospace; margin:2px 0 1px}
+.sim .trend .u{font-size:11.5px; color:var(--muted)}
+.sim-w{overflow-x:auto; margin-top:12px}
+table.sim-t{border-collapse:collapse; width:100%; min-width:460px; font-size:12.5px}
+table.sim-t th{text-align:right; font-size:10px; text-transform:uppercase; letter-spacing:.06em;
+  color:var(--muted); font-weight:600; padding:5px 8px; border-bottom:1px solid var(--rule-strong); white-space:nowrap}
+table.sim-t th:first-child{text-align:left}
+table.sim-t td{padding:5px 8px; border-bottom:1px solid var(--rule); text-align:right;
+  font-family:"IBM Plex Mono",monospace; white-space:nowrap}
+table.sim-t td:first-child{text-align:left}
+table.sim-t td.pluss{color:var(--good)} table.sim-t td.minus{color:var(--crit)}
 footer{margin-top:34px; padding-top:16px; border-top:1px solid var(--rule); font-size:12px; color:var(--muted)}
 footer p{margin:0 0 6px; max-width:78ch}
 code{font-family:"IBM Plex Mono",monospace; font-size:12px; background:var(--surface-2); padding:1px 4px; border-radius:2px}
@@ -99,15 +132,27 @@ code{font-family:"IBM Plex Mono",monospace; font-size:12px; background:var(--sur
 
 <div class="wrap">
   <div class="alder" id="alder">Leser tallene...</div>
+  <div class="hentrad">
+    <button id="hent" disabled>Hent nyeste tall</button>
+    <span class="svar" id="hentsvar">Leser databasen...</span>
+  </div>
+  <p class="hentforklar">Knappen leser <b>databasen</b> om igjen, ikke markedet. En publisert artifact får ikke
+    hente fra et eksternt nettsted; det ble målt 18. november 2026. Nye priser kommer derfor først når
+    <code>dram_dashbord.py</code> har kjørt og skrevet dem til databasen.</p>
   <div class="hero" id="hero"></div>
   <div class="advarsel">
     <h3>Les dette før du handler på noe her</h3>
-    Regelen under er <b>ikke bevist</b>. Den er målt på 66 handler i ett eneste vindu på sju måneder,
+    Regelen under er <b>ikke bevist</b>. Den er målt på 44 handler i ett eneste vindu på fem måneder,
     og det vinduet inneholder en historisk minneboom og et krakk. Den er låst 30. november 2026 og
     krever <b>30 nye handler</b> før den kan sies noe om. Så langt er <b>0 av 30</b> gjort.
     <ul>
-      <li>Resultatet i utvalget er mistenkelig stort. En slik fordel i en amerikansk ETF ville normalt vært arbitrert bort, og den mest sannsynlige forklaringen er at åpningskursen i tallene ikke er et fyll du faktisk får.</li>
-      <li>Det finnes <b>ingen risikofri arbitrasje</b> her. Perpen og ETFen handles på to ulike steder, i to ulike valutaer, med ulik åpningstid. Å holde begge krever kapital to steder og tåler ikke å bli tatt på feil fot.</li>
+      <li><b>En feil ble funnet og rettet samme dag regelen ble låst.</b> Første utgave målte vinduet i faste
+          UTC-timer og endte en halvtime etter at New York hadde åpnet, altså innsyn i fasiten for 123 av 142 netter.
+          Rettet falt treffraten fra 73 til 70 prosent og netto fra 1,56 til 1,17 prosent. Tallene under er de rettede.</li>
+      <li><b>Dagsspennet i ETFen er 4,25 prosent i median.</b> Det er et ungt og tynt papir, så kostnaden på
+          0,25 prosent tur og retur er trolig for optimistisk. Blir spredningen 0,5 prosent, spises en fjerdedel av fordelen.</li>
+      <li>Det finnes <b>ingen risikofri arbitrasje</b> her. Perpen og ETFen handles på to ulike steder, i to ulike valutaer.
+          Å holde begge krever kapital to steder og tåler ikke å bli tatt på feil fot.</li>
       <li>Dette er ikke et råd. Bordet viser hva som er målt, ikke hva du bør gjøre.</li>
     </ul>
   </div>
@@ -116,6 +161,20 @@ code{font-family:"IBM Plex Mono",monospace; font-size:12px; background:var(--sur
   <div id="kort"></div>
 
   <h2 class="sec">Hva du ser på</h2>
+  <div class="kort">
+    <h3>Hvorfor europeisk ETF og ikke amerikansk</h3>
+    <div class="hva">
+      Signalet ble først målt mot den amerikanske ETFen (Roundhill, ticker DRAM). To ting gjorde at bordet
+      bruker den europeiske i stedet. For det første kan en norsk privatkunde i praksis <b>ikke kjøpe
+      amerikanske ETFer</b>: EU krever nøkkelinformasjonsdokument, og amerikanske fond lager det ikke.
+      For det andre, og viktigere: <b>informasjonen spises opp av den europeiske formiddagen</b>.
+      Målt over 111 dager korrelerer nattbevegelsen +0,285 med den europeiske økten og bare
+      <b>+0,022</b> med den amerikanske. Når New York åpner 15:30 er signalet borte.
+      Instrumentet er derfor Defiance Memory UCITS ETF, ISIN IE000CEUZ052, på Xetra.
+      De to fondene følger hver sin indeks, men beveger seg likt: korrelasjon 0,854.
+    </div>
+  </div>
+
   <div class="kort">
     <h3>Perpen er ikke en DRAM-pris</h3>
     <div class="hva">
@@ -128,6 +187,9 @@ code{font-family:"IBM Plex Mono",monospace; font-size:12px; background:var(--sur
     </div>
   </div>
 
+  <h2 class="sec">Simulering</h2>
+  <div class="sim" id="sim"></div>
+
   <footer>
     <p id="kilde"></p>
     <p>Tallene fylles av <code>dram_dashbord.py</code> i repoet frdmid/syklusbordet-data. Siden henter ingenting
@@ -139,7 +201,7 @@ code{font-family:"IBM Plex Mono",monospace; font-size:12px; background:var(--sur
 </div>
 
 <script>
-const SEED = {"id":"dram","laget":"2026-11-30 10:30","laget_tz":"Europe/Oslo","perp":{"marked":"xyz:DRAM","mark":40.145,"orakel":40.145,"premie_pst":0.0,"doegnvolum_usd":49407758,"aapen_balanse":1568654,"funding_time_pst":0.00063,"funding_aar_pst":5.5,"vol_aar_pst":99.2},"etf":{"ticker":"DRAM","navn":"Roundhill Memory ETF","siste":37.57,"dato":"2026-11-27","endr_dag_pst":7.87},"natt":{"vindu":"21:00 til 14:00 UTC","saa_langt_pst":3.91,"ferdig":false,"grense_pst":3.0,"utloest":true,"retning":"opp"},"regel":{"kost_pst":0.25,"i_utvalget":{"handler":66,"riktig_fortegn":48,"netto_snitt":1.555,"netto_median":1.455,"fra":"2026-05-07","til":"2026-11-27","netter":142},"registrert":"2026-11-30","min_handler":30}};
+const SEED = {"id":"dram","laget":"2026-11-30 13:51","laget_tz":"Europe/Oslo","om":"Tallene til DRAM-bordet, EU-varianten. Fylt av dram_dashbord.py. En publisert artifact faar ikke hente selv, saa alderen er alt siden er.","perp":{"marked":"xyz:DRAM","mark":40.396,"orakel":40.382,"premie_pst":0.035,"doegnvolum_usd":57098215.69040002,"aapen_balanse":1509367.0,"funding_time_pst":0.00063,"funding_aar_pst":5.5},"etf":{"ticker":"DRAM.DE","navn":"Defiance Memory UCITS ETF","isin":"IE000CEUZ052","boers":"Xetra","valuta":"EUR","siste":3.69,"dato":"2026-11-30","endr_dag_pst":9.59,"us_siste":37.57},"natt":{"vindu":"22:00 til 09:00 norsk tid","fra":"2026-11-29 22:00","til":"2026-11-30 09:00","saa_langt_pst":4.23,"ferdig":true,"grense_pst":3.0,"utloest":true,"retning":"opp"},"simulering":{"antall":17,"treff":10,"uten_beste_sum_eur":511,"uten_beste_snitt_eur":32,"belop_eur":10000.0,"kost_eur":60.0,"sum_eur":1865,"snitt_eur":110,"median_eur":73,"beste_eur":1353,"verste_eur":-521,"trend":{"opp":{"antall":3,"treff":1,"sum_eur":-309,"snitt_eur":-103,"median_eur":-152},"ned":{"antall":12,"treff":7,"sum_eur":1895,"snitt_eur":158,"median_eur":87}},"fra":"2026-07-03","til":"2026-11-30","handler":[{"dato":"2026-08-17","natt_pst":4.15,"trend":"opp","okt_pst":2.37,"brutto_eur":237,"netto_eur":177,"sum_eur":582},{"dato":"2026-08-19","natt_pst":3.03,"trend":"opp","okt_pst":-2.74,"brutto_eur":-274,"netto_eur":-334,"sum_eur":247},{"dato":"2026-08-20","natt_pst":3.04,"trend":"opp","okt_pst":-0.92,"brutto_eur":-92,"netto_eur":-152,"sum_eur":96},{"dato":"2026-10-19","natt_pst":6.44,"trend":"ned","okt_pst":1.82,"brutto_eur":182,"netto_eur":122,"sum_eur":217},{"dato":"2026-10-23","natt_pst":4.63,"trend":"ned","okt_pst":1.09,"brutto_eur":109,"netto_eur":49,"sum_eur":267},{"dato":"2026-10-28","natt_pst":5.02,"trend":"ned","okt_pst":0.44,"brutto_eur":44,"netto_eur":-16,"sum_eur":251},{"dato":"2026-11-06","natt_pst":3.83,"trend":"ned","okt_pst":-0.09,"brutto_eur":-9,"netto_eur":-69,"sum_eur":183},{"dato":"2026-11-11","natt_pst":6.53,"trend":"ned","okt_pst":4.4,"brutto_eur":440,"netto_eur":380,"sum_eur":563},{"dato":"2026-11-19","natt_pst":4.64,"trend":"ned","okt_pst":-0.24,"brutto_eur":-24,"netto_eur":-84,"sum_eur":479},{"dato":"2026-11-23","natt_pst":3.04,"trend":"ned","okt_pst":14.13,"brutto_eur":1413,"netto_eur":1353,"sum_eur":1832},{"dato":"2026-11-27","natt_pst":5.29,"trend":"ned","okt_pst":0.06,"brutto_eur":6,"netto_eur":-54,"sum_eur":1778},{"dato":"2026-11-30","natt_pst":4.23,"trend":"ned","okt_pst":1.47,"brutto_eur":147,"netto_eur":87,"sum_eur":1865}],"kost_pst":0.6},"regel":{"versjon":"EU","kost_pst":0.25,"registrert":"2026-11-30","min_handler":30,"i_utvalget":{"handler":44,"riktig_fortegn":31,"netto_snitt":1.77,"netto_median":1.47,"lange":17,"korte":27,"netter":116,"fra":"2026-06-22","til":"2026-11-30","korr_okt":0.279},"handel":{"kjop":"Xetra-aapningen 09:00","salg":"Xetra-lukk 17:30"}}};
 
 const fmt = (x, d = 1) => x == null || !isFinite(x) ? "mangler"
   : x.toLocaleString("nb-NO", {minimumFractionDigits: d, maximumFractionDigits: d});
@@ -191,22 +253,25 @@ function kort(d){
   ut.push(`<div class="kort">
     <h3>Nattsignalet <span class="tall">${n.saa_langt_pst == null ? "mangler" : sg(n.saa_langt_pst, 2) + " %"}</span>
       <span class="merke ${n.utloest ? "pa" : "av"}">${n.utloest ? "utløst" : "ikke utløst"}</span></h3>
-    <div class="hva">Perpen handles døgnet rundt, ETFen gjør ikke det. Flytter perpen seg mye mens New York er stengt,
-      har den historisk pekt i samme retning som ETFens egen økt dagen etter. Grensen er ${fmt(n.grense_pst, 1)} prosent,
-      målt fra klokka 22:00 norsk tid til 15:00 neste dag.</div>
+    <div class="hva">Perpen handles døgnet rundt, ETFen gjør ikke det. Flytter perpen seg mye mens begge børsene er stengt,
+      har den historisk pekt i samme retning som den europeiske ETFens egen økt den dagen. Grensen er
+      ${fmt(n.grense_pst, 1)} prosent, målt fra <b>22:00 til 09:00 norsk tid</b>, altså fra amerikansk stengning
+      til Xetra åpner. Vinduet er i norsk tid og ikke UTC, slik at det følger børsene gjennom sommertid.</div>
     <div class="fire">
       <div><div class="l">Hva tallet er</div><div class="t">Hvor mye perpen har flyttet seg siden New York stengte.
         ${n.ferdig ? "Vinduet er ferdig." : "Vinduet er ikke ferdig, så tallet kan endre seg."}</div></div>
       <div><div class="l">Hva du eventuelt gjør</div><div class="t">${n.utloest
-        ? `Regelen sier: kjøp ETFen <b>DRAM</b> i åpningen (15:30 norsk tid) hvis natten var <b>opp</b>, selg kort hvis den var <b>ned</b>,
-           og ut igjen ved stengning samme dag. I natt peker den <b>${n.retning === "opp" ? "opp" : "ned"}</b>.
-           Ingen posisjon over natten.`
+        ? `Regelen sier: kjøp <b>DRAM.DE</b> på Xetra ved åpning <b>09:00</b> hvis natten var <b>opp</b>,
+           selg kort hvis den var <b>ned</b>, og ut igjen ved stengning <b>17:30</b>. I natt peker den
+           <b>${n.retning === "opp" ? "opp" : "ned"}</b>. Ingen posisjon over natten.
+           Short krever marginkonto og at papiret kan lånes; får du ikke det, finnes bare den lange halvdelen for deg.`
         : "Ingenting. Regelen handler bare når bevegelsen er stor nok."}</div></div>
-      <div><div class="l">Hva det koster</div><div class="t">Regnet med <b>${fmt(r.kost_pst, 2)} prosent</b> tur og retur.
-        I utvalget var brutto 1,81 prosent per handel, så kostnaden måtte over 1,81 prosent før snittet forsvant.
-        Du betaler spredning i åpningsauksjonen, og ETFen er liten.</div></div>
-      <div><div class="l">Hva som kan gå galt</div><div class="t">Verste handel i utvalget var <b>minus 6,0 prosent</b> på én dag.
-        Åpningskursen du får er ikke nødvendigvis den i tallene. Og hele grunnlaget er 66 handler fra ett regime.</div></div>
+      <div><div class="l">Hva det koster</div><div class="t">Regnet med <b>${fmt(r.kost_pst, 2)} prosent</b> tur og retur,
+        og det er trolig for lite: dagsspennet er 4,25 prosent i median, så spredningen i et ungt fond kan være
+        0,3 til 0,5 prosent alene. Kurtasje kommer i tillegg. Fondet er i euro, så vekslingen koster også.</div></div>
+      <div><div class="l">Hva som kan gå galt</div><div class="t">Verste handel i utvalget var <b>minus 4,9 prosent</b> på én dag.
+        Åpningskursen du får er ikke nødvendigvis den i tallene. Og hele grunnlaget er 44 handler fra fem måneder
+        i ett regime, med et fond som er like gammelt som utvalget.</div></div>
     </div></div>`);
 
   ut.push(`<div class="kort">
@@ -235,7 +300,8 @@ function kort(d){
       ${iu.handler || "?"} handler fra ${iu.fra || "?"} til ${iu.til || "?"}, av ${iu.netter || "?"} netter.</div>
     <div class="fire">
       <div><div class="l">Hva tallet er</div><div class="t">Riktig retning i <b>${iu.riktig_fortegn || "?"} av ${iu.handler || "?"}</b> handler.
-        Netto <b>${sg(iu.netto_snitt, 2)} prosent</b> i snitt per handel, median ${sg(iu.netto_median, 2)}.</div></div>
+        Netto <b>${sg(iu.netto_snitt, 2)} prosent</b> i snitt per handel. Fordelt på retning:
+        ${iu.lange || "?"} lange og ${iu.korte || "?"} korte, begge rundt 70 prosent riktige.</div></div>
       <div><div class="l">Hva du eventuelt gjør</div><div class="t">Noter hver handel du faktisk gjør, med dato, retning og resultat.
         Først når <b>30 nye</b> er gjort kan regelen vurderes. Før det er tallet til venstre bare historie.</div></div>
       <div><div class="l">Hva det koster</div><div class="t">Å teste den koster det 30 handler koster, og hver av dem kan tape.
@@ -247,22 +313,117 @@ function kort(d){
   document.getElementById("kort").innerHTML = ut.join("");
 }
 
-(async () => {
-  let d = null;
+function trendblokk(s){
+  const tr = s.trend || {}, o = tr.opp, n = tr.ned;
+  if (!o || !n) return "";
+  const eur = x => (x > 0 ? "+" : "") + fmt(x, 0) + " €";
+  const kl = x => x > 0 ? "pluss" : x < 0 ? "minus" : "";
+  const en = v => `<div><div class="n">${v.n}</div>
+    <div class="v ${kl(v.d.snitt_eur)}">${eur(v.d.snitt_eur)} <span style="font-size:11px;font-weight:400;color:var(--muted)">per handel</span></div>
+    <div class="u">${v.d.antall} handler, sum ${eur(v.d.sum_eur)}, median ${eur(v.d.median_eur)}, ${v.d.treff} av ${v.d.antall} i pluss</div></div>`;
+  return `<h4 style="margin:16px 0 2px;font-size:13px">Spiller trenden i ETFen noen rolle?</h4>
+    <div class="hva">Delt etter hvor ETFen sto ved inngang: over eller under sitt eget snitt for de 20
+      foregående dagene. Snittet er regnet bare av dager før handelen.</div>
+    <div class="trend">
+      ${en({n: "ETFen i stigende trend", d: o})}
+      ${en({n: "ETFen i fallende trend", d: n})}
+    </div>
+    <div class="vit"><b>Ikke stol på dette ennå.</b> Forskjellen peker motsatt av magefølelsen:
+      signalet tjente penger når ETFen falt, og tapte når den steg. Men det er bare
+      <b>${o.antall} handler</b> i stigende trend. Med så få kan én dag snu hele bildet, og
+      ${o.antall} mot ${n.antall} er heller ingen jevn deling. Behandle det som et spørsmål å måle
+      videre, ikke som et filter å handle etter.</div>`;
+}
+
+function sim(d){
+  const s = d.simulering || {}, el = document.getElementById("sim");
+  if (!s.antall){ el.innerHTML = "<div class='hva'>Ingen handler å simulere ennå.</div>"; return; }
+  const eur = x => (x > 0 ? "+" : "") + fmt(x, 0) + " \u20ac";
+  const kl = x => x > 0 ? "pluss" : x < 0 ? "minus" : "";
+  const andel = Math.round(100 * s.treff / s.antall);
+  el.innerHTML = `
+    <h3 style="margin:0 0 3px;font-size:15.5px">Hva regelen ville gitt, ${s.fra} til ${s.til}</h3>
+    <div class="hva">Bare lange handler, ${fmt(s.belop_eur, 0)} euro per handel, kjøp i åpningen 09:00 og
+      salg i lukk 17:30 samme dag, ${fmt(s.kost_eur, 0)} euro i kostnad per handel
+      (${fmt(s.kost_pst, 2)} prosent). <b>Dette er de samme dagene regelen ble funnet i.</b>
+      Det er et regnestykke på historikken, ikke en prognose.</div>
+    <div class="sum">
+      <div>Sum<b class="${kl(s.sum_eur)}">${eur(s.sum_eur)}</b></div>
+      <div>Handler<b>${s.antall}</b></div>
+      <div>I pluss<b>${s.treff} av ${s.antall}</b></div>
+      <div>Snitt<b class="${kl(s.snitt_eur)}">${eur(s.snitt_eur)}</b></div>
+      <div>Median<b class="${kl(s.median_eur)}">${eur(s.median_eur)}</b></div>
+      <div>Beste<b class="pluss">${eur(s.beste_eur)}</b></div>
+      <div>Verste<b class="minus">${eur(s.verste_eur)}</b></div>
+    </div>
+    <div class="vit"><b>Les dette før du ser på summen.</b> Den beste handelen alene sto for
+      ${Math.round(100 * s.beste_eur / s.sum_eur)} prosent av hele resultatet.
+      Tar man den ut, sitter man igjen med <b>${eur(s.uten_beste_sum_eur)}</b> over ${s.antall - 1} handler,
+      altså <b>${eur(s.uten_beste_snitt_eur)}</b> per handel. Og med ${fmt(s.kost_eur, 0)} euro i kostnad
+      er bare ${andel} prosent av handlene i pluss, mot 71 prosent før kostnad.
+      Kostnaden spiser altså de små gevinstene.</div>
+    ${trendblokk(s)}
+    <div class="sim-w"><table class="sim-t">
+      <thead><tr><th>Dato</th><th>Natt</th><th>Økt</th><th>Netto</th><th>Sum</th></tr></thead>
+      <tbody>${(s.handler || []).map(h => `<tr>
+        <td>${h.dato}</td><td>${sg(h.natt_pst, 2)} %</td>
+        <td class="${kl(h.okt_pst)}">${sg(h.okt_pst, 2)} %</td>
+        <td class="${kl(h.netto_eur)}">${eur(h.netto_eur)}</td>
+        <td>${eur(h.sum_eur)}</td></tr>`).join("")}</tbody>
+    </table></div>
+    <div class="hva" style="margin-top:8px">Tabellen viser de siste ${(s.handler || []).length} handlene.</div>`;
+}
+
+// Databasen er den eneste kilden siden har. Knappen leser den om igjen,
+// slik at tall skrevet av dram_dashbord.py etter at siden ble aapnet kommer
+// fram uten at siden lastes paa nytt. Den kan IKKE hente fra markedet.
+let DB = null;
+
+async function lesDb(){
   try {
-    const db = await window.claude?.use?.("db");
-    if (db) {
-      const snap = await db.collection("data").get?.();
-      const rader = (snap?.docs ?? snap ?? []).map(x => x.data ? x.data() : x);
-      d = rader.find(x => x && x.id === "dram") || null;
-    }
-  } catch (e) { /* databasen svarte ikke */ }
-  const kilde = d ? "databasen" : "de innbakte tallene";
-  d = d || SEED;
-  try { alder(d); hero(d); kort(d); } catch (e) {
+    if (!DB) DB = await window.claude?.use?.("db");
+    if (!DB) return null;
+    const snap = await DB.collection("data").get?.();
+    const rader = (snap?.docs ?? snap ?? []).map(x => x.data ? x.data() : x);
+    return rader.find(x => x && x.id === "dram") || null;
+  } catch (e) { return null; }
+}
+
+function tegn(d, kilde){
+  try { alder(d); hero(d); kort(d); sim(d); } catch (e) {
     document.getElementById("hero").textContent = "Klarte ikke å tegne tallene: " + e.message;
   }
   document.getElementById("kilde").textContent =
     `Tallene kommer fra ${kilde}, satt sammen ${d.laget} norsk tid.`;
+}
+
+function klokke(){
+  return new Date().toLocaleTimeString("nb-NO", {hour: "2-digit", minute: "2-digit"});
+}
+
+(async () => {
+  const kn = document.getElementById("hent"), sv = document.getElementById("hentsvar");
+  let d = await lesDb();
+  tegn(d || SEED, d ? "databasen" : "de innbakte tallene");
+  let sist = d ? d.laget : null;
+
+  if (!DB) { sv.textContent = "Databasen svarer ikke. Siden viser de innbakte tallene."; return; }
+  kn.disabled = false;
+  sv.textContent = "Lest " + klokke() + ".";
+
+  kn.addEventListener("click", async () => {
+    kn.disabled = true; sv.className = "svar"; sv.textContent = "Leser...";
+    const ny = await lesDb();
+    kn.disabled = false;
+    if (!ny) { sv.textContent = "Databasen svarte ikke nå. Tallene står som de var."; return; }
+    tegn(ny, "databasen");
+    if (ny.laget !== sist) {
+      sist = ny.laget;
+      sv.className = "svar ny";
+      sv.textContent = "Nye tall, hentet " + ny.laget + " norsk tid.";
+    } else {
+      sv.textContent = "Ingen nye tall. Databasen har fortsatt dem fra " + ny.laget + ". Lest " + klokke() + ".";
+    }
+  });
 })();
 </script>

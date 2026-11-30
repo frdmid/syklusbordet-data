@@ -1,4 +1,4 @@
-C:\Users\FrodeMidjo\kode\syklusbordet-data\sonde_kjor_dram_natt.py:123: Pandas4Warning: Sorting by default when concatenating all DatetimeIndex is deprecated.  In the future, pandas will respect the default of `sort=False`. Specify `sort=True` or `sort=False` to silence this message. If you see this warnings when not directly calling concat, report a bug to pandas.
+C:\Users\FrodeMidjo\kode\syklusbordet-data\sonde_kjor_dram_natt.py:162: Pandas4Warning: Sorting by default when concatenating all DatetimeIndex is deprecated.  In the future, pandas will respect the default of `sort=False`. Specify `sort=True` or `sort=False` to silence this message. If you see this warnings when not directly calling concat, report a bug to pandas.
   d = pd.concat({"natt": natt, "gap": e.gap, "okt": e.okt, "over_ma": e.over_ma}, axis=1).dropna()
 ==============================================================================
 sonde_kjor_dram_natt: leder DRAM-perpen den amerikanske oekten?
@@ -9,24 +9,35 @@ UTVALGET og fra ett regime; bare nye netter kan etablere noe.
 GRUNNLAG: 142 netter, 2026-05-07 til 2026-11-27
 
 SAMMENHENGENE (i utvalget)
-   natt mot gap : korr +0.753   (gapet tar 78% av natten)
-   natt mot oekt: korr +0.457
-   median absolutt: natt 2.86 %, gap 3.07 %, oekt 1.94 %
+   natt mot gap : korr +0.788   (gapet tar 83% av natten)
+   natt mot oekt: korr +0.351
+   median absolutt: natt 2.74 %, gap 3.07 %, oekt 1.94 %
 
-REGELEN: natt 3,0 % eller mer, handel i aapningen, ut i lukk, 0.25 % kostnad
-   handler              66 av 142 netter
-   riktig fortegn       48 (73 %), ensidig p 0.000
-   brutto per handel    snitt +1.81 %, median +1.70 %
-   netto per handel     snitt +1.56 %, median +1.45 %
-   verste og beste      -6.01 % / +11.90 %
+REGEL V2: natt 3,0 % eller mer maalt 22:00 til 15:00 norsk tid, handel i aapningen 15:30, ut i lukk 22:00, 0.25 % kostnad
+   handler              67 av 142 netter
+   riktig fortegn       47 (70 %), ensidig p 0.001
+   brutto per handel    snitt +1.42 %, median +1.40 %
+   netto per handel     snitt +1.17 %, median +1.15 %
+   verste og beste      -6.05 % / +11.90 %
 
 REGIMEKONTROLLEN: ETFen over eller under sitt 20-dagers snitt
-   over snittet  :  27 handler, riktig fortegn  74 %, netto snitt  +1.44 %, median  +1.15 %
-   under snittet :  39 handler, riktig fortegn  72 %, netto snitt  +1.64 %, median  +1.65 %
+   over snittet  :  26 handler, riktig fortegn  81 %, netto snitt  +1.72 %, median  +1.24 %
+   under snittet :  41 handler, riktig fortegn  63 %, netto snitt  +0.83 %, median  +0.89 %
 
 RETNING: lang mot kort
-   lange :  28 handler, netto snitt  +1.48 %, riktig fortegn  71 %
-   korte :  38 handler, netto snitt  +1.61 %, riktig fortegn  74 %
+   lange :  28 handler, netto snitt  +1.71 %, riktig fortegn  75 %
+   korte :  39 handler, netto snitt  +0.79 %, riktig fortegn  67 %
+
+==============================================================================
+
+==============================================================================
+EU-VARIANTEN: vindu 22:00 til 09:00 norsk, handel paa Xetra
+==============================================================================
+   116 dager, 44 handler
+   korr natt mot EUs oekt +0.279
+   riktig fortegn 31 (70 %), netto snitt +1.77 %, median +1.47 %
+   lange 17 (71 % riktige, +1.45 %), korte 27 (70 %, +1.97 %)
+   verste -4.86 %, beste +13.88 %
 
 ==============================================================================
 HVA DETTE BETYR, etter beslutningsregelen i toppen

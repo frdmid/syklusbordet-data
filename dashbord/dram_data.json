@@ -1,46 +1,201 @@
 {
  "id": "dram",
- "laget": "2026-11-30 10:34",
+ "laget": "2026-11-30 13:51",
  "laget_tz": "Europe/Oslo",
- "om": "Tallene til DRAM-dashbordet. Fylt av dram_dashbord.py. En publisert artifact faar ikke hente selv, saa alderen under er alt siden er.",
+ "om": "Tallene til DRAM-bordet, EU-varianten. Fylt av dram_dashbord.py. En publisert artifact faar ikke hente selv, saa alderen er alt siden er.",
  "perp": {
   "marked": "xyz:DRAM",
-  "mark": 40.08,
-  "orakel": 40.08,
-  "premie_pst": 0.0,
-  "doegnvolum_usd": 50119680.90650001,
-  "aapen_balanse": 1560547.5999999999,
+  "mark": 40.396,
+  "orakel": 40.382,
+  "premie_pst": 0.035,
+  "doegnvolum_usd": 57098215.69040002,
+  "aapen_balanse": 1509367.0,
   "funding_time_pst": 0.00063,
-  "funding_aar_pst": 5.5,
-  "vol_aar_pst": 99.1
+  "funding_aar_pst": 5.5
  },
  "etf": {
-  "ticker": "DRAM",
-  "navn": "Roundhill Memory ETF",
-  "siste": 37.57,
-  "dato": "2026-11-27",
-  "endr_dag_pst": 7.87
+  "ticker": "DRAM.DE",
+  "navn": "Defiance Memory UCITS ETF",
+  "isin": "IE000CEUZ052",
+  "boers": "Xetra",
+  "valuta": "EUR",
+  "siste": 3.69,
+  "dato": "2026-11-30",
+  "endr_dag_pst": 9.59,
+  "us_siste": 37.57
  },
  "natt": {
-  "vindu": "21:00 til 14:00 UTC",
-  "saa_langt_pst": 3.73,
-  "ferdig": false,
+  "vindu": "22:00 til 09:00 norsk tid",
+  "fra": "2026-11-29 22:00",
+  "til": "2026-11-30 09:00",
+  "saa_langt_pst": 4.23,
+  "ferdig": true,
   "grense_pst": 3.0,
   "utloest": true,
   "retning": "opp"
  },
- "regel": {
-  "kost_pst": 0.25,
-  "i_utvalget": {
-   "handler": 66,
-   "riktig_fortegn": 48,
-   "netto_snitt": 1.555,
-   "netto_median": 1.455,
-   "fra": "2026-05-07",
-   "til": "2026-11-27",
-   "netter": 142
+ "simulering": {
+  "antall": 17,
+  "treff": 10,
+  "uten_beste_sum_eur": 511,
+  "uten_beste_snitt_eur": 32,
+  "belop_eur": 10000.0,
+  "kost_eur": 60.0,
+  "sum_eur": 1865,
+  "snitt_eur": 110,
+  "median_eur": 73,
+  "beste_eur": 1353,
+  "verste_eur": -521,
+  "trend": {
+   "opp": {
+    "antall": 3,
+    "treff": 1,
+    "sum_eur": -309,
+    "snitt_eur": -103,
+    "median_eur": -152
+   },
+   "ned": {
+    "antall": 12,
+    "treff": 7,
+    "sum_eur": 1895,
+    "snitt_eur": 158,
+    "median_eur": 87
+   }
   },
+  "fra": "2026-07-03",
+  "til": "2026-11-30",
+  "handler": [
+   {
+    "dato": "2026-08-17",
+    "natt_pst": 4.15,
+    "trend": "opp",
+    "okt_pst": 2.37,
+    "brutto_eur": 237,
+    "netto_eur": 177,
+    "sum_eur": 582
+   },
+   {
+    "dato": "2026-08-19",
+    "natt_pst": 3.03,
+    "trend": "opp",
+    "okt_pst": -2.74,
+    "brutto_eur": -274,
+    "netto_eur": -334,
+    "sum_eur": 247
+   },
+   {
+    "dato": "2026-08-20",
+    "natt_pst": 3.04,
+    "trend": "opp",
+    "okt_pst": -0.92,
+    "brutto_eur": -92,
+    "netto_eur": -152,
+    "sum_eur": 96
+   },
+   {
+    "dato": "2026-10-19",
+    "natt_pst": 6.44,
+    "trend": "ned",
+    "okt_pst": 1.82,
+    "brutto_eur": 182,
+    "netto_eur": 122,
+    "sum_eur": 217
+   },
+   {
+    "dato": "2026-10-23",
+    "natt_pst": 4.63,
+    "trend": "ned",
+    "okt_pst": 1.09,
+    "brutto_eur": 109,
+    "netto_eur": 49,
+    "sum_eur": 267
+   },
+   {
+    "dato": "2026-10-28",
+    "natt_pst": 5.02,
+    "trend": "ned",
+    "okt_pst": 0.44,
+    "brutto_eur": 44,
+    "netto_eur": -16,
+    "sum_eur": 251
+   },
+   {
+    "dato": "2026-11-06",
+    "natt_pst": 3.83,
+    "trend": "ned",
+    "okt_pst": -0.09,
+    "brutto_eur": -9,
+    "netto_eur": -69,
+    "sum_eur": 183
+   },
+   {
+    "dato": "2026-11-11",
+    "natt_pst": 6.53,
+    "trend": "ned",
+    "okt_pst": 4.4,
+    "brutto_eur": 440,
+    "netto_eur": 380,
+    "sum_eur": 563
+   },
+   {
+    "dato": "2026-11-19",
+    "natt_pst": 4.64,
+    "trend": "ned",
+    "okt_pst": -0.24,
+    "brutto_eur": -24,
+    "netto_eur": -84,
+    "sum_eur": 479
+   },
+   {
+    "dato": "2026-11-23",
+    "natt_pst": 3.04,
+    "trend": "ned",
+    "okt_pst": 14.13,
+    "brutto_eur": 1413,
+    "netto_eur": 1353,
+    "sum_eur": 1832
+   },
+   {
+    "dato": "2026-11-27",
+    "natt_pst": 5.29,
+    "trend": "ned",
+    "okt_pst": 0.06,
+    "brutto_eur": 6,
+    "netto_eur": -54,
+    "sum_eur": 1778
+   },
+   {
+    "dato": "2026-11-30",
+    "natt_pst": 4.23,
+    "trend": "ned",
+    "okt_pst": 1.47,
+    "brutto_eur": 147,
+    "netto_eur": 87,
+    "sum_eur": 1865
+   }
+  ],
+  "kost_pst": 0.6
+ },
+ "regel": {
+  "versjon": "EU",
+  "kost_pst": 0.25,
   "registrert": "2026-11-30",
-  "min_handler": 30
+  "min_handler": 30,
+  "i_utvalget": {
+   "handler": 44,
+   "riktig_fortegn": 31,
+   "netto_snitt": 1.77,
+   "netto_median": 1.47,
+   "lange": 17,
+   "korte": 27,
+   "netter": 116,
+   "fra": "2026-06-22",
+   "til": "2026-11-30",
+   "korr_okt": 0.279
+  },
+  "handel": {
+   "kjop": "Xetra-aapningen 09:00",
+   "salg": "Xetra-lukk 17:30"
+  }
  }
 }
