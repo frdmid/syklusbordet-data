@@ -55,6 +55,10 @@ header.top{border-bottom:1px solid var(--rule); background:color-mix(in srgb,var
 .alder{margin:14px 0 0; padding:9px 13px; border-radius:3px; font-size:13px;
   border:1px solid var(--rule-strong); border-left:3px solid var(--good); background:var(--surface)}
 .alder.gul{border-left-color:var(--warn)} .alder.rod{border-left-color:var(--crit)}
+.alder.stopp{border:1px solid var(--crit); border-left-width:5px; border-left-color:var(--crit);
+  background:color-mix(in srgb,var(--crit) 10%,var(--surface))}
+.alder.stopp .stor{display:block; font-size:17px; font-weight:700; color:var(--crit);
+  letter-spacing:-.01em; margin-bottom:2px}
 .alder b{color:var(--ink)}
 
 .hentrad{display:flex; flex-wrap:wrap; gap:8px 12px; align-items:center; margin:9px 0 0}
@@ -150,7 +154,10 @@ code{font-family:"IBM Plex Mono",monospace; font-size:12px; background:var(--sur
   </div>
   <p class="hentforklar">Knappen leser <b>databasen</b> om igjen, ikke markedet. En publisert artifact får ikke
     hente fra et eksternt nettsted; det ble målt 18. november 2026. Nye priser kommer derfor først når
-    <code>dram_dashbord.py</code> har kjørt og skrevet dem til databasen.</p>
+    <code>dram_dashbord.py</code> har kjørt og skrevet dem til databasen. Det gjør tre rutiner på hverdager:
+    <b>08:45</b> før åpning, <b>08:55</b> vakthund som henter selv hvis den første ikke skrev og sender
+    e-post uansett, og <b>17:45</b> etter Xetra-lukk. Står det likevel ingen ferske tall, sier feltet over
+    det med store bokstaver, og ordren slås av.</p>
   <div class="hero" id="hero"></div>
   <h2 class="sec">Signalene</h2>
   <div id="kort"></div>
@@ -202,11 +209,43 @@ const fmt = (x, d = 1) => x == null || !isFinite(x) ? "mangler"
   : x.toLocaleString("nb-NO", {minimumFractionDigits: d, maximumFractionDigits: d});
 const sg = (x, d = 1) => x == null ? "mangler" : (x > 0 ? "+" : "") + fmt(x, d);
 
+// Er tallene fra i dag? Siden henter ingenting selv, saa det eneste den kan
+// gjoere er aa si tydelig fra naar ingen rutine har skrevet i natt. En gammel
+// GROENN ordre er den farligste tilstanden bordet kan vise, saa den slaas av.
+function idag(){
+  const n = new Date();
+  return `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, "0")}-${String(n.getDate()).padStart(2, "0")}`;
+}
+
+function ferskhet(d){
+  const i = idag();
+  const dataDato = (d.laget || "").slice(0, 10);
+  // natt.til er slutten av vinduet, altsaa aapningen ordren gjelder for.
+  const ordreDato = (d.natt?.til || "").slice(0, 10);
+  const ukedag = [1, 2, 3, 4, 5].includes(new Date().getDay());
+  return {dataDato, ordreDato, fraIdag: dataDato === i,
+          ordreGjelder: ordreDato === i, ukedag,
+          foerLukk: new Date().getHours() < 18};
+}
+
 function alder(d){
   const el = document.getElementById("alder");
   const t = d && d.laget ? new Date(d.laget.replace(" ", "T") + ":00") : null;
   if (!t || isNaN(t)) { el.textContent = "Ukjent alder på tallene. Kjør dram_dashbord.py."; el.className = "alder rod"; return; }
   const timer = (Date.now() - t.getTime()) / 36e5;
+  const f = ferskhet(d);
+  if (!f.fraIdag) {
+    // Ingen rutine har skrevet i dag. Dette er den eneste feilen siden selv
+    // kan oppdage, og den maa vaere umulig aa overse.
+    el.className = "alder stopp";
+    el.innerHTML = `<span class="stor">Ingen tall er hentet i dag.</span>
+      Bordet viser tallene fra <b>${d.laget}</b> norsk tid, altså
+      ${timer < 24 ? "i går" : fmt(timer / 24, 0) + " døgn gamle"}.
+      ${f.ukedag && f.foerLukk
+        ? "Rutinen 08:45 har ikke skrevet til databasen, og vakthunden 08:55 har heller ikke rukket det. <b>Ordren under gjelder ikke i dag.</b> Trykk Hent nyeste tall om et øyeblikk, eller kjør innhentingen for hånd."
+        : "Det er ventet utenom børsdager. Nye tall kommer neste hverdag 08:45."}`;
+    return;
+  }
   const kl = timer < 6 ? "" : timer < 24 ? " gul" : " rod";
   el.className = "alder" + kl;
   el.innerHTML = `<b>Tallene er ${timer < 1 ? "under en time" : fmt(timer, 0) + " timer"} gamle</b> (hentet ${d.laget} norsk tid). `
@@ -218,6 +257,19 @@ function alder(d){
 function ordre(d){
   const k = d.natt?.kommando, n = d.natt || {};
   if (!k) return "";
+  const f = ferskhet(d);
+  if (!f.ordreGjelder) {
+    // Ordren hoerer til aapningen den natten den ble maalt for. Er den ikke
+    // dagens, er den historie, og da skal den ikke staa groenn og si kjoep.
+    return `<div class="ordre graa">
+      <div class="l">Ingen ordre for i dag</div>
+      <div class="o" style="font-size:18px;color:var(--ink-2)">Tallene er ikke fra i dag</div>
+      <div class="h">Ordren bordet har, «${k.ordre}», gjaldt åpningen
+        <b>${f.ordreDato || "ukjent dato"}</b>, ikke i dag. Den sier ingenting om dagens åpning,
+        for nattbevegelsen den bygger på er en annen natt.
+        Hent nyeste tall, eller kjør innhentingen for hånd, før du bruker bordet til noe.</div>
+    </div>`;
+  }
   const kl = k.farge === "grønn" ? "gronn" : k.farge === "rød" ? "rod" : "graa";
   const tr = trendsetning(d);
   return `<div class="ordre ${kl}">
@@ -252,9 +304,12 @@ function hero(d){
   // ASCII i variabelnavn med vilje: serveres siden uten <meta charset>,
   // blir et navn med aa-ring til ugyldig JavaScript.
   const paa = n.utloest === true, opp = n.retning === "opp";
+  // Er tallene fra en annen dag, skal fargen ikke si noe. Et stort groent
+  // tall over en avslaatt ordre ville vaere det samme som aa si kjoep.
+  const f = ferskhet(d);
   el.innerHTML = `
-    <div class="k">Nattbevegelsen i perpen, ${n.vindu || ""}</div>
-    <div class="v ${paa ? (opp ? "ja" : "ned") : "nei"}">${n.saa_langt_pst == null ? "mangler"
+    <div class="k">Nattbevegelsen i perpen${f.ordreGjelder ? "" : ` natt til ${f.ordreDato}`}, ${n.vindu || ""}</div>
+    <div class="v ${!f.ordreGjelder ? "nei" : paa ? (opp ? "ja" : "ned") : "nei"}">${n.saa_langt_pst == null ? "mangler"
       : sg(n.saa_langt_pst, 2) + " %"}${paa ? (opp ? " · over grensen, opp" : " · over grensen, ned") : " · under grensen"}</div>
     <div class="s">${n.saa_langt_pst == null
       ? "Ingen nattbevegelse er målt. Kjør skriptet på nytt."

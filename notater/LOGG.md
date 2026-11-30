@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 30.11.2026 14:41.
+Sist oppdatert 30.11.2026 14:49.
 
 - **Dashbord:** versjon 90, https://claude.ai/artifact/5fSPzKWdZhhV1vWB6DNZbF
 - **DRAM-bordet:** eget dashbord for korte handler, **versjon 6** fra
@@ -46,12 +46,18 @@ Sist oppdatert 30.11.2026 14:41.
   fra dagens: `etf.paagaar` og `simulering.aapen` står for seg på siden,
   utenfor alle tallene. Det tok sonden fra 44 til 43 handler og
   simuleringen fra 17 til 16.
-- **DRAM-bordet har TO rutiner** i skyen, begge hverdager, begge kjører
+- **DRAM-bordet har TRE rutiner** i skyen, alle hverdager, alle kjører
   `dram_dashbord.py` fra det offentlige repoet og skriver til `data/dram`
   med versjonslås. Ingen av dem commiter eller publiserer.
   - `trig_01MyQsq5HuWfv8tEAAAng8Dp` kl. **08:45**, før åpning. Nattvinduet
     lukkes 09:00, så tallet er nesten, men ikke helt, endelig, og
     `etf.paagaar` er tom fordi Xetra ikke har åpnet.
+  - `trig_01Sj6Zjghn5RYbr3usiX3hD4` kl. **08:55**, vakthund (Frodes
+    bestilling 30.11.2026). Den leser databasen og ser om `laget` er fra i
+    dag og klokka 08:00 eller senere. Er den ikke det, **henter den selv** og
+    skriver, og sier i rapporten at morgenrutinen sviktet. Feiler også dens
+    egen henting, skriver den ingenting og sier at bordet står på gamle tall.
+    Den er den eneste av de tre som **sender e-post**, hver gang.
   - `trig_01FL7jBNedu3k5QeNd1DN9mD` kl. **17:45**, etter Xetra-lukk 17:30
     (Frodes bestilling 30.11.2026). Den lukker dagen: dagens handel går fra
     å stå som åpen til å bli en ferdig handel i simuleringen. Den sjekker at
@@ -60,10 +66,13 @@ Sist oppdatert 30.11.2026 14:41.
   morgenrutinens første gang 01.12 08:45. Ingen av dem er prøvefyrt, så de
   første planlagte kjøringene er også testene.
   **Rutinene er alt som holder databasen fersk.** Hent-knappen leser bare
-  databasen, og siden kan ikke hente fra markedet. Går en rutine ikke, står
-  gårsdagens tall, og aldersfeltet øverst blir gult og så rødt. Det er den
-  eneste sikringen mot å handle på gamle tall, og den er passiv: den varsler
-  ingen, den vises bare på siden.
+  databasen, og siden kan ikke hente fra markedet. Fra v7 sier siden tydelig
+  fra når ingen rutine har skrevet i dag: rødt felt med «Ingen tall er hentet
+  i dag», ordren slås av og erstattes med hvilken åpning den gjaldt, og det
+  store tallet mister fargen. **Ingen av de tre rutinene står i auto-modus.**
+  Syklusbordets vakthund gjør det, via en `set_permission_mode`-hendelse,
+  men den hendelsen får Claude Code ikke sette: klassifikatoren avviser den.
+  Blir en kjøring stående på en tillatelse, må modusen settes på rutinesiden.
 - **PASS PÅ:** kilden til dashbordet er `dashbord/index.html` i repoet, IKKE
   artifacten. Kjør `git pull` før du endrer eller publiserer, og
   `py -X utf8 dashbord/kontroller.py` før hver publisering. Publiserer du
@@ -179,6 +188,46 @@ Sist oppdatert 30.11.2026 14:41.
   Avgjort 18.11: onsdagsrutinen er en kopi fra repoet og er eneste vei inn. Championens evalueringsprotokoll er
   skrevet (`notater/champion_evaluering.md`, 12.11.2026). Se `notater/2026-11-11_prompt_forbedringer.md`.
 - **Eldre innslag:** `notater/logg/<år>-<mnd>.md`, en fil per måned.
+
+---
+
+### 30.11.2026 14:49, Claude Code (DRAM-økten)
+
+**Vakthund 08:55 og tydelig varsel på bordet når ingenting er hentet**
+(Frodes bestilling). To ting, og de hører sammen: den ene oppdager at tallene
+mangler, den andre sørger for at man ser det hvis begge rutinene svikter.
+
+**Vakthunden `trig_01Sj6Zjghn5RYbr3usiX3hD4`, hverdager 08:55.** Den leser
+databasen, og er `laget` fra i dag og klokka 08:00 eller senere, svarer den
+med én linje. Er den ikke det, henter den selv og skriver, og sier at
+morgenrutinen sviktet. Feiler også dens egen henting, skriver den ingenting
+og sier at bordet står på gamle tall og ikke kan brukes i dag. Den **sender
+e-post hver gang**, slik Syklusbordets vakthund gjør, og det er hele poenget:
+Xetra åpner 09:00, så en melding som bare ligger i en økt ingen åpner, er
+verdiløs. At den henter selv og ikke bare varsler, er et valg: fem minutter
+før åpning er en advarsel uten tall lite verdt.
+
+**Bordet, versjon 7.** Siden kan ikke oppdage stort, men den kan oppdage
+dette, og det er den farligste tilstanden bordet kan ha: en gammel grønn
+ordre lest som om den gjaldt i dag. Nå gjelder:
+- Er `laget` ikke fra i dag, står et rødt felt øverst med **«Ingen tall er
+  hentet i dag»**, hvor gamle tallene er, og hva man gjør. På helg og kveld
+  sier det i stedet at det er ventet utenom børsdager.
+- **Ordren slås av.** I stedet for grønt «Kjøp DRAM på åpning» står et grått
+  felt som sier hvilken åpning ordren gjaldt, og at den ikke sier noe om
+  dagens. Sammenligningen er `natt.til`, altså åpningen ordren hører til,
+  mot dagens dato hos leseren.
+- Det store tallet øverst mister fargen og får datoen for natten sin.
+
+**Auto-modus fikk jeg ikke satt.** Syklusbordets vakthund kjører med
+`permission_mode: auto`, satt med en `set_permission_mode`-hendelse i
+rutinen. Forsøket på å legge den på DRAM-rutinene ble avvist av
+klassifikatoren, som leser det som å svekke tilsyn. Konsekvensen er ukjent
+til første kjøring: blir en rutine stående på en tillatelsesforespørsel,
+skriver den ingenting, og da er det vakthunden og det røde feltet som fanger
+det. Modusen kan settes på rutinesiden hvis det trengs.
+
+Filer: `dashbord/dram.html`, `notater/LOGG.md`. Rutinen lever på kontoen.
 
 ---
 
