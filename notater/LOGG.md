@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 30.11.2026 10:07.
+Sist oppdatert 30.11.2026 10:16.
 
 - **Dashbord:** versjon 89, https://claude.ai/artifact/5fSPzKWdZhhV1vWB6DNZbF
 - **PASS PÅ:** kilden til dashbordet er `dashbord/index.html` i repoet, IKKE
@@ -109,6 +109,14 @@ Sist oppdatert 30.11.2026 10:07.
   dager. `io:DRAM` er det samme (korrelasjon 1,000 mot xyz:DRAM). Begge
   Hyperliquid-markedene er aksjeperper. Det finnes ingen fysisk DRAM-pris
   der, og halvledersegmentet står derfor som forkastet.
+- **Dagshorisont for DRAM-perpen, registrert 30.11.2026**
+  (`sonde_kjor_dram_natt.py`). Perpens nattbevegelse mot ETFens økt neste
+  dag: 66 handler i utvalget, 73 % riktig fortegn, netto +1,56 % per handel.
+  Holder i begge regimer og begge retninger. MEN alt er ett vindu på sju
+  måneder i en historisk minneboom og et krakk. Regelen er låst og krever 30
+  NYE handler etter 30.11.2026 før den kan sies noe om. Ikke bordets
+  maskineri, ikke satt i drift. Kjør sonden minst hvert halvår, ellers går
+  netter tapt (timescandles rekker 208 dager).
 - **Åpne avgjørelser for Frode:** om `GH_DISPATCH_TOKEN`
   skal settes på vakthunden, slik at den kan starte innhentingen selv.
   Avgjort 18.11: onsdagsrutinen er en kopi fra repoet og er eneste vei inn. Championens evalueringsprotokoll er
@@ -116,6 +124,65 @@ Sist oppdatert 30.11.2026 10:07.
 - **Eldre innslag:** `notater/logg/<år>-<mnd>.md`, en fil per måned.
 
 ---
+
+### 30.11.2026 10:16, Claude Code
+
+Frode spurte om det finnes signaler for kortere trader i DRAM-perpen, etter
+at den viste seg å være en ETF-perp. Det gjør det, i utvalget, og det er
+registrert som sonde med regelen låst: `sonde_kjor_dram_natt.py`, rapport i
+`sonder/sonde_kjor_dram_natt.txt`.
+
+**Spørsmålet som er verdt noe:** perpen handles døgnet rundt, ETFen ikke.
+Bærer nattbevegelsen informasjon om den amerikanske økten dagen etter?
+
+**Sammenhengene, 142 netter fra 07.05 til 27.11.2026:**
+- perpens natt (21:00 til 14:00 UTC) mot ETFens gap: korrelasjon **+0,75**,
+  og gapet tar 78 % av nattbevegelsen
+- mot ETFens egen økt (åpning til lukk): **+0,46**
+- motsatt vei, økt mot neste natt: −0,12, altså ingenting
+- medianer: natt 2,86 %, gap 3,07 %, økt 1,94 %
+
+**Kontrollen som betyr mest:** perpen importerer ikke bare Korea. Natten
+korrelerer bare 0,38 med SK Hynix' koreanske økt, og SK Hynix alene
+forklarer null av den amerikanske økten (R² 0,001). Perpen alene forklarer
+R² 0,215, og med SK Hynix i tillegg bare 0,243, med negativt fortegn på
+Korea.
+
+**Regelen, låst før måling av nye netter:** natt 3,0 % eller mer i
+absoluttverdi, handle ETFen i åpningen i samme retning, ut i lukk, 0,25 %
+kostnad tur-retur. I utvalget: **66 handler, 73 % riktig fortegn, netto
++1,56 % i snitt per handel**, verste −6,01 % og beste +11,90 %.
+
+**Jeg tok feil i forbeholdet mitt, og det skal stå.** Jeg sa at asymmetrien
+(−1,93 % etter nednetter mot +0,91 % etter oppnetter) trolig var momentum i
+et fallende marked. Regimedelingen sier nei: over 20-dagers snittet 27
+handler med 74 % treff og +1,44 % netto, under snittet 39 handler med 72 %
+og +1,65 %. Og den virker begge veier: 28 lange med +1,48 %, 38 korte med
++1,61 %.
+
+**Det som fortsatt taler imot, og det er mye:**
+- Alt er ETT vindu på sju måneder, og det vinduet inneholder en historisk
+  minneboom og et krakk. 66 handler fra ett regime er ikke et bevis.
+- Tallet er mistenkelig stort. En edge på +1,56 % per handel i en
+  amerikansk ETF ville normalt vært arbitrert bort. De mest sannsynlige
+  forklaringene er utførelse: ETFen er liten, åpningsauksjonen kan være
+  tynn, og Yahoos åpningskurs er ikke nødvendigvis et fyll man får.
+- Bruddpunktet for kostnader er likevel høyt: brutto er +1,81 % i snitt, så
+  kostnaden må over 1,81 % tur-retur før snittet forsvinner.
+
+**Beslutningsregelen, satt nå:** ingen konklusjon før minst 30 NYE handler
+etter 30.11.2026, snitt netto over null og over 55 % riktige fortegn med p
+under 0,10. Tersklene 3,0 %, 0,25 %, 30 og 55 % flyttes ikke.
+
+**Praktisk:** ingen daglig innhenting er satt opp, og den trengs ikke.
+Hyperliquid gir 5000 candles per kall, så timesoppløsningen rekker rundt 208
+dager bakover. Kjøres sonden minst hvert halvår, går ingen netter tapt.
+
+Dette er ikke bordets maskineri: ingen A, B, C, D eller Shadow-OOS, og
+ingenting er satt i drift.
+
+Filer: `sonde_kjor_dram_natt.py` (ny), `sonder/sonde_kjor_dram_natt.txt`,
+`sonder/dram_natt.json`, `sonder_ferdige.txt`, `notater/LOGG.md`.
 
 ### 30.11.2026 10:07, Claude Code
 

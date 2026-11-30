@@ -1,0 +1,30 @@
+{
+ "regel": {
+  "grense_pst": 3.0,
+  "kost_pst": 0.25,
+  "vindu_utc": [
+   21,
+   14
+  ],
+  "etf": "DRAM",
+  "perp": "xyz:DRAM"
+ },
+ "i_utvalget": {
+  "netter": 142,
+  "fra": "2026-05-07",
+  "til": "2026-11-27",
+  "korr_natt_gap": 0.753,
+  "korr_natt_okt": 0.457,
+  "handler": 66,
+  "riktig_fortegn": 48,
+  "p": 0.0001,
+  "netto_snitt": 1.555,
+  "netto_median": 1.455
+ },
+ "beslutning": {
+  "min_handler": 30,
+  "min_treff_pst": 55.0,
+  "registrert": "2026-11-30"
+ },
+ "merknad": "Utforskende tall maalt foer fila ble skrevet, i utvalget og fra ett regime (minneboom og krakk 2026). Bare nye handler etter 30.11.2026 teller mot beslutningsregelen. Ikke bordets maskineri."
+}

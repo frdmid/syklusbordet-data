@@ -1,0 +1,40 @@
+C:\Users\FrodeMidjo\kode\syklusbordet-data\sonde_kjor_dram_natt.py:123: Pandas4Warning: Sorting by default when concatenating all DatetimeIndex is deprecated.  In the future, pandas will respect the default of `sort=False`. Specify `sort=True` or `sort=False` to silence this message. If you see this warnings when not directly calling concat, report a bug to pandas.
+  d = pd.concat({"natt": natt, "gap": e.gap, "okt": e.okt, "over_ma": e.over_ma}, axis=1).dropna()
+==============================================================================
+sonde_kjor_dram_natt: leder DRAM-perpen den amerikanske oekten?
+Kriteriene og regelen staar i toppen. De utforskende tallene er I
+UTVALGET og fra ett regime; bare nye netter kan etablere noe.
+==============================================================================
+
+GRUNNLAG: 142 netter, 2026-05-07 til 2026-11-27
+
+SAMMENHENGENE (i utvalget)
+   natt mot gap : korr +0.753   (gapet tar 78% av natten)
+   natt mot oekt: korr +0.457
+   median absolutt: natt 2.86 %, gap 3.07 %, oekt 1.94 %
+
+REGELEN: natt 3,0 % eller mer, handel i aapningen, ut i lukk, 0.25 % kostnad
+   handler              66 av 142 netter
+   riktig fortegn       48 (73 %), ensidig p 0.000
+   brutto per handel    snitt +1.81 %, median +1.70 %
+   netto per handel     snitt +1.56 %, median +1.45 %
+   verste og beste      -6.01 % / +11.90 %
+
+REGIMEKONTROLLEN: ETFen over eller under sitt 20-dagers snitt
+   over snittet  :  27 handler, riktig fortegn  74 %, netto snitt  +1.44 %, median  +1.15 %
+   under snittet :  39 handler, riktig fortegn  72 %, netto snitt  +1.64 %, median  +1.65 %
+
+RETNING: lang mot kort
+   lange :  28 handler, netto snitt  +1.48 %, riktig fortegn  71 %
+   korte :  38 handler, netto snitt  +1.61 %, riktig fortegn  74 %
+
+==============================================================================
+HVA DETTE BETYR, etter beslutningsregelen i toppen
+==============================================================================
+   Beslutningsregelen krever 30 NYE handler etter 30.11.2026,
+   snitt netto over null og over 55 % riktige fortegn med p under 0,10.
+   Tallene over er i utvalget og teller ikke mot det kravet.
+   Kjoer sonden paa nytt minst hvert halvaar: timescandles rekker rundt
+   208 dager bakover, saa ingen netter gaar tapt saa lenge det gjoeres.
+
+Lagret sonder/dram_natt.json
