@@ -174,11 +174,45 @@ def graf(c1, dager=5):
             dager_merke.append([round(timer, 2),
                                 f"{navn[m.weekday()]} {m.day}.{m.month}."])
         m += dt.timedelta(days=1)
+    # Signalene: ett per nattvindu. Bevegelsen regnes paa den INDEKSERTE
+    # perpen, som gir samme prosent som paa raa pris. Merket settes ved
+    # vinduets slutt, altsaa naar Xetra aapner og handelen ville skjedd.
+    pverdi = {round(r[0]): r[1] for r in rader(perp, b_perp)}
+    etf_t = [r[0] for r in rader(etf, b_etf)]
+    signaler = []
+    for a, b2 in netter:
+        va, vb = pverdi.get(round(a)), pverdi.get(round(b2))
+        if va is None or vb is None:
+            continue
+        # Bare netter som faktisk foelges av en oekt. Helgenetter kan ogsaa
+        # bevege seg over grensen, men da finnes det ingen aapning aa kjoepe i,
+        # og et merke der ville vaere en handel som aldri kunne gjoeres.
+        if not any(b2 - 0.5 <= x <= b2 + 2 for x in etf_t):
+            continue
+        pst = 100 * (vb / va - 1)
+        signaler.append({"t": b2, "pst": round(pst, 2),
+                         "utloest": bool(abs(pst) >= GRENSE_PST),
+                         "retning": "opp" if pst > 0 else "ned"})
     return {"start": start.astimezone(OSLO).strftime("%Y-%m-%d %H:%M"),
+            "signaler": signaler,
             "dagmerker": dager_merke,
             "timer": round((slutt - start).total_seconds() / 3600, 2),
             "dager": dager, "perp_basis": round(b_perp, 2), "etf_basis": round(b_etf, 2),
             "perp": rader(perp, b_perp), "etf": rader(etf, b_etf), "natt": netter}
+
+
+def trendregime(eu, dager=20):
+    """Hvor ETFen staar mot sitt eget snitt for de foregaaende dagene.
+    SAMME definisjon som i simuleringen, og punkt-i-tid: snittet regnes av
+    dagene FOER den siste ferdige oekten, aldri med den selv."""
+    lukk = [r["lukk"] for r in eu if r.get("lukk")]
+    if len(lukk) < dager + 1:
+        return None
+    snitt = sum(lukk[-dager - 1:-1]) / dager
+    sist = lukk[-1]
+    return {"regime": "opp" if sist > snitt else "ned", "dager": dager,
+            "snitt": round(snitt, 2), "sist": round(sist, 2),
+            "avstand_pst": round(100 * (sist / snitt - 1), 1)}
 
 
 def ferdige(eu, naa):
@@ -262,6 +296,29 @@ def simuler(c1, eu, dagens=None):
             "kost_pst": round(100 * SIM_KOST / SIM_BELOP, 2)}
 
 
+def kommando(natt, grense=GRENSE_PST):
+    """Frodes bestilling 30.11.2026: en skriftlig ordre, ikke bare et tall.
+    Bare den LANGE halvdelen er en kjoepsordre. Et signal NED er ikke et
+    kjoep: der sier regelen shorting, som krever marginkonto og laan, og
+    for Frode er svaret da at han ikke kjoeper."""
+    if natt is None:
+        return {"farge": "grå", "ordre": "Ingen ordre",
+                "hvorfor": "Nattbevegelsen mangler. Kjør samleren på nytt."}
+    if abs(natt) < grense:
+        return {"farge": "rød", "ordre": "Ikke kjøp DRAM på åpning",
+                "hvorfor": (f"Bevegelsen er {abs(natt):.2f} prosent, under grensen på "
+                            f"{grense:.0f}. Regelen handler ikke i dag.")}
+    if natt > 0:
+        return {"farge": "grønn", "ordre": "Kjøp DRAM på åpning",
+                "hvorfor": (f"Natten er +{natt:.2f} prosent, over grensen på {grense:.0f}. "
+                            "Kjøp DRAM.DE i åpningsauksjonen 09:00 og selg i lukk 17:30. "
+                            "Ingen posisjon over natten.")}
+    return {"farge": "rød", "ordre": "Ikke kjøp DRAM på åpning",
+            "hvorfor": (f"Natten er {natt:.2f} prosent, altså over grensen, men NED. "
+                        "Regelen vil da være kort, ikke lang. Shorting krever marginkonto "
+                        "og at papiret kan lånes; uten det gjør du ingenting i dag.")}
+
+
 def bygg():
     naa = dt.datetime.now(OSLO)
     c1 = candles("1h")
@@ -303,7 +360,9 @@ def bygg():
                  "ferdig": bool(naa >= slutt),
                  "grense_pst": GRENSE_PST,
                  "utloest": None if natt is None else bool(abs(natt) >= GRENSE_PST),
-                 "retning": None if natt is None else ("opp" if natt > 0 else "ned")},
+                 "retning": None if natt is None else ("opp" if natt > 0 else "ned"),
+                 "kommando": kommando(natt)},
+        "trend": trendregime(eu_hele),
         "graf": graf(c1),
         "simulering": simuler(c1, eu_hele, eu_dagens),
         "regel": {"versjon": "EU", "kost_pst": KOST_PST, "registrert": "2026-11-30",

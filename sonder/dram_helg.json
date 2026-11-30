@@ -1,0 +1,97 @@
+{
+ "laget": "2026-11-30 14:30",
+ "dager": 114,
+ "mandager": 22,
+ "samme_grense": {
+  "A": {
+   "handler": 43,
+   "treff": 30,
+   "treffrate": 69.8,
+   "netto_snitt": 1.78,
+   "netto_median": 1.57,
+   "korr": 0.287,
+   "grense": 3.0
+  },
+  "B": {
+   "handler": 54,
+   "treff": 32,
+   "treffrate": 59.3,
+   "netto_snitt": 1.07,
+   "netto_median": 0.44,
+   "korr": 0.181,
+   "grense": 3.0
+  },
+  "C": {
+   "handler": 46,
+   "treff": 30,
+   "treffrate": 65.2,
+   "netto_snitt": 1.45,
+   "netto_median": 0.96,
+   "korr": 0.278,
+   "grense": 3.0
+  }
+ },
+ "likt_antall": {
+  "B": {
+   "handler": 42,
+   "treff": 27,
+   "treffrate": 64.3,
+   "netto_snitt": 1.28,
+   "netto_median": 0.81,
+   "korr": 0.181,
+   "grense": 3.4
+  },
+  "C": {
+   "handler": 41,
+   "treff": 28,
+   "treffrate": 68.3,
+   "netto_snitt": 1.73,
+   "netto_median": 2.12,
+   "korr": 0.278,
+   "grense": 3.1
+  }
+ },
+ "mandager_alene": {
+  "A": {
+   "handler": 7,
+   "treff": 6,
+   "treffrate": 85.7,
+   "netto_snitt": 3.37,
+   "netto_median": 2.12,
+   "korr": 0.26,
+   "grense": 3.0
+  },
+  "B": {
+   "handler": 10,
+   "treff": 6,
+   "treffrate": 60.0,
+   "netto_snitt": 1.39,
+   "netto_median": 0.44,
+   "korr": 0.207,
+   "grense": 3.0
+  },
+  "C": {
+   "handler": 10,
+   "treff": 6,
+   "treffrate": 60.0,
+   "netto_snitt": 1.39,
+   "netto_median": 0.44,
+   "korr": 0.207,
+   "grense": 3.0
+  }
+ },
+ "dom": {
+  "B": {
+   "K1": false,
+   "K2": false,
+   "K3": false,
+   "bestaatt": false
+  },
+  "C": {
+   "K1": false,
+   "K2": false,
+   "K3": false,
+   "bestaatt": false
+  }
+ }
+}

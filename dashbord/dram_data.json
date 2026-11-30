@@ -1,15 +1,15 @@
 {
  "id": "dram",
- "laget": "2026-11-30 14:16",
+ "laget": "2026-11-30 14:26",
  "laget_tz": "Europe/Oslo",
  "om": "Tallene til DRAM-bordet, EU-varianten. Fylt av dram_dashbord.py. En publisert artifact faar ikke hente selv, saa alderen er alt siden er.",
  "perp": {
   "marked": "xyz:DRAM",
-  "mark": 40.304,
-  "orakel": 40.29,
+  "mark": 40.184,
+  "orakel": 40.17,
   "premie_pst": 0.035,
-  "doegnvolum_usd": 58691600.93059999,
-  "aapen_balanse": 1544825.8000000003,
+  "doegnvolum_usd": 58425667.74669998,
+  "aapen_balanse": 1542968.8000000003,
   "funding_time_pst": 0.00063,
   "funding_aar_pst": 5.5
  },
@@ -38,10 +38,48 @@
   "ferdig": true,
   "grense_pst": 3.0,
   "utloest": true,
-  "retning": "opp"
+  "retning": "opp",
+  "kommando": {
+   "farge": "grønn",
+   "ordre": "Kjøp DRAM på åpning",
+   "hvorfor": "Natten er +4.23 prosent, over grensen på 3. Kjøp DRAM.DE i åpningsauksjonen 09:00 og selg i lukk 17:30. Ingen posisjon over natten."
+  }
+ },
+ "trend": {
+  "regime": "ned",
+  "dager": 20,
+  "snitt": 3.63,
+  "sist": 3.37,
+  "avstand_pst": -7.2
  },
  "graf": {
   "start": "2026-11-24 09:00",
+  "signaler": [
+   {
+    "t": 24.0,
+    "pst": -3.98,
+    "utloest": true,
+    "retning": "ned"
+   },
+   {
+    "t": 48.0,
+    "pst": 1.5,
+    "utloest": false,
+    "retning": "opp"
+   },
+   {
+    "t": 72.0,
+    "pst": 5.28,
+    "utloest": true,
+    "retning": "opp"
+   },
+   {
+    "t": 144.0,
+    "pst": 4.23,
+    "utloest": true,
+    "retning": "opp"
+   }
+  ],
   "dagmerker": [
    [
     15.0,
@@ -671,7 +709,7 @@
    ],
    [
     149.0,
-    105.48
+    105.15
    ]
   ],
   "etf": [
@@ -837,7 +875,7 @@
    ],
    [
     148.0,
-    108.15
+    108.48
    ],
    [
     148.93,

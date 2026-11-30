@@ -15,10 +15,10 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 30.11.2026 14:40.
+Sist oppdatert 30.11.2026 15:10.
 
 - **Dashbord:** versjon 90, https://claude.ai/artifact/5fSPzKWdZhhV1vWB6DNZbF
-- **DRAM-bordet:** eget dashbord for korte handler, **versjon 5** fra
+- **DRAM-bordet:** eget dashbord for korte handler, **versjon 6** fra
   30.11.2026, https://claude.ai/artifact/5k3ksWYG7HybsCUJR4qTzd . Kilden er
   `dashbord/dram.html`, tallene fylles av `dram_dashbord.py` til samlingen
   `data`, dokumentet `dram`. Lenket fra Syklusbordet. Siden henter ingenting
@@ -31,7 +31,14 @@ Sist oppdatert 30.11.2026 14:40.
   leser databasen om igjen. Knappen henter IKKE fra markedet; det kan en
   publisert artifact ikke. Rett under signalboksen står
   en graf over siste fem dager, perp og ETF indeksert til 100, med
-  nattvinduene skyggelagt.
+  nattvinduene skyggelagt og signalene merket (grønn trekant opp for kjøp,
+  rød ned, ring for en natt under grensen). Øverst står en **skriftlig
+  ordre** (Frodes bestilling): grønt «Kjøp DRAM på åpning» eller rødt «Ikke
+  kjøp DRAM på åpning», med begrunnelsen og **trendregimet** under.
+  **Advarselsboksen er fjernet 30.11.2026 etter Frodes beslutning.**
+  Forbeholdene står fortsatt i feltet «hva som kan gå galt» i hver boks og i
+  kortet «Grunnlaget for regelen», og simuleringen har sin egen om den beste
+  handelen. Legg den ikke tilbake uten at Frode ber om det.
 - **BARE FERDIGE ØKTER TELLER (Frode fant feilen 30.11.2026).** Yahoo gir
   dagens bar før børsen stenger, med «lukk» lik kursen i hentingsøyeblikket.
   Både sonden og simuleringen regnet den som en avsluttet handel. Nå ryker
@@ -160,6 +167,59 @@ Sist oppdatert 30.11.2026 14:40.
   Avgjort 18.11: onsdagsrutinen er en kopi fra repoet og er eneste vei inn. Championens evalueringsprotokoll er
   skrevet (`notater/champion_evaluering.md`, 12.11.2026). Se `notater/2026-11-11_prompt_forbedringer.md`.
 - **Eldre innslag:** `notater/logg/<år>-<mnd>.md`, en fil per måned.
+
+---
+
+### 30.11.2026 15:10, Claude Code
+
+**HELE HELGEN SOM NATT TIL MANDAG: målt og forkastet** (Frodes spørsmål).
+Ny sonde `sonde_kjor_dram_helg.py`, kriteriene skrevet før kjøring. Den
+sammenligner tre vinduer på de SAMME 114 børsdagene, hvorav 22 mandager:
+A er dagens regel (22:00 til 09:00, alltid 11 timer), B er hele pausen fra
+forrige børsdags lukk (18:00, altså 15 timer på vanlige dager og 63 på
+mandager), C er A med helgen lagt til bare på mandager.
+
+Med like mange handler i hver:
+
+| vindu | handler | korr | treff | netto snitt |
+|---|---|---|---|---|
+| A, registrert | 43 | +0,287 | 70 % | +1,78 % |
+| B, hele pausen | 42 | +0,181 | 64 % | +1,28 % |
+| C, bare helgen | 41 | +0,278 | 68 % | +1,73 % |
+
+Begge faller på alle tre kriteriene. **Det klareste funnet er at B er verre,
+og det er lærerikt:** B tar med den amerikanske økten hver dag, og den
+informasjonen er allerede priset inn i ETFens åpningskurs. Vinduet fra 22:00
+måler nettopp det som kom ETTER at New York stengte, altså det ETFen ikke
+har sett. Tar man med mer, legger man til støy som alt er i åpningen.
+
+**Mandagene alene** peker samme vei: A gir 7 handler, 86 % riktige, +3,37 %
+netto, mens helgevinduet gir 10 handler, 60 % riktige, +1,39 %. De tre ekstra
+handlene helgen slipper inn er dårligere enn de syv. Det er små tall, 7 mot
+10, så dette er ikke bevis for at A er bedre. Det er fravær av grunn til å
+bytte, og da står den registrerte regelen.
+
+Regelen er uendret. Et nytt vindu ville uansett vært en NY regel med egen
+startdato, ikke en endring av den låste.
+
+**Ellers på bordet, alt etter Frodes bestilling:**
+- **Skriftlig ordre øverst**, farget: grønt «Kjøp DRAM på åpning» når natten
+  er over grensen og opp, ellers rødt «Ikke kjøp DRAM på åpning». Et signal
+  som peker NED gir også rødt, med forklaringen at regelen da er kort, og at
+  shorting krever marginkonto og lån. Går vinduet fortsatt, sier boksen at
+  ordren er foreløpig.
+- **Trendregimet** i samme boks: hvor ETFen står mot sitt eget 20-dagers
+  snitt, punkt-i-tid, med hva det regimet ga per handel i utvalget og en
+  tydelig advarsel om at 3 og 11 handler ikke er et filter. I dag: fallende,
+  7,2 prosent under snittet.
+- **Signalene i grafen**, merket i åpningen der handelen ville skjedd.
+  Helgenetter merkes ikke: der finnes ingen åpning å kjøpe i. Filteret ligger
+  i `graf()`, og det er den samme grunnen som sonden over handler om.
+- **Advarselsboksen er fjernet** etter Frodes beslutning.
+
+Publisert som **versjon 6**. Filer: `dram_dashbord.py`, `dashbord/dram.html`,
+`dashbord/dram_data.json`, `sonde_kjor_dram_helg.py` (ny),
+`sonder/dram_helg.json` (ny), `sonder/sonde_kjor_dram_helg.txt` (ny).
 
 ---
 

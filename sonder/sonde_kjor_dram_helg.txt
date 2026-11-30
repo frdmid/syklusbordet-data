@@ -1,0 +1,34 @@
+
+==============================================================================
+BOER HELE HELGEN REGNES SOM NATTEN TIL MANDAG?
+==============================================================================
+   114 boersdager, 22 av dem mandager
+   vindu B er 15 timer paa vanlige dager og 63 timer paa mandager
+   vindu A er alltid 11 timer
+
+SAMME GRENSE FOR ALLE TRE (3 %)
+   A registrert 22:00            43 handler, korr +0.287, treff  69.8 %, netto snitt +1.78 %, median +1.57 %
+   B hele pausen 18:00           54 handler, korr +0.181, treff  59.3 %, netto snitt +1.07 %, median +0.44 %
+   C bare helgen                 46 handler, korr +0.278, treff  65.2 %, netto snitt +1.45 %, median +0.96 %
+
+GRENSE JUSTERT SLIK AT ANTALL HANDLER BLIR LIKT
+   B ved 3.4 %                   42 handler, korr +0.181, treff  64.3 %, netto snitt +1.28 %, median +0.81 %
+   C ved 3.1 %                   41 handler, korr +0.278, treff  68.3 %, netto snitt +1.73 %, median +2.12 %
+
+MANDAGENE ALENE (K3)
+   22 mandager i utvalget
+   A paa mandager                 7 handler, korr +0.260, treff  85.7 %, netto snitt +3.37 %, median +2.12 %
+   B paa mandager                10 handler, korr +0.207, treff  60.0 %, netto snitt +1.39 %, median +0.44 %
+   C paa mandager                10 handler, korr +0.207, treff  60.0 %, netto snitt +1.39 %, median +0.44 %
+
+==============================================================================
+MOT KRITERIENE
+==============================================================================
+   B: K1 korrelasjon nei, K2 handler og netto nei, K3 mandagene nei  ->  ikke bestaatt
+   C: K1 korrelasjon nei, K2 handler og netto nei, K3 mandagene nei  ->  ikke bestaatt
+
+   Uansett utfall: den registrerte regelen fra 30.11.2026 staar laast
+   og krever 30 nye handler. Et vindu som bestaar her er en NY regel
+   med egen startdato, ikke en endring av den gamle.
+
+Lagret sonder\dram_helg.json
