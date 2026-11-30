@@ -1,0 +1,87 @@
+{
+ "K1": {
+  "n": 716,
+  "bestaar": true
+ },
+ "K2": {
+  "raa_over80_pst": 99.9,
+  "traff": {
+   "2001-02": false,
+   "2008-09": true,
+   "2015-16": false,
+   "2019": false,
+   "2022-23": false
+  },
+  "andel_over": 22.9,
+  "bestaar": false
+ },
+ "K3": {
+  "papirer": [
+   {
+    "ticker": "MU",
+    "navn": "Micron",
+    "nf": 129,
+    "r": 0.022,
+    "rm": 0.097,
+    "kandidat": true,
+    "bestaar": false
+   },
+   {
+    "ticker": "000660.KS",
+    "navn": "SK Hynix",
+    "nf": 129,
+    "r": -0.104,
+    "rm": -0.105,
+    "kandidat": true,
+    "bestaar": false
+   },
+   {
+    "ticker": "005930.KS",
+    "navn": "Samsung",
+    "nf": 129,
+    "r": -0.108,
+    "rm": -0.109,
+    "kandidat": true,
+    "bestaar": false
+   },
+   {
+    "ticker": "WDC",
+    "navn": "Western Digital",
+    "nf": 129,
+    "r": 0.148,
+    "rm": 0.268,
+    "kandidat": true,
+    "bestaar": false
+   },
+   {
+    "ticker": "STX",
+    "navn": "Seagate",
+    "nf": 129,
+    "r": 0.092,
+    "rm": 0.182,
+    "kandidat": true,
+    "bestaar": false
+   },
+   {
+    "ticker": "INTC",
+    "navn": "Intel (logikk)",
+    "nf": 129,
+    "r": 0.135,
+    "rm": 0.2,
+    "kandidat": false,
+    "bestaar": false
+   },
+   {
+    "ticker": "TSM",
+    "navn": "TSMC (logikk)",
+    "nf": 129,
+    "r": 0.013,
+    "rm": 0.091,
+    "kandidat": false,
+    "bestaar": false
+   }
+  ],
+  "bestaatt": [],
+  "bestaar": false
+ }
+}

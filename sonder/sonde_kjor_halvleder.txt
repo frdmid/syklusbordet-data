@@ -1,0 +1,46 @@
+==============================================================================
+sonde_kjor_halvleder: kan halvledere bli et segment paa bordet
+Kriteriene K1 til K5 staar i toppen av fila, skrevet foer maaling.
+==============================================================================
+
+K1. PRISSERIEN
+   PCU334413334413: 718 mnd, 1967-01 til 2026-10
+   nominell indeks: 163.6 -> 28.9 (-82 %)
+   realpris (KPI-deflatert): 1678.1 -> 28.9 (-98 %)
+   K1 BESTAAR: 716 maaneder, krav 240
+
+K2. SKAARENE
+   raa A over 80 i 715 av 716 maaneder (100 %)   <- den strukturelle fellen, som ventet
+   detrendet A naa 22.5, rullende A naa 100.0, raa A naa 100.0
+   2001-02  detrendet A toppet paa  48.2   bommet
+   2008-09  detrendet A toppet paa  94.0   TRAFF
+   2015-16  detrendet A toppet paa  73.4   bommet
+   2019     detrendet A toppet paa  62.7   bommet
+   2022-23  detrendet A toppet paa  47.8   bommet
+   detrendet A over 80 i 23 % av maanedene, krav under 25
+   K2 FALLER: traff 1 av 5 nedturer, krav 3
+
+K3. PAPIRENE (dollar, vindu fra 2016-01)
+   MU         Micron                  129 mnd   r +0.022   rm +0.097   faller
+   000660.KS  SK Hynix                129 mnd   r -0.104   rm -0.105   faller
+   005930.KS  Samsung                 129 mnd   r -0.108   rm -0.109   faller
+   WDC        Western Digital         129 mnd   r +0.148   rm +0.268   faller
+   STX        Seagate                 129 mnd   r +0.092   rm +0.182   faller
+   INTC       Intel (logikk)          129 mnd   r +0.135   rm +0.200   kontrast
+   TSM        TSMC (logikk)           129 mnd   r +0.013   rm +0.091   kontrast
+   K3 FALLER: 0 kandidater besto, krav 2
+
+K4. SIGNALET (beskrivende, avgjoer ingenting)
+   ingen papirer besto K3, ingenting aa maale
+
+K5. TILBUDSSIDEN B: ikke maalt her, se kriteriet i toppen.
+
+==============================================================================
+SAMLET
+==============================================================================
+   K1 prisserien bestaar
+   K2 skaarene   faller
+   K3 papirene   faller
+   MINST ETT FALLER. Forslaget legges bort, og tersklene flyttes ikke.
+
+Lagret sonder/halvleder.json

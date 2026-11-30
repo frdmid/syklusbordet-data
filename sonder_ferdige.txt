@@ -100,3 +100,4 @@ sonde_kjor_uten_2020
 sonde_kjor_laks_signal
 sonde_kjor_laks_salg
 sonde_kjor_hydro_b_og_d
+sonde_kjor_halvleder

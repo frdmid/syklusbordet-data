@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 26.11.2026 11:59.
+Sist oppdatert 30.11.2026 09:49.
 
 - **Dashbord:** versjon 89, https://claude.ai/artifact/5fSPzKWdZhhV1vWB6DNZbF
 - **PASS PÅ:** kilden til dashbordet er `dashbord/index.html` i repoet, IKKE
@@ -94,6 +94,13 @@ Sist oppdatert 26.11.2026 11:59.
   avstanden er 91,3. Hydro etter de ni historiske utløsningene slo
   verdensindeksen i 3 av 9 på tolv måneder, median −1,1 pp, mot en
   grunnlinje på 4 av 13 og −7,2 pp. Se `sonde_kjor_hydro_b_og_d.py`.
+- **Halvledere er prøvd og forkastet 30.11.2026** (`sonde_kjor_halvleder.py`).
+  Prisserien finnes, men den amerikanske produsentprisen er kvalitetsjustert
+  og faller 98 % realt, så rå A står over 80 i 100 % av månedene og detrendet
+  A traff bare 1 av 5 kjente nedturer. Ingen av de fem minnepapirene kom i
+  nærheten av korrelasjonskravet. En ekte DRAM-pris ville vært et annet
+  spørsmål, men den finnes ikke gratis. AI compute er vurdert og ikke målt:
+  prisindeksene starter i 2023 og er bak betalingsmur.
 - **Åpne avgjørelser for Frode:** om `GH_DISPATCH_TOKEN`
   skal settes på vakthunden, slik at den kan starte innhentingen selv.
   Avgjort 18.11: onsdagsrutinen er en kopi fra repoet og er eneste vei inn. Championens evalueringsprotokoll er
@@ -101,6 +108,57 @@ Sist oppdatert 26.11.2026 11:59.
 - **Eldre innslag:** `notater/logg/<år>-<mnd>.md`, en fil per måned.
 
 ---
+
+### 30.11.2026 09:49, Claude Code
+
+Frode spurte om metodikken kan følge halvledere eller AI compute som
+råvarer. Jeg svarte at minnebrikker så ut som et godt kandidatsegment, og
+laget sonden som skulle vise det: `sonde_kjor_halvleder.py`, rapport i
+`sonder/sonde_kjor_halvleder.txt`, tall i `sonder/halvleder.json`.
+**Svaret ble nei, og det er verdt å skrive ned hvorfor.**
+
+Kriteriene K1 til K5 sto i toppen før kjøring, i samme form som laksesonden.
+
+**K1 består.** FRED-serien PCU334413334413 har 716 måneder fra januar 1967,
+gratis og automatiserbar, samme type kilde som oljeservice kom inn på.
+
+**K2 faller.** Rå A ligger over 80 i 715 av 716 måneder, altså 100 %. Den
+strukturelle fellen var forutsagt i kriteriet, men omfanget er verre enn
+ventet: realprisen faller 98 % over perioden. Verre er at detrendet A bare
+traff 1 av de 5 kjente nedturene i næringen (2008-09, topp 94). Den bommet
+på 2001-02, 2015-16, 2019 og 2022-23, der den toppet på 48, 73, 63 og 48.
+Serien markerer altså ikke næringens egne sykluser.
+
+**K3 faller, og det avgjør.** Ingen av de fem kandidatene kom i nærheten av
+kravet om 0,30 både rått og etter at verdensindeksen er trukket ut: Micron
+0,02 og 0,10, SK Hynix −0,10 og −0,11, Samsung −0,11 og −0,11, Western
+Digital 0,15 og 0,27, Seagate 0,09 og 0,18. Kontrastene Intel og TSMC lå på
+samme nivå. Dette er samme dom som urea (Nutrien 0,05) og fiskemel
+(oppdretterne 0,07) fikk.
+
+**Tolkningen, lagt til etter at tallene var lest:** den amerikanske
+produsentprisen for halvledere er kvalitetsjustert. BLS måler pris per ytelse
+og ikke pris per brikke, så serien måler Moores lov og nesten ingenting av
+DRAM-syklusen. Mekanismen jeg argumenterte for, at minne er en ekte råvare
+med en kapasitetssyklus, står seg fortsatt. Det er MÅLESTOKKEN som ikke
+holder. En ekte DRAM-kontraktspris ville vært et annet spørsmål, men den
+finnes bare bak betalingsmur hos TrendForce og liknende, og prosjektet tar
+ikke inn kilder som ikke kan hentes automatisk og gratis.
+
+**AI compute** er vurdert og ikke målt. Prisindeksene for GPU-timer
+(SemiAnalysis, Silicon Data, nå også CME-futures) starter i 2023, spriker
+mellom kilder og ligger bak betalingsmur. Samme dom som tankratene: for kort
+til persentil. En GPU-time er heller ikke fungibel over generasjoner.
+
+**En praktisk ting for senere:** FRED svarer 200 på under et sekund uten
+egen User-Agent, men lar forespørselen henge til tidsavbrudd når den har en
+nettleser-UA. Yahoo krever det motsatte. Det står som kommentar i `get()` i
+sonden.
+
+Ingenting er endret på bordet, i databasen eller i Shadow-OOS.
+
+Filer: `sonde_kjor_halvleder.py` (ny), `sonder/sonde_kjor_halvleder.txt`,
+`sonder/halvleder.json`, `sonder_ferdige.txt`, `notater/LOGG.md`.
 
 ### 26.11.2026 11:59, Claude Code
 
