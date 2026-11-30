@@ -1,4 +1,4 @@
-C:\Users\FrodeMidjo\kode\syklusbordet-data\sonde_kjor_dram_natt.py:162: Pandas4Warning: Sorting by default when concatenating all DatetimeIndex is deprecated.  In the future, pandas will respect the default of `sort=False`. Specify `sort=True` or `sort=False` to silence this message. If you see this warnings when not directly calling concat, report a bug to pandas.
+C:\Users\FrodeMidjo\kode\syklusbordet-data\sonde_kjor_dram_natt.py:169: Pandas4Warning: Sorting by default when concatenating all DatetimeIndex is deprecated.  In the future, pandas will respect the default of `sort=False`. Specify `sort=True` or `sort=False` to silence this message. If you see this warnings when not directly calling concat, report a bug to pandas.
   d = pd.concat({"natt": natt, "gap": e.gap, "okt": e.okt, "over_ma": e.over_ma}, axis=1).dropna()
 ==============================================================================
 sonde_kjor_dram_natt: leder DRAM-perpen den amerikanske oekten?
@@ -33,10 +33,10 @@ RETNING: lang mot kort
 ==============================================================================
 EU-VARIANTEN: vindu 22:00 til 09:00 norsk, handel paa Xetra
 ==============================================================================
-   116 dager, 44 handler
-   korr natt mot EUs oekt +0.279
-   riktig fortegn 31 (70 %), netto snitt +1.77 %, median +1.47 %
-   lange 17 (71 % riktige, +1.45 %), korte 27 (70 %, +1.97 %)
+   115 dager, 43 handler
+   korr natt mot EUs oekt +0.275
+   riktig fortegn 30 (70 %), netto snitt +1.78 %, median +1.57 %
+   lange 16 (69 % riktige, +1.46 %), korte 27 (70 %, +1.97 %)
    verste -4.86 %, beste +13.88 %
 
 ==============================================================================
