@@ -1,18 +1,18 @@
 {
  "id": "dram",
- "laget": "2026-11-30 10:27",
+ "laget": "2026-11-30 10:34",
  "laget_tz": "Europe/Oslo",
  "om": "Tallene til DRAM-dashbordet. Fylt av dram_dashbord.py. En publisert artifact faar ikke hente selv, saa alderen under er alt siden er.",
  "perp": {
   "marked": "xyz:DRAM",
-  "mark": 40.145,
-  "orakel": 40.145,
+  "mark": 40.08,
+  "orakel": 40.08,
   "premie_pst": 0.0,
-  "doegnvolum_usd": 49407758.09220001,
-  "aapen_balanse": 1568653.799999999,
+  "doegnvolum_usd": 50119680.90650001,
+  "aapen_balanse": 1560547.5999999999,
   "funding_time_pst": 0.00063,
   "funding_aar_pst": 5.5,
-  "vol_aar_pst": 99.2
+  "vol_aar_pst": 99.1
  },
  "etf": {
   "ticker": "DRAM",
@@ -23,7 +23,7 @@
  },
  "natt": {
   "vindu": "21:00 til 14:00 UTC",
-  "saa_langt_pst": 3.91,
+  "saa_langt_pst": 3.73,
   "ferdig": false,
   "grense_pst": 3.0,
   "utloest": true,
