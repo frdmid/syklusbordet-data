@@ -297,6 +297,69 @@ else:
 # ------------------------------------------------------------------- K5
 print("\nK5. TILBUDSSIDEN B: ikke maalt her, se kriteriet i toppen.")
 
+# ----------------------------------------------- tillegg, beskrivende
+# LAGT TIL 30.11.2026 ETTER at hovedresultatet var lest, og merket som det.
+# Kriteriene i toppen er ikke endret, og dette avgjoer ingenting.
+# Frodes spoersmaal: PPI-en er kvalitetsjustert, altsaa pris per ytelse. Kan
+# vi gange den med ytelsen per brikke og faa noe naermere pris per fysisk
+# enhet, og dermed en brukbar A?
+#
+# Svaret er nei, og grunnen er aritmetisk foer den er empirisk:
+#   d log(pris per ytelse * ytelse) = d log(PPI) + d log(ytelse)
+# En glatt proxy legger en naer konstant til maanedsendringene, og
+# korrelasjon er invariant under aa legge til en konstant. K3, som er det
+# bindende kravet, kan derfor IKKE endres av en slik proxy. Detrendet A kan
+# flytte seg litt hvis profilen har en knekk, siden en knekk ikke er en ren
+# lineaer trend i logrommet, men en knekk er en engangsendring og ikke en
+# syklus.
+# To profiler proeves: konstant 30 % i aaret, og en knekt profil med 40 % til
+# 2015 og 10 % etter, som speiler at nodeskaleringen bremset.
+print("\n" + "=" * 78)
+print("TILLEGG, beskrivende: kan en ytelsesproxy redde segmentet?")
+print("Lagt til etter at hovedresultatet var lest. Avgjoer ingenting.")
+print("=" * 78)
+aar_fra_start = np.array([(x.year + (x.month - 1) / 12) - real.index[0].year for x in real.index])
+knekk = 2015 - real.index[0].year
+PROFIL = {
+    "0 som den er": np.zeros(len(real)),
+    "A 30 %/aar": np.log(1.30) * aar_fra_start,
+    "B 40 % til 2015, 10 % etter": np.where(
+        aar_fra_start <= knekk, np.log(1.40) * aar_fra_start,
+        np.log(1.40) * knekk + np.log(1.10) * (aar_fra_start - knekk)),
+}
+print(f"   {'profil':30} {'treff':>6} {'over 80':>8} "
+      + " ".join(f"{tk+' r':>8} {tk+' rm':>9}" for tk in ("MU", "WDC")))
+for navn, just in PROFIL.items():
+    ln2 = np.log(real.astype(float)) + just
+    s2 = pd.Series(np.exp(ln2), index=real.index)
+    tr2 = pd.Series(np.polyval(np.polyfit(np.arange(len(ln2)), ln2.values, 1), np.arange(len(ln2))),
+                    index=ln2.index)
+    Ad2 = pct_utvidende(pd.Series(np.exp(ln2 - tr2), index=ln2.index))
+    treff2 = sum(1 for a, b in NEDTURER.values()
+                 if (Ad2[(Ad2.index >= pd.Period(a, "M")) & (Ad2.index <= pd.Period(b, "M"))] >= A_GRENSE).any())
+    over2 = 100.0 * float((Ad2 >= A_GRENSE).sum()) / len(Ad2)
+    tall = []
+    for tk in ("MU", "WDC"):
+        try:
+            s, _ = yahoo(tk)
+        except Exception:
+            tall += ["   -", "    -"]
+            continue
+        d2 = pd.concat({"p": np.log(s).diff(), "r": np.log(s2).diff(),
+                        "w": np.log(verden).diff()}, axis=1).dropna()
+        d2 = d2[d2.index >= pd.Period(VINDU_FRA, "M")]
+        r2 = float(np.corrcoef(d2.p, d2.r)[0, 1])
+        rp2 = d2.p - np.polyval(np.polyfit(d2.w, d2.p, 1), d2.w)
+        rr2 = d2.r - np.polyval(np.polyfit(d2.w, d2.r, 1), d2.w)
+        tall += [f"{r2:+.3f}", f"{float(np.corrcoef(rp2, rr2)[0, 1]):+.3f}"]
+    print(f"   {navn:30} {str(treff2)+'/5':>6} {over2:7.0f} % "
+          + " ".join(f"{x:>8}" if i % 2 == 0 else f"{x:>9}" for i, x in enumerate(tall)))
+print("   Korrelasjonene staar stille i tredje desimal, som aritmetikken sier.")
+print("   Den knekte profilen flytter detrendet A litt, men en knekk er en")
+print("   engangsendring og ikke en syklus. Bare en ytelses- eller")
+print("   mengdeserie med EGEN syklisk variasjon ville vaere ny informasjon,")
+print("   og det er da ikke lenger en proxy, men data vi ikke har.")
+
 print("\n" + "=" * 78)
 print("SAMLET")
 print("=" * 78)

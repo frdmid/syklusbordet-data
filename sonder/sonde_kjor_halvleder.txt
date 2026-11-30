@@ -36,6 +36,20 @@ K4. SIGNALET (beskrivende, avgjoer ingenting)
 K5. TILBUDSSIDEN B: ikke maalt her, se kriteriet i toppen.
 
 ==============================================================================
+TILLEGG, beskrivende: kan en ytelsesproxy redde segmentet?
+Lagt til etter at hovedresultatet var lest. Avgjoer ingenting.
+==============================================================================
+   profil                          treff  over 80     MU r     MU rm    WDC r    WDC rm
+   0 som den er                      1/5      23 %   +0.022    +0.097   +0.148    +0.268
+   A 30 %/aar                        1/5      23 %   +0.024    +0.099   +0.151    +0.270
+   B 40 % til 2015, 10 % etter       2/5      13 %   +0.023    +0.099   +0.150    +0.271
+   Korrelasjonene staar stille i tredje desimal, som aritmetikken sier.
+   Den knekte profilen flytter detrendet A litt, men en knekk er en
+   engangsendring og ikke en syklus. Bare en ytelses- eller
+   mengdeserie med EGEN syklisk variasjon ville vaere ny informasjon,
+   og det er da ikke lenger en proxy, men data vi ikke har.
+
+==============================================================================
 SAMLET
 ==============================================================================
    K1 prisserien bestaar

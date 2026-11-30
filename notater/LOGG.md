@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 30.11.2026 09:49.
+Sist oppdatert 30.11.2026 09:55.
 
 - **Dashbord:** versjon 89, https://claude.ai/artifact/5fSPzKWdZhhV1vWB6DNZbF
 - **PASS PÅ:** kilden til dashbordet er `dashbord/index.html` i repoet, IKKE
@@ -99,8 +99,10 @@ Sist oppdatert 30.11.2026 09:49.
   og faller 98 % realt, så rå A står over 80 i 100 % av månedene og detrendet
   A traff bare 1 av 5 kjente nedturer. Ingen av de fem minnepapirene kom i
   nærheten av korrelasjonskravet. En ekte DRAM-pris ville vært et annet
-  spørsmål, men den finnes ikke gratis. AI compute er vurdert og ikke målt:
-  prisindeksene starter i 2023 og er bak betalingsmur.
+  spørsmål, men den finnes ikke gratis. En ytelsesproxy kan ikke redde det:
+  målt 30.11, korrelasjonene står stille i tredje desimal, fordi en glatt
+  proxy bare legger en konstant til månedsendringene. AI compute er vurdert
+  og ikke målt: prisindeksene starter i 2023 og er bak betalingsmur.
 - **Åpne avgjørelser for Frode:** om `GH_DISPATCH_TOKEN`
   skal settes på vakthunden, slik at den kan starte innhentingen selv.
   Avgjort 18.11: onsdagsrutinen er en kopi fra repoet og er eneste vei inn. Championens evalueringsprotokoll er
@@ -108,6 +110,45 @@ Sist oppdatert 30.11.2026 09:49.
 - **Eldre innslag:** `notater/logg/<år>-<mnd>.md`, en fil per måned.
 
 ---
+
+### 30.11.2026 09:55, Claude Code
+
+Frode spurte om vi kunne lage en proxy for ytelse og en A justert for
+pris/ytelse, siden PPI-en er kvalitetsjustert. Svaret er nei, og det er
+målt. Tillegget ligger i `sonde_kjor_halvleder.py`, merket som lagt til
+etter at hovedresultatet var lest; kriteriene i toppen er ikke rørt.
+
+**Grunnen er aritmetisk før den er empirisk.** Pris per brikke er pris per
+ytelse ganger ytelse, så i logrommet blir månedsendringen
+
+    d log(PPI) + d log(ytelse)
+
+En glatt ytelsesprofil legger altså en tilnærmet konstant til hver
+månedsendring, og korrelasjon er invariant under å legge til en konstant.
+K3, som er det bindende kravet, kan derfor ikke endres av en slik proxy
+uansett hvilken vekstrate man velger.
+
+**Målt på to profiler**, konstant 30 % i året og en knekt profil med 40 %
+til 2015 og 10 % etter:
+
+| profil | treff på nedturene | A over 80 | MU r | MU rm | WDC r | WDC rm |
+|---|---|---|---|---|---|---|
+| som den er | 1 av 5 | 23 % | +0,022 | +0,097 | +0,148 | +0,268 |
+| 30 %/år | 1 av 5 | 23 % | +0,024 | +0,099 | +0,151 | +0,270 |
+| 40 % til 2015, 10 % etter | 2 av 5 | 13 % | +0,023 | +0,099 | +0,150 | +0,271 |
+
+Korrelasjonene står stille i tredje desimal, som ventet. Den knekte profilen
+flytter detrendet A litt, fra 1 til 2 treff av 5, fordi en knekk ikke er en
+ren lineær trend i logrommet. Men en knekk er en engangsendring og ikke en
+syklus, og 2 av 5 er fortsatt under kravet på 3. Begge kravene står.
+
+**Hva som faktisk ville hjulpet:** en ytelses- eller mengdeserie med EGEN
+syklisk variasjon, for eksempel DRAM-bitleveranser. Da er det ikke lenger en
+proxy, men data vi ikke har gratis. Det er samme konklusjon som før, bare
+nå med et negativt kontrollforsøk bak seg.
+
+Filer: `sonde_kjor_halvleder.py`, `sonder/sonde_kjor_halvleder.txt`,
+`sonder/halvleder.json`, `notater/LOGG.md`.
 
 ### 30.11.2026 09:49, Claude Code
 
