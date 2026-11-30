@@ -127,9 +127,12 @@ def kjor(lager, rot, naa, note=print):
     #                   handel en uke gamle i den
     #   ukerapport      logg/uke/<uke>.md. Maa gaa SIST, den leser miljoeloggen
     # Alle tre er additive: feiler de, staar dashbordet paa databasen som foer.
+    #   kontekst_dram   serier/dram_dag.csv og dram_uke.csv (fra 30.11.2026).
+    #                   Bygger bare historikk: indeksen er sju maaneder gammel
+    #                   og gir ingen skaar paa aarevis. Roerer ikke bordet.
     for navn in ("kontekst_laks", "kontekst_regime", "kontekst_uran", "kontekst_miners",
-                 "kontekst_handel", "shadow_utfall", "miljo_logg", "dashbord/bygg",
-                 "ukerapport"):
+                 "kontekst_handel", "kontekst_dram", "shadow_utfall", "miljo_logg",
+                 "dashbord/bygg", "ukerapport"):
         try:
             p = os.path.join(rot, f"{navn}.py")
             if os.path.exists(p) and not os.environ.get("KONTEKST_AV"):

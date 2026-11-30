@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 30.11.2026 09:55.
+Sist oppdatert 30.11.2026 10:02.
 
 - **Dashbord:** versjon 89, https://claude.ai/artifact/5fSPzKWdZhhV1vWB6DNZbF
 - **PASS PÅ:** kilden til dashbordet er `dashbord/index.html` i repoet, IKKE
@@ -103,6 +103,12 @@ Sist oppdatert 30.11.2026 09:55.
   målt 30.11, korrelasjonene står stille i tredje desimal, fordi en glatt
   proxy bare legger en konstant til månedsendringene. AI compute er vurdert
   og ikke målt: prisindeksene starter i 2023 og er bak betalingsmur.
+- **DRAM-indeksen samles fra 30.11.2026.** `kontekst_dram.py` i ukekjeden
+  skriver `serier/dram_dag.csv` (en rad per dag, 210 backfylt fra 04.05.2026)
+  og `serier/dram_uke.csv` (orakelpris per uke). Kilden er xyz:DRAM på
+  Hyperliquid, offentlig API uten nøkkel. Den gir INGEN skår: sju måneders
+  historikk mot bordets tiår. Samme situasjon som kurveformen. Det som må
+  avklares før serien brukes til noe: hva orakelet faktisk måler.
 - **Åpne avgjørelser for Frode:** om `GH_DISPATCH_TOKEN`
   skal settes på vakthunden, slik at den kan starte innhentingen selv.
   Avgjort 18.11: onsdagsrutinen er en kopi fra repoet og er eneste vei inn. Championens evalueringsprotokoll er
@@ -110,6 +116,59 @@ Sist oppdatert 30.11.2026 09:55.
 - **Eldre innslag:** `notater/logg/<år>-<mnd>.md`, en fil per måned.
 
 ---
+
+### 30.11.2026 10:02, Claude Code
+
+Frode fant målestokken halvledersegmentet manglet: **xyz:DRAM på
+Hyperliquid**, et utsteder-deployet perpetual-marked med offentlig API og
+ingen nøkkel. Innhentingen er satt opp (`kontekst_dram.py`), og den bygger
+bare historikk. Ingen skår, ingen endring på bordet.
+
+**Hva som ble målt 30.11.2026 før modulen ble skrevet:** orakelpris 40,31,
+mark 40,35, altså premie på 0,08 %, 47 millioner dollar omsatt siste døgn og
+1,56 millioner kontrakter i åpen balanse. Det er et levende marked, ikke en
+kuriositet. Markedet ligger ikke i hoveduniverset (235 markeder), men i
+HIP-3-laget; det finnes 11 slike, og DRAM ligger hos `xyz` og i en tynnere
+utgave hos `io` (75 dager, rundt 43 000 mot 2,4 millioner i daglig volum).
+
+**Historikken er sju måneder**, første daglige candle 04.05.2026. Bordet
+regner persentiler på tiår, så dette gir ingen A på årevis. Det er samme
+situasjon som kurveformen, der innhentingen er satt opp og persentilen
+kommer når historikken er 36 måneder, og som tankratene. Derfor denne
+modulen: den samler nå, slik at serien finnes den dagen den kan brukes.
+
+Månedsformen så langt viser at indeksen oppfører seg som en råvarepris:
+44 i april, topp 82 i juni, bunn 31,9 i november, 40 nå. Opp 85 % og ned
+60 % på åtte måneder.
+
+**Hva modulen gjør:** `serier/dram_dag.csv` får en rad per ferdig døgn med
+dato, sluttkurs og volum. Første kjøring backfylte alle 210 dagene.
+`serier/dram_uke.csv` får ett orakelpunkt per uke, med mark ved siden av, så
+avviket mellom indeksen og derivatprisen kan følges. Bare tillegg gjennom
+`so.legg_til_rader`, og en kjøring som alt har skrevet sin rad gjør
+ingenting. Prøvd to ganger på rad: andre kjøring skrev ikke noe.
+
+**Forbeholdene, skrevet inn i toppen av modulen:**
+- Bruk orakelet, ikke mark. Sluttkursen i candles er markedets egen pris,
+  altså en derivatpris med funding og basis.
+- **APIet oppgir ikke hva orakelet måler.** Hvilken DRAM-kontrakt, hvilken
+  indeksleverandør, hvilken metode. Det må avklares før tallene brukes i en
+  skår, ikke etterpå. Inntil da er dette rådata vi samler, ikke en pris vi
+  stoler på.
+- Vår egen kopi lagres i repoet, slik `uran_reserve.csv` og `bdi.json` gjør:
+  en børs kan avnotere, og en utsteder kan endre indeksen.
+
+**AI compute:** `xyz:H100` og `para:H100` finnes som markeder, men har ikke
+én eneste candle. Det har aldri vært handlet. Spørsmålet er dermed besvart
+fra børsen selv, ikke bare fra indeksleverandørene.
+
+`test_shadow_oos.py`: 23 av 23.
+
+Filer: `kontekst_dram.py` (ny), `shadow_challenger.py` (lagt i kjeden),
+`serier/dram_dag.csv` (ny, 210 rader), `serier/dram_uke.csv` (ny),
+`notater/LOGG.md`.
+For Cowork: modulen er additiv og rører verken bordet, databasen eller
+Shadow-OOS.
 
 ### 30.11.2026 09:55, Claude Code
 
