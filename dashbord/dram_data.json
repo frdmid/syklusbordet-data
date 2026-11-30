@@ -1,0 +1,46 @@
+{
+ "id": "dram",
+ "laget": "2026-11-30 10:27",
+ "laget_tz": "Europe/Oslo",
+ "om": "Tallene til DRAM-dashbordet. Fylt av dram_dashbord.py. En publisert artifact faar ikke hente selv, saa alderen under er alt siden er.",
+ "perp": {
+  "marked": "xyz:DRAM",
+  "mark": 40.145,
+  "orakel": 40.145,
+  "premie_pst": 0.0,
+  "doegnvolum_usd": 49407758.09220001,
+  "aapen_balanse": 1568653.799999999,
+  "funding_time_pst": 0.00063,
+  "funding_aar_pst": 5.5,
+  "vol_aar_pst": 99.2
+ },
+ "etf": {
+  "ticker": "DRAM",
+  "navn": "Roundhill Memory ETF",
+  "siste": 37.57,
+  "dato": "2026-11-27",
+  "endr_dag_pst": 7.87
+ },
+ "natt": {
+  "vindu": "21:00 til 14:00 UTC",
+  "saa_langt_pst": 3.91,
+  "ferdig": false,
+  "grense_pst": 3.0,
+  "utloest": true,
+  "retning": "opp"
+ },
+ "regel": {
+  "kost_pst": 0.25,
+  "i_utvalget": {
+   "handler": 66,
+   "riktig_fortegn": 48,
+   "netto_snitt": 1.555,
+   "netto_median": 1.455,
+   "fra": "2026-05-07",
+   "til": "2026-11-27",
+   "netter": 142
+  },
+  "registrert": "2026-11-30",
+  "min_handler": 30
+ }
+}

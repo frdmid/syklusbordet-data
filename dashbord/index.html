@@ -72,6 +72,12 @@ header.top{
 .brand .bn b{font-size:19px; font-weight:650; letter-spacing:-.02em; color:var(--ink)}
 .brand .bn small{font-size:10.5px; letter-spacing:.09em; text-transform:uppercase; color:var(--muted); margin-top:3px}
 .top-meta{margin-left:auto; display:flex; flex-wrap:wrap; align-items:stretch; gap:8px}
+/* Lenke til DRAM-bordet (Frodes bestilling 30.11.2026). Eget bord for korte
+   handler i minne; det hoerer ikke hjemme paa dette, som er maanedlig og
+   verdibasert. */
+.til-dram{font-size:12.5px; color:var(--accent); white-space:nowrap; text-decoration:none;
+  border-bottom:1px solid color-mix(in srgb,var(--accent) 40%,transparent)}
+.til-dram:hover{border-bottom-color:var(--accent)}
 .stat{display:flex; flex-direction:column; justify-content:center; min-width:0;
   padding:6px 12px; border:1px solid var(--rule); border-radius:6px; background:var(--surface)}
 .stat[hidden]{display:none}
@@ -371,6 +377,7 @@ footer.foot p{margin:0 0 6px; max-width:70ch}
       </svg>
       <span class="bn"><b>Syklusbordet</b><small>bunnovervåking</small></span>
     </h1>
+    <a class="til-dram" href="https://claude.ai/artifact/5k3ksWYG7HybsCUJR4qTzd">DRAM-bordet, korte handler</a>
     <div class="top-meta">
       <div class="stat"><span class="k">Oppdatert</span><b class="num v" id="m-updated">–</b></div>
       <div class="stat"><span class="k">Segmenter</span><b class="num v" id="m-count">–</b></div>

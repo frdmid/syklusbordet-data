@@ -1,0 +1,268 @@
+<title>DRAM-bordet</title>
+<!-- KILDEN ER DENNE FILEN, dashbord/dram.html i repoet frdmid/syklusbordet-data,
+     IKKE den publiserte artifacten. Kjoer `git pull` foer du endrer eller
+     publiserer. Samme regel som for dashbord/index.html.
+
+     SIDEN HENTER INGENTING SELV. En publisert artifact faar ikke hente fra et
+     eksternt nettsted; det ble maalt 18.11.2026 mot baade raw.githubusercontent
+     og jsDelivr. Tallene kommer fra artifactens egen database, samlingen
+     "data", dokumentet "dram", fylt av dram_dashbord.py. Feiler databasen,
+     staar de innbakte tallene (SEED), og alderen vises stort.
+
+     SPRAAK: siden skal kunne leses av en som ikke handler til daglig. Hver
+     stoerrelse har fire faste felt: hva det er, hva du eventuelt gjoer, hva
+     det koster, hva som kan gaa galt. Fjern dem ikke. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  --ground:#f4f4f1; --surface:#fcfcfb; --surface-2:#eeeeea;
+  --ink:#141412; --ink-2:#52514e; --muted:#84837c;
+  --rule:#e0dfd8; --rule-strong:#c8c7bf;
+  --accent:#2a78d6; --accent-soft:#e7f0fd;
+  --good:#0ca30c; --warn:#fab219; --crit:#d03b3b;
+  --shadow:0 1px 2px rgba(20,20,18,.05);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --ground:#0d0d0c; --surface:#1a1a19; --surface-2:#232321;
+  --ink:#f7f7f4; --ink-2:#c3c2b7; --muted:#898781;
+  --rule:#2c2c2a; --rule-strong:#3e3e3a;
+  --accent:#3987e5; --accent-soft:#16233a;
+  --good:#0ca30c; --warn:#fab219; --crit:#e05b5b;
+  --shadow:0 1px 2px rgba(0,0,0,.4);
+}}
+:root[data-theme="dark"]{
+  --ground:#0d0d0c; --surface:#1a1a19; --surface-2:#232321;
+  --ink:#f7f7f4; --ink-2:#c3c2b7; --muted:#898781;
+  --rule:#2c2c2a; --rule-strong:#3e3e3a;
+  --accent:#3987e5; --accent-soft:#16233a;
+  --good:#0ca30c; --warn:#fab219; --crit:#e05b5b;
+  --shadow:0 1px 2px rgba(0,0,0,.4);
+}
+*{box-sizing:border-box}
+body{margin:0; background:var(--ground); color:var(--ink);
+  font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:14px; line-height:1.55; -webkit-font-smoothing:antialiased}
+.wrap{max-width:860px; margin:0 auto; padding:0 16px 56px}
+.num{font-family:"IBM Plex Mono",ui-monospace,monospace; font-variant-numeric:tabular-nums}
+header.top{border-bottom:1px solid var(--rule); background:color-mix(in srgb,var(--ground) 92%,transparent)}
+.top-in{max-width:860px; margin:0 auto; padding:14px 16px; display:flex; flex-wrap:wrap; gap:8px 20px; align-items:baseline}
+.top-in b{font-size:19px; letter-spacing:-.02em}
+.top-in small{font-size:10.5px; letter-spacing:.09em; text-transform:uppercase; color:var(--muted)}
+.top-in a{margin-left:auto; color:var(--accent); font-size:13px}
+
+.alder{margin:14px 0 0; padding:9px 13px; border-radius:3px; font-size:13px;
+  border:1px solid var(--rule-strong); border-left:3px solid var(--good); background:var(--surface)}
+.alder.gul{border-left-color:var(--warn)} .alder.rod{border-left-color:var(--crit)}
+.alder b{color:var(--ink)}
+
+.hero{margin:16px 0 8px; border:1px solid var(--rule-strong); border-radius:3px;
+  background:var(--surface); box-shadow:var(--shadow); padding:18px}
+.hero .k{font-size:10.5px; letter-spacing:.09em; text-transform:uppercase; color:var(--muted)}
+.hero .v{font-size:30px; font-weight:650; letter-spacing:-.02em; line-height:1.15; margin:4px 0 2px}
+.hero .v.ja{color:var(--good)} .hero .v.nei{color:var(--ink-2)} .hero .v.ned{color:var(--crit)}
+.hero .s{font-size:13.5px; color:var(--ink-2); max-width:70ch}
+.hero .tall{display:flex; flex-wrap:wrap; gap:6px 22px; margin-top:12px; padding-top:10px; border-top:1px solid var(--rule)}
+.hero .tall div{font-size:12.5px; color:var(--muted)}
+.hero .tall b{display:block; font-size:16px; color:var(--ink); font-weight:600}
+
+.advarsel{margin:16px 0; border:1px solid color-mix(in srgb,var(--warn) 60%,transparent);
+  background:color-mix(in srgb,var(--warn) 7%,var(--surface)); border-radius:3px; padding:14px 16px; font-size:13px; color:var(--ink-2)}
+.advarsel h3{margin:0 0 6px; font-size:14px; color:var(--ink)}
+.advarsel ul{margin:6px 0 0 18px; padding:0} .advarsel li{margin:3px 0}
+
+h2.sec{font-size:11px; text-transform:uppercase; letter-spacing:.09em; font-weight:600;
+  color:var(--muted); margin:30px 0 10px; padding-bottom:7px; border-bottom:1px solid var(--rule)}
+.kort{border:1px solid var(--rule); border-radius:3px; background:var(--surface);
+  box-shadow:var(--shadow); padding:15px 17px; margin-bottom:14px}
+.kort h3{margin:0 0 3px; font-size:15.5px; letter-spacing:-.01em; display:flex; flex-wrap:wrap; gap:8px 12px; align-items:baseline}
+.kort h3 .tall{font-family:"IBM Plex Mono",monospace; font-size:17px; font-weight:600}
+.kort h3 .merke{font-size:10.5px; font-weight:600; letter-spacing:.05em; text-transform:uppercase;
+  border:1px solid currentColor; border-radius:3px; padding:1px 6px}
+.kort h3 .merke.pa{color:var(--good)} .kort h3 .merke.av{color:var(--muted)}
+.kort .hva{font-size:13px; color:var(--ink-2); margin:6px 0 10px; max-width:80ch}
+.fire{display:grid; gap:9px; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); margin-top:10px}
+.fire div{border:1px solid var(--rule); border-radius:3px; background:var(--surface-2); padding:9px 11px}
+.fire .l{font-size:10px; letter-spacing:.07em; text-transform:uppercase; color:var(--muted); font-weight:600; margin-bottom:3px}
+.fire .t{font-size:12.5px; color:var(--ink-2); line-height:1.45}
+.fire .t b{color:var(--ink)}
+footer{margin-top:34px; padding-top:16px; border-top:1px solid var(--rule); font-size:12px; color:var(--muted)}
+footer p{margin:0 0 6px; max-width:78ch}
+code{font-family:"IBM Plex Mono",monospace; font-size:12px; background:var(--surface-2); padding:1px 4px; border-radius:2px}
+</style>
+
+<header class="top"><div class="top-in">
+  <b>DRAM-bordet</b><small>korte handler</small>
+  <a href="https://claude.ai/artifact/5fSPzKWdZhhV1vWB6DNZbF">Til Syklusbordet</a>
+</div></header>
+
+<div class="wrap">
+  <div class="alder" id="alder">Leser tallene...</div>
+  <div class="hero" id="hero"></div>
+  <div class="advarsel">
+    <h3>Les dette før du handler på noe her</h3>
+    Regelen under er <b>ikke bevist</b>. Den er målt på 66 handler i ett eneste vindu på sju måneder,
+    og det vinduet inneholder en historisk minneboom og et krakk. Den er låst 30. november 2026 og
+    krever <b>30 nye handler</b> før den kan sies noe om. Så langt er <b>0 av 30</b> gjort.
+    <ul>
+      <li>Resultatet i utvalget er mistenkelig stort. En slik fordel i en amerikansk ETF ville normalt vært arbitrert bort, og den mest sannsynlige forklaringen er at åpningskursen i tallene ikke er et fyll du faktisk får.</li>
+      <li>Det finnes <b>ingen risikofri arbitrasje</b> her. Perpen og ETFen handles på to ulike steder, i to ulike valutaer, med ulik åpningstid. Å holde begge krever kapital to steder og tåler ikke å bli tatt på feil fot.</li>
+      <li>Dette er ikke et råd. Bordet viser hva som er målt, ikke hva du bør gjøre.</li>
+    </ul>
+  </div>
+
+  <h2 class="sec">Signalene</h2>
+  <div id="kort"></div>
+
+  <h2 class="sec">Hva du ser på</h2>
+  <div class="kort">
+    <h3>Perpen er ikke en DRAM-pris</h3>
+    <div class="hva">
+      Dette er verdt å forstå før alt annet. Markedet heter <code>xyz:DRAM</code>, men orakelet det prises mot
+      er <b>Roundhill Memory ETF</b>, altså en børsnotert kurv av minneselskaper. Målt 30. november 2026:
+      nivåforholdet mellom dem er 1,0012 og korrelasjonen 0,91 på 145 felles dager.
+      Når du handler her, handler du <b>aksjer i minneselskaper</b>, ikke prisen på minnebrikker.
+      Prisen på selve brikkene er noe annet: DDR4 8Gb lå på 43,35 dollar per die i november, opp 803 prosent på et år.
+      De to henger sammen over tid, men ikke fra dag til dag.
+    </div>
+  </div>
+
+  <footer>
+    <p id="kilde"></p>
+    <p>Tallene fylles av <code>dram_dashbord.py</code> i repoet frdmid/syklusbordet-data. Siden henter ingenting
+       selv: en publisert artifact får ikke hente fra et eksternt nettsted, målt 18. november 2026.
+       Derfor er alderen øverst alt siden kan si om hvor fersk den er.</p>
+    <p>Kilder: Hyperliquid (mark, orakel, funding, volum) og Yahoo (Roundhill Memory ETF).
+       Regelen og tallene bak den står i <code>sonde_kjor_dram_natt.py</code>.</p>
+  </footer>
+</div>
+
+<script>
+const SEED = {"id":"dram","laget":"2026-11-30 10:30","laget_tz":"Europe/Oslo","perp":{"marked":"xyz:DRAM","mark":40.145,"orakel":40.145,"premie_pst":0.0,"doegnvolum_usd":49407758,"aapen_balanse":1568654,"funding_time_pst":0.00063,"funding_aar_pst":5.5,"vol_aar_pst":99.2},"etf":{"ticker":"DRAM","navn":"Roundhill Memory ETF","siste":37.57,"dato":"2026-11-27","endr_dag_pst":7.87},"natt":{"vindu":"21:00 til 14:00 UTC","saa_langt_pst":3.91,"ferdig":false,"grense_pst":3.0,"utloest":true,"retning":"opp"},"regel":{"kost_pst":0.25,"i_utvalget":{"handler":66,"riktig_fortegn":48,"netto_snitt":1.555,"netto_median":1.455,"fra":"2026-05-07","til":"2026-11-27","netter":142},"registrert":"2026-11-30","min_handler":30}};
+
+const fmt = (x, d = 1) => x == null || !isFinite(x) ? "mangler"
+  : x.toLocaleString("nb-NO", {minimumFractionDigits: d, maximumFractionDigits: d});
+const sg = (x, d = 1) => x == null ? "mangler" : (x > 0 ? "+" : "") + fmt(x, d);
+
+function alder(d){
+  const el = document.getElementById("alder");
+  const t = d && d.laget ? new Date(d.laget.replace(" ", "T") + ":00") : null;
+  if (!t || isNaN(t)) { el.textContent = "Ukjent alder på tallene. Kjør dram_dashbord.py."; el.className = "alder rod"; return; }
+  const timer = (Date.now() - t.getTime()) / 36e5;
+  const kl = timer < 6 ? "" : timer < 24 ? " gul" : " rod";
+  el.className = "alder" + kl;
+  el.innerHTML = `<b>Tallene er ${timer < 1 ? "under en time" : fmt(timer, 0) + " timer"} gamle</b> (hentet ${d.laget} norsk tid). `
+    + (timer < 6 ? "Ferske nok til å se på." : timer < 24
+       ? "Eldre enn seks timer. Til en handel samme dag er de for gamle; sjekk tallene selv før du gjør noe."
+       : "<b>For gamle til å handle på.</b> Kjør dram_dashbord.py på nytt, eller les tallene direkte hos kildene.");
+}
+
+function hero(d){
+  const n = d.natt || {}, el = document.getElementById("hero");
+  // ASCII i variabelnavn med vilje: serveres siden uten <meta charset>,
+  // blir et navn med aa-ring til ugyldig JavaScript.
+  const paa = n.utloest === true, opp = n.retning === "opp";
+  el.innerHTML = `
+    <div class="k">Nattbevegelsen i perpen, ${n.vindu || ""}</div>
+    <div class="v ${paa ? (opp ? "ja" : "ned") : "nei"}">${n.saa_langt_pst == null ? "mangler"
+      : sg(n.saa_langt_pst, 2) + " %"}${paa ? (opp ? " · over grensen, opp" : " · over grensen, ned") : " · under grensen"}</div>
+    <div class="s">${n.saa_langt_pst == null
+      ? "Ingen nattbevegelse er målt. Kjør skriptet på nytt."
+      : paa
+        ? `Regelen er utløst: bevegelsen er ${fmt(Math.abs(n.saa_langt_pst), 2)} prosent, over grensen på ${fmt(n.grense_pst, 1)}.
+           ${n.ferdig ? "Vinduet er ferdig." : "<b>Vinduet er ikke ferdig ennå</b>, så tallet kan krysse tilbake før klokka 15:00 norsk tid."}`
+        : `Regelen er ikke utløst. Den krever ${fmt(n.grense_pst, 1)} prosent eller mer, og bevegelsen er
+           ${fmt(Math.abs(n.saa_langt_pst), 2)}. ${n.ferdig ? "Vinduet er ferdig, så i natt skjer ingenting." : "Vinduet er ikke ferdig ennå."}`}</div>
+    <div class="tall">
+      <div>Perp, mark<b class="num">${fmt(d.perp?.mark, 2)}</b></div>
+      <div>Orakel<b class="num">${fmt(d.perp?.orakel, 2)}</b></div>
+      <div>Premie<b class="num">${sg(d.perp?.premie_pst, 2)} %</b></div>
+      <div>ETF, siste lukk<b class="num">${fmt(d.etf?.siste, 2)}</b></div>
+      <div>Svingning, år<b class="num">${fmt(d.perp?.vol_aar_pst, 0)} %</b></div>
+    </div>`;
+}
+
+function kort(d){
+  const n = d.natt || {}, p = d.perp || {}, r = d.regel || {}, iu = r.i_utvalget || {};
+  const treff = iu.handler ? Math.round(100 * iu.riktig_fortegn / iu.handler) : null;
+  const ut = [];
+
+  ut.push(`<div class="kort">
+    <h3>Nattsignalet <span class="tall">${n.saa_langt_pst == null ? "mangler" : sg(n.saa_langt_pst, 2) + " %"}</span>
+      <span class="merke ${n.utloest ? "pa" : "av"}">${n.utloest ? "utløst" : "ikke utløst"}</span></h3>
+    <div class="hva">Perpen handles døgnet rundt, ETFen gjør ikke det. Flytter perpen seg mye mens New York er stengt,
+      har den historisk pekt i samme retning som ETFens egen økt dagen etter. Grensen er ${fmt(n.grense_pst, 1)} prosent,
+      målt fra klokka 22:00 norsk tid til 15:00 neste dag.</div>
+    <div class="fire">
+      <div><div class="l">Hva tallet er</div><div class="t">Hvor mye perpen har flyttet seg siden New York stengte.
+        ${n.ferdig ? "Vinduet er ferdig." : "Vinduet er ikke ferdig, så tallet kan endre seg."}</div></div>
+      <div><div class="l">Hva du eventuelt gjør</div><div class="t">${n.utloest
+        ? `Regelen sier: kjøp ETFen <b>DRAM</b> i åpningen (15:30 norsk tid) hvis natten var <b>opp</b>, selg kort hvis den var <b>ned</b>,
+           og ut igjen ved stengning samme dag. I natt peker den <b>${n.retning === "opp" ? "opp" : "ned"}</b>.
+           Ingen posisjon over natten.`
+        : "Ingenting. Regelen handler bare når bevegelsen er stor nok."}</div></div>
+      <div><div class="l">Hva det koster</div><div class="t">Regnet med <b>${fmt(r.kost_pst, 2)} prosent</b> tur og retur.
+        I utvalget var brutto 1,81 prosent per handel, så kostnaden måtte over 1,81 prosent før snittet forsvant.
+        Du betaler spredning i åpningsauksjonen, og ETFen er liten.</div></div>
+      <div><div class="l">Hva som kan gå galt</div><div class="t">Verste handel i utvalget var <b>minus 6,0 prosent</b> på én dag.
+        Åpningskursen du får er ikke nødvendigvis den i tallene. Og hele grunnlaget er 66 handler fra ett regime.</div></div>
+    </div></div>`);
+
+  ut.push(`<div class="kort">
+    <h3>Premie og funding <span class="tall">${sg(p.premie_pst, 2)} %</span>
+      <span class="merke ${Math.abs(p.premie_pst || 0) > 0.5 ? "pa" : "av"}">${Math.abs(p.premie_pst || 0) > 0.5 ? "skjevt" : "normalt"}</span></h3>
+    <div class="hva">Perpen skal følge orakelet, altså ETFen. Avviket kalles premie. Funding er betalingen mellom lange og
+      korte som drar perpen tilbake mot orakelet. Positiv funding betyr at de lange betaler de korte.</div>
+    <div class="fire">
+      <div><div class="l">Hva tallet er</div><div class="t">Perpen ligger <b>${sg(p.premie_pst, 2)} prosent</b> fra orakelet.
+        Funding er ${fmt(p.funding_time_pst, 4)} prosent i timen, altså <b>${sg(p.funding_aar_pst, 0)} prosent i året</b> hvis den blir stående.</div></div>
+      <div><div class="l">Hva du eventuelt gjør</div><div class="t">Som regel ingenting. Tallet forteller om perpen er dyr eller billig
+        mot det den skal følge. Er premien stor og funding høy, betaler du for å være lang.
+        Vil du ha eksponering uten den regningen, er ETFen selv alternativet.</div></div>
+      <div><div class="l">Hva det koster</div><div class="t">Funding trekkes hver time så lenge du står i posisjon.
+        ${sg(p.funding_aar_pst, 0)} prosent i året er ${fmt(Math.abs(p.funding_aar_pst || 0) / 365, 3)} prosent per døgn.
+        Over en dagshandel er det lite, over uker er det mye.</div></div>
+      <div><div class="l">Hva som kan gå galt</div><div class="t">Premien kan hoppe når orakelet oppdateres.
+        På samme børs falt SK Hynix-perpen nær 19 prosent på et feilprint, og utstederen måtte kompensere.
+        Det er en reell risiko på et marked som dette, ikke en teoretisk.</div></div>
+    </div></div>`);
+
+  ut.push(`<div class="kort">
+    <h3>Grunnlaget for regelen <span class="tall">${treff == null ? "mangler" : treff + " %"}</span>
+      <span class="merke av">i utvalget</span></h3>
+    <div class="hva">Dette er hva regelen gjorde på historikken den ble funnet i, ikke på nye handler.
+      ${iu.handler || "?"} handler fra ${iu.fra || "?"} til ${iu.til || "?"}, av ${iu.netter || "?"} netter.</div>
+    <div class="fire">
+      <div><div class="l">Hva tallet er</div><div class="t">Riktig retning i <b>${iu.riktig_fortegn || "?"} av ${iu.handler || "?"}</b> handler.
+        Netto <b>${sg(iu.netto_snitt, 2)} prosent</b> i snitt per handel, median ${sg(iu.netto_median, 2)}.</div></div>
+      <div><div class="l">Hva du eventuelt gjør</div><div class="t">Noter hver handel du faktisk gjør, med dato, retning og resultat.
+        Først når <b>30 nye</b> er gjort kan regelen vurderes. Før det er tallet til venstre bare historie.</div></div>
+      <div><div class="l">Hva det koster</div><div class="t">Å teste den koster det 30 handler koster, og hver av dem kan tape.
+        Det er prisen for å finne ut om tallet var ekte.</div></div>
+      <div><div class="l">Hva som kan gå galt</div><div class="t">At 73 prosent var flaks i ett regime. Det er den mest sannsynlige
+        forklaringen på et så høyt tall, og grunnen til at kravet om 30 nye handler ikke skal flyttes.</div></div>
+    </div></div>`);
+
+  document.getElementById("kort").innerHTML = ut.join("");
+}
+
+(async () => {
+  let d = null;
+  try {
+    const db = await window.claude?.use?.("db");
+    if (db) {
+      const snap = await db.collection("data").get?.();
+      const rader = (snap?.docs ?? snap ?? []).map(x => x.data ? x.data() : x);
+      d = rader.find(x => x && x.id === "dram") || null;
+    }
+  } catch (e) { /* databasen svarte ikke */ }
+  const kilde = d ? "databasen" : "de innbakte tallene";
+  d = d || SEED;
+  try { alder(d); hero(d); kort(d); } catch (e) {
+    document.getElementById("hero").textContent = "Klarte ikke å tegne tallene: " + e.message;
+  }
+  document.getElementById("kilde").textContent =
+    `Tallene kommer fra ${kilde}, satt sammen ${d.laget} norsk tid.`;
+})();
+</script>

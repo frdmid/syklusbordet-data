@@ -15,9 +15,14 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 30.11.2026 10:26.
+Sist oppdatert 30.11.2026 10:32.
 
-- **Dashbord:** versjon 89, https://claude.ai/artifact/5fSPzKWdZhhV1vWB6DNZbF
+- **Dashbord:** versjon 90, https://claude.ai/artifact/5fSPzKWdZhhV1vWB6DNZbF
+- **DRAM-bordet:** eget dashbord for korte handler, versjon 1 fra
+  30.11.2026, https://claude.ai/artifact/5k3ksWYG7HybsCUJR4qTzd . Kilden er
+  `dashbord/dram.html`, tallene fylles av `dram_dashbord.py` til samlingen
+  `data`, dokumentet `dram`. Lenket fra Syklusbordet. Siden henter ingenting
+  selv; alderen på tallene vises stort og blir rød etter et døgn.
 - **PASS PÅ:** kilden til dashbordet er `dashbord/index.html` i repoet, IKKE
   artifacten. Kjør `git pull` før du endrer eller publiserer, og
   `py -X utf8 dashbord/kontroller.py` før hver publisering. Publiserer du
@@ -130,6 +135,53 @@ Sist oppdatert 30.11.2026 10:26.
 - **Eldre innslag:** `notater/logg/<år>-<mnd>.md`, en fil per måned.
 
 ---
+
+### 30.11.2026 10:32, Claude Code
+
+**DRAM-bordet er laget** (Frodes bestilling): et eget dashbord for korte
+handler, lenket fra Syklusbordet, der hvert signal følges av en forklaring
+av hva man eventuelt gjør. Frode sier selv at han ikke er ekspert på dette,
+og siden er skrevet deretter.
+
+Ny artifact, versjon 1: https://claude.ai/artifact/5k3ksWYG7HybsCUJR4qTzd
+Kilden er `dashbord/dram.html` i repoet, som for Syklusbordet. Syklusbordet
+har fått en lenke i toppen og er publisert som **versjon 90**.
+
+**Arkitekturen følger av én måling vi alt har gjort:** en publisert artifact
+får ikke hente fra et eksternt nettsted. Siden leser derfor sin egen
+database, samlingen `data`, dokumentet `dram`, som `dram_dashbord.py`
+fyller. Konsekvensen for en dagshandel er alvorlig nok til å stå øverst på
+siden: **alderen på tallene vises stort**, grønn under seks timer, gul til
+et døgn, og etter det rød med teksten «for gamle til å handle på».
+
+**Hver boks har fire faste felt:** hva tallet er, hva du eventuelt gjør, hva
+det koster, hva som kan gå galt. Teksten ligger i koden ved siden av tallet,
+ikke bare i HTML, slik at den ikke blir stående igjen når tallet endres.
+Tre bokser: nattsignalet, premie og funding, og grunnlaget for regelen.
+
+**Det som står aller tydeligst** er det som ikke er bevist: regelen er målt
+på 66 handler i ett vindu, 0 av 30 nye handler er gjort, og siden sier rett
+ut at det ikke finnes risikofri arbitrasje mellom en amerikansk ETF og en
+kryptoperp, og at bordet viser hva som er målt og ikke hva man bør gjøre.
+En egen boks forklarer at perpen IKKE er en DRAM-pris, men en ETF av
+minneaksjer, siden det er den forvekslingen som ville kostet mest.
+
+**MemoryIndex er bevisst utelatt** fra siden. Lisensen sier intern bruk, og
+en publisert artifact er distribusjon. De tallene blir i `data_privat/`.
+
+**En feil ble funnet i den lokale testen:** jeg brukte `på` som
+variabelnavn. Serveres siden uten `<meta charset>`, blir navnet ugyldig
+JavaScript og hele siden står tom. Rettet til ASCII, med en kommentar om
+hvorfor. Etterpå: tre bokser, tolv felt, ingen feil i konsollen.
+
+Kontrollert etter publisering: dokumentet `data/dram` er skrevet og kan
+leses tilbake (versjon 1, 1106 byte).
+
+Filer: `dashbord/dram.html` (ny), `dram_dashbord.py` (ny),
+`dashbord/dram_data.json` (ny), `dashbord/index.html` (v90),
+`notater/LOGG.md`.
+For Cowork: DRAM-bordet er et eget bord med egen database. Onsdagsrutinen
+rører det ikke.
 
 ### 30.11.2026 10:26, Claude Code
 
