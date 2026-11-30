@@ -48,6 +48,11 @@ GRENSE_PST, KOST_PST = 3.0, 0.25
 # side om side med vilje: KOST_PST er forutsetningen regelen ble maalt med,
 # SIM_KOST er Frodes egen.
 SIM_BELOP, SIM_KOST = 10000.0, 60.0
+# Xetra lukker 17:30 norsk tid. Yahoo gir dagens bar FOER oekten er over,
+# med "lukk" = kursen akkurat naa, og en slik dag er ikke en ferdig handel.
+# Frode fant det 30.11.2026: simuleringen hadde regnet dagens aapne oekt
+# som avsluttet. Alt som regnes, bruker derfor bare ferdige oekter.
+STENGER = (17, 35)
 OSLO = ZoneInfo("Europe/Oslo")
 ROT = os.path.dirname(os.path.abspath(__file__))
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
@@ -114,7 +119,79 @@ def natt_saa_langt(c1, naa):
     return 100 * (c1[etter[-1]] / c1[etter[0]] - 1), start, slutt
 
 
-def simuler(c1, eu):
+def yahoo_timer(sym, dager=5):
+    """Timeskurser for de siste dagene. Yahoo gir dem bare for et kort
+    vindu tilbake, derfor range og ikke period1."""
+    d = _hent(f"https://query1.finance.yahoo.com/v8/finance/chart/{sym}"
+              f"?range={dager}d&interval=1h")["chart"]["result"][0]
+    q = d["indicators"]["quote"][0]
+    ut = []
+    for i, ts in enumerate(d["timestamp"]):
+        c = q["close"][i]
+        if c is None:
+            continue
+        ut.append((dt.datetime.fromtimestamp(ts, dt.timezone.utc), float(c)))
+    return ut
+
+
+def graf(c1, dager=5):
+    """Perp og ETF i samme bilde, begge indeksert til 100 ved start, slik at
+    40 dollar og 3,70 euro kan sammenlignes. x er timer fra start, saa
+    hullene der Xetra er stengt blir staaende som hull og ikke strekkes ut.
+    Nattvinduene foelger med, slik at siden kan skyggelegge dem: det er
+    nettopp der perpen beveger seg alene."""
+    etf = yahoo_timer(ETF_EU, dager)
+    if not etf or not c1:
+        return None
+    start = etf[0][0]
+    perp = [(t_utc, v) for t_utc, v in sorted(c1.items()) if t_utc >= start]
+    if len(perp) < 2:
+        return None
+    b_etf, b_perp = etf[0][1], perp[0][1]
+    slutt = max(etf[-1][0], perp[-1][0])
+
+    def rader(serie, basis):
+        return [[round((t_utc - start).total_seconds() / 3600, 2),
+                 round(100 * v / basis, 2)] for t_utc, v in serie]
+
+    # Nattvinduene i perioden, i timer fra start, samme akse som seriene.
+    netter, d_no = [], start.astimezone(OSLO)
+    d = d_no.replace(hour=UT_TIME, minute=0, second=0, microsecond=0)
+    if d < d_no:
+        d += dt.timedelta(days=1)
+    while d <= slutt.astimezone(OSLO):
+        a = (d - d_no).total_seconds() / 3600
+        b = a + (24 - UT_TIME + INN_TIME)
+        netter.append([round(a, 2), round(b, 2)])
+        d += dt.timedelta(days=1)
+    # Dagskiftene, ferdig merket, slik at siden ikke maa regne om tidssoner:
+    # en leser i en annen sone skal se de norske datoene.
+    navn = ["man", "tir", "ons", "tor", "fre", "lør", "søn"]
+    dager_merke, m = [], d_no.replace(hour=0, minute=0, second=0, microsecond=0)
+    while m <= slutt.astimezone(OSLO):
+        timer = (m - d_no).total_seconds() / 3600
+        if 0 <= timer <= (slutt - start).total_seconds() / 3600:
+            dager_merke.append([round(timer, 2),
+                                f"{navn[m.weekday()]} {m.day}.{m.month}."])
+        m += dt.timedelta(days=1)
+    return {"start": start.astimezone(OSLO).strftime("%Y-%m-%d %H:%M"),
+            "dagmerker": dager_merke,
+            "timer": round((slutt - start).total_seconds() / 3600, 2),
+            "dager": dager, "perp_basis": round(b_perp, 2), "etf_basis": round(b_etf, 2),
+            "perp": rader(perp, b_perp), "etf": rader(etf, b_etf), "natt": netter}
+
+
+def ferdige(eu, naa):
+    """Deler dagsserien i ferdige oekter og dagens, hvis den fortsatt gaar.
+    Returnerer (ferdige, dagens eller None)."""
+    if not eu:
+        return eu, None
+    if eu[-1]["dato"] == naa.date().isoformat() and (naa.hour, naa.minute) < STENGER:
+        return eu[:-1], eu[-1]
+    return eu, None
+
+
+def simuler(c1, eu, dagens=None):
     """Bare lange handler: natten over grensen og opp, kjoep paa aapning,
     salg paa lukk samme dag. Dette er de SAMME dagene regelen ble funnet i,
     altsaa i utvalget. Det er ingen prognose."""
@@ -150,8 +227,18 @@ def simuler(c1, eu):
         handler.append({"dato": rad["dato"], "natt_pst": round(n, 2), "trend": trend,
                         "okt_pst": round(100 * avk, 2), "brutto_eur": round(brutto),
                         "netto_eur": round(netto), "sum_eur": round(sum_netto)})
+    # Dagens oekt, hvis den gaar enda: vist for seg og holdt UTENFOR alle
+    # tallene under, fordi utfallet ikke finnes enda.
+    aapen = None
+    if dagens:
+        n = natt.get(dagens["dato"])
+        if n is not None and n >= GRENSE_PST and dagens["aapen"] and dagens["lukk"]:
+            avk = dagens["lukk"] / dagens["aapen"] - 1
+            aapen = {"dato": dagens["dato"], "natt_pst": round(n, 2),
+                     "saa_langt_pst": round(100 * avk, 2),
+                     "netto_eur": round(SIM_BELOP * avk - SIM_KOST)}
     if not handler:
-        return {"antall": 0}
+        return {"antall": 0, "aapen": aapen}
     netto = [h["netto_eur"] for h in handler]
     treff = sum(1 for x in netto if x > 0)
     # Uten den beste handelen. Samme kontroll som papirportefoeljen fikk med
@@ -171,7 +258,7 @@ def simuler(c1, eu):
                       for k in ("opp", "ned")
                       for v in [[h["netto_eur"] for h in handler if h["trend"] == k]] if v},
             "fra": handler[0]["dato"], "til": handler[-1]["dato"],
-            "handler": handler[-12:],
+            "handler": handler[-12:], "aapen": aapen,
             "kost_pst": round(100 * SIM_KOST / SIM_BELOP, 2)}
 
 
@@ -180,6 +267,7 @@ def bygg():
     c1 = candles("1h")
     k = ctx()
     eu, us = yahoo(ETF_EU), yahoo(ETF_US)
+    eu_hele, eu_dagens = ferdige(eu, naa)
     natt, start, slutt = natt_saa_langt(c1, naa)
     fund = k.get("funding")
     sti = os.path.join(ROT, "sonder", "dram_natt.json")
@@ -198,10 +286,16 @@ def bygg():
                  "funding_aar_pst": None if fund is None else round(100 * fund * 24 * 365, 1)},
         "etf": {"ticker": ETF_EU, "navn": "Defiance Memory UCITS ETF", "isin": "IE000CEUZ052",
                 "boers": "Xetra", "valuta": "EUR",
-                "siste": round(eu[-1]["lukk"], 2) if eu else None,
-                "dato": eu[-1]["dato"] if eu else None,
-                "endr_dag_pst": (round(100 * (eu[-1]["lukk"] / eu[-2]["lukk"] - 1), 2)
-                                 if len(eu) > 1 else None),
+                "siste": round(eu_hele[-1]["lukk"], 2) if eu_hele else None,
+                "dato": eu_hele[-1]["dato"] if eu_hele else None,
+                "endr_dag_pst": (round(100 * (eu_hele[-1]["lukk"] / eu_hele[-2]["lukk"] - 1), 2)
+                                 if len(eu_hele) > 1 else None),
+                # Dagens kurs staar for seg, merket med at oekten gaar enda.
+                "paagaar": (None if not eu_dagens else
+                            {"dato": eu_dagens["dato"], "kurs": round(eu_dagens["lukk"], 2),
+                             "fra_aapning_pst": round(100 * (eu_dagens["lukk"] / eu_dagens["aapen"] - 1), 2)
+                             if eu_dagens["aapen"] else None,
+                             "lukker": "17:30 norsk tid"}),
                 "us_siste": round(us[-1]["lukk"], 2) if us else None},
         "natt": {"vindu": f"{UT_TIME}:00 til {INN_TIME:02d}:00 norsk tid",
                  "fra": start.strftime("%Y-%m-%d %H:%M"), "til": slutt.strftime("%Y-%m-%d %H:%M"),
@@ -210,7 +304,8 @@ def bygg():
                  "grense_pst": GRENSE_PST,
                  "utloest": None if natt is None else bool(abs(natt) >= GRENSE_PST),
                  "retning": None if natt is None else ("opp" if natt > 0 else "ned")},
-        "simulering": simuler(c1, eu),
+        "graf": graf(c1),
+        "simulering": simuler(c1, eu_hele, eu_dagens),
         "regel": {"versjon": "EU", "kost_pst": KOST_PST, "registrert": "2026-11-30",
                   "min_handler": 30,
                   "i_utvalget": (sonde.get("eu") or {}),

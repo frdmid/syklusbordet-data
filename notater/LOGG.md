@@ -15,10 +15,10 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 30.11.2026 14:05.
+Sist oppdatert 30.11.2026 14:40.
 
 - **Dashbord:** versjon 90, https://claude.ai/artifact/5fSPzKWdZhhV1vWB6DNZbF
-- **DRAM-bordet:** eget dashbord for korte handler, **versjon 4** fra
+- **DRAM-bordet:** eget dashbord for korte handler, **versjon 5** fra
   30.11.2026, https://claude.ai/artifact/5k3ksWYG7HybsCUJR4qTzd . Kilden er
   `dashbord/dram.html`, tallene fylles av `dram_dashbord.py` til samlingen
   `data`, dokumentet `dram`. Lenket fra Syklusbordet. Siden henter ingenting
@@ -29,7 +29,16 @@ Sist oppdatert 30.11.2026 14:05.
   økten (+0,285) og ikke den amerikanske (+0,022). Nederst står en
   **simulering** med Frodes forutsetninger, og øverst en **Hent-knapp** som
   leser databasen om igjen. Knappen henter IKKE fra markedet; det kan en
-  publisert artifact ikke.
+  publisert artifact ikke. Rett under signalboksen står
+  en graf over siste fem dager, perp og ETF indeksert til 100, med
+  nattvinduene skyggelagt.
+- **BARE FERDIGE ØKTER TELLER (Frode fant feilen 30.11.2026).** Yahoo gir
+  dagens bar før børsen stenger, med «lukk» lik kursen i hentingsøyeblikket.
+  Både sonden og simuleringen regnet den som en avsluttet handel. Nå ryker
+  dagens dato ut av sonden uansett børs, og samleren skiller ferdige økter
+  fra dagens: `etf.paagaar` og `simulering.aapen` står for seg på siden,
+  utenfor alle tallene. Det tok sonden fra 44 til 43 handler og
+  simuleringen fra 17 til 16.
 - **DRAM-rutinen `trig_01MyQsq5HuWfv8tEAAAng8Dp`** kjører hverdager kl. 08:45
   norsk tid i skyen: den kjører `dram_dashbord.py` fra det offentlige repoet
   og skriver resultatet til `data/dram`. Den commiter ingenting. Første
@@ -132,9 +141,10 @@ Sist oppdatert 30.11.2026 14:05.
   UTC-timer og endte 14:00 UTC, altså en halvtime etter at New York hadde
   åpnet: innsyn i fasiten for 123 av 142 netter. Vinduet er nå i norsk tid.
   Den registrerte regelen er **EU-formen**: perpens bevegelse 22:00 til 09:00
-  norsk tid mot DRAM.DE sin egen økt samme dag, grense 3 %. 44 handler i
-  utvalget, 31 riktig fortegn (70 %), netto +1,77 % i snitt og +1,47 % i
-  median, 17 lange og 27 korte. MEN alt er ett vindu på fem måneder i en
+  norsk tid mot DRAM.DE sin egen økt samme dag, grense 3 %. 43 handler i
+  utvalget (etter rettelse 2, se under), 30 riktig fortegn (70 %), netto
+  +1,78 % i snitt og +1,57 % i median, 16 lange og 27 korte, korrelasjon
+  +0,275 over 115 dager. MEN alt er ett vindu på fem måneder i en
   historisk minneboom og et krakk, med et fond som er like gammelt som
   utvalget. Regelen er låst og krever 30 NYE handler etter 30.11.2026. Ikke
   bordets maskineri. Kjør sonden minst hvert halvår, ellers går netter tapt
@@ -150,6 +160,53 @@ Sist oppdatert 30.11.2026 14:05.
   Avgjort 18.11: onsdagsrutinen er en kopi fra repoet og er eneste vei inn. Championens evalueringsprotokoll er
   skrevet (`notater/champion_evaluering.md`, 12.11.2026). Se `notater/2026-11-11_prompt_forbedringer.md`.
 - **Eldre innslag:** `notater/logg/<år>-<mnd>.md`, en fil per måned.
+
+---
+
+### 30.11.2026 14:40, Claude Code
+
+**Frode fant en feil i simuleringen: dagens uferdige økt var regnet som en
+avsluttet handel.** Han spurte hvordan 30.11 kunne ha en forventet verdi når
+handelen i Europa ikke hadde stengt. Det kunne den ikke. Yahoo gir dagens bar
+før børsen stenger, med `close` lik kursen i hentingsøyeblikket, og både
+samleren og sonden tok den som en ferdig dag. Dette er **andre rettelse samme
+dag** for den samme regelen, og begge handler om det samme: å måle et utfall
+før utfallet finnes.
+
+**Hva det endret.** Sonden: 44 til **43 handler**, 31 til 30 riktige (70 %
+begge veier), netto snitt +1,77 til **+1,78 %**, median +1,47 til +1,57 %,
+lange 17 til 16, korrelasjon +0,279 til +0,275 over 115 dager. Simuleringen:
+17 til **16 handler**, +1 865 til **+1 778 euro**, 10 til 9 i pluss. Den beste
+handelen står nå for 76 % av summen; uten den +424 euro over 15 handler, altså
+28 euro per handel. Trendsplitten: stigende trend 3 handler og minus 309 euro,
+fallende 11 handler og pluss 1 808.
+
+**Dagens handel er ikke borte, den er merket.** Signalet utløste i natt
+(+4,23 %), så regelen ville kjøpt i åpningen. Økten står +1,80 % fra
+åpningskursen, altså +120 euro etter kostnad, men den er **åpen** og holdes
+utenfor alle tallene. Siden sier det i en egen blå boks, og ETF-kursen i
+toppen er delt i to: siste ferdige lukk (3,37 den 27.11) og kursen nå, merket
+med at økten går og lukker 17:30.
+
+**Rettelsen i koden:** `ferdige()` i `dram_dashbord.py` deler dagsserien i
+ferdige økter og dagens, med 17:35 som grense. I `sonde_kjor_dram_natt.py`
+kuttes dagens dato i `yahoo()` uansett børs: det koster en dag per kjøring og
+er den konservative siden å feile på.
+
+**Graf over siste fem dager** (Frodes bestilling), rett under signalboksen:
+perp og ETF i samme bilde, begge indeksert til 100 ved start, fordi 38 dollar
+og 3,41 euro ikke kan sammenlignes direkte. Nattvinduene er skyggelagt, og
+hullene i ETF-linjen er stengte børstimer. Grafen viser hele premisset for
+regelen på ett blikk: i skyggen beveger perpen seg alene. Dataene ligger i
+`graf` i `dram_data.json` (timesoppløsning, x i timer fra start, dagskiftene
+ferdig merket, så en leser i en annen tidssone ser de norske datoene).
+
+Publisert som **versjon 5**. Filer: `dram_dashbord.py`,
+`sonde_kjor_dram_natt.py`, `dashbord/dram.html`, `dashbord/dram_data.json`,
+`sonder/dram_natt.json`, `sonder/sonde_kjor_dram_natt.txt`.
+
+Den andre økten må vite: tallene i innslaget 14:05 under er fra før
+rettelsen. Det som gjelder er 43 handler i sonden og 16 i simuleringen.
 
 ---
 

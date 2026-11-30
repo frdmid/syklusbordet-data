@@ -125,7 +125,14 @@ def yahoo(sym):
     q = r["indicators"]["quote"][0]
     d = pd.DataFrame({"open": q["open"], "close": q["close"]},
                      index=pd.to_datetime(pd.to_datetime(r["timestamp"], unit="s", utc=True).date))
-    return d.dropna()
+    d = d.dropna()
+    # RETTELSE 2, 30.11.2026 (Frode fant den): Yahoo gir dagens bar FOER
+    # oekten er over, med close = kursen akkurat naa. En slik dag er ingen
+    # ferdig handel, og tok vi den med, maalte vi en handel som enda ikke
+    # har et utfall. Dagens dato ryker derfor ut uansett boers. Det koster
+    # oss en dag per kjoering og er den konservative siden aa feile paa.
+    i_dag = pd.Timestamp(dt.datetime.now(OSLO).date())
+    return d[d.index < i_dag]
 
 
 def fortegnstest(treff, n):

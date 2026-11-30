@@ -22,16 +22,16 @@
   "netto_median": 1.153
  },
  "eu": {
-  "handler": 44,
-  "riktig_fortegn": 31,
-  "netto_snitt": 1.77,
-  "netto_median": 1.47,
-  "lange": 17,
+  "handler": 43,
+  "riktig_fortegn": 30,
+  "netto_snitt": 1.78,
+  "netto_median": 1.57,
+  "lange": 16,
   "korte": 27,
-  "netter": 116,
+  "netter": 115,
   "fra": "2026-06-22",
-  "til": "2026-11-30",
-  "korr_okt": 0.279
+  "til": "2026-11-27",
+  "korr_okt": 0.275
  },
  "beslutning": {
   "min_handler": 30,
