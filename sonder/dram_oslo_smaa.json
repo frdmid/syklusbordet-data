@@ -1,0 +1,78 @@
+{
+ "laget": "2026-12-01 12:56",
+ "dager": 145,
+ "eurnok": 10.678,
+ "belop_nok": 106777,
+ "null_95": 0.191,
+ "papirer": [
+  {
+   "sym": "NOD.OL",
+   "raa": 0.261,
+   "rm": 0.272,
+   "handler": 54,
+   "treffrate": 59.3,
+   "netto_snitt": 0.52,
+   "netto_median": 0.46,
+   "verste": -3.95,
+   "oms_median_nok": 129360990,
+   "andel_av_dag_pst": 0.1,
+   "spenn_median_pst": 2.99,
+   "bestaatt": true
+  },
+  {
+   "sym": "ELABS.OL",
+   "raa": -0.027,
+   "rm": -0.025,
+   "handler": 54,
+   "treffrate": 44.4,
+   "netto_snitt": 0.15,
+   "netto_median": -0.34,
+   "verste": -12.75,
+   "oms_median_nok": 580485,
+   "andel_av_dag_pst": 18.4,
+   "spenn_median_pst": 5.47,
+   "bestaatt": false
+  },
+  {
+   "sym": "ENSU.OL",
+   "raa": -0.081,
+   "rm": -0.077,
+   "handler": 54,
+   "treffrate": 44.4,
+   "netto_snitt": -0.51,
+   "netto_median": -0.25,
+   "verste": -10.94,
+   "oms_median_nok": 405531,
+   "andel_av_dag_pst": 26.3,
+   "spenn_median_pst": 5.55,
+   "bestaatt": false
+  }
+ ],
+ "dom": {
+  "NOD.OL": {
+   "K1": true,
+   "K2": true,
+   "K3": false,
+   "K4": true,
+   "K5": true,
+   "bestaatt": false
+  },
+  "ELABS.OL": {
+   "K1": false,
+   "K2": false,
+   "K3": false,
+   "K4": false,
+   "K5": false,
+   "bestaatt": false
+  },
+  "ENSU.OL": {
+   "K1": false,
+   "K2": false,
+   "K3": false,
+   "K4": false,
+   "K5": false,
+   "bestaatt": false
+  }
+ },
+ "merknad": "NOD er gjentatt fra sonde_kjor_dram_oslo.py, ikke en ny test"
+}

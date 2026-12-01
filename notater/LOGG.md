@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 01.12.2026 12:50.
+Sist oppdatert 01.12.2026 12:57.
 
 - **Dashbord:** versjon 90, https://claude.ai/artifact/5fSPzKWdZhhV1vWB6DNZbF
 - **DRAM-bordet:** eget dashbord for korte handler, **versjon 6** fra
@@ -68,6 +68,12 @@ Sist oppdatert 01.12.2026 12:50.
   børs er allerede stengt kl. 22:00. OTC er ikke testet, og det er en
   begrunnet utelatelse: NOTC har ingen åpningsauksjon og ingen ordrebok, så
   regelen har bokstavelig talt ingen inngang der.
+  **Elliptic Labs og Ensurge er målt 01.12.2026** på Frodes forespørsel
+  (`sonde_kjor_dram_oslo_smaa.py`): ELABS −0,027 og ENSU −0,081, altså
+  ingenting. Begge er dessuten for tynne: en handel på 10 000 euro er
+  18 prosent av ELABS sin dagsomsetning og 26 prosent av ENSU sin. Verste
+  dag var −12,8 og −10,9 prosent. NOD omsetter 129 millioner og er det
+  eneste av de tre som kan handles i den størrelsen.
 - **KOSTNADEN ER NÅ FRODES FAKTISKE, 15 EURO PER HANDEL** (01.12.2026).
   Nordnet Gold: 0,075 prosent utenfor Norden, minimum 69 NOK, altså 7,50
   euro hver vei på 10 000. Valutakonto på Investeringskonto Zero sparer
@@ -261,6 +267,48 @@ Sist oppdatert 01.12.2026 12:50.
   Avgjort 18.11: onsdagsrutinen er en kopi fra repoet og er eneste vei inn. Championens evalueringsprotokoll er
   skrevet (`notater/champion_evaluering.md`, 12.11.2026). Se `notater/2026-11-11_prompt_forbedringer.md`.
 - **Eldre innslag:** `notater/logg/<år>-<mnd>.md`, en fil per måned.
+
+---
+
+### 01.12.2026 12:57, Claude Code (DRAM-økten)
+
+**NOD, ELLIPTIC LABS OG ENSURGE** (Frodes oppfølging). Ny sonde
+`sonde_kjor_dram_oslo_smaa.py`, kriteriene skrevet før kjøring, denne gangen
+med et eget **likviditetskriterium**, fordi to av de tre er små.
+
+| Papir | Rå | Etter OSEBX | Treff | Netto | Verste dag | Omsetning/dag | Handelen er |
+|---|---|---|---|---|---|---|---|
+| NOD.OL | +0,261 | +0,272 | 59,3 % | +0,52 % | −3,95 % | 129 mill. | 0,1 % |
+| ELABS.OL | −0,027 | −0,025 | 44,4 % | +0,15 % | −12,75 % | 580 000 | 18,4 % |
+| ENSU.OL | −0,081 | −0,077 | 44,4 % | −0,51 % | −10,94 % | 406 000 | 26,3 % |
+
+**Elliptic Labs og Ensurge har ingen sammenheng med signalet.** Begge er
+svakt negative, altså på feil side av null. Og selv om de hadde hatt en:
+en handel på 10 000 euro er 106 771 kroner, som er 18 prosent av ELABS sin
+daglige omsetning og 26 prosent av ENSU sin. Man ville flyttet kursen selv,
+og da måler sonden noe annet enn det man kan gjøre. ENSU koster 0,38 kroner,
+så minste kurssteg alene er 0,26 prosent.
+
+**NOD er uendret og er ikke en ny test.** Det er de samme 54 handlene på de
+samme dagene som i morgenens sonde. Den faller fortsatt på K3: treffrate
+59,3 mot kravet 60, og netto +0,52 % mot DRAM.DE sine +1,80.
+
+**En viktig presisering om K5.** I denne sonden er universet tre papirer, og
+da er nullfordelingens terskel 0,191, som NOD slår. I morgenens sonde var
+universet tolv, og terskelen 0,266, som NOD ikke slår. **Det er den siste
+som gjelder.** Å teste det samme papiret på nytt i et mindre univers vasker
+ikke bort at vi lette i tolv navn på de samme dataene. Terskelen følger
+søket, ikke sonden.
+
+**Egenkritikk, funnet under kjøring:** første utgave regnet
+medianomsetningen over HELE historikken, som for NOD går tilbake til
+nittitallet med helt andre kurser og volumer. Det ga 6,5 millioner i stedet
+for 129. Likviditeten måles nå i det samme vinduet som signalet. Kriteriet
+er uendret; det var implementeringen som var feil, og den feilen ville gjort
+K4 meningsløs for alle tre.
+
+Filer: `sonde_kjor_dram_oslo_smaa.py` (ny), `sonder/dram_oslo_smaa.json`
+(ny), `sonder/sonde_kjor_dram_oslo_smaa.txt` (ny).
 
 ---
 
