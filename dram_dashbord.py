@@ -34,6 +34,9 @@
 import datetime as dt
 import json
 import os
+import sys
+import time
+import urllib.error
 import urllib.request
 from zoneinfo import ZoneInfo
 
@@ -59,14 +62,36 @@ UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/124.0 Safari/537.36")
 
 
+# Tre rutiner treffer de samme kildene hver dag, og 30.11.2026 svarte Yahoo
+# 429 paa kveldsrutinens foerste forsoek. Uten gjentakelse faller hele
+# kjoeringen da, og bordet staar paa gaarsdagens tall. Derfor tre forsoek
+# med voksende pause. Vi gjentar bare paa det som gaar over av seg selv:
+# 429, 5xx og nettverksfeil. En 404 er en feil i koden og skal falle straks.
+FORSOEK, PAUSE = 3, (3, 9)
+
+
 def _hent(url, kropp=None):
     data = json.dumps(kropp).encode() if kropp is not None else None
     hd = {"User-Agent": UA}
     if data:
         hd["Content-Type"] = "application/json"
-    req = urllib.request.Request(url, data=data, headers=hd)
-    with urllib.request.urlopen(req, timeout=60) as r:
-        return json.loads(r.read().decode())
+    siste = None
+    for i in range(FORSOEK):
+        try:
+            req = urllib.request.Request(url, data=data, headers=hd)
+            with urllib.request.urlopen(req, timeout=60) as r:
+                return json.loads(r.read().decode())
+        except urllib.error.HTTPError as e:
+            siste = e
+            if e.code not in (429, 500, 502, 503, 504):
+                raise
+        except (urllib.error.URLError, TimeoutError) as e:
+            siste = e
+        if i < FORSOEK - 1:
+            print(f"  {type(siste).__name__} fra {url.split('/')[2]}, "
+                  f"nytt forsoek om {PAUSE[i]} s", file=sys.stderr)
+            time.sleep(PAUSE[i])
+    raise siste
 
 
 def hl(kropp):
@@ -215,6 +240,42 @@ def trendregime(eu, dager=20):
             "avstand_pst": round(100 * (sist / snitt - 1), 1)}
 
 
+def les_forrige():
+    """Forrige utgave av dokumentet, som hukommelse. Rekkefoelgen er:
+    en sti gitt paa kommandolinjen (rutinene gir dokumentet fra databasen,
+    som er den eneste virkelig ferske kopien), ellers filen i repoet."""
+    stier = [a for a in sys.argv[1:] if not a.startswith("-")]
+    if not stier:
+        stier = [os.path.join(ROT, "dashbord", "dram_data.json")]
+    for sti in stier:
+        try:
+            with open(sti, encoding="utf-8") as f:
+                d = json.load(f)
+            # Dokumentet fra databasen kan ligge pakket som {"data": {...}}.
+            return d.get("data", d) if isinstance(d, dict) else {}
+        except (OSError, ValueError):
+            continue
+    return {}
+
+
+def husk(eu_hele, forrige):
+    """Yahoo REVIDERER dagsbarene. Maalt 01.12.2026: mandagens bar var
+    ferdig kl. 17:46, borte kl. 08:46 og tilbake kl. 15:00. Uten hukommelse
+    gikk bordet fra 17 handler til 16 og tilbake. En dag som EN GANG er sett
+    som ferdig, skal derfor aldri falle ut igjen.
+
+    Ferske tall vinner alltid for en dag som finnes begge steder: en
+    revisjon vi faktisk ser, er en rettelse vi skal ta imot. Det er bare
+    dager som er BORTE vi holder paa."""
+    gamle = {r["dato"]: r for r in (forrige.get("dager") or [])
+             if isinstance(r, dict) and r.get("dato")}
+    nye = {r["dato"]: r for r in eu_hele}
+    hentet = [d for d in gamle if d not in nye]
+    slaatt = {**gamle, **nye}
+    ut = [slaatt[d] for d in sorted(slaatt)]
+    return ut, hentet
+
+
 def ferdige(eu, naa):
     """Deler dagsserien i ferdige oekter og dagens, hvis den fortsatt gaar.
     Returnerer (ferdige, dagens eller None)."""
@@ -325,6 +386,10 @@ def bygg():
     k = ctx()
     eu, us = yahoo(ETF_EU), yahoo(ETF_US)
     eu_hele, eu_dagens = ferdige(eu, naa)
+    eu_hele, hentet_fram = husk(eu_hele, les_forrige())
+    if hentet_fram:
+        print(f"  hukommelsen holdt paa {len(hentet_fram)} dag(er) Yahoo ikke "
+              f"hadde: {', '.join(hentet_fram)}", file=sys.stderr)
     natt, start, slutt = natt_saa_langt(c1, naa)
     fund = k.get("funding")
     sti = os.path.join(ROT, "sonder", "dram_natt.json")
@@ -363,6 +428,10 @@ def bygg():
                  "retning": None if natt is None else ("opp" if natt > 0 else "ned"),
                  "kommando": kommando(natt)},
         "trend": trendregime(eu_hele),
+        # Hele serien av ferdige oekter foelger med dokumentet, slik at neste
+        # kjoering kan bruke den som hukommelse. Rundt 120 rader i dag.
+        "dager": eu_hele,
+        "dager_fra_hukommelsen": hentet_fram,
         "graf": graf(c1),
         "simulering": simuler(c1, eu_hele, eu_dagens),
         "regel": {"versjon": "EU", "kost_pst": KOST_PST, "registrert": "2026-11-30",

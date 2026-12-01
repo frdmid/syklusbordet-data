@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 01.12.2026 12:01.
+Sist oppdatert 01.12.2026 12:17.
 
 - **Dashbord:** versjon 90, https://claude.ai/artifact/5fSPzKWdZhhV1vWB6DNZbF
 - **DRAM-bordet:** eget dashbord for korte handler, **versjon 6** fra
@@ -56,14 +56,28 @@ Sist oppdatert 01.12.2026 12:01.
   signal. Tre av fire kriterier falt. **Bytter vi senere, er det en NY regel
   med egen startdato**, men merk at 0 av 30 handler er gjort, så et bytte nå
   ville ikke kastet oppsamlet bevisbyrde.
+- **LIMITORDRE PÅ ÅPNINGSKURSEN ER MÅLT OG FORKASTET 01.12.2026**
+  (`sonde_kjor_dram_limit.py`). Den fylles ofte nok (76 til 89 prosent,
+  avhengig av hvor raskt ordren legges), men **hver eneste dag den IKKE
+  fylles, var lønnsom**: 4 av 4 lange og 6 av 6 korte. Markedsordre gir
+  +1,49 prosent per signaldag, limit etter en time gir +0,05. Dagene som
+  aldri handler tilbake til åpningen er nettopp dagene signalet traff.
+  **Glidningen i åpningen er ikke en kostnad å unngå, den er inngangsbilletten.**
 - **YAHOO REVIDERER DAGSBARENE, og bordet kan gå bakover** (funnet
-  01.12.2026). Kveldsrutinen 30.11 kl. 17:46 så mandagens bar som ferdig og
+  01.12.2026, RETTET samme dag). Kveldsrutinen 30.11 kl. 17:46 så mandagens bar som ferdig og
   skrev `etf.dato` 30.11 med 17 handler i simuleringen. Morgenrutinen 01.12
   kl. 08:46 fikk en serie UTEN mandagen og skrev `etf.dato` 27.11 med 16
   handler. Kl. 15 var mandagen tilbake hos Yahoo. Samleren har ingen hukommelse:
   hver kjøring bygger serien på nytt, så en dag som forsvinner hos kilden
   forsvinner fra bordet. **Ikke rettet.** Forslaget er en liten lokal
   historikkfil der en dag som én gang er sett som ferdig, aldri faller ut.
+  **Rettet 01.12.2026:** samleren tar imot forrige utgave av dokumentet som
+  hukommelse (`husk()`), og de tre rutinene gir den databasedokumentet før
+  de kjører. Ferske tall vinner alltid for en dag som finnes begge steder,
+  så revisjoner slipper gjennom; bare dager som er BORTE holdes på. Serien
+  ligger i feltet `dager` i dokumentet. Samleren prøver også på nytt tre
+  ganger ved 429 og 5xx, etter at Yahoo avviste kveldsrutinens første
+  forsøk 30.11.
 - **UTGANGEN ER MÅLT 30.11.2026 og står uendret** (`sonde_kjor_dram_utgang.py`).
   Alle tidlige utganger er dårligere enn salg på lukk: 10:00 gir +0,76 % mot
   +1,69 %, og kurven stiger jevnt gjennom økten. Nær halve resultatet kommer
@@ -219,6 +233,71 @@ Sist oppdatert 01.12.2026 12:01.
   Avgjort 18.11: onsdagsrutinen er en kopi fra repoet og er eneste vei inn. Championens evalueringsprotokoll er
   skrevet (`notater/champion_evaluering.md`, 12.11.2026). Se `notater/2026-11-11_prompt_forbedringer.md`.
 - **Eldre innslag:** `notater/logg/<år>-<mnd>.md`, en fil per måned.
+
+---
+
+### 01.12.2026 12:17, Claude Code (DRAM-økten)
+
+**LIMITORDRE PÅ ÅPNINGSKURSEN: målt og forkastet, og funnet er sterkt**
+(Frodes spørsmål, som treffer bordets egen største usikkerhet: man får ikke
+nødvendigvis åpningskursen). Ny sonde `sonde_kjor_dram_limit.py`.
+
+**Det som gjør regnestykket rent:** blir limiten fylt, er inngangskursen
+nøyaktig den samme som i dagens regel, og utgangen er den samme lukk.
+Avkastningen på en fylt dag er altså identisk. Forskjellen er utelukkende
+hvilke dager man er med på.
+
+| Hvor raskt ordren legges | Fylt | Markedsordre per signaldag | Limit per signaldag |
+|---|---|---|---|
+| Innen fem minutter (5-min barer, 60 dager) | 8 av 9 | +2,41 % | +1,87 % |
+| Innen et kvarter (15-min, 60 dager) | 7 av 9 | +2,41 % | +0,31 % |
+| Innen en time (timesbarer, hele utvalget) | 13 av 17 | +1,49 % | **+0,05 %** |
+
+**Hver eneste dag vi mister, var lønnsom.** Lange: 14.07 (+2,65 %), 12.08
+(+3,40 %), 11.11 (+5,16 %) og 23.11 (+14,28 %), altså 4 av 4, snitt +6,12 %.
+Korte: 6 av 6, snitt +5,12 %. Det er ikke tilfeldig, det er utvalgsskjevhet
+i sin reneste form: **dagene som aldri handler tilbake til åpningskursen er
+nettopp dagene signalet traff.** En limitordre velger systematisk bort dem.
+
+Konklusjonen snur problemstillingen: **glidningen i åpningen er ikke en
+kostnad å unngå, den er inngangsbilletten.** Får man ikke åpningen, har man
+ikke denne fordelen. Det riktige svaret på bekymringen er å måle glidningen
+man faktisk får ved å delta i åpningsauksjonen, ikke å unngå den.
+
+Tidspunktet for fyll, når det kommer, er tidlig: median 60 minutter på
+timesbarer, 15 på kvartersbarer, 5 på fem-minutters. De sene fyllene (opptil
+435 minutter) er dager der kursen kom tilbake først på ettermiddagen, og da
+kjøper man inn i en dag som alt har snudd. Spredningsplottet ligger i
+`sonder/dram_limit_scatter.svg`.
+
+**Egenkritikk, ført fordi kriterier ikke flyttes:** første måling ga 100
+prosent fyll, alle i første bar, median null minutter. Det er en tautologi:
+åpningskursen ligger per definisjon inne i første bars spenn. K1 til K4 står
+med sin dom, men de ble stilt mot et mål som ikke kunne svare. Måling 2, med
+nye kriterier K5 til K8 skrevet før kjøring, hopper over åpningsbaren og
+måler på tre horisonter. Begge står i sondefilen.
+
+**ROBUSTHET, de to skavankene fra i går er rettet:**
+1. `husk()` i samleren tar forrige utgave av dokumentet som hukommelse. En
+   dag som én gang er sett som ferdig, faller aldri ut igjen. Ferske tall
+   vinner for dager som finnes begge steder, så revisjoner slipper gjennom.
+   Serien ligger i feltet `dager`. Alle tre rutinene er oppdatert: de leser
+   databasedokumentet til `/tmp/forrige/data/dram.json` og gir samleren
+   stien.
+2. `_hent()` prøver tre ganger med voksende pause ved 429, 5xx og
+   nettverksfeil. En 404 faller fortsatt straks, for den er en feil i koden.
+
+Bordet er publisert som **versjon 8**. Dagserien er bevisst holdt UTENFOR
+den innbakte SEED-en: siden bruker den ikke, den hører hjemme i databasen.
+
+En detalj verdt å merke: mandagens økt ga +1,66 prosent da kveldsrutinen
+leste den 17:46, og +2,86 prosent etter at Yahoo hadde satt den offisielle
+sluttkursen. Kveldsrutinens tall er altså foreløpige, og morgenrutinen
+retter dem. Det står nå i kveldsrutinens egen tekst.
+
+Filer: `dram_dashbord.py`, `dashbord/dram.html`, `dashbord/dram_data.json`,
+`sonde_kjor_dram_limit.py` (ny), `sonder/dram_limit.json` (ny),
+`sonder/dram_limit_scatter.svg` (ny), `sonder/sonde_kjor_dram_limit.txt` (ny).
 
 ---
 

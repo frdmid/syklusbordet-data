@@ -1,0 +1,89 @@
+========================================================================================
+VIRKER EN LIMITORDRE PAA AAPNINGSKURSEN?
+========================================================================================
+
+TIMESBARER, hele utvalget, bare lange handler
+   17 signaldager, fylt 17 (100 %), mistet 0
+   median tid til fyll: 0 minutter etter aapning, seneste 0 minutter
+   markedsordre, alle dager : snitt +1.49 % (17 dager, sum +25.3 pp)
+   limit, bare fylte dager : snitt +1.49 % (17 dager, sum +25.3 pp)
+   limit per SIGNALDAG     : snitt +1.49 % (ufylte teller som null)
+
+KONTROLL: 15-MINUTTERS BARER, siste 60 dager
+   9 signaldager, fylt 9 (100 %), mistet 0
+   median tid til fyll: 0 minutter etter aapning, seneste 0 minutter
+   markedsordre, alle dager : snitt +2.41 % (9 dager, sum +21.7 pp)
+   limit, bare fylte dager : snitt +2.41 % (9 dager, sum +21.7 pp)
+   limit per SIGNALDAG     : snitt +2.41 % (ufylte teller som null)
+
+========================================================================================
+MAALING 2: LIMITEN LEGGES ETTER AT AAPNINGSKURSEN ER SETT
+========================================================================================
+
+Etter foerste TIME (timesbarer, hele utvalget)
+   17 signaldager, fylt 13 (76 %), mistet 4
+   median tid til fyll: 60 minutter etter aapning, seneste 420 minutter
+   markedsordre, alle dager : snitt +1.49 % (17 dager, sum +25.3 pp)
+   limit, bare fylte dager : snitt +0.06 % (13 dager, sum +0.8 pp)
+   limit per SIGNALDAG     : snitt +0.05 % (ufylte teller som null)
+   DAGENE VI MISTER        : snitt +6.12 %, sum +24.5 pp, 4 av 4 i pluss
+      2026-07-14  natt +3.33 %  oekt  +2.65 %
+      2026-08-12  natt +3.58 %  oekt  +3.40 %
+      2026-11-11  natt +6.53 %  oekt  +5.16 %
+      2026-11-23  natt +3.04 %  oekt +14.28 %
+
+Etter foerste KVARTER (15-min, 60 dager)
+   9 signaldager, fylt 7 (78 %), mistet 2
+   median tid til fyll: 15 minutter etter aapning, seneste 435 minutter
+   markedsordre, alle dager : snitt +2.41 % (9 dager, sum +21.7 pp)
+   limit, bare fylte dager : snitt +0.40 % (7 dager, sum +2.8 pp)
+   limit per SIGNALDAG     : snitt +0.31 % (ufylte teller som null)
+   DAGENE VI MISTER        : snitt +9.47 %, sum +18.9 pp, 2 av 2 i pluss
+      2026-11-11  natt +6.53 %  oekt  +5.16 %
+      2026-11-23  natt +3.04 %  oekt +14.28 %
+
+Etter foerste FEM MINUTTER (5-min, 60 dager)
+   9 signaldager, fylt 8 (89 %), mistet 1
+   median tid til fyll: 5 minutter etter aapning, seneste 240 minutter
+   markedsordre, alle dager : snitt +2.41 % (9 dager, sum +21.7 pp)
+   limit, bare fylte dager : snitt +2.10 % (8 dager, sum +16.8 pp)
+   limit per SIGNALDAG     : snitt +1.87 % (ufylte teller som null)
+   DAGENE VI MISTER        : snitt +4.91 %, sum +4.9 pp, 1 av 1 i pluss
+      2026-11-11  natt +6.53 %  oekt  +5.16 %
+
+Til sammenligning: KORTE dager, limit salg, etter foerste time
+   27 signaldager, fylt 21 (78 %), mistet 6
+   median tid til fyll: 60 minutter etter aapning, seneste 420 minutter
+   markedsordre, alle dager : snitt +1.80 % (27 dager, sum +48.7 pp)
+   limit, bare fylte dager : snitt +0.85 % (21 dager, sum +17.9 pp)
+   limit per SIGNALDAG     : snitt +0.66 % (ufylte teller som null)
+   DAGENE VI MISTER        : snitt +5.12 %, sum +30.7 pp, 6 av 6 i pluss
+      2026-06-23  natt -12.65 %  oekt  +2.07 %
+      2026-06-26  natt -3.58 %  oekt  +8.61 %
+      2026-07-07  natt -5.73 %  oekt  +5.08 %
+      2026-07-16  natt -3.78 %  oekt  +3.15 %
+      2026-08-18  natt -3.81 %  oekt  +4.96 %
+      2026-11-24  natt -3.93 %  oekt  +8.37 %
+
+========================================================================================
+MOT KRITERIENE
+========================================================================================
+   K1 fyllgrad over 70 %        ja   (100.0 %)
+   K2 vi mister bare tapere     NEI  (sum +0.0 pp)
+   K3 minst 25 dager            NEI  (17 dager)
+   K4 15-min bekrefter          ja   (100.0 % mot 100.0 %)
+
+   LIMITORDREN BESTOD IKKE
+   MERK: K1 til K4 ble stilt mot et vakuoest maal, se rettelsen i toppen.
+
+MOT DE NYE KRITERIENE (maaling 2)
+   K5 fyllgrad over 70 %        ja   (77.8 % etter et kvarter)
+   K6 vi mister bare tapere     NEI  (sum +18.9 pp)
+   K7 minst 15 dager            ja   (17 dager)
+   K8 finere gir ikke faerre    ja   (88.9 % mot 77.8 %)
+
+   LIMITORDREN BESTOD IKKE
+
+   Den registrerte regelen staar uansett laast og krever 30 nye handler.
+
+Lagret sonder\dram_limit.json og sonder\dram_limit_scatter.svg
