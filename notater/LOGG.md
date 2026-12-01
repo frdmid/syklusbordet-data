@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 01.12.2026 15:07.
+Sist oppdatert 01.12.2026 15:11.
 
 - **Dashbord:** versjon 90, https://claude.ai/artifact/5fSPzKWdZhhV1vWB6DNZbF
 - **DRAM-bordet:** eget dashbord for korte handler, **versjon 6** fra
@@ -56,6 +56,14 @@ Sist oppdatert 01.12.2026 15:07.
   signal. Tre av fire kriterier falt. **Bytter vi senere, er det en NY regel
   med egen startdato**, men merk at 0 av 30 handler er gjort, så et bytte nå
   ville ikke kastet oppsamlet bevisbyrde.
+- **BORDET HETER NÅ «NATTSIGNALER»** (Frodes beslutning 01.12.2026), ikke
+  DRAM-bordet, siden det følger to signaler og fire regler og bare det ene
+  handler om minne. Det har fått en logo: mørk avrundet firkant med en fet
+  sikksakk og en prikk i aksentfargen. Filnavnene står som de er
+  (`dram.html`, `dram_dashbord.py`, dokumentet `dram`), for å endre dem
+  ville brutt rutinene, databasen og lenken fra Syklusbordet uten å gi noe.
+  **Lenken fra Syklusbordet heter fortsatt «DRAM-bordet»** i
+  `dashbord/index.html`, som er Syklusbord-øktens fil. Den må endres der.
 - **HVER FANE HAR NÅ BARE TRE ELEMENTER** (Frodes beslutning 01.12.2026):
   ordre med trendregime, kurs, renters rente, nattsignalkortet, grafen og
   simuleringen. «Premie og funding» og «Grunnlaget for regelen» er fjernet,
@@ -368,6 +376,47 @@ Sist oppdatert 01.12.2026 15:07.
   Avgjort 18.11: onsdagsrutinen er en kopi fra repoet og er eneste vei inn. Championens evalueringsprotokoll er
   skrevet (`notater/champion_evaluering.md`, 12.11.2026). Se `notater/2026-11-11_prompt_forbedringer.md`.
 - **Eldre innslag:** `notater/logg/<år>-<mnd>.md`, en fil per måned.
+
+---
+
+### 01.12.2026 15:11, Claude Code (DRAM-økten)
+
+**Bordet heter nå «Nattsignaler»** (Frodes beslutning). Navnet DRAM-bordet
+ble gitt da det fantes én regel på ett signal om minne. Nå er det fire
+regler på to signaler, og bare det ene handler om minne. Logoen er en mørk
+avrundet firkant med en fet sikksakk som går flatt og så hopper, og en prikk
+i aksentfargen der den bryter ut. Den bruker `--ink` og `--ground`, så den
+snur seg riktig i mørk modus.
+
+**Filnavnene står urørt.** `dashbord/dram.html`, `dram_dashbord.py` og
+dokumentet `dram` i databasen heter som før. Å endre dem ville krevd at alle
+tre rutinene, databasen og lenken fra Syklusbordet ble endret samtidig, uten
+at noe ble bedre. **Lenken fra Syklusbordet sier fortsatt «DRAM-bordet»**;
+den ligger i `dashbord/index.html`, som tilhører Syklusbord-økten.
+
+**Og tre feil i hjelpetekstene, funnet fordi Frode ba meg se på dem**
+(simuleringen på Hydro-fanen):
+
+1. **Teksten påsto en retning som var feil.** Trendblokken sa «signalet
+   tjente penger når ETFen falt, og tapte når den steg». Det var sant for
+   DRAM, der stigende trend ga −58 euro per handel og fallende +214. På
+   Hydro er det motsatt: +95 mot −32. Påstanden ble skrevet inn den gangen
+   bordet bare hadde DRAM, og arvet uendret til tre nye faner. Teksten leser
+   nå retningen ut av tallene.
+2. **«ETFen» om alt.** Norsk Hydro er ikke en ETF. Papirets eget navn
+   brukes nå, både i overskriften, i de to feltene og i ordreboksen.
+3. **Grensen ble skrevet med null desimaler.** Hydro-ordren sa «under
+   grensen på 2» der grensen er 1,6. Samtidig sto tallene med punktum i
+   stedet for komma. Begge rettet med `_n()` i samleren.
+
+Dette er samme mønster som i forrige innslag: tekst skrevet da bordet hadde
+ett signal og ett papir, som blir feil når det får flere, og som ser like
+riktig ut til noen leser den. **Alt som står i en fane må hentes fra fanens
+eget instrument, også ordene.**
+
+Bordet er publisert som **versjon 16**.
+
+Filer: `dashbord/dram.html`, `dram_dashbord.py`, `dashbord/dram_data.json`.
 
 ---
 

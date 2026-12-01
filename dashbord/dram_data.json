@@ -1,16 +1,16 @@
 {
  "id": "dram",
- "laget": "2026-12-01 15:00",
+ "laget": "2026-12-01 15:10",
  "laget_tz": "Europe/Oslo",
- "om": "Tallene til DRAM-bordet. Tre registrerte regler med samme signal og ulikt instrument. Fylt av dram_dashbord.py. En publisert artifact faar ikke hente selv, saa alderen er alt siden er.",
- "eurnok": 10.688,
+ "om": "Tallene til Nattsignaler. Fire registrerte regler paa to signaler. Fylt av dram_dashbord.py. En publisert artifact faar ikke hente selv, saa alderen er alt siden er.",
+ "eurnok": 10.684,
  "perp": {
   "marked": "xyz:DRAM",
-  "mark": 41.481,
-  "orakel": 41.481,
+  "mark": 41.442,
+  "orakel": 41.442,
   "premie_pst": 0.0,
-  "doegnvolum_usd": 81326403.81589997,
-  "aapen_balanse": 1520944.4,
+  "doegnvolum_usd": 80838264.82969995,
+  "aapen_balanse": 1521760.2,
   "funding_time_pst": 0.00063,
   "funding_aar_pst": 5.5
  },
@@ -93,8 +93,8 @@
     "endr_dag_pst": 11.09,
     "paagaar": {
      "dato": "2026-12-01",
-     "kurs": 3.809,
-     "fra_aapning_pst": 0.66,
+     "kurs": 3.823,
+     "fra_aapning_pst": 1.03,
      "lukker": "17:30 norsk tid"
     }
    },
@@ -104,7 +104,7 @@
    "kommando": {
     "farge": "rød",
     "ordre": "Ikke kjøp DRAM.DE på åpning",
-    "hvorfor": "Bevegelsen er 0.63 prosent, under grensen på 3. Regelen handler ikke i dag."
+    "hvorfor": "Bevegelsen er 0,63 prosent, under grensen på 3. Regelen handler ikke i dag."
    },
    "trend": {
     "regime": "opp",
@@ -775,7 +775,7 @@
      ],
      [
       150.0,
-      120.41
+      120.27
      ]
     ],
     "etf": [
@@ -945,11 +945,11 @@
      ],
      [
       149.0,
-      125.95
+      125.75
      ],
      [
-      149.67,
-      125.75
+      149.79,
+      126.21
      ]
     ],
     "natt": [
@@ -1783,8 +1783,8 @@
     "endr_dag_pst": -2.03,
     "paagaar": {
      "dato": "2026-12-01",
-     "kurs": 176.0,
-     "fra_aapning_pst": 0.63,
+     "kurs": 176.1,
+     "fra_aapning_pst": 0.69,
      "lukker": "16:25 norsk tid"
     }
    },
@@ -1794,7 +1794,7 @@
    "kommando": {
     "farge": "rød",
     "ordre": "Ikke kjøp NOD.OL på åpning",
-    "hvorfor": "Bevegelsen er 0.63 prosent, under grensen på 3. Regelen handler ikke i dag."
+    "hvorfor": "Bevegelsen er 0,63 prosent, under grensen på 3. Regelen handler ikke i dag."
    },
    "trend": {
     "regime": "ned",
@@ -2465,7 +2465,7 @@
      ],
      [
       150.0,
-      120.41
+      120.27
      ]
     ],
     "etf": [
@@ -2619,11 +2619,11 @@
      ],
      [
       149.0,
-      108.16
+      108.1
      ],
      [
-      149.74,
-      108.04
+      149.9,
+      108.1
      ]
     ],
     "natt": [
@@ -4877,8 +4877,8 @@
     "endr_dag_pst": 2.2,
     "paagaar": {
      "dato": "2026-12-01",
-     "kurs": 231.4,
-     "fra_aapning_pst": -0.34,
+     "kurs": 231.0,
+     "fra_aapning_pst": -0.52,
      "lukker": "17:25 norsk tid"
     }
    },
@@ -4888,7 +4888,7 @@
    "kommando": {
     "farge": "rød",
     "ordre": "Ikke kjøp AQ.ST på åpning",
-    "hvorfor": "Bevegelsen er 0.63 prosent, under grensen på 3. Regelen handler ikke i dag."
+    "hvorfor": "Bevegelsen er 0,63 prosent, under grensen på 3. Regelen handler ikke i dag."
    },
    "trend": {
     "regime": "opp",
@@ -4952,7 +4952,7 @@
       "tir 1.12."
      ]
     ],
-    "timer": 150.02,
+    "timer": 150.15,
     "dager": 5,
     "perp_basis": 34.46,
     "etf_basis": 221.8,
@@ -5559,7 +5559,7 @@
      ],
      [
       150.0,
-      120.41
+      120.27
      ]
     ],
     "etf": [
@@ -5732,8 +5732,12 @@
       104.6
      ],
      [
-      150.02,
+      150.0,
       104.33
+     ],
+     [
+      150.15,
+      104.15
      ]
     ],
     "natt": [
@@ -7987,8 +7991,8 @@
     "endr_dag_pst": 0.63,
     "paagaar": {
      "dato": "2026-12-01",
-     "kurs": 67.26,
-     "fra_aapning_pst": -0.53,
+     "kurs": 66.92,
+     "fra_aapning_pst": -1.04,
      "lukker": "16:25 norsk tid"
     }
    },
@@ -7998,7 +8002,7 @@
    "kommando": {
     "farge": "rød",
     "ordre": "Ikke kjøp NHY.OL på åpning",
-    "hvorfor": "Bevegelsen er 0.25 prosent, under grensen på 2. Regelen handler ikke i dag."
+    "hvorfor": "Bevegelsen er 0,25 prosent, under grensen på 1,6. Regelen handler ikke i dag."
    },
    "trend": {
     "regime": "opp",
@@ -8037,7 +8041,7 @@
       "tir 1.12."
      ]
     ],
-    "timer": 149.76,
+    "timer": 149.92,
     "dager": 5,
     "perp_basis": 2726.5,
     "etf_basis": 63.42,
@@ -8294,11 +8298,11 @@
      ],
      [
       149.0,
-      106.09
+      105.61
      ],
      [
-      149.76,
-      106.05
+      149.92,
+      105.52
      ]
     ],
     "natt": [

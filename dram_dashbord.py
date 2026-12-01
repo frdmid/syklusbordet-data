@@ -1,5 +1,6 @@
 # ---------------------------------------------------------------------------
-# dram_dashbord: tallene til DRAM-bordet (Frodes bestilling 30.11.2026)
+# dram_dashbord: tallene til Nattsignaler (Frodes bestilling 30.11.2026,
+#                navnet endret 01.12.2026 da bordet fikk flere signaler)
 #
 # Dashbordet skal hjelpe med KORTE handler, og Frode sier selv at han ikke er
 # ekspert paa det. Derfor foelger forklaringen tallet: hva det er, hva man
@@ -516,6 +517,13 @@ def simuler(c1, eu, dagens=None, kost=None, ut_t=None, inn_t=None, grense=None):
             "kost_pst": round(100 * kost / SIM_BELOP, 3)}
 
 
+def _n(x, d=2):
+    """Norsk tallformat i teksten. Uten dette sto det "0.63 prosent" og,
+    verre, "grensen paa 2" der grensen er 1,6."""
+    s = f"{x:.{d}f}".rstrip("0").rstrip(".") if d else f"{x:.0f}"
+    return s.replace(".", ",")
+
+
 def kommando(natt, regel=None, grense=None):
     """Frodes bestilling 30.11.2026: en skriftlig ordre, ikke bare et tall.
     Bare den LANGE halvdelen er en kjoepsordre. Et signal NED er ikke et
@@ -529,15 +537,15 @@ def kommando(natt, regel=None, grense=None):
                 "hvorfor": "Nattbevegelsen mangler. Kjør samleren på nytt."}
     if abs(natt) < grense:
         return {"farge": "rød", "ordre": f"Ikke kjøp {papir} på åpning",
-                "hvorfor": (f"Bevegelsen er {abs(natt):.2f} prosent, under grensen på "
-                            f"{grense:.0f}. Regelen handler ikke i dag.")}
+                "hvorfor": (f"Bevegelsen er {_n(abs(natt))} prosent, under grensen på "
+                            f"{_n(grense, 1)}. Regelen handler ikke i dag.")}
     if natt > 0:
         return {"farge": "grønn", "ordre": f"Kjøp {papir} på åpning",
-                "hvorfor": (f"Natten er +{natt:.2f} prosent, over grensen på {grense:.0f}. "
+                "hvorfor": (f"Natten er +{_n(natt)} prosent, over grensen på {_n(grense, 1)}. "
                             f"Kjøp {papir} i åpningsauksjonen {r['aapner']} på {boers} "
                             f"og selg i lukk {r['lukker']}. Ingen posisjon over natten.")}
     return {"farge": "rød", "ordre": f"Ikke kjøp {papir} på åpning",
-            "hvorfor": (f"Natten er {natt:.2f} prosent, altså over grensen, men NED. "
+            "hvorfor": (f"Natten er {_n(natt)} prosent, altså over grensen, men NED. "
                         "Regelen vil da være kort, ikke lang. Shorting krever marginkonto "
                         "og at papiret kan lånes; uten det gjør du ingenting i dag.")}
 
@@ -709,9 +717,9 @@ def bygg():
         "id": "dram",
         "laget": naa.strftime("%Y-%m-%d %H:%M"),
         "laget_tz": "Europe/Oslo",
-        "om": ("Tallene til DRAM-bordet. Tre registrerte regler med samme signal og "
-               "ulikt instrument. Fylt av dram_dashbord.py. En publisert artifact faar "
-               "ikke hente selv, saa alderen er alt siden er."),
+        "om": ("Tallene til Nattsignaler. Fire registrerte regler paa to signaler. "
+               "Fylt av dram_dashbord.py. En publisert artifact faar ikke hente selv, "
+               "saa alderen er alt siden er."),
         "eurnok": round(kurs_nok, 3),
         "perp": {"marked": PERP, "mark": k["markPx"], "orakel": k["oraclePx"],
                  "premie_pst": (None if not k.get("oraclePx") else
