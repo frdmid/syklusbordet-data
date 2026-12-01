@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 01.12.2026 14:37.
+Sist oppdatert 01.12.2026 15:02.
 
 - **Dashbord:** versjon 90, https://claude.ai/artifact/5fSPzKWdZhhV1vWB6DNZbF
 - **DRAM-bordet:** eget dashbord for korte handler, **versjon 6** fra
@@ -56,6 +56,23 @@ Sist oppdatert 01.12.2026 14:37.
   signal. Tre av fire kriterier falt. **Bytter vi senere, er det en NY regel
   med egen startdato**, men merk at 0 av 30 handler er gjort, så et bytte nå
   ville ikke kastet oppsamlet bevisbyrde.
+- **BORDET HAR TO SIGNALER OG FIRE REGLER fra 01.12.2026.** Startsiden er en
+  egen **signalfane** som bare viser signalene med farge og om de er utløst:
+  DRAM-perpen (22:00 til 09:00, grense 3,0) og aluminium (17:00 til 09:00,
+  grense 1,6). Hvert signal sier hvilke papirer det styrer. Flere signaler
+  kan legges til i `SIGNALER` i `dram_dashbord.py`; det som kreves er en
+  døgnåpen kilde, et vindu der børsen er stengt, og en grense satt på
+  forhånd. Fanene er Signaler, DRAM.DE, NOD.OL, AQ.ST og NHY.OL.
+- **NHY.OL ER REGISTRERT SOM FJERDE REGEL 01.12.2026**
+  (`notater/hydro_regel_registrert.md`), og den første som IKKE bruker
+  perpen. Aluminium 17:00 til 09:00, grense **1,6 prosent**, kjøp i
+  åpningen 09:00 og salg i sluttauksjonen 16:25. In-sample 38 handler,
+  68,4 prosent treff, +0,903 % netto, p 0,0168, målt over **558 netter og
+  2,3 år**, altså mer enn én markedsfase. Alle kontrollene er negative:
+  SPY mot Hydro −0,527, aluminium mot DNB −0,090, mot Telenor −0,067.
+  **MEN den besto ikke sin egen spesifikasjon:** K2 krevde 25 handler på
+  hver terskel, og 2,0 prosent forekommer bare 18 ganger. Registrert likevel
+  etter Frodes uttrykkelige valg, og det står i notatet.
 - **RÅVAREFUTURES MOT OSLO: prediksjonen holdt 01.12.2026**
   (`sonde_kjor_leadlag_raavare.py`). Brent om natten mot åtte norske
   oljepapirer med SAMME eksponering, fra Equinor (74 mill. euro/dag) til BW
@@ -344,6 +361,80 @@ Sist oppdatert 01.12.2026 14:37.
   Avgjort 18.11: onsdagsrutinen er en kopi fra repoet og er eneste vei inn. Championens evalueringsprotokoll er
   skrevet (`notater/champion_evaluering.md`, 12.11.2026). Se `notater/2026-11-11_prompt_forbedringer.md`.
 - **Eldre innslag:** `notater/logg/<år>-<mnd>.md`, en fil per måned.
+
+---
+
+### 01.12.2026 15:02, Claude Code (DRAM-økten)
+
+**NORSK HYDRO REGISTRERT, OG BORDET HAR FÅTT EN SIGNALFANE** (Frodes
+beslutninger). Bordet følger nå **to signaler og fire regler**, og det er en
+strukturell endring: fram til i dag var «signalet» og «bordet» samme sak.
+
+**1. Undersøkelsen først.** `sonde_kjor_hydro_alu.py`, kriterier skrevet før
+kjøring og fire kontroller som kunne avlivet funnet. Alle kontrollene
+består:
+
+| | Netto |
+|---|---|
+| **Aluminium mot Hydro** | **+0,903 %** |
+| SPY mot Hydro | −0,527 % |
+| Aluminium mot DNB | −0,090 % |
+| Aluminium mot Telenor | −0,067 % |
+
+Og etter at aluminiumsbevegelsen i Oslos åpningstid er regnet helt bort,
+står b_økt på +0,411 med **t 6,61**, altså høyere enn rått. Det er ikke
+global risiko og ikke Oslo generelt.
+
+**Men regelen besto ikke sin egen spesifikasjon.** K2 krevde minst 25
+handler på HVER terskel fra 0,5 til 2,0, og 2,0 forekommer bare 18 ganger på
+558 netter. Den er registrert likevel, etter Frodes uttrykkelige valg om å
+se bort fra K2. Det står i registreringsnotatet, for det er forskjell på en
+regel som besto og en som ble registrert likevel.
+
+**2. Grensen ble 1,6 og ikke 1,9.** Frode ba først om 1,9. Følsomhetskurven
+er glatt og monoton fra 1,4 til 1,9, så 1,9 er ikke et heldig enkeltpunkt,
+men ved 1,9 fyrer regelen bare **ti lange handler på 2,3 år**. Kravet om 30
+nye handler ville tatt sju år. Ved 1,6 er det 17 signaler i året begge veier.
+Han valgte 1,6 da det ble lagt fram. Lærdommen er verdt å ha skrevet ned:
+**en større gevinst per handel er verdiløs hvis regelen aldri kan avgjøres.**
+
+| Grense | Handler | Lange | Netto | p |
+|---|---|---|---|---|
+| 1,5 % | 55 | | +0,604 % | 0,029 |
+| **1,6 %** | **38** | **20** | **+0,903 %** | **0,0168** |
+| 1,9 % | 22 | 10 | +1,576 % | 0,026 |
+
+**3. Signalfanen er ny startside.** Den viser bare signalene, med farge og
+beskjed: grønt når det er utløst opp, rødt når utløst ned, grått under
+grensen. Hvert kort sier hvilke papirer signalet styrer, om vinduet er
+ferdig, og hva grensen er. Perpkortet har også mark, orakel, premie,
+funding og døgnvolum. Flere signaler legges til i `SIGNALER` i samleren.
+
+**4. Samleren er bygget om.** `SIGNALER` er en egen liste, hver regel peker
+på sitt signal med feltet `signal`, og vinduene (`ut_t`, `inn_t`) og
+grensen følger signalet i stedet for å være globale konstanter. Grafen,
+simuleringen, telleverket, renters rente og kommandoen tar alle signalets
+eget vindu og grense.
+
+**Tre feil funnet og rettet under ombyggingen:**
+- En lapp falt på et anker og skrev ingenting, mens neste lapp kjørte mot
+  den urørte filen. Ingen skade, men det er grunnen til at `&&` mellom
+  lappene er riktig og en ny linje er feil.
+- **Navnekollisjon:** parameteren `serie` i `instrument()` het det samme som
+  en lokal variabel for aksjens dagsserie, så grafen fikk dagskurser der den
+  ventet timeskurser. Parameteren heter nå `kilde`.
+- **Telleverket krevde eksakt treff på klokkeslettet.** Perpen har en bar
+  hver time, men aluminium er en tynn kontrakt med hull, så netter som
+  fantes forsvant, og Hydro-fanen sa «Nattbevegelsen mangler». Nå brukes
+  siste kurs på eller før måltidspunktet, høyst tre timer før, aldri etter.
+  Perptallene er uendret etter rettelsen, som de skal være.
+
+Bordet er publisert som **versjon 14**. Alle fire reglene står på 0 av 30.
+
+Filer: `dram_dashbord.py`, `dashbord/dram.html`, `dashbord/dram_data.json`,
+`notater/hydro_regel_registrert.md` (ny), `sonde_kjor_hydro_alu.py`,
+`sonder/hydro_alu.json`, `sonder/sonde_kjor_hydro_alu.txt`,
+`sonder/hydro_alu_graf.svg`.
 
 ---
 

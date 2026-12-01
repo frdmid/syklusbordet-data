@@ -45,13 +45,30 @@ ETF_EU, ETF_US = "DRAM.DE", "DRAM"
 # De to registrerte reglene, med hver sin startdato og kostnad. Telleverket
 # under foelger dem begge framover. Dette er hele poenget med bordet: uten
 # en teller forblir "0 av 30" en paastand ingen kontrollerer.
-# De tre registrerte reglene. Signalet er det SAMME for alle tre, perpens
-# nattbevegelse; det er instrumentet som skiller dem. Bordet viser en fane
+# TO SIGNALER fra 01.12.2026. Foer det var perpens nattbevegelse det eneste,
+# og "signalet" og "bordet" var samme sak. Naa er signalene en egen ting som
+# flere regler kan henge paa, og startsiden viser dem for seg. Flere kan
+# komme til: et signal trenger bare en doegnaapen kilde, et vindu der Oslo
+# eller Xetra er stengt, og en grense.
+SIGNALER = [
+    {"id": "perp", "navn": "DRAM-perpen", "marked": PERP, "kilde": "Hyperliquid",
+     "ut_t": 22, "inn_t": 9, "grense_pst": 3.0, "kilde_type": "hl",
+     "om": ("Perpen handles doegnet rundt, men orakelet den prises mot er "
+            "Roundhill Memory ETF, altsaa en kurv av minneaksjer. Vinduet "
+            "gaar fra amerikansk stengning til Europa aapner.")},
+    {"id": "alu", "navn": "Aluminium", "marked": "ALI=F", "kilde": "CME via Yahoo",
+     "ut_t": 17, "inn_t": 9, "grense_pst": 1.6, "kilde_type": "yahoo",
+     "om": ("Aluminium handles mens Oslo er stengt. Merk at ALI=F er "
+            "CME-kontrakten; LME er den egentlige referansen og finnes ikke "
+            "gratis, saa signalet er en stoeyete utgave av det ekte.")},
+]
+
+# De registrerte reglene. Hver henger paa ETT signal. Bordet viser en fane
 # per regel med de samme elementene, og gevinst og tap regnes med de samme
 # forutsetningene: 10 000 euro, bare lange handler, kjoep i aapningen og
 # salg i lukk. Det eneste som varierer er kurtasjen, som faktisk er ulik.
 REGLER = [
-    {"id": "dram", "papir": "DRAM.DE", "navn": "Defiance Memory UCITS ETF",
+    {"id": "dram", "signal": "perp", "papir": "DRAM.DE", "navn": "Defiance Memory UCITS ETF",
      "boers": "Xetra", "valuta": "EUR", "isin": "IE000CEUZ052",
      "start": "2026-11-30", "maalt_med_kost_pst": 0.25, "krav": 30,
      "kost_kilde": "Nordnet Gold utenfor Norden, 0,075 % hver vei, med valutakonto",
@@ -59,7 +76,7 @@ REGLER = [
      "aapner": "09:00", "lukker": "17:30",
      "i_utvalget": {"handler": 44, "treffrate": 70.5, "netto_snitt": 1.80, "p": 0.005,
                     "korr": 0.283}},
-    {"id": "nod", "papir": "NOD.OL", "navn": "Nordic Semiconductor",
+    {"id": "nod", "signal": "perp", "papir": "NOD.OL", "navn": "Nordic Semiconductor",
      "boers": "Oslo Børs", "valuta": "NOK", "isin": None,
      "start": "2026-12-01", "maalt_med_kost_pst": 0.073, "krav": 30,
      "kost_kilde": "Nordnet Gold i Norden, 39 kroner hver vei",
@@ -67,7 +84,7 @@ REGLER = [
      "aapner": "09:00", "lukker": "16:25",
      "i_utvalget": {"handler": 54, "treffrate": 59.3, "netto_snitt": 0.70, "p": 0.110,
                     "korr": 0.261}},
-    {"id": "aq", "papir": "AQ.ST", "navn": "AQ Group",
+    {"id": "aq", "signal": "perp", "papir": "AQ.ST", "navn": "AQ Group",
      "boers": "Nasdaq Stockholm", "valuta": "SEK", "isin": None,
      "start": "2026-12-01", "maalt_med_kost_pst": 0.073, "krav": 30,
      "kost_kilde": "Nordnet Gold i Norden, 39 kroner hver vei, krever SEK paa valutakonto",
@@ -75,6 +92,18 @@ REGLER = [
      "aapner": "09:00", "lukker": "17:25",
      "i_utvalget": {"handler": 54, "treffrate": 81.5, "netto_snitt": 1.20, "p": 0.0001,
                     "korr": 0.367}},
+    # Norsk Hydro mot aluminium, Frodes valg 01.12.2026. Grensen er 1,6 og
+    # ikke 1,9: 1,9 ga stoerre gevinst per handel, men bare ti lange handler
+    # paa 2,3 aar, altsaa sju aar foer kravet om 30 kunne vaert innfridd.
+    # 1,6 gir 38 handler og beholder det meste av effekten.
+    {"id": "hydro", "signal": "alu", "papir": "NHY.OL", "navn": "Norsk Hydro",
+     "boers": "Oslo Børs", "valuta": "NOK", "isin": None,
+     "start": "2026-12-01", "maalt_med_kost_pst": 0.073, "krav": 30,
+     "kost_kilde": "Nordnet Gold i Norden, 39 kroner hver vei",
+     "kurt_pst_side": 0.035, "kurt_min_nok": 39,
+     "aapner": "09:00", "lukker": "16:25",
+     "i_utvalget": {"handler": 38, "treffrate": 68.4, "netto_snitt": 0.90, "p": 0.0168,
+                    "korr": 0.251}},
 ]
 UT_TIME, INN_TIME = 22, 9            # norsk tid: amerikansk lukk, Xetra aapner
 GRENSE_PST, KOST_PST = 3.0, 0.25
@@ -170,12 +199,14 @@ def ctx():
     raise RuntimeError(f"fant ikke {PERP}")
 
 
-def natt_saa_langt(c1, naa):
-    """Bevegelsen fra siste 22:00 norsk til siste hele time, i prosent."""
-    start = naa.replace(hour=UT_TIME, minute=0, second=0, microsecond=0)
-    if naa.hour < UT_TIME:
+def natt_saa_langt(c1, naa, ut_t=None, inn_t=None):
+    """Bevegelsen fra siste ut_t norsk til siste hele time, i prosent."""
+    ut_t = UT_TIME if ut_t is None else ut_t
+    inn_t = INN_TIME if inn_t is None else inn_t
+    start = naa.replace(hour=ut_t, minute=0, second=0, microsecond=0)
+    if naa.hour < ut_t:
         start -= dt.timedelta(days=1)
-    slutt = naa.replace(hour=INN_TIME, minute=0, second=0, microsecond=0)
+    slutt = naa.replace(hour=inn_t, minute=0, second=0, microsecond=0)
     if slutt <= start:
         slutt += dt.timedelta(days=1)
     s_utc = start.astimezone(dt.timezone.utc).replace(minute=0, second=0, microsecond=0)
@@ -183,6 +214,21 @@ def natt_saa_langt(c1, naa):
     if len(etter) < 2:
         return None, start, slutt
     return 100 * (c1[etter[-1]] / c1[etter[0]] - 1), start, slutt
+
+
+def yahoo_timer_lang(sym, omraade="730d"):
+    """Timeskurser langt tilbake, som ordbok paa samme form som candles().
+    Brukes til aluminiumssignalet, der vinduet er 17:00 til 09:00."""
+    d = _hent(f"https://query1.finance.yahoo.com/v8/finance/chart/{sym}"
+              f"?range={omraade}&interval=60m")["chart"]["result"][0]
+    q = d["indicators"]["quote"][0]
+    ut = {}
+    for i, ts in enumerate(d["timestamp"]):
+        if q["close"][i] is None:
+            continue
+        t = dt.datetime.fromtimestamp(ts, dt.timezone.utc)
+        ut[t.replace(minute=0, second=0, microsecond=0)] = float(q["close"][i])
+    return ut
 
 
 def yahoo_timer(sym, dager=5):
@@ -200,7 +246,7 @@ def yahoo_timer(sym, dager=5):
     return ut
 
 
-def graf(c1, sym=None, dager=5):
+def graf(c1, sym=None, dager=5, ut_t=None, inn_t=None, lead_navn="Perp"):
     """Perp og ETF i samme bilde, begge indeksert til 100 ved start, slik at
     40 dollar og 3,70 euro kan sammenlignes. x er timer fra start, saa
     hullene der Xetra er stengt blir staaende som hull og ikke strekkes ut.
@@ -221,13 +267,15 @@ def graf(c1, sym=None, dager=5):
                  round(100 * v / basis, 2)] for t_utc, v in serie]
 
     # Nattvinduene i perioden, i timer fra start, samme akse som seriene.
+    ut_t2 = UT_TIME if ut_t is None else ut_t
+    inn_t2 = INN_TIME if inn_t is None else inn_t
     netter, d_no = [], start.astimezone(OSLO)
-    d = d_no.replace(hour=UT_TIME, minute=0, second=0, microsecond=0)
+    d = d_no.replace(hour=ut_t2, minute=0, second=0, microsecond=0)
     if d < d_no:
         d += dt.timedelta(days=1)
     while d <= slutt.astimezone(OSLO):
         a = (d - d_no).total_seconds() / 3600
-        b = a + (24 - UT_TIME + INN_TIME)
+        b = a + (24 - ut_t2 + inn_t2)
         netter.append([round(a, 2), round(b, 2)])
         d += dt.timedelta(days=1)
     # Dagskiftene, ferdig merket, slik at siden ikke maa regne om tidssoner:
@@ -261,7 +309,7 @@ def graf(c1, sym=None, dager=5):
                          "retning": "opp" if pst > 0 else "ned"})
     return {"start": start.astimezone(OSLO).strftime("%Y-%m-%d %H:%M"),
             "signaler": signaler,
-            "dagmerker": dager_merke,
+            "lead_navn": lead_navn, "dagmerker": dager_merke,
             "timer": round((slutt - start).total_seconds() / 3600, 2),
             "dager": dager, "perp_basis": round(b_perp, 2), "etf_basis": round(b_etf, 2),
             "perp": rader(perp, b_perp), "etf": rader(etf, b_etf), "natt": netter}
@@ -317,19 +365,38 @@ def husk(eu_hele, forrige):
     return ut, hentet
 
 
-def natt_per_dato(c1):
-    """Nattbevegelsen per boersdag, 22:00 til 09:00 norsk tid. Samme
-    utregning som i simuleringen, men brukt av telleverket ogsaa."""
+def _naermeste(sortert, maal, timer=3):
+    """Siste kurs paa eller FOER maaltidspunktet, hoeyst `timer` foer.
+    Perpen har en bar hver eneste time, men aluminium er en tynn kontrakt
+    med hull. Krever man eksakt treff paa klokkeslettet, forsvinner netter
+    som finnes. Aldri etter maalet: det ville vaert aa se framover."""
+    beste = None
+    for t_utc, v in sortert:
+        if t_utc > maal:
+            break
+        if (maal - t_utc).total_seconds() <= timer * 3600:
+            beste = v
+    return beste
+
+
+def natt_per_dato(c1, ut_t=None, inn_t=None):
+    """Nattbevegelsen per boersdag. Samme utregning som i simuleringen, men
+    brukt av telleverket ogsaa. Vinduet er ulikt per signal: perpen maales
+    22:00 til 09:00, aluminium 17:00 til 09:00."""
+    ut_t = UT_TIME if ut_t is None else ut_t
+    inn_t = INN_TIME if inn_t is None else inn_t
+    sortert = sorted(c1.items())
+    if not sortert:
+        return {}
+    datoer = sorted({t_utc.astimezone(OSLO).date() for t_utc, _ in sortert})
     ut = {}
-    for t_utc in sorted(c1):
-        d_no = t_utc.astimezone(OSLO)
-        if d_no.hour != UT_TIME:
-            continue
-        slutt = (d_no + dt.timedelta(days=1)).replace(hour=INN_TIME, minute=0,
-                                                      second=0, microsecond=0)
-        s_utc = slutt.astimezone(dt.timezone.utc).replace(minute=0, second=0, microsecond=0)
-        if s_utc in c1:
-            ut[slutt.date().isoformat()] = 100 * (c1[s_utc] / c1[t_utc] - 1)
+    for d0 in datoer:
+        slutt = dt.datetime(d0.year, d0.month, d0.day, inn_t, tzinfo=OSLO)
+        start = slutt - dt.timedelta(hours=24 - ut_t + inn_t)
+        a = _naermeste(sortert, start.astimezone(dt.timezone.utc))
+        b2 = _naermeste(sortert, slutt.astimezone(dt.timezone.utc))
+        if a and b2:
+            ut[d0.isoformat()] = 100 * (b2 / a - 1)
     return ut
 
 
@@ -338,12 +405,13 @@ def teller(natt, dager, regel, naa):
     eneste som teller mot kravet paa 30. In-sample-tallene gjoer ikke det,
     uansett hvor pene de er."""
     kost = regel["maalt_med_kost_pst"]
+    grense = regel.get("grense_pst", GRENSE_PST)
     liste = []
     for rad in dager:
         if rad["dato"] <= regel["start"]:
             continue
         n = natt.get(rad["dato"])
-        if n is None or abs(n) < GRENSE_PST or not rad["aapen"] or not rad["lukk"]:
+        if n is None or abs(n) < grense or not rad["aapen"] or not rad["lukk"]:
             continue
         retn = 1 if n > 0 else -1
         brutto = 100 * (rad["lukk"] / rad["aapen"] - 1) * retn
@@ -375,20 +443,12 @@ def ferdige(eu, naa):
     return eu, None
 
 
-def simuler(c1, eu, dagens=None, kost=None):
+def simuler(c1, eu, dagens=None, kost=None, ut_t=None, inn_t=None, grense=None):
     """Bare lange handler: natten over grensen og opp, kjoep paa aapning,
     salg paa lukk samme dag. Dette er de SAMME dagene regelen ble funnet i,
     altsaa i utvalget. Det er ingen prognose."""
-    natt = {}
-    for t_utc in sorted(c1):
-        d_no = t_utc.astimezone(OSLO)
-        if d_no.hour != UT_TIME:
-            continue
-        slutt = (d_no + dt.timedelta(days=1)).replace(hour=INN_TIME, minute=0,
-                                                      second=0, microsecond=0)
-        s_utc = slutt.astimezone(dt.timezone.utc).replace(minute=0, second=0, microsecond=0)
-        if s_utc in c1:
-            natt[slutt.date().isoformat()] = 100 * (c1[s_utc] / c1[t_utc] - 1)
+    natt = natt_per_dato(c1, ut_t, inn_t)
+    grense = GRENSE_PST if grense is None else grense
     # Trenden ved inngang: lukk i gaar mot snittet av de 20 foregaaende
     # dagene. Punkt-i-tid, altsaa bare dager FOER handelen, ellers maaler vi
     # med fasit i haanden.
@@ -397,7 +457,7 @@ def simuler(c1, eu, dagens=None, kost=None):
     handler, sum_netto = [], 0.0
     for i, rad in enumerate(eu):
         n = natt.get(rad["dato"])
-        if n is None or n < GRENSE_PST:          # bare lange
+        if n is None or n < grense:              # bare lange
             continue
         if not rad["aapen"] or not rad["lukk"]:
             continue
@@ -417,7 +477,7 @@ def simuler(c1, eu, dagens=None, kost=None):
     aapen = None
     if dagens:
         n = natt.get(dagens["dato"])
-        if n is not None and n >= GRENSE_PST and dagens["aapen"] and dagens["lukk"]:
+        if n is not None and n >= grense and dagens["aapen"] and dagens["lukk"]:
             avk = dagens["lukk"] / dagens["aapen"] - 1
             aapen = {"dato": dagens["dato"], "natt_pst": round(n, 2),
                      "saa_langt_pst": round(100 * avk, 2),
@@ -456,12 +516,13 @@ def simuler(c1, eu, dagens=None, kost=None):
             "kost_pst": round(100 * kost / SIM_BELOP, 3)}
 
 
-def kommando(natt, regel=None, grense=GRENSE_PST):
+def kommando(natt, regel=None, grense=None):
     """Frodes bestilling 30.11.2026: en skriftlig ordre, ikke bare et tall.
     Bare den LANGE halvdelen er en kjoepsordre. Et signal NED er ikke et
     kjoep: der sier regelen shorting, som krever marginkonto og laan, og
     for Frode er svaret da at han ikke kjoeper."""
     r = regel or REGLER[0]
+    grense = (r.get("grense_pst") or GRENSE_PST) if grense is None else grense
     papir, boers = r["papir"], r["boers"]
     if natt is None:
         return {"farge": "grå", "ordre": "Ingen ordre",
@@ -495,6 +556,13 @@ def eurokurs(valuta):
         return 10.7 if valuta == "NOK" else 11.0
 
 
+def med_grense(regel):
+    """Regelen med signalets grense lagt inn, slik at telleverk, renters
+    rente og kommando bruker RIKTIG grense. Perpen har 3,0 og aluminium 1,6."""
+    sig = next(s for s in SIGNALER if s["id"] == regel["signal"])
+    return {**regel, "grense_pst": sig["grense_pst"]}
+
+
 def kurtasje(regel, kapital, kurs_nok):
     """Nordnet Gold, tur og retur, paa en gitt kapital. Prosentsatsen gjelder
     over minstebeloepet, og minstebeloepet er i kroner. Det betyr at
@@ -522,7 +590,7 @@ def renter(n_dato, eu, regel, kurs_nok, start=None):
         foerste = siste = None
         for rad in eu:
             nat = n_dato.get(rad["dato"])
-            if nat is None or abs(nat) < GRENSE_PST:
+            if nat is None or abs(nat) < regel.get("grense_pst", GRENSE_PST):
                 continue
             if bare_lange and nat < 0:
                 continue
@@ -545,7 +613,7 @@ def renter(n_dato, eu, regel, kurs_nok, start=None):
     return ut
 
 
-def instrument(regel, c1, naa, n_dato, forrige, kurs_nok):
+def instrument(regel, sig, kilde, naa, n_dato, forrige, kurs_nok):
     """En hel blokk for ett papir: kurs, ordre, trend, graf, simulering og
     telleverk. De tre blokkene er bygget likt med vilje, slik at fanene paa
     bordet kan vise det samme og tallene kan sammenlignes."""
@@ -561,6 +629,7 @@ def instrument(regel, c1, naa, n_dato, forrige, kurs_nok):
     # simuleringen under bruker. Samme regnestykke som i kurtasje().
     kost_eur = round(kurtasje(regel, SIM_BELOP, kurs_nok), 1)
     natt_n = n_dato.get(naa.date().isoformat())
+    ut_t, inn_t, grense = sig["ut_t"], sig["inn_t"], sig["grense_pst"]
     return {
         **{k: regel[k] for k in ("id", "papir", "navn", "boers", "valuta", "isin",
                                  "start", "maalt_med_kost_pst", "krav", "kost_kilde",
@@ -579,10 +648,11 @@ def instrument(regel, c1, naa, n_dato, forrige, kurs_nok):
                               "fra_aapning_pst": (round(100 * (dagens["lukk"] / dagens["aapen"] - 1), 2)
                                                   if dagens["aapen"] else None),
                               "lukker": regel["lukker"] + " norsk tid"})},
-        "kommando": kommando(natt_n, regel),
+        "signal": sig["id"], "signal_navn": sig["navn"], "grense_pst": grense,
+        "kommando": kommando(natt_n, regel, grense),
         "trend": trendregime(hele),
-        "graf": graf(c1, regel["papir"]),
-        "simulering": simuler(c1, hele, dagens, kost_eur),
+        "graf": graf(kilde, regel["papir"], 5, ut_t, inn_t, sig["navn"]),
+        "simulering": simuler(kilde, hele, dagens, kost_eur, ut_t, inn_t, grense),
         "teller": teller(n_dato, hele, regel, naa),
         "renters_rente": renter(n_dato, hele, regel, kurs_nok),
         # Bare de siste 400 dagene lagres som hukommelse. NOD og AQ har
@@ -596,18 +666,40 @@ def instrument(regel, c1, naa, n_dato, forrige, kurs_nok):
 
 def bygg():
     naa = dt.datetime.now(OSLO)
-    c1 = candles("1h")
     k = ctx()
-    natt, start, slutt = natt_saa_langt(c1, naa)
-    n_dato = natt_per_dato(c1)
     forrige = les_forrige()
     kurs_nok = eurokurs("NOK")
     fund = k.get("funding")
 
-    blokker = []
-    for regel in REGLER:
+    # Hvert signal har sin egen kilde, sitt eget vindu og sin egen grense.
+    serier, signaler = {}, []
+    for sig in SIGNALER:
         try:
-            blokker.append(instrument(regel, c1, naa, n_dato, forrige, kurs_nok))
+            serier[sig["id"]] = (candles("1h") if sig["kilde_type"] == "hl"
+                                 else yahoo_timer_lang(sig["marked"]))
+        except Exception as e:
+            print(f"  signal {sig['id']}: {type(e).__name__} {e}", file=sys.stderr)
+            continue
+        n, st, sl = natt_saa_langt(serier[sig["id"]], naa, sig["ut_t"], sig["inn_t"])
+        signaler.append({
+            **{x: sig[x] for x in ("id", "navn", "marked", "kilde", "grense_pst", "om")},
+            "vindu": f"{sig['ut_t']}:00 til {sig['inn_t']:02d}:00 norsk tid",
+            "fra": st.strftime("%Y-%m-%d %H:%M"), "til": sl.strftime("%Y-%m-%d %H:%M"),
+            "saa_langt_pst": None if n is None else round(n, 2),
+            "ferdig": bool(naa >= sl),
+            "utloest": None if n is None else bool(abs(n) >= sig["grense_pst"]),
+            "retning": None if n is None else ("opp" if n > 0 else "ned"),
+            "papirer": [r["papir"] for r in REGLER if r["signal"] == sig["id"]],
+        })
+
+    blokker = []
+    for regel0 in REGLER:
+        regel = med_grense(regel0)
+        sig = next(s for s in SIGNALER if s["id"] == regel["signal"])
+        try:
+            serie = serier[sig["id"]]
+            n_dato = natt_per_dato(serie, sig["ut_t"], sig["inn_t"])
+            blokker.append(instrument(regel, sig, serie, naa, n_dato, forrige, kurs_nok))
         except Exception as e:
             print(f"  {regel['papir']}: {type(e).__name__} {e}", file=sys.stderr)
             blokker.append({**{x: regel[x] for x in ("id", "papir", "navn", "boers",
@@ -627,14 +719,12 @@ def bygg():
                  "doegnvolum_usd": k.get("dayNtlVlm"), "aapen_balanse": k.get("openInterest"),
                  "funding_time_pst": None if fund is None else round(100 * fund, 5),
                  "funding_aar_pst": None if fund is None else round(100 * fund * 24 * 365, 1)},
-        # Signalet er felles for alle tre. Det er instrumentet som skiller dem.
-        "natt": {"vindu": f"{UT_TIME}:00 til {INN_TIME:02d}:00 norsk tid",
-                 "fra": start.strftime("%Y-%m-%d %H:%M"), "til": slutt.strftime("%Y-%m-%d %H:%M"),
-                 "saa_langt_pst": None if natt is None else round(natt, 2),
-                 "ferdig": bool(naa >= slutt),
-                 "grense_pst": GRENSE_PST,
-                 "utloest": None if natt is None else bool(abs(natt) >= GRENSE_PST),
-                 "retning": None if natt is None else ("opp" if natt > 0 else "ned")},
+        "signaler": signaler,
+        # natt staar igjen for bakoverkompatibilitet: det er perpsignalet.
+        "natt": next(({"vindu": s["vindu"], "fra": s["fra"], "til": s["til"],
+                       "saa_langt_pst": s["saa_langt_pst"], "ferdig": s["ferdig"],
+                       "grense_pst": s["grense_pst"], "utloest": s["utloest"],
+                       "retning": s["retning"]} for s in signaler if s["id"] == "perp"), {}),
         "instrumenter": blokker,
         "nye_handler": [x.get("teller") or {**x, "handler": 0} for x in blokker],
         "dager": {x["papir"]: x.get("dager", []) for x in blokker},
