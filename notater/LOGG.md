@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 30.11.2026 15:02.
+Sist oppdatert 01.12.2026 12:01.
 
 - **Dashbord:** versjon 90, https://claude.ai/artifact/5fSPzKWdZhhV1vWB6DNZbF
 - **DRAM-bordet:** eget dashbord for korte handler, **versjon 6** fra
@@ -46,6 +46,24 @@ Sist oppdatert 30.11.2026 15:02.
   fra dagens: `etf.paagaar` og `simulering.aapen` står for seg på siden,
   utenfor alle tallene. Det tok sonden fra 44 til 43 handler og
   simuleringen fra 17 til 16.
+- **INSTRUMENTET ER MÅLT 01.12.2026 og står uendret: DRAM.DE**
+  (`sonde_kjor_dram_instrument.py`). Frode foreslo DRUP.DE (Amundi Global
+  Memory Chips). Premisset hans stemmer: DRUP har høyere omsetning
+  (964 000 mot 891 000 euro per dag i median) og smalere dagsspenn (3,48 mot
+  4,25 prosent). Men signalet er dårligere der: korrelasjon 0,260 mot 0,283,
+  treff 63,6 mot 70,5 prosent, netto +1,38 mot +1,80 prosent per handel.
+  Man sparer rundt 0,1 til 0,2 prosentpoeng i spread og gir fra seg 0,42 i
+  signal. Tre av fire kriterier falt. **Bytter vi senere, er det en NY regel
+  med egen startdato**, men merk at 0 av 30 handler er gjort, så et bytte nå
+  ville ikke kastet oppsamlet bevisbyrde.
+- **YAHOO REVIDERER DAGSBARENE, og bordet kan gå bakover** (funnet
+  01.12.2026). Kveldsrutinen 30.11 kl. 17:46 så mandagens bar som ferdig og
+  skrev `etf.dato` 30.11 med 17 handler i simuleringen. Morgenrutinen 01.12
+  kl. 08:46 fikk en serie UTEN mandagen og skrev `etf.dato` 27.11 med 16
+  handler. Kl. 15 var mandagen tilbake hos Yahoo. Samleren har ingen hukommelse:
+  hver kjøring bygger serien på nytt, så en dag som forsvinner hos kilden
+  forsvinner fra bordet. **Ikke rettet.** Forslaget er en liten lokal
+  historikkfil der en dag som én gang er sett som ferdig, aldri faller ut.
 - **UTGANGEN ER MÅLT 30.11.2026 og står uendret** (`sonde_kjor_dram_utgang.py`).
   Alle tidlige utganger er dårligere enn salg på lukk: 10:00 gir +0,76 % mot
   +1,69 %, og kurven stiger jevnt gjennom økten. Nær halve resultatet kommer
@@ -201,6 +219,73 @@ Sist oppdatert 30.11.2026 15:02.
   Avgjort 18.11: onsdagsrutinen er en kopi fra repoet og er eneste vei inn. Championens evalueringsprotokoll er
   skrevet (`notater/champion_evaluering.md`, 12.11.2026). Se `notater/2026-11-11_prompt_forbedringer.md`.
 - **Eldre innslag:** `notater/logg/<år>-<mnd>.md`, en fil per måned.
+
+---
+
+### 01.12.2026 12:01, Claude Code (DRAM-økten)
+
+**RUTINENE VIRKER. Alle tre har nå kjørt.** Dette var testen, siden ingen av
+dem kunne prøvefyres.
+- Kveldsrutinen 30.11 kl. 17:46, ferdig på 25 sekunder. Skrev `data/dram`
+  versjon 6 til 7. Rapporten: natten +4,23 %, økten +1,66 %, fortegnet
+  stemte, 17 handler i simuleringen. Dagen var lukket, `etf.paagaar` tom.
+- Morgenrutinen 01.12 kl. 08:46, 39 sekunder.
+- Vakthunden 01.12 kl. 08:56, 8 sekunder: «Tallene er på plass: lagt 08:46 i
+  dag. Nattbevegelsen er 0,63 prosent (opp), langt under grensen på 3.»
+  Altså ingen handel i dag.
+
+**Auto-modus var ikke noe problem likevel.** Kjøringene setter den selv; en
+`set_permission_mode`-hendelse ligger i loggen til hver kjøring. Det som ble
+avvist, var at JEG satte den på rutinen. Ingenting mer trengs.
+
+**To skavanker som kom fram i kjøringene:**
+1. **Yahoo svarte 429** på kveldsrutinens første forsøk. Samleren har ingen
+   gjentakelse, så den falt igjennom og måtte kjøres en gang til. Med tre
+   rutiner mot samme kilde vil dette skje igjen.
+2. **Yahoo reviderer dagsbarene.** Mandagens bar var ferdig kl. 17:46, borte
+   kl. 08:46 og tilbake kl. 15:00. Bordet gikk derfor fra 17 handler til 16
+   og tilbake. Begge er ført i «Status nå» og ingen av dem er rettet.
+
+**DRUP.DE ER MÅLT OG FORKASTET** (Frodes spørsmål). Ny sonde
+`sonde_kjor_dram_instrument.py`, kriteriene skrevet før kjøring, målt på de
+samme 116 dagene.
+
+| | DRAM.DE | DRUP.DE |
+|---|---|---|
+| Omsetning, median | 891 000 € | **964 000 €** |
+| Dagsspenn, median | 4,25 % | **3,48 %** |
+| Korrelasjon natt mot økt | **+0,283** | +0,260 |
+| Treffrate | **70,5 %** | 63,6 % |
+| Netto snitt | **+1,80 %** | +1,38 % |
+| Netto median | **+1,84 %** | +0,61 % |
+| Uten beste handel | **+1,52 %** | +1,14 % |
+
+**Frodes premiss stemmer, men konklusjonen blir likevel nei.** DRUP er det
+bedre papiret å handle i: mer omsetning og 18 prosent smalere dagsspenn. Det
+er trolig verdt 0,1 til 0,2 prosentpoeng i spread per handel. Men signalet er
+0,42 prosentpoeng svakere der, altså to til fire ganger gevinsten.
+
+Forklaringen henger sammen med det vi alt vet: perpens orakel er Roundhill
+Memory ETF, en konsentrert amerikansk minnekurv. Defiance ligger nærmere den
+kurven; Amundi Global Memory Chips er bredere. De to ETFene korrelerer 0,842
+med hverandre, så de er like, men ikke like nok.
+
+**Om avgiften (TER), siden den var en del av premisset:** den er nesten
+irrelevant for en dagshandel. En forskjell på 0,2 prosentpoeng i året er
+0,0008 prosent for en holdetid på åtte og en halv time. Spread og kurtasje er
+tusen ganger viktigere, og det er derfor sonden måler dagsspenn og omsetning
+og ikke TER.
+
+**En ting å merke seg om timing:** 0 av 30 nye handler er gjort. Skal
+instrumentet noen gang byttes, koster det minst nå. Venter vi til handel 15,
+må telleverket starte på null igjen. Det er et argument for å avgjøre slike
+spørsmål tidlig, ikke for å bytte.
+
+Antall handler i denne sonden er 44 og ikke 43, fordi mandag 30.11 nå er en
+ferdig dag. Den registrerte regelen står fortsatt med 43 fra 30.11.
+
+Filer: `sonde_kjor_dram_instrument.py` (ny), `sonder/dram_instrument.json`
+(ny), `sonder/sonde_kjor_dram_instrument.txt` (ny).
 
 ---
 

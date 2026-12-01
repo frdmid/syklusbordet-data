@@ -1,0 +1,60 @@
+{
+ "laget": "2026-12-01 12:00",
+ "gammel": {
+  "ticker": "DRAM.DE",
+  "navn": "Defiance Memory UCITS ETF Accumulating ETF Share Class USD",
+  "dager": 116,
+  "fra": "2026-06-22"
+ },
+ "ny": {
+  "ticker": "DRUP.DE",
+  "navn": "Amundi Global Memory Chips UCITS ETF Accumulation",
+  "dager": 624,
+  "fra": "2024-06-17"
+ },
+ "felles_dager": 116,
+ "korr_mellom_oektene": 0.842,
+ "likviditet": {
+  "DRAM.DE": {
+   "oms_median_eur": 891179,
+   "spenn_median_pst": 4.25
+  },
+  "DRUP.DE": {
+   "oms_median_eur": 963511,
+   "spenn_median_pst": 3.48
+  }
+ },
+ "signal": {
+  "DRAM.DE": {
+   "handler": 44,
+   "treff": 31,
+   "treffrate": 70.5,
+   "netto_snitt": 1.8,
+   "netto_median": 1.84,
+   "korr": 0.283,
+   "verste": -4.86,
+   "beste": 13.88
+  },
+  "DRUP.DE": {
+   "handler": 44,
+   "treff": 28,
+   "treffrate": 63.6,
+   "netto_snitt": 1.38,
+   "netto_median": 0.61,
+   "korr": 0.26,
+   "verste": -4.67,
+   "beste": 11.6
+  }
+ },
+ "uten_beste": {
+  "DRAM.DE": 1.52,
+  "DRUP.DE": 1.14
+ },
+ "dom": {
+  "K1": false,
+  "K2": false,
+  "K3": true,
+  "K4": false,
+  "bytt": false
+ }
+}

@@ -1,0 +1,37 @@
+========================================================================================
+BOER BORDET BYTTE FRA DRAM.DE TIL DRUP.DE?
+========================================================================================
+   DRAM.DE: Defiance Memory UCITS ETF Accumulating ETF Share Class USD
+             116 dager, fra 2026-06-22 til 2026-11-30
+   DRUP.DE: Amundi Global Memory Chips UCITS ETF Accumulation
+             624 dager, fra 2024-06-17 til 2026-11-30
+
+   116 felles boersdager, 116 av dem med nattbevegelse fra perpen (perpens timescandles rekker ikke lenger bakover)
+   korrelasjon mellom de to oektene: +0.842
+
+K3 LIKVIDITET, paa de felles dagene (Frodes premiss)
+   DRAM.DE  omsetning median      891,179 EUR/dag, dagsspenn median  4.25 %, dager uten omsetning 0
+   DRUP.DE  omsetning median      963,511 EUR/dag, dagsspenn median  3.48 %, dager uten omsetning 0
+
+K1 og K2, paa de SAMME dagene
+   DRAM.DE  korr +0.283,  44 handler, treff  70.5 %, netto snitt +1.80 %, median +1.84 %, verste -4.86 %
+   DRUP.DE  korr +0.260,  44 handler, treff  63.6 %, netto snitt +1.38 %, median +0.61 %, verste -4.67 %
+
+K4 UTEN DEN BESTE ENKELTHANDELEN
+   DRAM.DE  snitt +1.52 %, treff  62.8 %
+   DRUP.DE  snitt +1.14 %, treff  58.1 %
+
+========================================================================================
+MOT KRITERIENE
+========================================================================================
+   K1 signalet          NEI
+   K2 handelen          NEI
+   K3 likviditeten      ja
+   K4 ikke faa dager    NEI
+
+   IKKE BYTT (alle fire maa vaere ja)
+
+   Et bytte er uansett en NY regel med egen startdato. Men 0 av 30
+   nye handler er gjort, saa et bytte i dag kaster ingen bevisbyrde.
+
+Lagret sonder\dram_instrument.json
