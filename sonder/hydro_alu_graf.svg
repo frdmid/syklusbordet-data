@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" font-family="system-ui,sans-serif">
+<rect width="760" height="330" fill="#fcfcfb"/>
+<text x="52" y="15" font-size="13" font-weight="600" fill="#141412">Aluminium og Norsk Hydro, siste dager, indeksert til 100</text>
+<rect x="89.3" y="22" width="74.5" height="262" fill="#2a78d6" opacity=".07"/>
+<rect x="201.0" y="22" width="74.5" height="262" fill="#2a78d6" opacity=".07"/>
+<rect x="312.8" y="22" width="74.5" height="262" fill="#2a78d6" opacity=".07"/>
+<rect x="424.6" y="22" width="74.5" height="262" fill="#2a78d6" opacity=".07"/>
+<rect x="536.4" y="22" width="74.5" height="262" fill="#2a78d6" opacity=".07"/>
+<rect x="648.2" y="22" width="74.5" height="262" fill="#2a78d6" opacity=".07"/>
+<line x1="52" y1="256.8" x2="746" y2="256.8" stroke="#c8c7bf"/>
+<text x="46" y="260.8" font-size="10" text-anchor="end" fill="#84837c">100</text>
+<path d="M61.3 256.8 L70.6 252.0 L75.3 240.2 L79.9 245.0 L84.6 245.0 L89.3 235.6 L93.9 189.5 M303.5 178.9 L312.8 190.7 M578.3 205.9 M601.6 191.7 L606.3 191.0 L610.9 188.0 L615.6 186.2 L620.2 191.3 L624.9 185.6 L634.2 194.4 L643.5 177.7 L652.8 174.1 M718.1 194.1 L722.7 185.3 L727.4 181.3 L732.0 152.5 L736.7 152.8 L741.3 168.3" fill="none" stroke="#2a78d6" stroke-width="1.8"/>
+<path d="M52.0 256.8 L56.7 243.5 L61.3 247.1 L66.0 255.0 L70.6 255.0 L75.3 258.6 L79.9 237.7 L84.6 246.2 M163.8 150.7 L168.4 165.9 L173.1 173.8 L177.8 172.6 L182.4 169.8 L187.1 170.7 L191.7 168.0 L196.4 162.2 M275.6 87.7 L280.2 101.9 L284.9 98.3 L289.5 118.3 L294.2 99.2 L298.9 101.0 L303.5 99.2 L308.2 97.1 M610.9 49.5 L615.6 47.4 L620.2 53.1 L624.9 63.7 L629.6 61.0 L634.2 83.7 L638.9 72.2 L643.5 81.0 M722.7 61.9 L727.4 66.5 L732.0 61.0 L736.7 75.2 L741.3 70.4 L746.0 68.6" fill="none" stroke="#141412" stroke-width="1.8"/>
+<text x="52" y="312" font-size="10.5" fill="#52514e">Blå er aluminium (CME), svart er Norsk Hydro. Skyggen er natten 17:00 til 09:00, da Oslo er stengt og aluminium handles videre.</text>
+</svg>

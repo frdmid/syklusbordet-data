@@ -1,0 +1,42 @@
+================================================================================================
+ALUMINIUM OM NATTEN MOT NORSK HYDRO
+================================================================================================
+   558 netter, Hydro omsetter 24,689,457 EUR/dag i median
+   en handel paa 10 000 euro er 0.04 % av dagen (K5)
+   nattbevegelsen i aluminium: median 0.60 %, over 1 % paa 146 av 558 netter
+
+GRUNNTALL
+   gapet mot natten   b +0.622, t +12.07
+   oekten mot natten  b +0.407, t +6.11
+   KONTROLL C, oekten etter at dagtiden er regnet bort: b +0.411, t +6.61
+
+K2, alle terskler
+   aluminium, grense 0.5 %            321 handler, treff  60.4 %, netto +0.387 %, median +0.264 %, p 0.0001
+   aluminium, grense 1.0 %            146 handler, treff  63.7 %, netto +0.541 %, median +0.534 %, p 0.0006
+   aluminium, grense 1.5 %             55 handler, treff  63.6 %, netto +0.604 %, median +0.538 %, p 0.0290
+   aluminium, grense 2.0 %             18 handler, treff  66.7 %, netto +1.283 %, median +1.529 %, p 0.1189
+
+K3, to halvdeler paa terskel 1,0
+   foerste halvdel                     71 handler, treff  60.6 %, netto +0.244 %, median +0.343 %, p 0.0480
+   andre halvdel                       75 handler, treff  66.7 %, netto +0.822 %, median +0.792 %, p 0.0026
+
+K4, uten de tre beste handlene
+   143 handler, netto +0.444 %, treff 60.1 %
+
+K5, kontrollene
+   KONTROLL A, SPY mot Hydro           80 handler, treff  48.8 %, netto -0.126 %, median -0.115 %, p 0.6312
+   KONTROLL B, aluminium mot DNB.OL   146 handler, treff  46.6 %, netto -0.056 %, median -0.164 %, p 0.8187
+   KONTROLL B, aluminium mot TEL.OL   146 handler, treff  49.3 %, netto -0.115 %, median -0.073 %, p 0.5980
+
+================================================================================================
+MOT KRITERIENE
+================================================================================================
+   K1 t over 2 etter kontroll C   ja   t +6.61
+   K2 alle fire tersklene         NEI  
+   K3 begge halvdeler             ja   0.244 og 0.822
+   K4 uten tre beste              ja   +0.444 %
+   K5 kontrollene                 ja   
+
+   BESTOD IKKE
+
+Lagret sonder\hydro_alu.json

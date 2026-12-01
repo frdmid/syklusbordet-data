@@ -1,0 +1,138 @@
+{
+ "laget": "2026-12-01 14:42",
+ "signal": "ALI=F",
+ "instrument": "NHY.OL",
+ "vindu": "17:00 til 9:00 norsk tid",
+ "kost_pst": 0.073,
+ "terskler": {
+  "0.5": {
+   "handler": 321,
+   "treff": 194,
+   "treffrate": 60.4,
+   "netto_snitt": 0.387,
+   "netto_median": 0.264,
+   "netto_sum": 124.3,
+   "p": 0.0001,
+   "verste": -5.25,
+   "beste": 7.68
+  },
+  "1.0": {
+   "handler": 146,
+   "treff": 93,
+   "treffrate": 63.7,
+   "netto_snitt": 0.541,
+   "netto_median": 0.534,
+   "netto_sum": 78.9,
+   "p": 0.0006,
+   "verste": -5.25,
+   "beste": 5.6
+  },
+  "1.5": {
+   "handler": 55,
+   "treff": 35,
+   "treffrate": 63.6,
+   "netto_snitt": 0.604,
+   "netto_median": 0.538,
+   "netto_sum": 33.2,
+   "p": 0.029,
+   "verste": -5.25,
+   "beste": 5.6
+  },
+  "2.0": {
+   "handler": 18,
+   "treff": 12,
+   "treffrate": 66.7,
+   "netto_snitt": 1.283,
+   "netto_median": 1.529,
+   "netto_sum": 23.1,
+   "p": 0.1189,
+   "verste": -5.25,
+   "beste": 5.6
+  }
+ },
+ "registrer_paa": 1.0,
+ "netter": 558,
+ "oms_eur": 24689457,
+ "grunntall": {
+  "b_gap": 0.622,
+  "t_gap": 12.07,
+  "b_okt": 0.407,
+  "t_okt": 6.11,
+  "b_okt_etter_dagtid": 0.411,
+  "t_etter_dagtid": 6.61
+ },
+ "halvdeler": {
+  "foerste": {
+   "handler": 71,
+   "treff": 43,
+   "treffrate": 60.6,
+   "netto_snitt": 0.244,
+   "netto_median": 0.343,
+   "netto_sum": 17.3,
+   "p": 0.048,
+   "verste": -5.25,
+   "beste": 4.21
+  },
+  "andre": {
+   "handler": 75,
+   "treff": 50,
+   "treffrate": 66.7,
+   "netto_snitt": 0.822,
+   "netto_median": 0.792,
+   "netto_sum": 61.6,
+   "p": 0.0026,
+   "verste": -3.39,
+   "beste": 5.6
+  }
+ },
+ "uten_tre_beste": {
+  "handler": 143,
+  "netto_snitt": 0.444
+ },
+ "kontroller": {
+  "spy_mot_hydro": {
+   "handler": 80,
+   "treff": 39,
+   "treffrate": 48.8,
+   "netto_snitt": -0.126,
+   "netto_median": -0.115,
+   "netto_sum": -10.1,
+   "p": 0.6312,
+   "verste": -5.75,
+   "beste": 6.23
+  },
+  "aluminium_mot_andre": {
+   "DNB.OL": {
+    "handler": 146,
+    "treff": 68,
+    "treffrate": 46.6,
+    "netto_snitt": -0.056,
+    "netto_median": -0.164,
+    "netto_sum": -8.2,
+    "p": 0.8187,
+    "verste": -3.79,
+    "beste": 5.62
+   },
+   "TEL.OL": {
+    "handler": 146,
+    "treff": 72,
+    "treffrate": 49.3,
+    "netto_snitt": -0.115,
+    "netto_median": -0.073,
+    "netto_sum": -16.7,
+    "p": 0.598,
+    "verste": -2.68,
+    "beste": 2.79
+   }
+  }
+ },
+ "dom": {
+  "K1": true,
+  "K2": false,
+  "K3": true,
+  "K4": true,
+  "K5": true,
+  "bestaatt": false
+ },
+ "svakhet": "ALI=F er CME-kontrakten. LME er den egentlige referansen for aluminium og finnes ikke gratis."
+}
