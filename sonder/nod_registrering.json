@@ -1,0 +1,74 @@
+{
+ "laget": "2026-12-01 13:03",
+ "instrument": "NOD.OL",
+ "grense_pst": 3.0,
+ "kost_pst": 0.073,
+ "vindu": "22:00 til 09:00 norsk tid",
+ "startdato": "2026-12-01",
+ "brist": "signalet er ferdig naar auksjonen prises; foer per handel om den ble gjort paa avlesningen 08:55 eller rett etter aapning",
+ "umaalbart": "vinduet til 08:55 kan ikke maales: Hyperliquids 5-minutters candles rekker bare 11 dager tilbake",
+ "krav": {
+  "handler": 30,
+  "treffrate_pst": 60,
+  "netto_snitt_over": 0,
+  "p_under": 0.1
+ },
+ "in_sample": {
+  "nod_0900": {
+   "handler": 54,
+   "treff": 32,
+   "treffrate": 59.3,
+   "netto_snitt": 0.7,
+   "netto_median": 0.64,
+   "korr": 0.261,
+   "p": 0.11,
+   "lange": 23,
+   "lange_netto_snitt": 0.13,
+   "lange_treffrate": 52.2,
+   "verste": -3.77,
+   "beste": 7.42
+  },
+  "dram_0900": {
+   "handler": 44,
+   "treff": 31,
+   "treffrate": 70.5,
+   "netto_snitt": 1.8,
+   "netto_median": 1.84,
+   "korr": 0.283,
+   "p": 0.005,
+   "lange": 17,
+   "lange_netto_snitt": 1.53,
+   "lange_treffrate": 70.6,
+   "verste": -4.86,
+   "beste": 13.88
+  },
+  "nod_0855_for_faa": {
+   "handler": 5,
+   "treff": 0,
+   "treffrate": 0.0,
+   "netto_snitt": -1.06,
+   "netto_median": -0.74,
+   "korr": 0.194,
+   "p": 1.0,
+   "lange": 4,
+   "lange_netto_snitt": -1.13,
+   "lange_treffrate": 0.0,
+   "verste": -2.52,
+   "beste": -0.35
+  },
+  "dram_0855_for_faa": {
+   "handler": 5,
+   "treff": 3,
+   "treffrate": 60.0,
+   "netto_snitt": 0.51,
+   "netto_median": -0.19,
+   "korr": 0.491,
+   "p": 0.5,
+   "lange": 4,
+   "lange_netto_snitt": -0.54,
+   "lange_treffrate": 50.0,
+   "verste": -4.1,
+   "beste": 4.74
+  }
+ }
+}

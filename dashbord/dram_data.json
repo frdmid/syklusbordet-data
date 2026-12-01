@@ -1,15 +1,15 @@
 {
  "id": "dram",
- "laget": "2026-12-01 12:34",
+ "laget": "2026-12-01 13:04",
  "laget_tz": "Europe/Oslo",
  "om": "Tallene til DRAM-bordet, EU-varianten. Fylt av dram_dashbord.py. En publisert artifact faar ikke hente selv, saa alderen er alt siden er.",
  "perp": {
   "marked": "xyz:DRAM",
-  "mark": 42.052,
-  "orakel": 42.04,
-  "premie_pst": 0.029,
-  "doegnvolum_usd": 84798154.925,
-  "aapen_balanse": 1520678.4000000015,
+  "mark": 42.045,
+  "orakel": 42.043,
+  "premie_pst": 0.005,
+  "doegnvolum_usd": 84148405.66619982,
+  "aapen_balanse": 1520496.000000001,
   "funding_time_pst": 0.00063,
   "funding_aar_pst": 5.5
  },
@@ -25,7 +25,7 @@
   "paagaar": {
    "dato": "2026-12-01",
    "kurs": 3.84,
-   "fra_aapning_pst": 1.35,
+   "fra_aapning_pst": 1.44,
    "lukker": "17:30 norsk tid"
   },
   "us_siste": 40.93
@@ -635,6 +635,52 @@
   }
  ],
  "dager_fra_hukommelsen": [],
+ "nye_handler": [
+  {
+   "id": "dram",
+   "papir": "DRAM.DE",
+   "navn": "Defiance Memory UCITS ETF",
+   "boers": "Xetra",
+   "start": "2026-11-30",
+   "kost_pst": 0.25,
+   "krav": 30,
+   "i_utvalget": {
+    "handler": 44,
+    "treffrate": 70.5,
+    "netto_snitt": 1.8,
+    "p": 0.005
+   },
+   "handler": 0,
+   "igjen": 30,
+   "treff": 0,
+   "treffrate": null,
+   "netto_snitt": null,
+   "netto_sum": 0.0,
+   "handler_liste": []
+  },
+  {
+   "id": "nod",
+   "papir": "NOD.OL",
+   "navn": "Nordic Semiconductor",
+   "boers": "Oslo Boers",
+   "start": "2026-12-01",
+   "kost_pst": 0.073,
+   "krav": 30,
+   "i_utvalget": {
+    "handler": 54,
+    "treffrate": 59.3,
+    "netto_snitt": 0.7,
+    "p": 0.11
+   },
+   "handler": 0,
+   "igjen": 30,
+   "treff": 0,
+   "treffrate": null,
+   "netto_snitt": null,
+   "netto_sum": 0.0,
+   "handler_liste": []
+  }
+ ],
  "graf": {
   "start": "2026-11-25 09:00",
   "signaler": [
@@ -689,7 +735,7 @@
     "tir 1.12."
    ]
   ],
-  "timer": 147.23,
+  "timer": 148.0,
   "dager": 5,
   "perp_basis": 34.46,
   "etf_basis": 3.03,
@@ -1284,7 +1330,11 @@
    ],
    [
     147.0,
-    122.07
+    122.16
+   ],
+   [
+    148.0,
+    122.04
    ]
   ],
   "etf": [
@@ -1446,11 +1496,11 @@
    ],
    [
     147.0,
-    126.69
+    127.1
    ],
    [
-    147.23,
-    126.61
+    147.76,
+    126.72
    ]
   ],
   "natt": [

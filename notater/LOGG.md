@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 01.12.2026 12:57.
+Sist oppdatert 01.12.2026 13:06.
 
 - **Dashbord:** versjon 90, https://claude.ai/artifact/5fSPzKWdZhhV1vWB6DNZbF
 - **DRAM-bordet:** eget dashbord for korte handler, **versjon 6** fra
@@ -56,6 +56,19 @@ Sist oppdatert 01.12.2026 12:57.
   signal. Tre av fire kriterier falt. **Bytter vi senere, er det en NY regel
   med egen startdato**, men merk at 0 av 30 handler er gjort, så et bytte nå
   ville ikke kastet oppsamlet bevisbyrde.
+- **NOD.OL ER REGISTRERT SOM EGEN REGEL 01.12.2026** (Frodes beslutning,
+  `notater/nod_regel_registrert.md`). Startdato 01.12, krav 30 nye handler,
+  treffrate minst 60 prosent, netto over null, p under 0,10. In-sample: 54
+  handler, 59,3 prosent, +0,70 prosent, p 0,110. Kostnad 0,073 prosent
+  (Nordnet Gold i Norden, 39 kroner hver vei, ingen veksling).
+  **Grunnlaget er svakere enn for DRAM.DE og det står i notatet:** 0,261 er
+  omtrent det leting i tolv navn gir av seg selv, og p er over 0,10 alene.
+  **BRIST som må føres per handel:** Oslos åpningsauksjon prises 09:00:00, i
+  samme sekund som signalet er ferdig, så man må enten handle på
+  avlesningen 08:55 eller rett etter åpning. Det er to ulike regler.
+- **BORDET HAR NÅ EN TELLER for de 30 nye handlene**, begge regler, som
+  teller automatisk fra startdatoen. Før var «0 av 30» en påstand ingen
+  kontrollerte. Telleverket ligger i `teller()` i `dram_dashbord.py`.
 - **NORSKE AKSJER ER MÅLT OG FORKASTET 01.12.2026**
   (`sonde_kjor_dram_oslo.py`). Tolv Oslo-papirer pluss OSEBX. Bare Nordic
   Semiconductor viser noe: rå 0,261 og **0,272 etter at OSEBX er regnet
@@ -267,6 +280,64 @@ Sist oppdatert 01.12.2026 12:57.
   Avgjort 18.11: onsdagsrutinen er en kopi fra repoet og er eneste vei inn. Championens evalueringsprotokoll er
   skrevet (`notater/champion_evaluering.md`, 12.11.2026). Se `notater/2026-11-11_prompt_forbedringer.md`.
 - **Eldre innslag:** `notater/logg/<år>-<mnd>.md`, en fil per måned.
+
+---
+
+### 01.12.2026 13:06, Claude Code (DRAM-økten)
+
+**NOD.OL REGISTRERT SOM EGEN REGEL** (Frodes beslutning: han vil følge det
+eneste norske papiret i nærheten av dette markedet). Registreringen ligger i
+`notater/nod_regel_registrert.md` og skal ikke endres etterpå.
+
+Startdato 01.12.2026, krav 30 nye handler med minst 60 prosent treff, netto
+over null og p under 0,10. Kostnad 0,073 prosent, som er under en tiendedel
+av DRAM.DE sin, fordi Nordnet Gold i Norden tar 39 kroner hver vei og
+papiret er i kroner.
+
+| | NOD.OL | DRAM.DE |
+|---|---|---|
+| In-sample handler | 54 | 44 |
+| Treffrate | 59,3 % | 70,5 % |
+| Netto snitt | +0,70 % | +1,80 % |
+| p | 0,110 | 0,005 |
+
+**Notatet sier rett ut at grunnlaget er svakt**, og det er med vilje:
+korrelasjonen på 0,261 er omtrent det leting i tolv navn gir av seg selv,
+p er over 0,10 alene, og treffraten er under kravet. Registreringen er ikke
+et uttrykk for at vi tror på regelen. Den er måten å finne det ut på, og den
+koster ingenting så lenge ingen handler gjøres.
+
+**EN HARD BEGRENSNING FUNNET UNDERVEIS, og den er verdt å huske for alle
+framtidige sonder:** Hyperliquids candles rekker ULIKT langt tilbake etter
+oppløsning. Timescandler rundt 145 dager, 5-minutters bare **elleve**.
+Jeg ville måle et nattvindu som slutter 08:55, fordi Oslos åpningsauksjon
+prises 09:00:00 og en regel som krever at man kjenner kursen 09:00 og
+handler i auksjonen 09:00 ikke er utførbar. Det lot seg ikke gjøre: fem
+signaldager finnes, og fem dager er ingen måling. Vinduet til 08:55 er
+umålbart på historikk, i dag og for alltid bakover.
+
+Følgen er en **brist i regelen** som må føres per handel: enten handles det
+på avlesningen 08:55 med de siste fem minuttene ukjent, eller rett etter
+åpning med glidning. Det er to ulike regler, og blandes de, måler de 30
+handlene et gjennomsnitt av to ting. På DRAM.DE finnes ikke problemet, fordi
+Xetra priser rundt 09:04 og gir fire minutters slingringsmonn.
+
+**BORDET HAR FÅTT EN TELLER, og det er den viktigste endringen i dag.**
+Fram til nå har «0 av 30» stått som en tekst i HTML-en, altså en påstand
+ingen kontrollerte. Nå teller `teller()` i samleren faktisk opp handlene
+hver regel har utløst etter sin egen startdato, med treffrate og netto, og
+bordet viser begge med framdriftsstolpe. Kortet heter «De 30 nye handlene»
+og står rett under grafen, med teksten «dette er dommen». Alt annet på
+bordet er in-sample; dette er det eneste som teller.
+
+Begge står på 0 av 30.
+
+Bordet er publisert som **versjon 10**.
+
+Filer: `sonde_kjor_nod_registrering.py` (ny), `sonder/nod_registrering.json`
+(ny), `sonder/sonde_kjor_nod_registrering.txt` (ny),
+`notater/nod_regel_registrert.md` (ny), `dram_dashbord.py`,
+`dashbord/dram.html`, `dashbord/dram_data.json`.
 
 ---
 

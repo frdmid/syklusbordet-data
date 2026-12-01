@@ -42,6 +42,17 @@ from zoneinfo import ZoneInfo
 
 PERP, DEX = "xyz:DRAM", "xyz"
 ETF_EU, ETF_US = "DRAM.DE", "DRAM"
+# De to registrerte reglene, med hver sin startdato og kostnad. Telleverket
+# under foelger dem begge framover. Dette er hele poenget med bordet: uten
+# en teller forblir "0 av 30" en paastand ingen kontrollerer.
+REGLER = [
+    {"id": "dram", "papir": "DRAM.DE", "navn": "Defiance Memory UCITS ETF",
+     "boers": "Xetra", "start": "2026-11-30", "kost_pst": 0.25, "krav": 30,
+     "i_utvalget": {"handler": 44, "treffrate": 70.5, "netto_snitt": 1.80, "p": 0.005}},
+    {"id": "nod", "papir": "NOD.OL", "navn": "Nordic Semiconductor",
+     "boers": "Oslo Boers", "start": "2026-12-01", "kost_pst": 0.073, "krav": 30,
+     "i_utvalget": {"handler": 54, "treffrate": 59.3, "netto_snitt": 0.70, "p": 0.110}},
+]
 UT_TIME, INN_TIME = 22, 9            # norsk tid: amerikansk lukk, Xetra aapner
 GRENSE_PST, KOST_PST = 3.0, 0.25
 # Simuleringen nederst paa bordet. Beloepet er Frodes (10 000 euro per
@@ -283,6 +294,54 @@ def husk(eu_hele, forrige):
     return ut, hentet
 
 
+def natt_per_dato(c1):
+    """Nattbevegelsen per boersdag, 22:00 til 09:00 norsk tid. Samme
+    utregning som i simuleringen, men brukt av telleverket ogsaa."""
+    ut = {}
+    for t_utc in sorted(c1):
+        d_no = t_utc.astimezone(OSLO)
+        if d_no.hour != UT_TIME:
+            continue
+        slutt = (d_no + dt.timedelta(days=1)).replace(hour=INN_TIME, minute=0,
+                                                      second=0, microsecond=0)
+        s_utc = slutt.astimezone(dt.timezone.utc).replace(minute=0, second=0, microsecond=0)
+        if s_utc in c1:
+            ut[slutt.date().isoformat()] = 100 * (c1[s_utc] / c1[t_utc] - 1)
+    return ut
+
+
+def teller(natt, dager, regel, naa):
+    """Handlene regelen har utloest ETTER startdatoen sin. Dette er det
+    eneste som teller mot kravet paa 30. In-sample-tallene gjoer ikke det,
+    uansett hvor pene de er."""
+    kost = regel["kost_pst"]
+    liste = []
+    for rad in dager:
+        if rad["dato"] <= regel["start"]:
+            continue
+        n = natt.get(rad["dato"])
+        if n is None or abs(n) < GRENSE_PST or not rad["aapen"] or not rad["lukk"]:
+            continue
+        retn = 1 if n > 0 else -1
+        brutto = 100 * (rad["lukk"] / rad["aapen"] - 1) * retn
+        liste.append({"dato": rad["dato"], "natt_pst": round(n, 2),
+                      "retning": "opp" if retn > 0 else "ned",
+                      "okt_pst": round(100 * (rad["lukk"] / rad["aapen"] - 1), 2),
+                      "netto_pst": round(brutto - kost, 2),
+                      "riktig": bool(brutto > 0)})
+    n_h = len(liste)
+    treff = sum(1 for x in liste if x["riktig"])
+    netto = [x["netto_pst"] for x in liste]
+    return {**{k: regel[k] for k in ("id", "papir", "navn", "boers", "start",
+                                     "kost_pst", "krav", "i_utvalget")},
+            "handler": n_h, "igjen": max(0, regel["krav"] - n_h),
+            "treff": treff,
+            "treffrate": round(100 * treff / n_h, 1) if n_h else None,
+            "netto_snitt": round(sum(netto) / n_h, 2) if n_h else None,
+            "netto_sum": round(sum(netto), 2) if n_h else 0.0,
+            "handler_liste": liste[-10:]}
+
+
 def ferdige(eu, naa):
     """Deler dagsserien i ferdige oekter og dagens, hvis den fortsatt gaar.
     Returnerer (ferdige, dagens eller None)."""
@@ -407,6 +466,16 @@ def bygg():
         print(f"  hukommelsen holdt paa {len(hentet_fram)} dag(er) Yahoo ikke "
               f"hadde: {', '.join(hentet_fram)}", file=sys.stderr)
     natt, start, slutt = natt_saa_langt(c1, naa)
+    # Telleverket for begge regler. NOD hentes bare for dette.
+    n_dato = natt_per_dato(c1)
+    nye = []
+    for regel in REGLER:
+        try:
+            serie = eu_hele if regel["papir"] == ETF_EU else ferdige(yahoo(regel["papir"]), naa)[0]
+            nye.append(teller(n_dato, serie, regel, naa))
+        except Exception as e:
+            nye.append({**{k: regel[k] for k in ("id", "papir", "navn", "start", "krav")},
+                        "feil": f"{type(e).__name__}"})
     fund = k.get("funding")
     sti = os.path.join(ROT, "sonder", "dram_natt.json")
     sonde = json.load(open(sti, encoding="utf-8")) if os.path.exists(sti) else {}
@@ -448,6 +517,7 @@ def bygg():
         # kjoering kan bruke den som hukommelse. Rundt 120 rader i dag.
         "dager": eu_hele,
         "dager_fra_hukommelsen": hentet_fram,
+        "nye_handler": nye,
         "graf": graf(c1),
         "simulering": simuler(c1, eu_hele, eu_dagens),
         "regel": {"versjon": "EU", "kost_pst": KOST_PST, "registrert": "2026-11-30",

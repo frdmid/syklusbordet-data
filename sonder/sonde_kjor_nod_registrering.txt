@@ -1,0 +1,36 @@
+==============================================================================================
+TALLENE NOD-REGELEN REGISTRERES MED
+==============================================================================================
+   timescandler rekker 145 dager tilbake, 5-minutters bare 11
+   DERFOR kan vinduet til 08:55 ikke maales: 5 signaldager finnes, og det er ingen maaling
+   kostnad NOD 0.073 % (Nordnet Gold Norden, 39 kr hver vei), DRAM.DE 0.25 %
+
+NOD.OL
+   vindu til 09:00, 145 dager          54 handler, treff  59.3 %, netto snitt +0.70 %, median +0.64 %, korr +0.261, p 0.110
+
+DRAM.DE til sammenligning
+   vindu til 09:00, registrert regel   44 handler, treff  70.5 %, netto snitt +1.80 %, median +1.84 %, korr +0.283, p 0.005
+
+Vinduet til 08:55, som IKKE kan registreres (elleve dager med data)
+   NOD, for faa dager                   5 handler, treff   0.0 %, netto snitt -1.06 %, median -0.74 %, korr +0.194, p 1.000
+   DRAM.DE, for faa dager               5 handler, treff  60.0 %, netto snitt +0.51 %, median -0.19 %, korr +0.491, p 0.500
+
+==============================================================================================
+HVA SOM REGISTRERES
+==============================================================================================
+   Instrument      NOD.OL, Nordic Semiconductor, Oslo Boers, NOK
+   Signal          perpens bevegelse 22:00 til 09:00 norsk tid, grense 3.0 %
+   Handel          kjoep i aapningsauksjonen 09:00, salg i sluttauksjonen 16:25
+   BRIST           signalet er ferdig i samme sekund som auksjonen prises.
+                   Foer hver handel maa det foeres om den ble gjort paa
+                   avlesningen 08:55 eller rett etter aapning.
+   Kostnad         0.073 % tur og retur
+   Startdato       2026-12-01
+   Krav            30 nye handler, treffrate minst 60 %, netto over null, p under 0,10
+   In-sample       54 handler, 59.3 % treff, +0.70 % netto, p 0.11
+   Til sammenligning DRAM.DE: 70.5 % og +1.80 %
+
+   In-sample-tallene teller IKKE mot kravet. Dette er ikke arbitrasje,
+   det er en statistisk skjevhet som kan vaere innbilt.
+
+Lagret sonder\nod_registrering.json
