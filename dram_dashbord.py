@@ -44,13 +44,20 @@ PERP, DEX = "xyz:DRAM", "xyz"
 ETF_EU, ETF_US = "DRAM.DE", "DRAM"
 UT_TIME, INN_TIME = 22, 9            # norsk tid: amerikansk lukk, Xetra aapner
 GRENSE_PST, KOST_PST = 3.0, 0.25
-# Simuleringen nederst paa bordet (Frodes forutsetninger 30.11.2026):
-# bare lange handler, 10 000 euro per handel, 60 euro i kostnad per handel.
-# 60 av 10 000 er 0,60 %, altsaa mer enn det dobbelte av KOST_PST over, og
-# naermere det et ungt fond paa Xetra faktisk koster. De to tallene staar
-# side om side med vilje: KOST_PST er forutsetningen regelen ble maalt med,
-# SIM_KOST er Frodes egen.
-SIM_BELOP, SIM_KOST = 10000.0, 60.0
+# Simuleringen nederst paa bordet. Beloepet er Frodes (10 000 euro per
+# handel). Kostnaden var foerst et anslag paa 60 euro, men ble erstattet med
+# den FAKTISKE 01.12.2026, da Frode oppga megler og status:
+#   Nordnet Gold, kurtasje utenfor Norden 0,075 %, minimum 69 NOK.
+#   0,075 % av 10 000 euro er 7,50 euro hver vei, altsaa 15 euro tur og retur.
+#   Valutakonto paa Investeringskonto Zero (kun for Private Banking og Active
+#   Trader) gjoer at han holder euro og slipper vekslingen paa 0,25 % hver
+#   vei, som alene ville vaert 50 euro per handel.
+# DETTE ER KURTASJE, IKKE HELE KOSTNADEN. Spreaden i papiret kommer i
+# tillegg og er ikke maalt; dagsspennet er 4,25 % i median, saa den kan vaere
+# betydelig. Derfor regnes ogsaa en variant med SIM_SPREAD_PST paa toppen,
+# slik at bordet viser begge.
+SIM_BELOP, SIM_KOST = 10000.0, 15.0
+SIM_SPREAD_PST = 0.25
 # Xetra lukker 17:30 norsk tid. Yahoo gir dagens bar FOER oekten er over,
 # med "lukk" = kursen akkurat naa, og en slik dag er ikke en ferdig handel.
 # Frode fant det 30.11.2026: simuleringen hadde regnet dagens aapne oekt
@@ -336,6 +343,11 @@ def simuler(c1, eu, dagens=None):
         return {"antall": 0, "aapen": aapen}
     netto = [h["netto_eur"] for h in handler]
     treff = sum(1 for x in netto if x > 0)
+    # Hvor mange er i pluss FOER kostnad, og hva blir summen hvis spreaden
+    # koster like mye til. Begge staar paa bordet, saa kurtasjen alene ikke
+    # leses som hele regningen.
+    brutto = [h["brutto_eur"] for h in handler]
+    sum_spread = sum(brutto) - len(handler) * (SIM_KOST + SIM_BELOP * SIM_SPREAD_PST / 100)
     # Uten den beste handelen. Samme kontroll som papirportefoeljen fikk med
     # «uten 2020» 16.11.2026: baeres summen av ett enkelt utfall, skal det
     # staa paa bordet og ikke i en fotnote.
@@ -347,6 +359,10 @@ def simuler(c1, eu, dagens=None):
             "sum_eur": round(sum_netto), "snitt_eur": round(sum_netto / len(handler)),
             "median_eur": round(sorted(netto)[len(netto) // 2]),
             "beste_eur": max(netto), "verste_eur": min(netto),
+            "treff_uten_kost": sum(1 for x in brutto if x > 0),
+            "med_spread_sum_eur": round(sum_spread),
+            "med_spread_kost_eur": round(SIM_KOST + SIM_BELOP * SIM_SPREAD_PST / 100),
+            "spread_pst": SIM_SPREAD_PST,
             "trend": {k: {"antall": len(v), "treff": sum(1 for x in v if x > 0),
                           "sum_eur": round(sum(v)), "snitt_eur": round(sum(v) / len(v)),
                           "median_eur": round(sorted(v)[len(v) // 2])}

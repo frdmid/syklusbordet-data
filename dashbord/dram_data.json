@@ -1,15 +1,15 @@
 {
  "id": "dram",
- "laget": "2026-12-01 12:09",
+ "laget": "2026-12-01 12:34",
  "laget_tz": "Europe/Oslo",
  "om": "Tallene til DRAM-bordet, EU-varianten. Fylt av dram_dashbord.py. En publisert artifact faar ikke hente selv, saa alderen er alt siden er.",
  "perp": {
   "marked": "xyz:DRAM",
-  "mark": 42.004,
-  "orakel": 42.0,
-  "premie_pst": 0.01,
-  "doegnvolum_usd": 84808855.07249999,
-  "aapen_balanse": 1519474.400000002,
+  "mark": 42.052,
+  "orakel": 42.04,
+  "premie_pst": 0.029,
+  "doegnvolum_usd": 84798154.925,
+  "aapen_balanse": 1520678.4000000015,
   "funding_time_pst": 0.00063,
   "funding_aar_pst": 5.5
  },
@@ -24,8 +24,8 @@
   "endr_dag_pst": 11.09,
   "paagaar": {
    "dato": "2026-12-01",
-   "kurs": 3.82,
-   "fra_aapning_pst": 0.92,
+   "kurs": 3.84,
+   "fra_aapning_pst": 1.35,
    "lukker": "17:30 norsk tid"
   },
   "us_siste": 40.93
@@ -689,7 +689,7 @@
     "tir 1.12."
    ]
   ],
-  "timer": 147.0,
+  "timer": 147.23,
   "dager": 5,
   "perp_basis": 34.46,
   "etf_basis": 3.03,
@@ -1284,7 +1284,7 @@
    ],
    [
     147.0,
-    121.91
+    122.07
    ]
   ],
   "etf": [
@@ -1445,8 +1445,12 @@
     126.08
    ],
    [
-    146.9,
-    126.08
+    147.0,
+    126.69
+   ],
+   [
+    147.23,
+    126.61
    ]
   ],
   "natt": [
@@ -1478,30 +1482,34 @@
  },
  "simulering": {
   "antall": 17,
-  "treff": 10,
-  "uten_beste_sum_eur": 650,
-  "uten_beste_snitt_eur": 41,
+  "treff": 11,
+  "uten_beste_sum_eur": 1370,
+  "uten_beste_snitt_eur": 86,
   "belop_eur": 10000.0,
-  "kost_eur": 60.0,
-  "sum_eur": 2004,
-  "snitt_eur": 118,
-  "median_eur": 73,
-  "beste_eur": 1353,
-  "verste_eur": -521,
+  "kost_eur": 15.0,
+  "sum_eur": 2769,
+  "snitt_eur": 163,
+  "median_eur": 118,
+  "beste_eur": 1398,
+  "verste_eur": -476,
+  "treff_uten_kost": 12,
+  "med_spread_sum_eur": 2343,
+  "med_spread_kost_eur": 40,
+  "spread_pst": 0.25,
   "trend": {
    "opp": {
     "antall": 3,
     "treff": 1,
-    "sum_eur": -309,
-    "snitt_eur": -103,
-    "median_eur": -152
+    "sum_eur": -174,
+    "snitt_eur": -58,
+    "median_eur": -107
    },
    "ned": {
     "antall": 12,
-    "treff": 7,
-    "sum_eur": 2034,
-    "snitt_eur": 170,
-    "median_eur": 122
+    "treff": 8,
+    "sum_eur": 2574,
+    "snitt_eur": 214,
+    "median_eur": 167
    }
   },
   "fra": "2026-07-03",
@@ -1513,8 +1521,8 @@
     "trend": "opp",
     "okt_pst": 2.37,
     "brutto_eur": 237,
-    "netto_eur": 177,
-    "sum_eur": 582
+    "netto_eur": 222,
+    "sum_eur": 852
    },
    {
     "dato": "2026-08-19",
@@ -1522,8 +1530,8 @@
     "trend": "opp",
     "okt_pst": -2.74,
     "brutto_eur": -274,
-    "netto_eur": -334,
-    "sum_eur": 247
+    "netto_eur": -289,
+    "sum_eur": 562
    },
    {
     "dato": "2026-08-20",
@@ -1531,8 +1539,8 @@
     "trend": "opp",
     "okt_pst": -0.92,
     "brutto_eur": -92,
-    "netto_eur": -152,
-    "sum_eur": 96
+    "netto_eur": -107,
+    "sum_eur": 456
    },
    {
     "dato": "2026-10-19",
@@ -1540,8 +1548,8 @@
     "trend": "ned",
     "okt_pst": 1.82,
     "brutto_eur": 182,
-    "netto_eur": 122,
-    "sum_eur": 217
+    "netto_eur": 167,
+    "sum_eur": 622
    },
    {
     "dato": "2026-10-23",
@@ -1549,8 +1557,8 @@
     "trend": "ned",
     "okt_pst": 1.09,
     "brutto_eur": 109,
-    "netto_eur": 49,
-    "sum_eur": 267
+    "netto_eur": 94,
+    "sum_eur": 717
    },
    {
     "dato": "2026-10-28",
@@ -1558,8 +1566,8 @@
     "trend": "ned",
     "okt_pst": 0.44,
     "brutto_eur": 44,
-    "netto_eur": -16,
-    "sum_eur": 251
+    "netto_eur": 29,
+    "sum_eur": 746
    },
    {
     "dato": "2026-11-06",
@@ -1567,8 +1575,8 @@
     "trend": "ned",
     "okt_pst": -0.09,
     "brutto_eur": -9,
-    "netto_eur": -69,
-    "sum_eur": 183
+    "netto_eur": -24,
+    "sum_eur": 723
    },
    {
     "dato": "2026-11-11",
@@ -1576,8 +1584,8 @@
     "trend": "ned",
     "okt_pst": 4.4,
     "brutto_eur": 440,
-    "netto_eur": 380,
-    "sum_eur": 563
+    "netto_eur": 425,
+    "sum_eur": 1148
    },
    {
     "dato": "2026-11-19",
@@ -1585,8 +1593,8 @@
     "trend": "ned",
     "okt_pst": -0.24,
     "brutto_eur": -24,
-    "netto_eur": -84,
-    "sum_eur": 479
+    "netto_eur": -39,
+    "sum_eur": 1109
    },
    {
     "dato": "2026-11-23",
@@ -1594,8 +1602,8 @@
     "trend": "ned",
     "okt_pst": 14.13,
     "brutto_eur": 1413,
-    "netto_eur": 1353,
-    "sum_eur": 1832
+    "netto_eur": 1398,
+    "sum_eur": 2507
    },
    {
     "dato": "2026-11-27",
@@ -1603,8 +1611,8 @@
     "trend": "ned",
     "okt_pst": 0.06,
     "brutto_eur": 6,
-    "netto_eur": -54,
-    "sum_eur": 1778
+    "netto_eur": -9,
+    "sum_eur": 2498
    },
    {
     "dato": "2026-11-30",
@@ -1612,12 +1620,12 @@
     "trend": "ned",
     "okt_pst": 2.86,
     "brutto_eur": 286,
-    "netto_eur": 226,
-    "sum_eur": 2004
+    "netto_eur": 271,
+    "sum_eur": 2769
    }
   ],
   "aapen": null,
-  "kost_pst": 0.6
+  "kost_pst": 0.15
  },
  "regel": {
   "versjon": "EU",

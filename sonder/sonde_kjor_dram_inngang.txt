@@ -1,0 +1,56 @@
+============================================================================================
+HVA KOSTER DET AA KOMME SENT INN, NAAR MAN ER MED PAA ALLE DAGENE?
+============================================================================================
+   timesbarer 116 dager, 15-min 59 dager, 5-min 59 dager
+   kostnad 0.25 % tur og retur, lik for alle inngangene
+
+TIMESBARER, hele utvalget, LANGE  (17 signaldager)
+   auksjonen              snitt  +1.49 %, median  +0.94 %, treff  64.7 %
+   1 time sen (10:00)     snitt  +1.15 %, median  +0.65 %, treff  64.7 %, igjen av fordelen    77 %
+
+TIMESBARER, hele utvalget, KORTE  (27 signaldager)
+   auksjonen              snitt  +1.80 %, median  +1.82 %, treff  70.4 %
+   1 time sen (10:00)     snitt  +1.06 %, median  +1.13 %, treff  63.0 %, igjen av fordelen    59 %
+
+15-MINUTTERS, 60 dager, LANGE  (9 signaldager)
+   auksjonen              snitt  +2.41 %, median  +0.94 %, treff  66.7 %
+   15 min sen (09:15)     snitt  +1.85 %, median  +0.53 %, treff  77.8 %, igjen av fordelen    77 %
+   30 min sen (09:30)     snitt  +2.08 %, median  +0.59 %, treff  77.8 %, igjen av fordelen    86 %
+   45 min sen (09:45)     snitt  +1.93 %, median  +0.65 %, treff  66.7 %, igjen av fordelen    80 %
+   1 time sen (10:00)     snitt  +1.80 %, median  +1.07 %, treff  66.7 %, igjen av fordelen    74 %
+
+15-MINUTTERS, 60 dager, KORTE  (9 signaldager)
+   auksjonen              snitt  +2.31 %, median  +1.45 %, treff  55.6 %
+   15 min sen (09:15)     snitt  +2.28 %, median  +1.45 %, treff  66.7 %, igjen av fordelen    99 %
+   30 min sen (09:30)     snitt  +1.89 %, median  +0.77 %, treff  66.7 %, igjen av fordelen    82 %
+   45 min sen (09:45)     snitt  +1.60 %, median  +0.80 %, treff  66.7 %, igjen av fordelen    69 %
+   1 time sen (10:00)     snitt  +1.47 %, median  +1.13 %, treff  66.7 %, igjen av fordelen    64 %
+
+5-MINUTTERS, 60 dager, LANGE  (9 signaldager)
+   auksjonen              snitt  +2.41 %, median  +0.94 %, treff  66.7 %
+   5 min sen (09:05)      snitt  +2.02 %, median  +0.53 %, treff  66.7 %, igjen av fordelen    84 %
+   10 min sen (09:10)     snitt  +1.93 %, median  +0.43 %, treff  77.8 %, igjen av fordelen    80 %
+   15 min sen (09:15)     snitt  +1.96 %, median  +0.53 %, treff  77.8 %, igjen av fordelen    81 %
+   30 min sen (09:30)     snitt  +1.97 %, median  +0.73 %, treff  66.7 %, igjen av fordelen    81 %
+
+5-MINUTTERS, 60 dager, KORTE  (9 signaldager)
+   auksjonen              snitt  +2.31 %, median  +1.45 %, treff  55.6 %
+   5 min sen (09:05)      snitt  +2.07 %, median  +1.45 %, treff  55.6 %, igjen av fordelen    90 %
+   10 min sen (09:10)     snitt  +2.18 %, median  +0.89 %, treff  55.6 %, igjen av fordelen    94 %
+   15 min sen (09:15)     snitt  +2.06 %, median  +1.25 %, treff  66.7 %, igjen av fordelen    89 %
+   30 min sen (09:30)     snitt  +1.71 %, median  +1.11 %, treff  66.7 %, igjen av fordelen    74 %
+
+============================================================================================
+MOT KRITERIENE
+============================================================================================
+   K1 en time beholder 70 %     ja   (77 % igjen)
+   K2 minst 15 dager            ja   (17 dager)
+   K3 holder begge veier        NEI  (korte: 59 % igjen)
+   K4 grov og fin peker likt    ja   (time 77 % mot kvarter 77 %)
+
+   En time sen inngang er IKKE brukbar som reserve.
+   De fine tallene bygger paa ni dager og er indikasjoner, ikke maalinger.
+
+   Den registrerte regelen staar uansett laast og krever 30 nye handler.
+
+Lagret sonder\dram_inngang.json

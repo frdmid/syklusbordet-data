@@ -1,0 +1,192 @@
+{
+ "laget": "2026-12-01 12:33",
+ "kost_pst": 0.25,
+ "resultat": {
+  "time_lange": {
+   "0": {
+    "snitt": 1.49,
+    "median": 0.94,
+    "treff_pst": 64.7,
+    "andel_igjen_pst": null,
+    "dager": 17
+   },
+   "60": {
+    "snitt": 1.15,
+    "median": 0.65,
+    "treff_pst": 64.7,
+    "andel_igjen_pst": 77.1,
+    "dager": 17
+   }
+  },
+  "time_korte": {
+   "0": {
+    "snitt": 1.8,
+    "median": 1.82,
+    "treff_pst": 70.4,
+    "andel_igjen_pst": null,
+    "dager": 27
+   },
+   "60": {
+    "snitt": 1.06,
+    "median": 1.13,
+    "treff_pst": 63.0,
+    "andel_igjen_pst": 58.8,
+    "dager": 27
+   }
+  },
+  "kv_lange": {
+   "0": {
+    "snitt": 2.41,
+    "median": 0.94,
+    "treff_pst": 66.7,
+    "andel_igjen_pst": null,
+    "dager": 9
+   },
+   "15": {
+    "snitt": 1.85,
+    "median": 0.53,
+    "treff_pst": 77.8,
+    "andel_igjen_pst": 76.6,
+    "dager": 9
+   },
+   "30": {
+    "snitt": 2.08,
+    "median": 0.59,
+    "treff_pst": 77.8,
+    "andel_igjen_pst": 86.1,
+    "dager": 9
+   },
+   "45": {
+    "snitt": 1.93,
+    "median": 0.65,
+    "treff_pst": 66.7,
+    "andel_igjen_pst": 79.8,
+    "dager": 9
+   },
+   "60": {
+    "snitt": 1.8,
+    "median": 1.07,
+    "treff_pst": 66.7,
+    "andel_igjen_pst": 74.4,
+    "dager": 9
+   }
+  },
+  "kv_korte": {
+   "0": {
+    "snitt": 2.31,
+    "median": 1.45,
+    "treff_pst": 55.6,
+    "andel_igjen_pst": null,
+    "dager": 9
+   },
+   "15": {
+    "snitt": 2.28,
+    "median": 1.45,
+    "treff_pst": 66.7,
+    "andel_igjen_pst": 98.6,
+    "dager": 9
+   },
+   "30": {
+    "snitt": 1.89,
+    "median": 0.77,
+    "treff_pst": 66.7,
+    "andel_igjen_pst": 82.0,
+    "dager": 9
+   },
+   "45": {
+    "snitt": 1.6,
+    "median": 0.8,
+    "treff_pst": 66.7,
+    "andel_igjen_pst": 69.1,
+    "dager": 9
+   },
+   "60": {
+    "snitt": 1.47,
+    "median": 1.13,
+    "treff_pst": 66.7,
+    "andel_igjen_pst": 63.8,
+    "dager": 9
+   }
+  },
+  "fem_lange": {
+   "0": {
+    "snitt": 2.41,
+    "median": 0.94,
+    "treff_pst": 66.7,
+    "andel_igjen_pst": null,
+    "dager": 9
+   },
+   "5": {
+    "snitt": 2.02,
+    "median": 0.53,
+    "treff_pst": 66.7,
+    "andel_igjen_pst": 83.8,
+    "dager": 9
+   },
+   "10": {
+    "snitt": 1.93,
+    "median": 0.43,
+    "treff_pst": 77.8,
+    "andel_igjen_pst": 80.0,
+    "dager": 9
+   },
+   "15": {
+    "snitt": 1.96,
+    "median": 0.53,
+    "treff_pst": 77.8,
+    "andel_igjen_pst": 81.2,
+    "dager": 9
+   },
+   "30": {
+    "snitt": 1.97,
+    "median": 0.73,
+    "treff_pst": 66.7,
+    "andel_igjen_pst": 81.5,
+    "dager": 9
+   }
+  },
+  "fem_korte": {
+   "0": {
+    "snitt": 2.31,
+    "median": 1.45,
+    "treff_pst": 55.6,
+    "andel_igjen_pst": null,
+    "dager": 9
+   },
+   "5": {
+    "snitt": 2.07,
+    "median": 1.45,
+    "treff_pst": 55.6,
+    "andel_igjen_pst": 89.6,
+    "dager": 9
+   },
+   "10": {
+    "snitt": 2.18,
+    "median": 0.89,
+    "treff_pst": 55.6,
+    "andel_igjen_pst": 94.5,
+    "dager": 9
+   },
+   "15": {
+    "snitt": 2.06,
+    "median": 1.25,
+    "treff_pst": 66.7,
+    "andel_igjen_pst": 89.2,
+    "dager": 9
+   },
+   "30": {
+    "snitt": 1.71,
+    "median": 1.11,
+    "treff_pst": 66.7,
+    "andel_igjen_pst": 74.0,
+    "dager": 9
+   }
+  }
+ },
+ "dom": {
+  "K1": true,
+  "K2": true,
+  "K3": false,
+  "K4": true
+ }
+}

@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 01.12.2026 12:17.
+Sist oppdatert 01.12.2026 12:35.
 
 - **Dashbord:** versjon 90, https://claude.ai/artifact/5fSPzKWdZhhV1vWB6DNZbF
 - **DRAM-bordet:** eget dashbord for korte handler, **versjon 6** fra
@@ -56,6 +56,22 @@ Sist oppdatert 01.12.2026 12:17.
   signal. Tre av fire kriterier falt. **Bytter vi senere, er det en NY regel
   med egen startdato**, men merk at 0 av 30 handler er gjort, så et bytte nå
   ville ikke kastet oppsamlet bevisbyrde.
+- **KOSTNADEN ER NÅ FRODES FAKTISKE, 15 EURO PER HANDEL** (01.12.2026).
+  Nordnet Gold: 0,075 prosent utenfor Norden, minimum 69 NOK, altså 7,50
+  euro hver vei på 10 000. Valutakonto på Investeringskonto Zero sparer
+  vekslingen på 0,25 prosent hver vei, og den er **kun tilgjengelig for
+  Private Banking og Active Trader**. Simuleringen gikk fra 60 til 15 euro,
+  og summen fra 2 004 til 2 769 euro. Bordet viser nå også varianten med en
+  antatt spread på 0,25 prosent (40 euro per handel i alt): 2 343 euro.
+  Spreaden er ikke målt, og den er den største gjenværende usikkerheten.
+- **FORSINKET INNGANG ER MÅLT 01.12.2026** (`sonde_kjor_dram_inngang.py`).
+  Kommer man ikke inn i åpningsauksjonen, beholder man likevel mye: fem
+  minutter sen gir 84 prosent av fordelen igjen på lange handler, et kvarter
+  77 til 81, en time 77. Korte faller raskere, 59 prosent etter en time, så
+  K3 falt. Dette er en helt annen historie enn limitordren, som beholdt 3
+  prosent. **Er du sen, så kjøp likevel. Ikke sett limit på åpningskursen.**
+  Nordnet dokumenterer ikke om de sender ordrer inn i Xetras åpningsauksjon;
+  de oppgir bare 09:00 til 17:30. Det må testes med en liten ordre.
 - **LIMITORDRE PÅ ÅPNINGSKURSEN ER MÅLT OG FORKASTET 01.12.2026**
   (`sonde_kjor_dram_limit.py`). Den fylles ofte nok (76 til 89 prosent,
   avhengig av hvor raskt ordren legges), men **hver eneste dag den IKKE
@@ -233,6 +249,69 @@ Sist oppdatert 01.12.2026 12:17.
   Avgjort 18.11: onsdagsrutinen er en kopi fra repoet og er eneste vei inn. Championens evalueringsprotokoll er
   skrevet (`notater/champion_evaluering.md`, 12.11.2026). Se `notater/2026-11-11_prompt_forbedringer.md`.
 - **Eldre innslag:** `notater/logg/<år>-<mnd>.md`, en fil per måned.
+
+---
+
+### 01.12.2026 12:35, Claude Code (DRAM-økten)
+
+**FRODES FAKTISKE KOSTNAD INN I SIMULERINGEN, og den er fire ganger lavere
+enn anslaget.** Han oppga megler og status: Nordnet, Investeringskonto Zero,
+Gold (Private Banking), og har søkt om valutakonto.
+
+| Post | Sats | På 10 000 euro |
+|---|---|---|
+| Kurtasje utenfor Norden, Gold | 0,075 %, min 69 NOK | 7,50 euro hver vei |
+| Veksling MED valutakonto | holder euro, veksler én gang | 0 per handel |
+| Veksling UTEN valutakonto | 0,25 % hver vei | 50 euro per handel |
+
+Simuleringen bruker nå **15 euro per handel** i stedet for 60, og summen går
+fra 2 004 til **2 769 euro** over 17 handler. Den beste dagen står nå for 50
+prosent av resultatet i stedet for 68, fordi kostnadsdraget er mindre.
+
+**Valutakontoen er ikke en detalj, den er avgjørende, og den virker bare
+fordi han har Gold.** Nordnet skriver at valutakonto på IKZ «er kun
+tilgjengelig for Private Banking og Active Trader kunder». Uten den veksles
+hver handel automatisk til 0,25 prosent hver vei, altså 50 euro, som alene
+er mer enn tre ganger kurtasjen.
+
+**Bordet viser nå to summer.** Kurtasjen er ikke hele kostnaden: spreaden i
+papiret kommer i tillegg og er ikke målt. Legges det på 0,25 prosent av
+beløpet, altså 40 euro per handel i alt, faller summen til 2 343 euro. Det
+står på siden, fordi det er den usikkerheten som betyr mest for om dette er
+verdt å gjøre.
+
+**FORSINKET INNGANG MÅLT** (`sonde_kjor_dram_inngang.py`), fordi Nordnet
+ikke dokumenterer om de sender ordrer inn i Xetras åpningsauksjon. De oppgir
+bare at Xetra er åpen 09:00 til 17:30, og har en egen FAQ om åpningsauksjon
+for Oslo Børs, men ingen for Xetra.
+
+| Hvor sen | Lange, igjen av fordelen | Korte |
+|---|---|---|
+| 5 minutter | 84 % | 90 % |
+| 15 minutter | 77 til 81 % | 89 til 99 % |
+| 30 minutter | 81 til 86 % | 74 til 82 % |
+| 1 time | 77 % | 59 % |
+
+K3 falt, fordi de korte faller raskere enn de lange etter en time. Men
+hovedbildet er klart, og det står i skarp kontrast til limitordren:
+**er du sen, så kjøp likevel.** Fem minutter koster rundt en sjettedel av
+fordelen; en limit på åpningskursen kostet 97 prosent av den. De fine
+tallene bygger på ni dager og er indikasjoner.
+
+De to målingene henger sammen og gir ett praktisk råd: svaret på «jeg
+treffer kanskje ikke åpningskursen» er ikke å legge limit på den, men å
+kjøpe til markedskurs noen minutter senere.
+
+**Tidene på Xetra, hentet fra børsen selv:** innringingsfasen for ETFer
+starter 08:55, og prisen settes i overgangen til kontinuerlig handel, for
+ETFer rundt 09:04, med randomisert slutt. Nattvinduet vårt lukkes 09:00,
+altså før auksjonsprisen settes. Det er riktig vei.
+
+Bordet er publisert som **versjon 9**.
+
+Filer: `dram_dashbord.py`, `dashbord/dram.html`, `dashbord/dram_data.json`,
+`sonde_kjor_dram_inngang.py` (ny), `sonder/dram_inngang.json` (ny),
+`sonder/sonde_kjor_dram_inngang.txt` (ny).
 
 ---
 
