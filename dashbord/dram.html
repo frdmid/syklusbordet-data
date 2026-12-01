@@ -511,20 +511,23 @@ function nyeHandler(d){
 }
 
 function kort(d, b){
-  const n = d.natt || {}, p = d.perp || {}, iu = b.i_utvalget || {};
+  // Instrumentets EGET signal. Bordet har to, og Hydro hoerer til aluminium.
+  const n = (d.signaler || []).find(s => s.id === b.signal) || d.natt || {};
+  const iu = b.i_utvalget || {};
   const treff = iu.treffrate == null ? null : Math.round(iu.treffrate);
   const ut = [];
 
   ut.push(`<div class="kort">
     <h3>Nattsignalet <span class="tall">${n.saa_langt_pst == null ? "mangler" : sg(n.saa_langt_pst, 2) + " %"}</span>
       <span class="merke ${n.utloest ? "pa" : "av"}">${n.utloest ? "utløst" : "ikke utløst"}</span></h3>
-    <div class="hva">Perpen handles døgnet rundt, ETFen gjør ikke det. Flytter perpen seg mye mens begge børsene er stengt,
-      har den historisk pekt i samme retning som den europeiske ETFens egen økt den dagen. Grensen er
-      ${fmt(n.grense_pst, 1)} prosent, målt fra <b>22:00 til 09:00 norsk tid</b>, altså fra amerikansk stengning
-      til børsene i Europa åpner. Vinduet er i norsk tid og ikke UTC, slik at det følger børsene gjennom sommertid.</div>
+    <div class="hva"><b>${n.navn || "Signalet"}</b> (<code>${n.marked || ""}</code>) handles mens børsen
+      er stengt, ${b.papir} gjør ikke det. Flytter signalet seg mye i den perioden, har det historisk pekt i
+      samme retning som papirets egen økt den dagen. Grensen er ${fmt(n.grense_pst, 1)} prosent, målt
+      <b>${n.vindu || ""}</b>. Vinduet er i norsk tid og ikke UTC, slik at det følger børsene gjennom
+      sommertid.</div>
     <div class="fire">
-      <div><div class="l">Hva tallet er</div><div class="t">Hvor mye perpen har flyttet seg siden New York stengte.
-        ${n.ferdig ? "Vinduet er ferdig." : "Vinduet er ikke ferdig, så tallet kan endre seg."}</div></div>
+      <div><div class="l">Hva tallet er</div><div class="t">Hvor mye ${n.navn || "signalet"} har flyttet seg
+        mens ${b.boers} var stengt. ${n.ferdig ? "Vinduet er ferdig." : "Vinduet er ikke ferdig, så tallet kan endre seg."}</div></div>
       <div><div class="l">Hva du eventuelt gjør</div><div class="t">${n.utloest
         ? `Regelen sier: kjøp <b>${b.papir}</b> på ${b.boers} ved åpning <b>${b.aapner}</b> hvis natten var <b>opp</b>,
            selg kort hvis den var <b>ned</b>, og ut igjen ved stengning <b>${b.lukker}</b>. I natt peker den
@@ -534,48 +537,11 @@ function kort(d, b){
       <div><div class="l">Hva det koster</div><div class="t"><b>${fmt(b.kost_pst, 3)} prosent</b> tur og retur:
         ${b.kost_kilde}. Det er <b>kurtasjen</b>, ikke spreaden, og spreaden kommer i tillegg.</div></div>
       <div><div class="l">Hva som kan gå galt</div><div class="t">Åpningskursen du får er ikke nødvendigvis den i
-        tallene. Og hele grunnlaget er ${iu.handler || "?"} handler fra ett regime: en minneboom og et krakk på
-        fem måneder.</div></div>
+        tallene. Og grunnlaget er <b>${iu.handler || "?"} handler</b> med ${fmt(iu.treffrate, 1)} prosent treff og
+        p ${fmt(iu.p, 4)}, alt sammen i utvalget regelen ble funnet i. Telleren nederst er det som teller.</div></div>
     </div></div>`);
 
   ut.push(grafSvg(d, b));
-
-  ut.push(`<div class="kort">
-    <h3>Premie og funding <span class="tall">${sg(p.premie_pst, 2)} %</span>
-      <span class="merke ${Math.abs(p.premie_pst || 0) > 0.5 ? "pa" : "av"}">${Math.abs(p.premie_pst || 0) > 0.5 ? "skjevt" : "normalt"}</span></h3>
-    <div class="hva">Perpen skal følge orakelet, altså ETFen. Avviket kalles premie. Funding er betalingen mellom lange og
-      korte som drar perpen tilbake mot orakelet. Positiv funding betyr at de lange betaler de korte.</div>
-    <div class="fire">
-      <div><div class="l">Hva tallet er</div><div class="t">Perpen ligger <b>${sg(p.premie_pst, 2)} prosent</b> fra orakelet.
-        Funding er ${fmt(p.funding_time_pst, 4)} prosent i timen, altså <b>${sg(p.funding_aar_pst, 0)} prosent i året</b> hvis den blir stående.</div></div>
-      <div><div class="l">Hva du eventuelt gjør</div><div class="t">Som regel ingenting. Tallet forteller om perpen er dyr eller billig
-        mot det den skal følge. Er premien stor og funding høy, betaler du for å være lang.
-        Vil du ha eksponering uten den regningen, er ETFen selv alternativet.</div></div>
-      <div><div class="l">Hva det koster</div><div class="t">Funding trekkes hver time så lenge du står i posisjon.
-        ${sg(p.funding_aar_pst, 0)} prosent i året er ${fmt(Math.abs(p.funding_aar_pst || 0) / 365, 3)} prosent per døgn.
-        Over en dagshandel er det lite, over uker er det mye.</div></div>
-      <div><div class="l">Hva som kan gå galt</div><div class="t">Premien kan hoppe når orakelet oppdateres.
-        På samme børs falt SK Hynix-perpen nær 19 prosent på et feilprint, og utstederen måtte kompensere.
-        Det er en reell risiko på et marked som dette, ikke en teoretisk.</div></div>
-    </div></div>`);
-
-  ut.push(`<div class="kort">
-    <h3>Grunnlaget for regelen <span class="tall">${treff == null ? "mangler" : treff + " %"}</span>
-      <span class="merke av">i utvalget</span></h3>
-    <div class="hva">Dette er hva regelen gjorde på historikken den ble funnet i, ikke på nye handler.
-      ${iu.handler || "?"} handler, korrelasjon ${sg(iu.korr, 3)}, p ${fmt(iu.p, 4)}.</div>
-    <div class="fire">
-      <div><div class="l">Hva tallet er</div><div class="t">Riktig retning i <b>${fmt(iu.treffrate, 1)} prosent</b>
-        av ${iu.handler || "?"} handler, netto <b>${sg(iu.netto_snitt, 2)} prosent</b> per handel, målt med
-        ${fmt(b.maalt_med_kost_pst, 3)} prosent i kostnad. Din faktiske kurtasje er ${fmt(b.kost_pst, 3)}.</div></div>
-      <div><div class="l">Hva du eventuelt gjør</div><div class="t">Noter hver handel du faktisk gjør, med dato, retning og resultat.
-        Først når <b>30 nye</b> er gjort kan regelen vurderes. Før det er tallet til venstre bare historie.</div></div>
-      <div><div class="l">Hva det koster</div><div class="t">Å teste den koster det 30 handler koster, og hver av dem kan tape.
-        Det er prisen for å finne ut om tallet var ekte.</div></div>
-      <div><div class="l">Hva som kan gå galt</div><div class="t">At ${fmt(iu.treffrate, 0)} prosent var flaks i ett regime.
-        Det er den mest sannsynlige forklaringen på et høyt tall, og grunnen til at kravet om 30 nye handler
-        ikke skal flyttes.</div></div>
-    </div></div>`);
 
   return ut.join("");
 }

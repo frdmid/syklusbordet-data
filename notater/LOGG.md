@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 01.12.2026 15:02.
+Sist oppdatert 01.12.2026 15:07.
 
 - **Dashbord:** versjon 90, https://claude.ai/artifact/5fSPzKWdZhhV1vWB6DNZbF
 - **DRAM-bordet:** eget dashbord for korte handler, **versjon 6** fra
@@ -56,6 +56,13 @@ Sist oppdatert 01.12.2026 15:02.
   signal. Tre av fire kriterier falt. **Bytter vi senere, er det en NY regel
   med egen startdato**, men merk at 0 av 30 handler er gjort, så et bytte nå
   ville ikke kastet oppsamlet bevisbyrde.
+- **HVER FANE HAR NÅ BARE TRE ELEMENTER** (Frodes beslutning 01.12.2026):
+  ordre med trendregime, kurs, renters rente, nattsignalkortet, grafen og
+  simuleringen. «Premie og funding» og «Grunnlaget for regelen» er fjernet,
+  fordi begge sto dublert: premie og funding står på signalkortet på
+  startsiden, og grunnlagstallene står i telleren nederst. Legg dem ikke
+  tilbake. Fjerningen avdekket at premie-kortet viste PERPENS tall på
+  Hydro-fanen, som ikke hører hjemme der.
 - **BORDET HAR TO SIGNALER OG FIRE REGLER fra 01.12.2026.** Startsiden er en
   egen **signalfane** som bare viser signalene med farge og om de er utløst:
   DRAM-perpen (22:00 til 09:00, grense 3,0) og aluminium (17:00 til 09:00,
@@ -361,6 +368,38 @@ Sist oppdatert 01.12.2026 15:02.
   Avgjort 18.11: onsdagsrutinen er en kopi fra repoet og er eneste vei inn. Championens evalueringsprotokoll er
   skrevet (`notater/champion_evaluering.md`, 12.11.2026). Se `notater/2026-11-11_prompt_forbedringer.md`.
 - **Eldre innslag:** `notater/logg/<år>-<mnd>.md`, en fil per måned.
+
+---
+
+### 01.12.2026 15:07, Claude Code (DRAM-økten)
+
+**«Premie og funding» og «Grunnlaget for regelen» er fjernet fra alle faner**
+(Frodes beslutning: de tilfører ikke noe). Han har rett, og grunnen er at
+begge sto dublert etter ombyggingen tidligere i dag: premie, funding, mark,
+orakel og døgnvolum står på perpens signalkort på startsiden, og
+grunnlagstallene står i kortet «Alle tre reglene» nederst, som dessuten er
+det eneste stedet de hører hjemme ved siden av telleren.
+
+**Fjerningen avdekket en feil jeg ikke hadde sett:** premie-kortet leste
+`d.perp` og ble tegnet på ALLE faner, også Hydro, som ikke har noen perp.
+Hydro-fanen viste altså DRAM-perpens premie og funding som om de gjaldt
+aluminium.
+
+**Og den samme feilen satt i nattsignalkortet.** Det leste `d.natt`, altså
+perpsignalet, på alle fanene. Hydro-fanen viste +0,63 prosent, som er
+perpens nattbevegelse, i stedet for aluminiums −0,37. Kortet slår nå opp
+instrumentets eget signal i `d.signaler`, og teksten er gjort generell:
+signalets navn, marked og vindu kommer fra signalet i stedet for å være
+skrevet inn som «perpen» og «22:00 til 09:00».
+
+Lærdommen er verdt å notere for neste ombygging: da bordet hadde ett signal,
+var det riktig å lese `d.natt` overalt. Da det fikk to, ble hver slik
+lesning en feil, og de ser like riktige ut som før helt til noen ser på
+tallet. Alt som tegnes per instrument må hente fra instrumentet.
+
+Bordet er publisert som **versjon 15**.
+
+Filer: `dashbord/dram.html`.
 
 ---
 
