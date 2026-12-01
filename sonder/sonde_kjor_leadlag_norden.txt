@@ -1,0 +1,24 @@
+==================================================================================================
+REPRISER TYNNE NORDISKE AKSJER SEG LANGSOMT? LEAD-LAG PAA 59 PAPIRER
+==================================================================================================
+   lead SPY: 1254 dager, 2021-12-01 til 2026-11-30
+   lead SMH: 1254 dager, 2021-12-01 til 2026-11-30
+   59 papirer maalt, 1253 dager
+
+SPY (bredt marked) som ledende
+   K1  54 papirer: helning -0.216 per tierpotens omsetning, t -3.70, p 0.0002
+   K2  tynneste tredjedel: b_okt snitt +0.076, andel i oekten 0.13
+       tykkeste tredjedel: b_okt snitt -0.058, andel i oekten -0.21
+   K3  foerste halvdel: 52 papirer: helning -0.148 per tierpotens omsetning, t -2.92, p 0.0035
+   K3  andre halvdel: 49 papirer: helning -0.286 per tierpotens omsetning, t -4.26, p 0.0000
+   K4  uten de fem mest ekstreme: 49 papirer: helning -0.159 per tierpotens omsetning, t -4.20, p 0.0000
+
+SMH (halvledere) som ledende
+   K1  51 papirer: helning -0.212 per tierpotens omsetning, t -3.72, p 0.0002
+   K2  tynneste tredjedel: b_okt snitt +0.038, andel i oekten 0.15
+       tykkeste tredjedel: b_okt snitt -0.026, andel i oekten -0.24
+   K3  foerste halvdel: 51 papirer: helning -0.118 per tierpotens omsetning, t -1.99, p 0.0466
+   K3  andre halvdel: 38 papirer: helning -0.299 per tierpotens omsetning, t -4.20, p 0.0000
+   K4  uten de fem mest ekstreme: 46 papirer: helning -0.158 per tierpotens omsetning, t -5.03, p 0.0000
+
+Lagret sonder\leadlag_norden.json

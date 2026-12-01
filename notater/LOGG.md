@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 01.12.2026 14:01.
+Sist oppdatert 01.12.2026 14:27.
 
 - **Dashbord:** versjon 90, https://claude.ai/artifact/5fSPzKWdZhhV1vWB6DNZbF
 - **DRAM-bordet:** eget dashbord for korte handler, **versjon 6** fra
@@ -56,6 +56,19 @@ Sist oppdatert 01.12.2026 14:01.
   signal. Tre av fire kriterier falt. **Bytter vi senere, er det en NY regel
   med egen startdato**, men merk at 0 av 30 handler er gjort, så et bytte nå
   ville ikke kastet oppsamlet bevisbyrde.
+- **LEAD-LAG I NORDEN ER BEKREFTET 01.12.2026, og det er det sterkeste
+  funnet i hele undersøkelsen** (`sonde_kjor_leadlag_norden.py`). 59 papirer,
+  fem år, 1 253 dager, fire størrelsesordener i omsetning. Jo tynnere papir,
+  jo større del av responsen på gårsdagens amerikanske økt kommer i DAGENS
+  ØKT i stedet for i åpningsgapet: helning **−0,216 per tierpotens
+  omsetning, p 0,0002**. Tynneste tredjedel har positiv drift gjennom dagen
+  (b 0,076), tykkeste REVERSERER gapet (b −0,058). Holder i begge halvdeler
+  av femårsperioden og med både SPY og SMH som ledende, og overlever at de
+  fem mest ekstreme navnene tas ut. **Dette er det første funnet som er
+  testet i mer enn ett regime.** MEN størrelsen er liten: en amerikansk
+  bevegelse på 1 prosent gir 7,6 basispunkter drift i et tynt papir, altså
+  under kostnad. Det blir først interessant på store bevegelser, og det er
+  nettopp derfor minnesignalet med 3 prosents grense virket.
 - **BORDET HAR TRE FANER fra 01.12.2026**, en per registrert regel:
   DRAM.DE, NOD.OL og AQ.ST. Samme elementer i hver (ordre, kurs, graf, tre
   bokser, simulering), og gevinst og tap regnes med **samme forutsetninger**:
@@ -308,6 +321,85 @@ Sist oppdatert 01.12.2026 14:01.
   Avgjort 18.11: onsdagsrutinen er en kopi fra repoet og er eneste vei inn. Championens evalueringsprotokoll er
   skrevet (`notater/champion_evaluering.md`, 12.11.2026). Se `notater/2026-11-11_prompt_forbedringer.md`.
 - **Eldre innslag:** `notater/logg/<år>-<mnd>.md`, en fil per måned.
+
+---
+
+### 01.12.2026 14:27, Claude Code (DRAM-økten)
+
+**LEAD-LAG PÅ HELE DET NORDISKE UNIVERSET: bekreftet, og det er det
+sterkeste vi har** (Frodes bestilling etter pod shop-spørsmålet). Ny sonde
+`sonde_kjor_leadlag_norden.py`.
+
+**Tre valg skiller denne fra alt annet vi har gjort, og de er grunnen til at
+resultatet er verdt noe:**
+
+1. **Signalet er ikke perpen.** Hyperliquid rekker 145 dager, så alt annet på
+   bordet ligger i ett regime. Den egentlige ledende informasjonen er
+   gårsdagens amerikanske økt, som stenger 22:00 norsk tid, lenge før Norden
+   åpner. Den har fem år med historikk.
+2. **Testen er et tverrsnitt**, ikke en jakt på det beste navnet. Påstanden
+   er strukturell: fordeler responsen seg ulikt mellom gapet og økten
+   avhengig av hvor tynt papiret er? Da spiller det liten rolle hvilke navn
+   som kom med, så lenge universet spenner over størrelsene. Det gjør det:
+   fra 234 millioner til 46 000 euro i dagsomsetning.
+3. **Den kan deles i to perioder.** Fem år delt på midten, og funnet må holde
+   i begge. Det er innvendingen jeg har hatt mot alt annet på bordet, og her
+   kan den faktisk besvares.
+
+**Resultatet, 54 papirer med målbar respons, SPY som ledende:**
+
+| Kriterium | | |
+|---|---|---|
+| K1 tverrsnittet | helning **−0,216** per tierpotens omsetning | t −3,70, p 0,0002 |
+| K2 tynneste tredjedel | b_økt **+0,076**, andel i økten 0,13 | |
+| K2 tykkeste tredjedel | b_økt **−0,058**, andel i økten −0,21 | |
+| K3 første halvdel | −0,148 | p 0,0035 |
+| K3 andre halvdel | −0,286 | p 0,0000 |
+| K4 uten fem ekstreme | −0,159 | p 0,0000 |
+
+Med SMH (halvledere) som ledende: −0,212, p 0,0002, og K3 holder i begge
+halvdeler der også.
+
+**Hva tallene betyr.** For hver tierpotens mindre omsetning flytter omtrent
+0,22 av responsen seg fra åpningsgapet til dagens økt. De tykke papirene har
+NEGATIV andel, altså at økten reverserer deler av gapet: de overreagerer i
+åpningen og kommer tilbake. De tynne underreagerer i åpningen og driver
+videre gjennom dagen. Det er lærebokmønsteret for langsom
+informasjonsspredning, og det holder på tvers av 54 nordiske selskaper over
+fem år.
+
+Ytterpunktene: ENSU.OL +0,43, BEIA-B.ST +0,32, NCAB.ST +0,31, INSTAL.ST
++0,31 i den ene enden; FRO.OL −1,22, NESTE.HE −1,18, AKRBP.OL −0,93 i den
+andre.
+
+**AQ-mønsteret er altså ikke en minnegreie.** Det er en størrelseseffekt.
+Men merk nyansen: AQ sin egen b_økt mot SPY har t-verdi 1,05, altså ikke
+signifikant alene. AQ skilte seg ut mot MINNESIGNALET, ikke mot markedet
+generelt, og ligger midt på treet i dette tverrsnittet (andel 0,15).
+
+**Og det som gjør funnet mindre nyttig enn det ser ut:** størrelsen. b_økt
+på 0,076 betyr at en amerikansk bevegelse på 1 prosent gir 7,6 basispunkter
+drift gjennom dagen i et tynt papir. Det er langt under spread og kurtasje i
+nettopp de papirene. Effekten blir først handlbar på STORE bevegelser, og
+det er antakelig hele grunnen til at minnesignalet med 3 prosents grense
+virket: perpen beveger seg flere prosent når minneaksjer gjør det.
+
+Statistisk er dette altså solid og regimeuavhengig. Handelsmessig er det en
+forklaring på hvorfor det andre virket, ikke en ny strategi. En eventuell
+strategi måtte kombinere et STORT ledende utslag med papirer som er tynne nok
+til å drive og tykke nok til å handles, og det er akkurat der AQ ligger.
+
+Ingenting registreres fra dette. De tre reglene står urørt.
+
+**To feil rettet under kjøringen:** `ols()` hadde et minstekrav på 100
+punkter, ment for tidsserier, og tverrsnittet med noen titalls papirer falt
+derfor stille igjennom uten å skrive noe. Og delperiodene for K3 ble valgt
+med en maske bygget av aksjens børskalender, som har tre dager flere enn
+SPYs. Delperioden velges nå med dato, og hver serie filtrerer på sin egen
+indeks.
+
+Filer: `sonde_kjor_leadlag_norden.py` (ny), `sonder/leadlag_norden.json`
+(ny), `sonder/sonde_kjor_leadlag_norden.txt` (ny).
 
 ---
 
