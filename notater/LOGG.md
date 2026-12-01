@@ -15,11 +15,11 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 01.12.2026 15:11.
+Sist oppdatert 01.12.2026 15:19.
 
 - **Dashbord:** versjon 90, https://claude.ai/artifact/5fSPzKWdZhhV1vWB6DNZbF
-- **DRAM-bordet:** eget dashbord for korte handler, **versjon 6** fra
-  30.11.2026, https://claude.ai/artifact/5k3ksWYG7HybsCUJR4qTzd . Kilden er
+- **Nattsignaler:** eget dashbord for korte handler, **versjon 16** fra
+  01.12.2026, https://claude.ai/artifact/5k3ksWYG7HybsCUJR4qTzd . Kilden er
   `dashbord/dram.html`, tallene fylles av `dram_dashbord.py` til samlingen
   `data`, dokumentet `dram`. Lenket fra Syklusbordet. Siden henter ingenting
   selv; alderen på tallene vises stort og blir rød etter et døgn.
@@ -36,9 +36,9 @@ Sist oppdatert 01.12.2026 15:11.
   ordre** (Frodes bestilling): grønt «Kjøp DRAM på åpning» eller rødt «Ikke
   kjøp DRAM på åpning», med begrunnelsen og **trendregimet** under.
   **Advarselsboksen er fjernet 30.11.2026 etter Frodes beslutning.**
-  Forbeholdene står fortsatt i feltet «hva som kan gå galt» i hver boks og i
-  kortet «Grunnlaget for regelen», og simuleringen har sin egen om den beste
-  handelen. Legg den ikke tilbake uten at Frode ber om det.
+  Forbeholdene står fortsatt i feltet «hva som kan gå galt» i hver boks, og
+  simuleringen har sin egen om den beste handelen. Legg den ikke tilbake uten
+  at Frode ber om det.
 - **BARE FERDIGE ØKTER TELLER (Frode fant feilen 30.11.2026).** Yahoo gir
   dagens bar før børsen stenger, med «lukk» lik kursen i hentingsøyeblikket.
   Både sonden og simuleringen regnet den som en avsluttet handel. Nå ryker
@@ -71,6 +71,18 @@ Sist oppdatert 01.12.2026 15:11.
   startsiden, og grunnlagstallene står i telleren nederst. Legg dem ikke
   tilbake. Fjerningen avdekket at premie-kortet viste PERPENS tall på
   Hydro-fanen, som ikke hører hjemme der.
+- **3,0-GRENSEN ER TESTET OG STÅR 01.12.2026**
+  (`sonde_kjor_perp_terskel.py`). Frode spurte om 2,9 eller 3,1 var bedre.
+  Svaret er at **2,8, 2,9 og 3,0 er samme regel**: ingen natt i utvalget
+  faller mellom dem, så alle tre gir 44 handler på DRAM.DE og 54 på NOD og
+  AQ, med identiske tall. Kurven er flat over hele området 2,0 til 4,0, og
+  **de tre papirene er uenige om hvor toppen ligger** (DRAM 3,2, NOD 3,6,
+  AQ 2,8). Uenigheten er beviset: forskjellene er støy. Det styrker den
+  registrerte regelen, for den henger ikke på terskelen. **Grensen ble ikke
+  endret**, og beslutningsregelen om det sto i sonden før kjøring. Merk
+  fellen som ble unngått: NOD har p 0,110 på 3,0 men 0,092 på 2,5, altså
+  under 0,10. Å flytte grensen dit ville vært å kjøpe signifikans på de
+  samme 145 dagene som fant sammenhengen.
 - **BORDET HAR TO SIGNALER OG FIRE REGLER fra 01.12.2026.** Startsiden er en
   egen **signalfane** som bare viser signalene med farge og om de er utløst:
   DRAM-perpen (22:00 til 09:00, grense 3,0) og aluminium (17:00 til 09:00,
@@ -376,6 +388,61 @@ Sist oppdatert 01.12.2026 15:11.
   Avgjort 18.11: onsdagsrutinen er en kopi fra repoet og er eneste vei inn. Championens evalueringsprotokoll er
   skrevet (`notater/champion_evaluering.md`, 12.11.2026). Se `notater/2026-11-11_prompt_forbedringer.md`.
 - **Eldre innslag:** `notater/logg/<år>-<mnd>.md`, en fil per måned.
+
+---
+
+### 01.12.2026 15:19, Claude Code (DRAM-økten)
+
+**3,0-GRENSEN FOR PERPSIGNALET ER TESTET OG STÅR.** Frode spurte om den var
+bedre på 2,9 eller 3,1. Sonden `sonde_kjor_perp_terskel.py` måler kurven,
+men hensikten er motsatt av å finne beste terskel, og det står i sonden:
+reglene ER registrert på 3,0 med telleverk på 0 av 30, så å flytte grensen
+til tallet som måler best på de samme dagene er å tilpasse regelen til støy
+i sitt eget utvalg. Beslutningsregelen sto skrevet før kjøring:
+**sonden endrer ikke grensen.** Den har to utfall, «stol mer» eller «stol
+mindre», og utfallet ble det kjedelige jeg håpet på.
+
+**1. 2,8, 2,9 og 3,0 er samme regel.** Ikke én natt i utvalget faller mellom
+dem. Alle tre gir 44 handler på DRAM.DE og 54 på NOD og AQ, med identiske
+treffrater og identisk netto. Spørsmålet om 2,9 har altså ikke noe svar å
+gi: det er ikke en annen regel på disse dataene.
+
+**2. Kurven er flat over hele området.** Netto per handel:
+
+| Grense | DRAM.DE | NOD.OL | AQ.ST |
+|---|---|---|---|
+| 2,5 % | +1,76 % | +0,71 % | +1,09 % |
+| **3,0 %** | **+1,80 %** | **+0,70 %** | **+1,20 %** |
+| 3,2 % | +1,99 % | +0,72 % | +1,13 % |
+| 3,6 % | +1,69 % | +0,84 % | +1,04 % |
+| 4,0 % | +1,39 % | +0,50 % | +0,61 % |
+
+**3. De tre papirene er uenige om hvor toppen ligger:** DRAM 3,2, NOD 3,6,
+AQ 2,8. Det er det avgjørende. Fantes det et ekte optimum i signalet, ville
+de tre pekt samme vei. Uenigheten sier at forskjellene mellom nivåene er
+støy, og at terskelen bare er et handelsfilter. Regelen hviler på den
+terskelfrie korrelasjonen natt mot økt, som er +0,283 for DRAM, +0,261 for
+NOD og +0,367 for AQ.
+
+**4. Fellen som ble unngått, og som er verdt å ha skrevet ned:** NOD har
+p 0,110 på 3,0, altså over kravet om 0,10, men p 0,092 på 2,5. Det finnes
+altså en terskel som ville gjort NOD-regelen «signifikant». Å flytte den dit
+er å kjøpe signifikans på de samme 145 dagene som fant sammenhengen. Den
+står på 3,0.
+
+**5. En liten ting som ble avdekket underveis, og som ikke er en feil men
+verdt å vite:** telleverket på bordet måler «riktig» på BRUTTO, slik regelen
+ble registrert. På NOD og AQ er det det samme, for kostnaden er 0,073 %. På
+DRAM.DE med 0,25 % skiller de seg: 70,5 prosent brutto, 63,6 prosent etter
+kostnad. Begge over 60, så kravet er ikke i fare, men en regel kan i
+prinsippet bestå 60-prosentkravet brutto og likevel ha under 60 prosent
+handler som tjener penger. Sonden rapporterer nå begge.
+
+Bordet er ikke endret, og ingen regel er endret. Dette er bare en test av
+en regel vi alt har.
+
+Filer: `sonde_kjor_perp_terskel.py` (ny), `sonder/perp_terskel.json`,
+`sonder/sonde_kjor_perp_terskel.txt`, `sonder/perp_terskel_graf.svg`.
 
 ---
 

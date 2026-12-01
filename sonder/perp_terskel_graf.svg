@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 420" font-family="Inter,Segoe UI,sans-serif">
+<rect width="980" height="420" fill="#fcfcfb"/>
+<text x="70" y="26" font-size="15" font-weight="700" fill="#18181b">Netto per handel mot valgt grense, perpsignalet 22:00 til 09:00</text>
+<line x1="70" y1="346.0" x2="950" y2="346.0" stroke="#e4e4e7"/>
+<text x="61" y="350.0" font-size="11" fill="#71717a" text-anchor="end">0.0 %</text>
+<line x1="70" y1="277.8" x2="950" y2="277.8" stroke="#e4e4e7"/>
+<text x="61" y="281.8" font-size="11" fill="#71717a" text-anchor="end">0.5 %</text>
+<line x1="70" y1="209.6" x2="950" y2="209.6" stroke="#e4e4e7"/>
+<text x="61" y="213.6" font-size="11" fill="#71717a" text-anchor="end">1.0 %</text>
+<line x1="70" y1="141.5" x2="950" y2="141.5" stroke="#e4e4e7"/>
+<text x="61" y="145.5" font-size="11" fill="#71717a" text-anchor="end">1.5 %</text>
+<line x1="70" y1="73.3" x2="950" y2="73.3" stroke="#e4e4e7"/>
+<text x="61" y="77.3" font-size="11" fill="#71717a" text-anchor="end">2.0 %</text>
+<text x="70.0" y="366.0" font-size="11" fill="#71717a" text-anchor="middle">2.0 %</text>
+<text x="290.0" y="366.0" font-size="11" fill="#71717a" text-anchor="middle">2.5 %</text>
+<text x="510.0" y="366.0" font-size="11" fill="#71717a" text-anchor="middle">3.0 %</text>
+<text x="730.0" y="366.0" font-size="11" fill="#71717a" text-anchor="middle">3.5 %</text>
+<text x="950.0" y="366.0" font-size="11" fill="#71717a" text-anchor="middle">4.0 %</text>
+<rect x="422.0" y="46" width="88.0" height="300" fill="#18181b" opacity="0.07"/>
+<line x1="510.0" y1="46" x2="510.0" y2="346" stroke="#18181b" stroke-width="2"/>
+<text x="517.0" y="60" font-size="11.5" font-weight="700" fill="#18181b">registrert 3,0 %</text>
+<text x="415.0" y="60" font-size="11" fill="#52525b" text-anchor="end">2,8 til 3,0 er</text>
+<text x="415.0" y="74" font-size="11" fill="#52525b" text-anchor="end">samme regel</text>
+<polyline points="70.0,142.3 114.0,111.2 158.0,108.3 202.0,106.7 246.0,106.7 290.0,106.7 334.0,106.7 378.0,106.7 422.0,100.5 466.0,100.5 510.0,100.5 554.0,107.5 598.0,75.0 642.0,75.0 686.0,82.7 730.0,82.7 774.0,115.5 818.0,115.5 862.0,101.9 906.0,106.4 950.0,156.9" fill="none" stroke="#2563eb" stroke-width="2.4" stroke-linejoin="round"/>
+<circle cx="510.0" cy="100.5" r="5" fill="#2563eb" stroke="#fcfcfb" stroke-width="2"/>
+<text x="958.0" y="160.9" font-size="11.5" font-weight="600" fill="#2563eb">DRAM.DE</text>
+<polyline points="70.0,261.3 114.0,251.6 158.0,250.0 202.0,262.8 246.0,253.4 290.0,249.0 334.0,249.0 378.0,253.0 422.0,251.1 466.0,251.1 510.0,251.1 554.0,269.4 598.0,247.7 642.0,250.4 686.0,237.0 730.0,237.0 774.0,231.9 818.0,231.9 862.0,241.7 906.0,256.1 950.0,278.2" fill="none" stroke="#059669" stroke-width="2.4" stroke-linejoin="round"/>
+<circle cx="510.0" cy="251.1" r="5" fill="#059669" stroke="#fcfcfb" stroke-width="2"/>
+<text x="958.0" y="282.2" font-size="11.5" font-weight="600" fill="#059669">NOD.OL</text>
+<polyline points="70.0,210.7 114.0,198.7 158.0,200.6 202.0,200.5 246.0,203.9 290.0,197.5 334.0,197.5 378.0,185.6 422.0,182.0 466.0,182.0 510.0,182.0 554.0,200.0 598.0,192.2 642.0,192.0 686.0,196.0 730.0,196.0 774.0,203.8 818.0,203.8 862.0,225.5 906.0,241.3 950.0,263.4" fill="none" stroke="#b45309" stroke-width="2.4" stroke-linejoin="round"/>
+<circle cx="510.0" cy="182.0" r="5" fill="#b45309" stroke="#fcfcfb" stroke-width="2"/>
+<text x="958.0" y="267.4" font-size="11.5" font-weight="600" fill="#b45309">AQ.ST</text>
+<text x="70" y="386" font-size="11.5" fill="#52525b">Alle tre kurvene er flate over hele omraadet 2,0 til 4,0, og de tre papirene er uenige om hvor toppen ligger (3,2 / 3,6 / 2,8).</text>
+<text x="70" y="403" font-size="11.5" fill="#52525b">Uenigheten er beviset: forskjellene mellom nivaaene er stoey, ikke et ekte optimum. Grensen staar paa 3,0.</text>
+</svg>
