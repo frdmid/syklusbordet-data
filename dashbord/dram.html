@@ -107,6 +107,28 @@ header.top{border-bottom:1px solid var(--rule); background:color-mix(in srgb,var
 .grafkort .tegn{display:flex; flex-wrap:wrap; gap:6px 18px; font-size:12px; color:var(--ink-2); margin-top:4px}
 .grafkort .tegn i{display:inline-block; width:22px; height:3px; border-radius:2px; margin-right:6px; vertical-align:middle}
 .grafkort .tegn .natt{width:14px; height:11px; border-radius:2px; background:var(--accent); opacity:.14}
+.faner{display:flex; flex-wrap:wrap; gap:6px; margin:20px 0 0; border-bottom:1px solid var(--rule-strong)}
+.faner button{font:inherit; font-size:13.5px; font-weight:600; color:var(--muted);
+  background:none; border:none; border-bottom:3px solid transparent; padding:9px 14px 8px;
+  cursor:pointer; margin-bottom:-1px}
+.faner button:hover{color:var(--ink)}
+.faner button[aria-selected="true"]{color:var(--ink); border-bottom-color:var(--accent)}
+.faner button small{display:block; font-weight:400; font-size:10.5px; color:var(--muted)}
+.aarstall{border:1px solid var(--rule-strong); border-radius:3px; background:var(--surface);
+  box-shadow:var(--shadow); padding:13px 16px; margin:16px 0 0}
+.aarstall .l{font-size:10.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted);
+  font-weight:600}
+.aarstall .v{font-size:27px; font-weight:700; letter-spacing:-.02em; margin:3px 0 2px;
+  font-family:"IBM Plex Mono",monospace}
+.aarstall .v.pluss{color:var(--good)} .aarstall .v.minus{color:var(--crit)}
+.aarstall .v small{font-family:"IBM Plex Sans",sans-serif; font-size:14px; font-weight:500;
+  color:var(--ink-2); letter-spacing:0}
+.aarstall .u{font-size:12px; color:var(--muted); max-width:78ch; line-height:1.5}
+.aarstall .u b{color:var(--ink)}
+.fanetopp{display:flex; flex-wrap:wrap; gap:8px 22px; margin:14px 0 2px; align-items:baseline}
+.fanetopp div{font-size:12.5px; color:var(--muted)}
+.fanetopp b{display:block; font-size:16px; color:var(--ink); font-weight:600;
+  font-family:"IBM Plex Mono",monospace}
 h2.sec{font-size:11px; text-transform:uppercase; letter-spacing:.09em; font-weight:600;
   color:var(--muted); margin:30px 0 10px; padding-bottom:7px; border-bottom:1px solid var(--rule)}
 .kort{border:1px solid var(--rule); border-radius:3px; background:var(--surface);
@@ -169,8 +191,12 @@ code{font-family:"IBM Plex Mono",monospace; font-size:12px; background:var(--sur
     e-post uansett, og <b>17:45</b> etter Xetra-lukk. Står det likevel ingen ferske tall, sier feltet over
     det med store bokstaver, og ordren slås av.</p>
   <div class="hero" id="hero"></div>
-  <h2 class="sec">Signalene</h2>
-  <div id="kort"></div>
+
+  <div class="faner" id="faner" role="tablist"></div>
+  <div id="fane"></div>
+
+  <h2 class="sec">De 30 nye handlene</h2>
+  <div id="nye"></div>
 
   <h2 class="sec">Hva du ser på</h2>
   <div class="kort">
@@ -199,9 +225,6 @@ code{font-family:"IBM Plex Mono",monospace; font-size:12px; background:var(--sur
     </div>
   </div>
 
-  <h2 class="sec">Simulering</h2>
-  <div class="sim" id="sim"></div>
-
   <footer>
     <p id="kilde"></p>
     <p>Tallene fylles av <code>dram_dashbord.py</code> i repoet frdmid/syklusbordet-data. Siden henter ingenting
@@ -213,7 +236,7 @@ code{font-family:"IBM Plex Mono",monospace; font-size:12px; background:var(--sur
 </div>
 
 <script>
-const SEED = {"id":"dram","laget":"2026-12-01 13:04","laget_tz":"Europe/Oslo","om":"Tallene til DRAM-bordet, EU-varianten. Fylt av dram_dashbord.py. En publisert artifact faar ikke hente selv, saa alderen er alt siden er.","perp":{"marked":"xyz:DRAM","mark":42.045,"orakel":42.043,"premie_pst":0.005,"doegnvolum_usd":84148405.66619982,"aapen_balanse":1520496.000000001,"funding_time_pst":0.00063,"funding_aar_pst":5.5},"etf":{"ticker":"DRAM.DE","navn":"Defiance Memory UCITS ETF","isin":"IE000CEUZ052","boers":"Xetra","valuta":"EUR","siste":3.74,"dato":"2026-11-30","endr_dag_pst":11.09,"paagaar":{"dato":"2026-12-01","kurs":3.84,"fra_aapning_pst":1.44,"lukker":"17:30 norsk tid"},"us_siste":40.93},"natt":{"vindu":"22:00 til 09:00 norsk tid","fra":"2026-11-30 22:00","til":"2026-12-01 09:00","saa_langt_pst":0.63,"ferdig":true,"grense_pst":3.0,"utloest":false,"retning":"opp","kommando":{"farge":"rød","ordre":"Ikke kjøp DRAM på åpning","hvorfor":"Bevegelsen er 0.63 prosent, under grensen på 3. Regelen handler ikke i dag."}},"trend":{"regime":"opp","dager":20,"snitt":3.58,"sist":3.74,"avstand_pst":4.5},"nye_handler":[{"id":"dram","papir":"DRAM.DE","navn":"Defiance Memory UCITS ETF","boers":"Xetra","start":"2026-11-30","kost_pst":0.25,"krav":30,"i_utvalget":{"handler":44,"treffrate":70.5,"netto_snitt":1.8,"p":0.005},"handler":0,"igjen":30,"treff":0,"treffrate":null,"netto_snitt":null,"netto_sum":0.0,"handler_liste":[]},{"id":"nod","papir":"NOD.OL","navn":"Nordic Semiconductor","boers":"Oslo Boers","start":"2026-12-01","kost_pst":0.073,"krav":30,"i_utvalget":{"handler":54,"treffrate":59.3,"netto_snitt":0.7,"p":0.11},"handler":0,"igjen":30,"treff":0,"treffrate":null,"netto_snitt":null,"netto_sum":0.0,"handler_liste":[]}],"graf":{"start":"2026-11-25 09:00","signaler":[{"t":24.0,"pst":1.49,"utloest":false,"retning":"opp"},{"t":48.0,"pst":5.29,"utloest":true,"retning":"opp"},{"t":120.0,"pst":4.23,"utloest":true,"retning":"opp"},{"t":144.0,"pst":0.63,"utloest":false,"retning":"opp"}],"dagmerker":[[15.0,"tor 26.11."],[39.0,"fre 27.11."],[63.0,"lør 28.11."],[87.0,"søn 29.11."],[111.0,"man 30.11."],[135.0,"tir 1.12."]],"timer":148.0,"dager":5,"perp_basis":34.46,"etf_basis":3.03,"perp":[[0.0,100.0],[1.0,98.4],[2.0,98.43],[3.0,97.83],[4.0,97.52],[5.0,95.45],[6.0,97.01],[7.0,94.02],[8.0,94.04],[9.0,96.72],[10.0,99.64],[11.0,100.55],[12.0,101.23],[13.0,100.82],[14.0,101.29],[15.0,101.86],[16.0,103.67],[17.0,103.0],[18.0,102.28],[19.0,102.55],[20.0,103.38],[21.0,102.61],[22.0,102.04],[23.0,102.17],[24.0,102.32],[25.0,101.96],[26.0,101.15],[27.0,102.03],[28.0,102.24],[29.0,102.14],[30.0,102.01],[31.0,102.03],[32.0,101.7],[33.0,101.56],[34.0,102.17],[35.0,102.29],[36.0,102.46],[37.0,102.9],[38.0,101.73],[39.0,102.0],[40.0,102.16],[41.0,103.63],[42.0,105.62],[43.0,106.67],[44.0,106.48],[45.0,107.91],[46.0,107.37],[47.0,107.14],[48.0,108.34],[49.0,107.75],[50.0,108.72],[51.0,107.62],[52.0,108.17],[53.0,107.89],[54.0,104.88],[55.0,107.48],[56.0,108.09],[57.0,109.8],[58.0,108.75],[59.0,108.76],[60.0,108.95],[61.0,108.73],[62.0,108.18],[63.0,108.58],[64.0,108.61],[65.0,108.7],[66.0,108.83],[67.0,108.95],[68.0,108.99],[69.0,108.32],[70.0,108.7],[71.0,108.87],[72.0,108.67],[73.0,108.77],[74.0,108.58],[75.0,108.65],[76.0,108.61],[77.0,108.18],[78.0,108.43],[79.0,108.26],[80.0,108.22],[81.0,108.34],[82.0,108.71],[83.0,108.7],[84.0,108.79],[85.0,108.79],[86.0,108.88],[87.0,109.01],[88.0,109.19],[89.0,109.22],[90.0,109.93],[91.0,110.37],[92.0,110.22],[93.0,110.87],[94.0,110.74],[95.0,110.4],[96.0,109.84],[97.0,109.55],[98.0,109.55],[99.0,110.8],[100.0,111.5],[101.0,112.53],[102.0,112.56],[103.0,112.59],[104.0,113.41],[105.0,113.42],[106.0,113.35],[107.0,113.86],[108.0,113.64],[109.0,112.19],[110.0,112.2],[111.0,112.37],[112.0,113.75],[113.0,113.12],[114.0,113.86],[115.0,115.27],[116.0,115.5],[117.0,115.7],[118.0,117.13],[119.0,116.85],[120.0,116.94],[121.0,116.14],[122.0,117.68],[123.0,116.73],[124.0,117.46],[125.0,115.84],[126.0,118.09],[127.0,118.08],[128.0,118.44],[129.0,119.88],[130.0,118.89],[131.0,119.54],[132.0,118.66],[133.0,118.55],[134.0,118.55],[135.0,120.41],[136.0,120.19],[137.0,120.54],[138.0,123.82],[139.0,122.17],[140.0,121.7],[141.0,120.39],[142.0,119.37],[143.0,119.81],[144.0,119.3],[145.0,120.01],[146.0,121.6],[147.0,122.16],[148.0,122.04]],"etf":[[0.0,100.0],[1.0,98.89],[2.0,98.05],[3.0,98.7],[4.0,97.41],[5.0,96.32],[6.0,97.06],[7.0,95.74],[8.0,95.31],[24.0,106.26],[25.0,105.05],[26.0,104.89],[27.0,105.32],[28.0,105.23],[29.0,105.65],[30.0,105.61],[31.0,105.38],[32.0,105.69],[48.0,111.16],[49.0,110.86],[50.0,111.37],[51.0,109.41],[52.0,110.7],[53.0,111.08],[54.0,107.91],[55.0,109.92],[56.0,110.42],[120.0,120.67],[121.0,120.17],[122.0,121.53],[123.0,121.49],[124.0,122.2],[125.0,120.17],[126.0,122.19],[127.0,122.73],[128.0,122.04],[144.0,123.8],[145.0,124.66],[146.0,126.08],[147.0,127.1],[147.76,126.72]],"natt":[[13.0,24.0],[37.0,48.0],[61.0,72.0],[85.0,96.0],[109.0,120.0],[133.0,144.0]]},"simulering":{"antall":17,"treff":11,"uten_beste_sum_eur":1370,"uten_beste_snitt_eur":86,"belop_eur":10000.0,"kost_eur":15.0,"sum_eur":2769,"snitt_eur":163,"median_eur":118,"beste_eur":1398,"verste_eur":-476,"treff_uten_kost":12,"med_spread_sum_eur":2343,"med_spread_kost_eur":40,"spread_pst":0.25,"trend":{"opp":{"antall":3,"treff":1,"sum_eur":-174,"snitt_eur":-58,"median_eur":-107},"ned":{"antall":12,"treff":8,"sum_eur":2574,"snitt_eur":214,"median_eur":167}},"fra":"2026-07-03","til":"2026-11-30","handler":[{"dato":"2026-08-17","natt_pst":4.15,"trend":"opp","okt_pst":2.37,"brutto_eur":237,"netto_eur":222,"sum_eur":852},{"dato":"2026-08-19","natt_pst":3.03,"trend":"opp","okt_pst":-2.74,"brutto_eur":-274,"netto_eur":-289,"sum_eur":562},{"dato":"2026-08-20","natt_pst":3.04,"trend":"opp","okt_pst":-0.92,"brutto_eur":-92,"netto_eur":-107,"sum_eur":456},{"dato":"2026-10-19","natt_pst":6.44,"trend":"ned","okt_pst":1.82,"brutto_eur":182,"netto_eur":167,"sum_eur":622},{"dato":"2026-10-23","natt_pst":4.63,"trend":"ned","okt_pst":1.09,"brutto_eur":109,"netto_eur":94,"sum_eur":717},{"dato":"2026-10-28","natt_pst":5.02,"trend":"ned","okt_pst":0.44,"brutto_eur":44,"netto_eur":29,"sum_eur":746},{"dato":"2026-11-06","natt_pst":3.83,"trend":"ned","okt_pst":-0.09,"brutto_eur":-9,"netto_eur":-24,"sum_eur":723},{"dato":"2026-11-11","natt_pst":6.53,"trend":"ned","okt_pst":4.4,"brutto_eur":440,"netto_eur":425,"sum_eur":1148},{"dato":"2026-11-19","natt_pst":4.64,"trend":"ned","okt_pst":-0.24,"brutto_eur":-24,"netto_eur":-39,"sum_eur":1109},{"dato":"2026-11-23","natt_pst":3.04,"trend":"ned","okt_pst":14.13,"brutto_eur":1413,"netto_eur":1398,"sum_eur":2507},{"dato":"2026-11-27","natt_pst":5.29,"trend":"ned","okt_pst":0.06,"brutto_eur":6,"netto_eur":-9,"sum_eur":2498},{"dato":"2026-11-30","natt_pst":4.23,"trend":"ned","okt_pst":2.86,"brutto_eur":286,"netto_eur":271,"sum_eur":2769}],"aapen":null,"kost_pst":0.15},"regel":{"versjon":"EU","kost_pst":0.25,"registrert":"2026-11-30","min_handler":30,"i_utvalget":{"handler":43,"riktig_fortegn":30,"netto_snitt":1.78,"netto_median":1.57,"lange":16,"korte":27,"netter":115,"fra":"2026-06-22","til":"2026-11-27","korr_okt":0.275},"handel":{"kjop":"Xetra-aapningen 09:00","salg":"Xetra-lukk 17:30"}}};
+const SEED = {"id":"dram","laget":"2026-12-01 13:59","laget_tz":"Europe/Oslo","om":"Tallene til DRAM-bordet. Tre registrerte regler med samme signal og ulikt instrument. Fylt av dram_dashbord.py. En publisert artifact faar ikke hente selv, saa alderen er alt siden er.","eurnok":10.69,"perp":{"marked":"xyz:DRAM","mark":41.968,"orakel":41.955,"premie_pst":0.031,"doegnvolum_usd":81985142.06429997,"aapen_balanse":1553007.2000000002,"funding_time_pst":0.00069,"funding_aar_pst":6.0},"natt":{"vindu":"22:00 til 09:00 norsk tid","fra":"2026-11-30 22:00","til":"2026-12-01 09:00","saa_langt_pst":0.63,"ferdig":true,"grense_pst":3.0,"utloest":false,"retning":"opp"},"instrumenter":[{"id":"dram","papir":"DRAM.DE","navn":"Defiance Memory UCITS ETF","boers":"Xetra","valuta":"EUR","isin":"IE000CEUZ052","start":"2026-11-30","maalt_med_kost_pst":0.25,"krav":30,"kost_kilde":"Nordnet Gold utenfor Norden, 0,075 % hver vei, med valutakonto","aapner":"09:00","lukker":"17:30","i_utvalget":{"handler":44,"treffrate":70.5,"netto_snitt":1.8,"p":0.005,"korr":0.283},"kost_eur":15.0,"kost_pst":0.15,"kurs":{"siste":3.74,"dato":"2026-11-30","endr_dag_pst":11.09,"paagaar":{"dato":"2026-12-01","kurs":3.846,"fra_aapning_pst":1.65,"lukker":"17:30 norsk tid"}},"kommando":{"farge":"rød","ordre":"Ikke kjøp DRAM.DE på åpning","hvorfor":"Bevegelsen er 0.63 prosent, under grensen på 3. Regelen handler ikke i dag."},"trend":{"regime":"opp","dager":20,"snitt":3.58,"sist":3.74,"avstand_pst":4.5},"graf":{"start":"2026-11-25 09:00","signaler":[{"t":24.0,"pst":1.49,"utloest":false,"retning":"opp"},{"t":48.0,"pst":5.29,"utloest":true,"retning":"opp"},{"t":120.0,"pst":4.23,"utloest":true,"retning":"opp"},{"t":144.0,"pst":0.63,"utloest":false,"retning":"opp"}],"dagmerker":[[15.0,"tor 26.11."],[39.0,"fre 27.11."],[63.0,"lør 28.11."],[87.0,"søn 29.11."],[111.0,"man 30.11."],[135.0,"tir 1.12."]],"timer":148.75,"dager":5,"perp_basis":34.46,"etf_basis":3.03,"perp":[[0.0,100.0],[1.0,98.4],[2.0,98.43],[3.0,97.83],[4.0,97.52],[5.0,95.45],[6.0,97.01],[7.0,94.02],[8.0,94.04],[9.0,96.72],[10.0,99.64],[11.0,100.55],[12.0,101.23],[13.0,100.82],[14.0,101.29],[15.0,101.86],[16.0,103.67],[17.0,103.0],[18.0,102.28],[19.0,102.55],[20.0,103.38],[21.0,102.61],[22.0,102.04],[23.0,102.17],[24.0,102.32],[25.0,101.96],[26.0,101.15],[27.0,102.03],[28.0,102.24],[29.0,102.14],[30.0,102.01],[31.0,102.03],[32.0,101.7],[33.0,101.56],[34.0,102.17],[35.0,102.29],[36.0,102.46],[37.0,102.9],[38.0,101.73],[39.0,102.0],[40.0,102.16],[41.0,103.63],[42.0,105.62],[43.0,106.67],[44.0,106.48],[45.0,107.91],[46.0,107.37],[47.0,107.14],[48.0,108.34],[49.0,107.75],[50.0,108.72],[51.0,107.62],[52.0,108.17],[53.0,107.89],[54.0,104.88],[55.0,107.48],[56.0,108.09],[57.0,109.8],[58.0,108.75],[59.0,108.76],[60.0,108.95],[61.0,108.73],[62.0,108.18],[63.0,108.58],[64.0,108.61],[65.0,108.7],[66.0,108.83],[67.0,108.95],[68.0,108.99],[69.0,108.32],[70.0,108.7],[71.0,108.87],[72.0,108.67],[73.0,108.77],[74.0,108.58],[75.0,108.65],[76.0,108.61],[77.0,108.18],[78.0,108.43],[79.0,108.26],[80.0,108.22],[81.0,108.34],[82.0,108.71],[83.0,108.7],[84.0,108.79],[85.0,108.79],[86.0,108.88],[87.0,109.01],[88.0,109.19],[89.0,109.22],[90.0,109.93],[91.0,110.37],[92.0,110.22],[93.0,110.87],[94.0,110.74],[95.0,110.4],[96.0,109.84],[97.0,109.55],[98.0,109.55],[99.0,110.8],[100.0,111.5],[101.0,112.53],[102.0,112.56],[103.0,112.59],[104.0,113.41],[105.0,113.42],[106.0,113.35],[107.0,113.86],[108.0,113.64],[109.0,112.19],[110.0,112.2],[111.0,112.37],[112.0,113.75],[113.0,113.12],[114.0,113.86],[115.0,115.27],[116.0,115.5],[117.0,115.7],[118.0,117.13],[119.0,116.85],[120.0,116.94],[121.0,116.14],[122.0,117.68],[123.0,116.73],[124.0,117.46],[125.0,115.84],[126.0,118.09],[127.0,118.08],[128.0,118.44],[129.0,119.88],[130.0,118.89],[131.0,119.54],[132.0,118.66],[133.0,118.55],[134.0,118.55],[135.0,120.41],[136.0,120.19],[137.0,120.54],[138.0,123.82],[139.0,122.17],[140.0,121.7],[141.0,120.39],[142.0,119.37],[143.0,119.81],[144.0,119.3],[145.0,120.01],[146.0,121.6],[147.0,122.16],[148.0,121.8]],"etf":[[0.0,100.0],[1.0,98.89],[2.0,98.05],[3.0,98.7],[4.0,97.41],[5.0,96.32],[6.0,97.06],[7.0,95.74],[8.0,95.31],[24.0,106.26],[25.0,105.05],[26.0,104.89],[27.0,105.32],[28.0,105.23],[29.0,105.65],[30.0,105.61],[31.0,105.38],[32.0,105.69],[48.0,111.16],[49.0,110.86],[50.0,111.37],[51.0,109.41],[52.0,110.7],[53.0,111.08],[54.0,107.91],[55.0,109.92],[56.0,110.42],[120.0,120.67],[121.0,120.17],[122.0,121.53],[123.0,121.49],[124.0,122.2],[125.0,120.17],[126.0,122.19],[127.0,122.73],[128.0,122.04],[144.0,123.8],[145.0,124.66],[146.0,126.08],[147.0,126.44],[148.0,127.07],[148.75,126.99]],"natt":[[13.0,24.0],[37.0,48.0],[61.0,72.0],[85.0,96.0],[109.0,120.0],[133.0,144.0]]},"simulering":{"antall":17,"treff":11,"uten_beste_sum_eur":1370,"uten_beste_snitt_eur":86,"belop_eur":10000.0,"kost_eur":15.0,"sum_eur":2769,"snitt_eur":163,"median_eur":118,"beste_eur":1398,"verste_eur":-476,"treff_uten_kost":12,"med_spread_sum_eur":2343,"med_spread_kost_eur":40,"spread_pst":0.25,"trend":{"opp":{"antall":3,"treff":1,"sum_eur":-174,"snitt_eur":-58,"median_eur":-107},"ned":{"antall":12,"treff":8,"sum_eur":2574,"snitt_eur":214,"median_eur":167}},"fra":"2026-07-03","til":"2026-11-30","handler":[{"dato":"2026-08-17","natt_pst":4.15,"trend":"opp","okt_pst":2.37,"brutto_eur":237,"netto_eur":222,"sum_eur":852},{"dato":"2026-08-19","natt_pst":3.03,"trend":"opp","okt_pst":-2.74,"brutto_eur":-274,"netto_eur":-289,"sum_eur":562},{"dato":"2026-08-20","natt_pst":3.04,"trend":"opp","okt_pst":-0.92,"brutto_eur":-92,"netto_eur":-107,"sum_eur":456},{"dato":"2026-10-19","natt_pst":6.44,"trend":"ned","okt_pst":1.82,"brutto_eur":182,"netto_eur":167,"sum_eur":622},{"dato":"2026-10-23","natt_pst":4.63,"trend":"ned","okt_pst":1.09,"brutto_eur":109,"netto_eur":94,"sum_eur":717},{"dato":"2026-10-28","natt_pst":5.02,"trend":"ned","okt_pst":0.44,"brutto_eur":44,"netto_eur":29,"sum_eur":746},{"dato":"2026-11-06","natt_pst":3.83,"trend":"ned","okt_pst":-0.09,"brutto_eur":-9,"netto_eur":-24,"sum_eur":723},{"dato":"2026-11-11","natt_pst":6.53,"trend":"ned","okt_pst":4.4,"brutto_eur":440,"netto_eur":425,"sum_eur":1148},{"dato":"2026-11-19","natt_pst":4.64,"trend":"ned","okt_pst":-0.24,"brutto_eur":-24,"netto_eur":-39,"sum_eur":1109},{"dato":"2026-11-23","natt_pst":3.04,"trend":"ned","okt_pst":14.13,"brutto_eur":1413,"netto_eur":1398,"sum_eur":2507},{"dato":"2026-11-27","natt_pst":5.29,"trend":"ned","okt_pst":0.06,"brutto_eur":6,"netto_eur":-9,"sum_eur":2498},{"dato":"2026-11-30","natt_pst":4.23,"trend":"ned","okt_pst":2.86,"brutto_eur":286,"netto_eur":271,"sum_eur":2769}],"aapen":null,"kost_pst":0.15},"teller":{"id":"dram","papir":"DRAM.DE","navn":"Defiance Memory UCITS ETF","boers":"Xetra","start":"2026-11-30","maalt_med_kost_pst":0.25,"krav":30,"i_utvalget":{"handler":44,"treffrate":70.5,"netto_snitt":1.8,"p":0.005,"korr":0.283},"handler":0,"igjen":30,"treff":0,"treffrate":null,"netto_snitt":null,"netto_sum":0.0,"handler_liste":[]},"renters_rente":{"lange":{"start_eur":10000,"slutt_eur":13007,"avkastning_pst":30.1,"handler":17,"treff":12,"verste_fall_pst":-4.8,"fra":"2026-07-03","til":"2026-11-30"},"alle":{"start_eur":10000,"slutt_eur":22285,"avkastning_pst":122.9,"handler":44,"treff":31,"verste_fall_pst":-8.6,"fra":"2026-06-23","til":"2026-11-30"}}},{"id":"nod","papir":"NOD.OL","navn":"Nordic Semiconductor","boers":"Oslo Børs","valuta":"NOK","isin":null,"start":"2026-12-01","maalt_med_kost_pst":0.073,"krav":30,"kost_kilde":"Nordnet Gold i Norden, 39 kroner hver vei","aapner":"09:00","lukker":"16:25","i_utvalget":{"handler":54,"treffrate":59.3,"netto_snitt":0.7,"p":0.11,"korr":0.261},"kost_eur":7.3,"kost_pst":0.073,"kurs":{"siste":173.4,"dato":"2026-11-30","endr_dag_pst":-2.03,"paagaar":{"dato":"2026-12-01","kurs":177.0,"fra_aapning_pst":1.2,"lukker":"16:25 norsk tid"}},"kommando":{"farge":"rød","ordre":"Ikke kjøp NOD.OL på åpning","hvorfor":"Bevegelsen er 0.63 prosent, under grensen på 3. Regelen handler ikke i dag."},"trend":{"regime":"ned","dager":20,"snitt":176.86,"sist":173.4,"avstand_pst":-2.0},"graf":{"start":"2026-11-25 09:00","signaler":[{"t":24.0,"pst":1.49,"utloest":false,"retning":"opp"},{"t":48.0,"pst":5.29,"utloest":true,"retning":"opp"},{"t":120.0,"pst":4.23,"utloest":true,"retning":"opp"},{"t":144.0,"pst":0.63,"utloest":false,"retning":"opp"}],"dagmerker":[[15.0,"tor 26.11."],[39.0,"fre 27.11."],[63.0,"lør 28.11."],[87.0,"søn 29.11."],[111.0,"man 30.11."],[135.0,"tir 1.12."]],"timer":148.74,"dager":5,"perp_basis":34.46,"etf_basis":162.9,"perp":[[0.0,100.0],[1.0,98.4],[2.0,98.43],[3.0,97.83],[4.0,97.52],[5.0,95.45],[6.0,97.01],[7.0,94.02],[8.0,94.04],[9.0,96.72],[10.0,99.64],[11.0,100.55],[12.0,101.23],[13.0,100.82],[14.0,101.29],[15.0,101.86],[16.0,103.67],[17.0,103.0],[18.0,102.28],[19.0,102.55],[20.0,103.38],[21.0,102.61],[22.0,102.04],[23.0,102.17],[24.0,102.32],[25.0,101.96],[26.0,101.15],[27.0,102.03],[28.0,102.24],[29.0,102.14],[30.0,102.01],[31.0,102.03],[32.0,101.7],[33.0,101.56],[34.0,102.17],[35.0,102.29],[36.0,102.46],[37.0,102.9],[38.0,101.73],[39.0,102.0],[40.0,102.16],[41.0,103.63],[42.0,105.62],[43.0,106.67],[44.0,106.48],[45.0,107.91],[46.0,107.37],[47.0,107.14],[48.0,108.34],[49.0,107.75],[50.0,108.72],[51.0,107.62],[52.0,108.17],[53.0,107.89],[54.0,104.88],[55.0,107.48],[56.0,108.09],[57.0,109.8],[58.0,108.75],[59.0,108.76],[60.0,108.95],[61.0,108.73],[62.0,108.18],[63.0,108.58],[64.0,108.61],[65.0,108.7],[66.0,108.83],[67.0,108.95],[68.0,108.99],[69.0,108.32],[70.0,108.7],[71.0,108.87],[72.0,108.67],[73.0,108.77],[74.0,108.58],[75.0,108.65],[76.0,108.61],[77.0,108.18],[78.0,108.43],[79.0,108.26],[80.0,108.22],[81.0,108.34],[82.0,108.71],[83.0,108.7],[84.0,108.79],[85.0,108.79],[86.0,108.88],[87.0,109.01],[88.0,109.19],[89.0,109.22],[90.0,109.93],[91.0,110.37],[92.0,110.22],[93.0,110.87],[94.0,110.74],[95.0,110.4],[96.0,109.84],[97.0,109.55],[98.0,109.55],[99.0,110.8],[100.0,111.5],[101.0,112.53],[102.0,112.56],[103.0,112.59],[104.0,113.41],[105.0,113.42],[106.0,113.35],[107.0,113.86],[108.0,113.64],[109.0,112.19],[110.0,112.2],[111.0,112.37],[112.0,113.75],[113.0,113.12],[114.0,113.86],[115.0,115.27],[116.0,115.5],[117.0,115.7],[118.0,117.13],[119.0,116.85],[120.0,116.94],[121.0,116.14],[122.0,117.68],[123.0,116.73],[124.0,117.46],[125.0,115.84],[126.0,118.09],[127.0,118.08],[128.0,118.44],[129.0,119.88],[130.0,118.89],[131.0,119.54],[132.0,118.66],[133.0,118.55],[134.0,118.55],[135.0,120.41],[136.0,120.19],[137.0,120.54],[138.0,123.82],[139.0,122.17],[140.0,121.7],[141.0,120.39],[142.0,119.37],[143.0,119.81],[144.0,119.3],[145.0,120.01],[146.0,121.6],[147.0,122.16],[148.0,121.8]],"etf":[[0.0,100.0],[1.0,100.55],[2.0,100.8],[3.0,100.8],[4.0,100.8],[5.0,100.31],[6.0,101.84],[7.0,101.47],[24.0,106.81],[25.0,105.95],[26.0,105.71],[27.0,105.95],[28.0,106.32],[29.0,106.02],[30.0,106.81],[31.0,106.75],[48.0,109.76],[49.0,109.02],[50.0,109.15],[51.0,108.41],[52.0,109.39],[53.0,109.15],[54.0,108.53],[55.0,108.59],[120.0,104.48],[121.0,105.4],[122.0,105.71],[123.0,105.52],[124.0,105.65],[125.0,104.6],[126.0,105.71],[127.0,105.95],[144.0,107.12],[145.0,107.37],[146.0,108.16],[147.0,108.35],[148.0,108.59],[148.74,108.66]],"natt":[[13.0,24.0],[37.0,48.0],[61.0,72.0],[85.0,96.0],[109.0,120.0],[133.0,144.0]]},"simulering":{"antall":23,"treff":12,"uten_beste_sum_eur":-222,"uten_beste_snitt_eur":-10,"belop_eur":10000.0,"kost_eur":7.3,"sum_eur":298,"snitt_eur":13,"median_eur":5,"beste_eur":519,"verste_eur":-377,"treff_uten_kost":12,"med_spread_sum_eur":-277,"med_spread_kost_eur":32,"spread_pst":0.25,"trend":{"opp":{"antall":8,"treff":4,"sum_eur":118,"snitt_eur":15,"median_eur":52},"ned":{"antall":15,"treff":8,"sum_eur":179,"snitt_eur":12,"median_eur":5}},"fra":"2026-05-08","til":"2026-11-30","handler":[{"dato":"2026-08-17","natt_pst":4.15,"trend":"opp","okt_pst":-1.28,"brutto_eur":-128,"netto_eur":-135,"sum_eur":-36},{"dato":"2026-08-19","natt_pst":3.03,"trend":"ned","okt_pst":0.43,"brutto_eur":43,"netto_eur":36,"sum_eur":0},{"dato":"2026-08-20","natt_pst":3.04,"trend":"ned","okt_pst":-0.12,"brutto_eur":-12,"netto_eur":-20,"sum_eur":-20},{"dato":"2026-10-19","natt_pst":6.44,"trend":"ned","okt_pst":1.42,"brutto_eur":142,"netto_eur":135,"sum_eur":115},{"dato":"2026-10-23","natt_pst":4.63,"trend":"ned","okt_pst":-0.71,"brutto_eur":-71,"netto_eur":-79,"sum_eur":36},{"dato":"2026-10-28","natt_pst":5.02,"trend":"opp","okt_pst":-1.21,"brutto_eur":-121,"netto_eur":-129,"sum_eur":-93},{"dato":"2026-11-06","natt_pst":3.83,"trend":"ned","okt_pst":1.25,"brutto_eur":125,"netto_eur":118,"sum_eur":25},{"dato":"2026-11-11","natt_pst":6.53,"trend":"opp","okt_pst":1.79,"brutto_eur":179,"netto_eur":172,"sum_eur":197},{"dato":"2026-11-19","natt_pst":4.64,"trend":"opp","okt_pst":-2.45,"brutto_eur":-245,"netto_eur":-252,"sum_eur":-55},{"dato":"2026-11-23","natt_pst":3.04,"trend":"ned","okt_pst":5.26,"brutto_eur":526,"netto_eur":519,"sum_eur":464},{"dato":"2026-11-27","natt_pst":5.29,"trend":"ned","okt_pst":-1.06,"brutto_eur":-106,"netto_eur":-114,"sum_eur":351},{"dato":"2026-11-30","natt_pst":4.23,"trend":"opp","okt_pst":-0.46,"brutto_eur":-46,"netto_eur":-53,"sum_eur":298}],"aapen":null,"kost_pst":0.073},"teller":{"id":"nod","papir":"NOD.OL","navn":"Nordic Semiconductor","boers":"Oslo Børs","start":"2026-12-01","maalt_med_kost_pst":0.073,"krav":30,"i_utvalget":{"handler":54,"treffrate":59.3,"netto_snitt":0.7,"p":0.11,"korr":0.261},"handler":0,"igjen":30,"treff":0,"treffrate":null,"netto_snitt":null,"netto_sum":0.0,"handler_liste":[]},"renters_rente":{"lange":{"start_eur":10000,"slutt_eur":10254,"avkastning_pst":2.5,"handler":23,"treff":12,"verste_fall_pst":-5.6,"fra":"2026-05-08","til":"2026-11-30"},"alle":{"start_eur":10000,"slutt_eur":14370,"avkastning_pst":43.7,"handler":54,"treff":32,"verste_fall_pst":-3.8,"fra":"2026-05-08","til":"2026-11-30"}}},{"id":"aq","papir":"AQ.ST","navn":"AQ Group","boers":"Nasdaq Stockholm","valuta":"SEK","isin":null,"start":"2026-12-01","maalt_med_kost_pst":0.073,"krav":30,"kost_kilde":"Nordnet Gold i Norden, 39 kroner hver vei, krever SEK paa valutakonto","aapner":"09:00","lukker":"17:25","i_utvalget":{"handler":54,"treffrate":81.5,"netto_snitt":1.2,"p":0.0001,"korr":0.367},"kost_eur":7.3,"kost_pst":0.073,"kurs":{"siste":232.2,"dato":"2026-11-30","endr_dag_pst":2.2,"paagaar":{"dato":"2026-12-01","kurs":233.2,"fra_aapning_pst":0.43,"lukker":"17:25 norsk tid"}},"kommando":{"farge":"rød","ordre":"Ikke kjøp AQ.ST på åpning","hvorfor":"Bevegelsen er 0.63 prosent, under grensen på 3. Regelen handler ikke i dag."},"trend":{"regime":"opp","dager":20,"snitt":222.64,"sist":232.2,"avstand_pst":4.3},"graf":{"start":"2026-11-25 09:00","signaler":[{"t":24.0,"pst":1.49,"utloest":false,"retning":"opp"},{"t":48.0,"pst":5.29,"utloest":true,"retning":"opp"},{"t":120.0,"pst":4.23,"utloest":true,"retning":"opp"},{"t":144.0,"pst":0.63,"utloest":false,"retning":"opp"}],"dagmerker":[[15.0,"tor 26.11."],[39.0,"fre 27.11."],[63.0,"lør 28.11."],[87.0,"søn 29.11."],[111.0,"man 30.11."],[135.0,"tir 1.12."]],"timer":149.0,"dager":5,"perp_basis":34.46,"etf_basis":221.8,"perp":[[0.0,100.0],[1.0,98.4],[2.0,98.43],[3.0,97.83],[4.0,97.52],[5.0,95.45],[6.0,97.01],[7.0,94.02],[8.0,94.04],[9.0,96.72],[10.0,99.64],[11.0,100.55],[12.0,101.23],[13.0,100.82],[14.0,101.29],[15.0,101.86],[16.0,103.67],[17.0,103.0],[18.0,102.28],[19.0,102.55],[20.0,103.38],[21.0,102.61],[22.0,102.04],[23.0,102.17],[24.0,102.32],[25.0,101.96],[26.0,101.15],[27.0,102.03],[28.0,102.24],[29.0,102.14],[30.0,102.01],[31.0,102.03],[32.0,101.7],[33.0,101.56],[34.0,102.17],[35.0,102.29],[36.0,102.46],[37.0,102.9],[38.0,101.73],[39.0,102.0],[40.0,102.16],[41.0,103.63],[42.0,105.62],[43.0,106.67],[44.0,106.48],[45.0,107.91],[46.0,107.37],[47.0,107.14],[48.0,108.34],[49.0,107.75],[50.0,108.72],[51.0,107.62],[52.0,108.17],[53.0,107.89],[54.0,104.88],[55.0,107.48],[56.0,108.09],[57.0,109.8],[58.0,108.75],[59.0,108.76],[60.0,108.95],[61.0,108.73],[62.0,108.18],[63.0,108.58],[64.0,108.61],[65.0,108.7],[66.0,108.83],[67.0,108.95],[68.0,108.99],[69.0,108.32],[70.0,108.7],[71.0,108.87],[72.0,108.67],[73.0,108.77],[74.0,108.58],[75.0,108.65],[76.0,108.61],[77.0,108.18],[78.0,108.43],[79.0,108.26],[80.0,108.22],[81.0,108.34],[82.0,108.71],[83.0,108.7],[84.0,108.79],[85.0,108.79],[86.0,108.88],[87.0,109.01],[88.0,109.19],[89.0,109.22],[90.0,109.93],[91.0,110.37],[92.0,110.22],[93.0,110.87],[94.0,110.74],[95.0,110.4],[96.0,109.84],[97.0,109.55],[98.0,109.55],[99.0,110.8],[100.0,111.5],[101.0,112.53],[102.0,112.56],[103.0,112.59],[104.0,113.41],[105.0,113.42],[106.0,113.35],[107.0,113.86],[108.0,113.64],[109.0,112.19],[110.0,112.2],[111.0,112.37],[112.0,113.75],[113.0,113.12],[114.0,113.86],[115.0,115.27],[116.0,115.5],[117.0,115.7],[118.0,117.13],[119.0,116.85],[120.0,116.94],[121.0,116.14],[122.0,117.68],[123.0,116.73],[124.0,117.46],[125.0,115.84],[126.0,118.09],[127.0,118.08],[128.0,118.44],[129.0,119.88],[130.0,118.89],[131.0,119.54],[132.0,118.66],[133.0,118.55],[134.0,118.55],[135.0,120.41],[136.0,120.19],[137.0,120.54],[138.0,123.82],[139.0,122.17],[140.0,121.7],[141.0,120.39],[142.0,119.37],[143.0,119.81],[144.0,119.3],[145.0,120.01],[146.0,121.6],[147.0,122.16],[148.0,121.8]],"etf":[[0.0,100.0],[1.0,100.0],[2.0,99.37],[3.0,98.56],[4.0,97.93],[5.0,98.02],[6.0,97.48],[7.0,96.3],[8.0,95.76],[24.0,99.55],[25.0,99.28],[26.0,98.83],[27.0,98.74],[28.0,98.74],[29.0,98.74],[30.0,98.56],[31.0,98.92],[32.0,98.92],[48.0,102.25],[49.0,102.07],[50.0,102.07],[51.0,101.35],[52.0,101.44],[53.0,100.99],[54.0,100.9],[55.0,102.34],[56.0,102.43],[120.0,104.78],[121.0,104.96],[122.0,106.22],[123.0,106.22],[124.0,106.04],[125.0,104.78],[126.0,105.59],[127.0,105.05],[128.0,104.69],[144.0,105.14],[145.0,103.97],[146.0,104.6],[147.0,104.87],[148.0,104.96],[149.0,105.14]],"natt":[[13.0,24.0],[37.0,48.0],[61.0,72.0],[85.0,96.0],[109.0,120.0],[133.0,144.0]]},"simulering":{"antall":23,"treff":16,"uten_beste_sum_eur":1753,"uten_beste_snitt_eur":80,"belop_eur":10000.0,"kost_eur":7.3,"sum_eur":2310,"snitt_eur":100,"median_eur":110,"beste_eur":555,"verste_eur":-289,"treff_uten_kost":16,"med_spread_sum_eur":1739,"med_spread_kost_eur":32,"spread_pst":0.25,"trend":{"opp":{"antall":5,"treff":3,"sum_eur":262,"snitt_eur":52,"median_eur":110},"ned":{"antall":18,"treff":13,"sum_eur":2046,"snitt_eur":114,"median_eur":121}},"fra":"2026-05-08","til":"2026-11-30","handler":[{"dato":"2026-08-17","natt_pst":4.15,"trend":"opp","okt_pst":-0.47,"brutto_eur":-47,"netto_eur":-55,"sum_eur":630},{"dato":"2026-08-19","natt_pst":3.03,"trend":"ned","okt_pst":0.88,"brutto_eur":88,"netto_eur":81,"sum_eur":711},{"dato":"2026-08-20","natt_pst":3.04,"trend":"ned","okt_pst":2.82,"brutto_eur":282,"netto_eur":275,"sum_eur":986},{"dato":"2026-10-19","natt_pst":6.44,"trend":"opp","okt_pst":-0.58,"brutto_eur":-58,"netto_eur":-65,"sum_eur":921},{"dato":"2026-10-23","natt_pst":4.63,"trend":"ned","okt_pst":-0.26,"brutto_eur":-26,"netto_eur":-34,"sum_eur":887},{"dato":"2026-10-28","natt_pst":5.02,"trend":"ned","okt_pst":1.29,"brutto_eur":129,"netto_eur":121,"sum_eur":1008},{"dato":"2026-11-06","natt_pst":3.83,"trend":"ned","okt_pst":2.84,"brutto_eur":284,"netto_eur":276,"sum_eur":1285},{"dato":"2026-11-11","natt_pst":6.53,"trend":"ned","okt_pst":1.6,"brutto_eur":160,"netto_eur":152,"sum_eur":1437},{"dato":"2026-11-19","natt_pst":4.64,"trend":"ned","okt_pst":-0.62,"brutto_eur":-62,"netto_eur":-69,"sum_eur":1368},{"dato":"2026-11-23","natt_pst":3.04,"trend":"ned","okt_pst":5.63,"brutto_eur":563,"netto_eur":555,"sum_eur":1923},{"dato":"2026-11-27","natt_pst":5.29,"trend":"ned","okt_pst":2.53,"brutto_eur":253,"netto_eur":245,"sum_eur":2169},{"dato":"2026-11-30","natt_pst":4.23,"trend":"opp","okt_pst":1.49,"brutto_eur":149,"netto_eur":141,"sum_eur":2310}],"aapen":null,"kost_pst":0.073},"teller":{"id":"aq","papir":"AQ.ST","navn":"AQ Group","boers":"Nasdaq Stockholm","start":"2026-12-01","maalt_med_kost_pst":0.073,"krav":30,"i_utvalget":{"handler":54,"treffrate":81.5,"netto_snitt":1.2,"p":0.0001,"korr":0.367},"handler":0,"igjen":30,"treff":0,"treffrate":null,"netto_snitt":null,"netto_sum":0.0,"handler_liste":[]},"renters_rente":{"lange":{"start_eur":10000,"slutt_eur":12545,"avkastning_pst":25.4,"handler":23,"treff":16,"verste_fall_pst":-3.4,"fra":"2026-05-08","til":"2026-11-30"},"alle":{"start_eur":10000,"slutt_eur":18964,"avkastning_pst":89.6,"handler":54,"treff":44,"verste_fall_pst":-3.4,"fra":"2026-05-08","til":"2026-11-30"}}}],"nye_handler":[{"id":"dram","papir":"DRAM.DE","navn":"Defiance Memory UCITS ETF","boers":"Xetra","start":"2026-11-30","maalt_med_kost_pst":0.25,"krav":30,"i_utvalget":{"handler":44,"treffrate":70.5,"netto_snitt":1.8,"p":0.005,"korr":0.283},"handler":0,"igjen":30,"treff":0,"treffrate":null,"netto_snitt":null,"netto_sum":0.0,"handler_liste":[]},{"id":"nod","papir":"NOD.OL","navn":"Nordic Semiconductor","boers":"Oslo Børs","start":"2026-12-01","maalt_med_kost_pst":0.073,"krav":30,"i_utvalget":{"handler":54,"treffrate":59.3,"netto_snitt":0.7,"p":0.11,"korr":0.261},"handler":0,"igjen":30,"treff":0,"treffrate":null,"netto_snitt":null,"netto_sum":0.0,"handler_liste":[]},{"id":"aq","papir":"AQ.ST","navn":"AQ Group","boers":"Nasdaq Stockholm","start":"2026-12-01","maalt_med_kost_pst":0.073,"krav":30,"i_utvalget":{"handler":54,"treffrate":81.5,"netto_snitt":1.2,"p":0.0001,"korr":0.367},"handler":0,"igjen":30,"treff":0,"treffrate":null,"netto_snitt":null,"netto_sum":0.0,"handler_liste":[]}],"sim_forutsetninger":{"belop_eur":10000.0,"spread_pst":0.25,"om":"Like for alle tre: 10 000 euro, bare lange handler, kjoep i aapningen og salg i lukk, bare ferdige oekter. Bare kurtasjen varierer, fordi den faktisk er ulik."}};
 
 const fmt = (x, d = 1) => x == null || !isFinite(x) ? "mangler"
   : x.toLocaleString("nb-NO", {minimumFractionDigits: d, maximumFractionDigits: d});
@@ -264,8 +287,8 @@ function alder(d){
        : "<b>For gamle til å handle på.</b> Kjør dram_dashbord.py på nytt, eller les tallene direkte hos kildene.");
 }
 
-function ordre(d){
-  const k = d.natt?.kommando, n = d.natt || {};
+function ordre(d, b){
+  const k = b?.kommando, n = d.natt || {};
   if (!k) return "";
   const f = ferskhet(d);
   if (!f.ordreGjelder) {
@@ -281,9 +304,9 @@ function ordre(d){
     </div>`;
   }
   const kl = k.farge === "grønn" ? "gronn" : k.farge === "rød" ? "rod" : "graa";
-  const tr = trendsetning(d);
+  const tr = trendsetning(d, b);
   return `<div class="ordre ${kl}">
-    <div class="l">Regelen sier, for åpningen 09:00 i dag</div>
+    <div class="l">Regelen sier, for åpningen ${b.aapner} i dag på ${b.boers}</div>
     <div class="o">${k.ordre}</div>
     <div class="h">${k.hvorfor}${n.ferdig === false
       ? " <b>Vinduet lukkes først 09:00</b>, så tallet kan krysse tilbake. Ordren er foreløpig."
@@ -292,8 +315,8 @@ function ordre(d){
   </div>`;
 }
 
-function trendsetning(d){
-  const t = d.trend, s = d.simulering?.trend;
+function trendsetning(d, b){
+  const t = b.trend, s = b.simulering?.trend;
   if (!t) return "";
   const opp = t.regime === "opp";
   const egen = s && s[t.regime], annen = s && s[opp ? "ned" : "opp"];
@@ -318,7 +341,8 @@ function hero(d){
   // tall over en avslaatt ordre ville vaere det samme som aa si kjoep.
   const f = ferskhet(d);
   el.innerHTML = `
-    <div class="k">Nattbevegelsen i perpen${f.ordreGjelder ? "" : ` natt til ${f.ordreDato}`}, ${n.vindu || ""}</div>
+    <div class="k">Nattbevegelsen i perpen${f.ordreGjelder ? "" : ` natt til ${f.ordreDato}`}, ${n.vindu || ""}
+      <span style="text-transform:none;letter-spacing:0">Samme signal for alle tre reglene.</span></div>
     <div class="v ${!f.ordreGjelder ? "nei" : paa ? (opp ? "ja" : "ned") : "nei"}">${n.saa_langt_pst == null ? "mangler"
       : sg(n.saa_langt_pst, 2) + " %"}${paa ? (opp ? " · over grensen, opp" : " · over grensen, ned") : " · under grensen"}</div>
     <div class="s">${n.saa_langt_pst == null
@@ -333,14 +357,12 @@ function hero(d){
       <div>Perp, mark<b class="num">${fmt(d.perp?.mark, 2)}</b></div>
       <div>Orakel<b class="num">${fmt(d.perp?.orakel, 2)}</b></div>
       <div>Premie<b class="num">${sg(d.perp?.premie_pst, 2)} %</b></div>
-      <div>ETF, siste lukk<b class="num">${fmt(d.etf?.siste, 2)}</b>${d.etf?.dato || ""}</div>
-      ${d.etf?.paagaar ? `<div>ETF nå, økten går<b class="num">${fmt(d.etf.paagaar.kurs, 2)}</b>
-        ${sg(d.etf.paagaar.fra_aapning_pst, 2)} % fra åpning, lukker ${d.etf.paagaar.lukker}</div>` : ""}
+      <div>Døgnvolum<b class="num">${fmt((d.perp?.doegnvolum_usd || 0) / 1e6, 0)} mill. $</b></div>
     </div>`;
 }
 
-function grafSvg(d){
-  const g = d.graf;
+function grafSvg(d, b){
+  const g = b.graf;
   if (!g || !(g.perp || []).length || !(g.etf || []).length) return "";
   const W = 700, H = 240, L = 46, R = 12, T = 16, B = 30;
   const alle = g.perp.concat(g.etf).map(p => p[1]);
@@ -395,8 +417,8 @@ function grafSvg(d){
   const sisteP = g.perp[g.perp.length - 1], sisteE = g.etf[g.etf.length - 1];
   return `<div class="kort grafkort">
     <h3>Siste ${g.dager} dager <span class="merke av">indeksert til 100</span></h3>
-    <div class="hva">Perpen og ETFen i samme bilde. De er i ulike valutaer og helt ulike nivåer
-      (perpen rundt ${fmt(g.perp_basis, 2)} dollar, ETFen ${fmt(g.etf_basis, 2)} euro), så begge er satt
+    <div class="hva">Perpen og ${b.papir} i samme bilde. De er i ulike valutaer og helt ulike nivåer
+      (perpen rundt ${fmt(g.perp_basis, 2)} dollar, ${b.papir} ${fmt(g.etf_basis, 2)} ${b.valuta}), så begge er satt
       til 100 ved starten ${g.start}. Da er det bevegelsen som sammenlignes, ikke prisen.</div>
     <svg viewBox="0 0 ${W} ${H}" role="img"
       aria-label="Perp og ETF siste ${g.dager} dager, indeksert til 100">
@@ -412,7 +434,7 @@ function grafSvg(d){
     <div class="tegn">
       <span><i style="background:var(--accent)"></i>Perp <code>${d.perp?.marked || "xyz:DRAM"}</code>,
         ${sg(sisteP[1] - 100, 1)} % i perioden</span>
-      <span><i style="background:var(--ink)"></i>ETF <code>${d.etf?.ticker || "DRAM.DE"}</code>,
+      <span><i style="background:var(--ink)"></i><code>${b.papir}</code>,
         ${sg(sisteE[1] - 100, 1)} %</span>
       <span><i class="natt"></i>Nattvinduet 22:00 til 09:00</span>
       <span><b style="color:var(--good)">&#9650;</b> kjøpssignal</span>
@@ -421,7 +443,7 @@ function grafSvg(d){
     </div>
     <div class="hva" style="margin:8px 0 0">De skyggelagte feltene er nattvinduet. Der står ETFen stille
       fordi Xetra er stengt, mens perpen handles videre. Hele regelen bygger på det: bevegelsen i skyggen
-      er informasjon som ennå ikke er priset inn i ETFen når den åpner klokka 09:00. Hullene i den svarte
+      er informasjon som ennå ikke er priset inn i papiret når det åpner klokka ${b.aapner}. Hullene i den svarte
       linjen er stengte børstimer, ikke manglende data. Merkene står i åpningen, altså der handelen
       ville skjedd: ${(g.signaler || []).filter(s => s.utloest).length} av
       ${(g.signaler || []).length} netter nådde grensen. Helgenetter er ikke merket, for da finnes
@@ -450,24 +472,28 @@ function nyeHandler(d){
     </div>`;
   };
   return `<div class="kort">
-    <h3>De 30 nye handlene <span class="merke av">dette er dommen</span></h3>
+    <h3>Alle tre reglene <span class="merke av">dette er dommen</span></h3>
     <div class="hva">Alt annet på bordet er målt på de samme dagene reglene ble funnet i. Bare disse
       tallene teller. En regel er bestått når 30 nye handler gir minst 60 prosent treff og netto over
       null, med p under 0,10. Under det er den forkastet, uten forlengelse.</div>
     <div class="teller">${rader.map(boks).join("")}</div>
-    <div class="hva" style="margin:10px 0 0">NOD.OL er lagt til 01.12.2026 fordi det er det eneste
-      norske papiret i nærheten av dette markedet. <b>Grunnlaget er svakere enn for DRAM.DE:</b>
-      sammenhengen ble funnet ved å lete i tolv Oslo-aksjer, og 0,261 i korrelasjon er omtrent det
-      slik leting gir av seg selv. Den registreres nettopp derfor, for det er den eneste måten å
-      finne ut av det på. <b>Og en brist:</b> Oslos åpningsauksjon prises 09:00:00, i samme sekund
-      som signalet er ferdig. Før for hver handel om du handlet på avlesningen 08:55 eller rett
-      etter åpning, ellers måler de 30 handlene et gjennomsnitt av to ulike regler.</div>
+    <div class="hva" style="margin:10px 0 0"><b>De to nordiske reglene kom til 01.12.2026, og de
+      står ikke like sterkt.</b> NOD.OL ble funnet ved å lete i tolv Oslo-aksjer, og 0,261 i
+      korrelasjon er omtrent det slik leting gir av seg selv. AQ.ST er det motsatte: 0,367 slår
+      nullfordelingen for hele letingen på 23 navn, også ved 99 prosent, og resultatet overlever
+      når de 18 dagene med mistenkelig åpningskurs tas ut. Begge registreres likevel på samme
+      vilkår, for det er bare nye handler som avgjør.
+      <b>En brist gjelder begge:</b> Oslo og Stockholm avgjør åpningsauksjonen 09:00, i samme
+      sekund som signalet er ferdig. Før for hver handel om du handlet på avlesningen 08:55 eller
+      rett etter åpning, ellers måler de 30 handlene et gjennomsnitt av to ulike regler.
+      <b>Og for AQ:</b> kostnaden under forutsetter SEK på valutakontoen. Uten blir den 0,573
+      prosent, altså åtte ganger så mye og mer enn hele fordelen.</div>
   </div>`;
 }
 
-function kort(d){
-  const n = d.natt || {}, p = d.perp || {}, r = d.regel || {}, iu = r.i_utvalget || {};
-  const treff = iu.handler ? Math.round(100 * iu.riktig_fortegn / iu.handler) : null;
+function kort(d, b){
+  const n = d.natt || {}, p = d.perp || {}, iu = b.i_utvalget || {};
+  const treff = iu.treffrate == null ? null : Math.round(iu.treffrate);
   const ut = [];
 
   ut.push(`<div class="kort">
@@ -476,26 +502,24 @@ function kort(d){
     <div class="hva">Perpen handles døgnet rundt, ETFen gjør ikke det. Flytter perpen seg mye mens begge børsene er stengt,
       har den historisk pekt i samme retning som den europeiske ETFens egen økt den dagen. Grensen er
       ${fmt(n.grense_pst, 1)} prosent, målt fra <b>22:00 til 09:00 norsk tid</b>, altså fra amerikansk stengning
-      til Xetra åpner. Vinduet er i norsk tid og ikke UTC, slik at det følger børsene gjennom sommertid.</div>
+      til børsene i Europa åpner. Vinduet er i norsk tid og ikke UTC, slik at det følger børsene gjennom sommertid.</div>
     <div class="fire">
       <div><div class="l">Hva tallet er</div><div class="t">Hvor mye perpen har flyttet seg siden New York stengte.
         ${n.ferdig ? "Vinduet er ferdig." : "Vinduet er ikke ferdig, så tallet kan endre seg."}</div></div>
       <div><div class="l">Hva du eventuelt gjør</div><div class="t">${n.utloest
-        ? `Regelen sier: kjøp <b>DRAM.DE</b> på Xetra ved åpning <b>09:00</b> hvis natten var <b>opp</b>,
-           selg kort hvis den var <b>ned</b>, og ut igjen ved stengning <b>17:30</b>. I natt peker den
+        ? `Regelen sier: kjøp <b>${b.papir}</b> på ${b.boers} ved åpning <b>${b.aapner}</b> hvis natten var <b>opp</b>,
+           selg kort hvis den var <b>ned</b>, og ut igjen ved stengning <b>${b.lukker}</b>. I natt peker den
            <b>${n.retning === "opp" ? "opp" : "ned"}</b>. Ingen posisjon over natten.
            Short krever marginkonto og at papiret kan lånes; får du ikke det, finnes bare den lange halvdelen for deg.`
         : "Ingenting. Regelen handler bare når bevegelsen er stor nok."}</div></div>
-      <div><div class="l">Hva det koster</div><div class="t">Regnet med <b>${fmt(r.kost_pst, 2)} prosent</b> tur og retur,
-        og det er trolig for lite: dagsspennet er 4,25 prosent i median, så spredningen i et ungt fond kan være
-        0,3 til 0,5 prosent alene. Kurtasje kommer i tillegg. Fondet er i euro, så vekslingen koster også.</div></div>
-      <div><div class="l">Hva som kan gå galt</div><div class="t">Verste handel i utvalget var <b>minus 4,9 prosent</b> på én dag.
-        Åpningskursen du får er ikke nødvendigvis den i tallene. Og hele grunnlaget er 44 handler fra fem måneder
-        i ett regime, med et fond som er like gammelt som utvalget.</div></div>
+      <div><div class="l">Hva det koster</div><div class="t"><b>${fmt(b.kost_pst, 3)} prosent</b> tur og retur:
+        ${b.kost_kilde}. Det er <b>kurtasjen</b>, ikke spreaden, og spreaden kommer i tillegg.</div></div>
+      <div><div class="l">Hva som kan gå galt</div><div class="t">Åpningskursen du får er ikke nødvendigvis den i
+        tallene. Og hele grunnlaget er ${iu.handler || "?"} handler fra ett regime: en minneboom og et krakk på
+        fem måneder.</div></div>
     </div></div>`);
 
-  ut.push(grafSvg(d));
-  ut.push(nyeHandler(d));
+  ut.push(grafSvg(d, b));
 
   ut.push(`<div class="kort">
     <h3>Premie og funding <span class="tall">${sg(p.premie_pst, 2)} %</span>
@@ -520,20 +544,21 @@ function kort(d){
     <h3>Grunnlaget for regelen <span class="tall">${treff == null ? "mangler" : treff + " %"}</span>
       <span class="merke av">i utvalget</span></h3>
     <div class="hva">Dette er hva regelen gjorde på historikken den ble funnet i, ikke på nye handler.
-      ${iu.handler || "?"} handler fra ${iu.fra || "?"} til ${iu.til || "?"}, av ${iu.netter || "?"} netter.</div>
+      ${iu.handler || "?"} handler, korrelasjon ${sg(iu.korr, 3)}, p ${fmt(iu.p, 4)}.</div>
     <div class="fire">
-      <div><div class="l">Hva tallet er</div><div class="t">Riktig retning i <b>${iu.riktig_fortegn || "?"} av ${iu.handler || "?"}</b> handler.
-        Netto <b>${sg(iu.netto_snitt, 2)} prosent</b> i snitt per handel. Fordelt på retning:
-        ${iu.lange || "?"} lange og ${iu.korte || "?"} korte, begge rundt 70 prosent riktige.</div></div>
+      <div><div class="l">Hva tallet er</div><div class="t">Riktig retning i <b>${fmt(iu.treffrate, 1)} prosent</b>
+        av ${iu.handler || "?"} handler, netto <b>${sg(iu.netto_snitt, 2)} prosent</b> per handel, målt med
+        ${fmt(b.maalt_med_kost_pst, 3)} prosent i kostnad. Din faktiske kurtasje er ${fmt(b.kost_pst, 3)}.</div></div>
       <div><div class="l">Hva du eventuelt gjør</div><div class="t">Noter hver handel du faktisk gjør, med dato, retning og resultat.
         Først når <b>30 nye</b> er gjort kan regelen vurderes. Før det er tallet til venstre bare historie.</div></div>
       <div><div class="l">Hva det koster</div><div class="t">Å teste den koster det 30 handler koster, og hver av dem kan tape.
         Det er prisen for å finne ut om tallet var ekte.</div></div>
-      <div><div class="l">Hva som kan gå galt</div><div class="t">At 73 prosent var flaks i ett regime. Det er den mest sannsynlige
-        forklaringen på et så høyt tall, og grunnen til at kravet om 30 nye handler ikke skal flyttes.</div></div>
+      <div><div class="l">Hva som kan gå galt</div><div class="t">At ${fmt(iu.treffrate, 0)} prosent var flaks i ett regime.
+        Det er den mest sannsynlige forklaringen på et høyt tall, og grunnen til at kravet om 30 nye handler
+        ikke skal flyttes.</div></div>
     </div></div>`);
 
-  document.getElementById("kort").innerHTML = ut.join("");
+  return ut.join("");
 }
 
 function trendblokk(s){
@@ -558,18 +583,17 @@ function trendblokk(s){
       videre, ikke som et filter å handle etter.</div>`;
 }
 
-function sim(d){
-  const s = d.simulering || {}, el = document.getElementById("sim");
-  if (!s.antall){ el.innerHTML = "<div class='hva'>Ingen handler å simulere ennå.</div>"; return; }
+function sim(d, b){
+  const s = b.simulering || {};
+  if (!s.antall) return "<div class='sim'><div class='hva'>Ingen handler å simulere ennå.</div></div>";
   const eur = x => (x > 0 ? "+" : "") + fmt(x, 0) + " \u20ac";
   const kl = x => x > 0 ? "pluss" : x < 0 ? "minus" : "";
   const andel = Math.round(100 * s.treff / s.antall);
-  el.innerHTML = `
+  return `<div class="sim">
     <h3 style="margin:0 0 3px;font-size:15.5px">Hva regelen ville gitt, ${s.fra} til ${s.til}</h3>
     <div class="hva">Bare lange handler, ${fmt(s.belop_eur, 0)} euro per handel, kjøp i åpningen 09:00 og
-      salg i lukk 17:30 samme dag, ${fmt(s.kost_eur, 0)} euro i kostnad per handel
-      (${fmt(s.kost_pst, 2)} prosent). Det er <b>Nordnet Gold-kurtasjen</b>, 0,075 prosent av beløpet
-      hver vei, og den forutsetter valutakonto, ellers kommer 0,25 prosent i veksling hver vei på toppen.
+      salg i lukk ${b.lukker} samme dag, ${fmt(s.kost_eur, 0)} euro i kostnad per handel
+      (${fmt(s.kost_pst, 3)} prosent): ${b.kost_kilde}.
       <b>Spreaden i papiret er ikke med</b>, og den er ikke målt. Bare <b>ferdige økter</b> er med: en dag
       som ikke er stengt ennå har intet utfall å regne på. <b>Dette er de samme dagene regelen ble funnet
       i.</b> Det er et regnestykke på historikken, ikke en prognose.</div>
@@ -607,7 +631,9 @@ function sim(d){
         <td class="${kl(h.netto_eur)}">${eur(h.netto_eur)}</td>
         <td>${eur(h.sum_eur)}</td></tr>`).join("")}</tbody>
     </table></div>
-    <div class="hva" style="margin-top:8px">Tabellen viser de siste ${(s.handler || []).length} handlene.</div>`;
+    <div class="hva" style="margin-top:8px">Tabellen viser de siste ${(s.handler || []).length} handlene.
+      Forutsetningene er de samme for alle tre fanene, så tallene kan sammenlignes.</div>
+  </div>`;
 }
 
 // Databasen er den eneste kilden siden har. Knappen leser den om igjen,
@@ -625,8 +651,71 @@ async function lesDb(){
   } catch (e) { return null; }
 }
 
+// Hvilken fane som er valgt, huskes per leser. Faller lagringen bort,
+// starter vi paa den foerste, og det er helt greit.
+let VALGT = null;
+try { VALGT = localStorage.getItem("dram-fane"); } catch (e) { /* privat vindu */ }
+
+function faner(d){
+  const liste = (d.instrumenter || []).filter(x => !x.feil);
+  if (!liste.length) return;
+  if (!liste.some(x => x.id === VALGT)) VALGT = liste[0].id;
+  document.getElementById("faner").innerHTML = liste.map(x =>
+    `<button role="tab" data-id="${x.id}" aria-selected="${x.id === VALGT}">${x.papir}
+      <small>${x.boers}</small></button>`).join("");
+  document.getElementById("faner").querySelectorAll("button").forEach(kn => {
+    kn.addEventListener("click", () => {
+      VALGT = kn.dataset.id;
+      try { localStorage.setItem("dram-fane", VALGT); } catch (e) { /* privat vindu */ }
+      faner(d); fane(d);
+    });
+  });
+}
+
+function aarstall(b){
+  const r = b.renters_rente || {}, L = r.lange, A = r.alle;
+  if (!L || !L.handler) return "";
+  const eur = x => fmt(x, 0) + " \u20ac";
+  const kl = L.avkastning_pst > 0 ? "pluss" : L.avkastning_pst < 0 ? "minus" : "";
+  return `<div class="aarstall">
+    <div class="l">Hvis hvert signal ble fulgt og alt reinvestert, ${L.fra} til ${L.til}</div>
+    <div class="v ${kl}">${eur(L.start_eur)} &rarr; ${eur(L.slutt_eur)}
+      <small>${sg(L.avkastning_pst, 1)} % på ${L.handler} handler, bare lange</small></div>
+    <div class="u">Verste fall underveis <b>${fmt(L.verste_fall_pst, 1)} %</b>.
+      ${A && A.handler > L.handler ? `Tar man også de korte signalene, altså ${A.handler} handler i alt:
+        <b>${eur(A.slutt_eur)}</b> (${sg(A.avkastning_pst, 1)} %, verste fall
+        ${fmt(A.verste_fall_pst, 1)} %). Shorting krever marginkonto og at papiret kan lånes.` : ""}
+      <br>Kurtasjen er regnet av kapitalen etter hvert som den vokser, så prosentsatsen synker når
+      beløpet passerer minstekurtasjen. <b>Dette er de samme dagene regelen ble funnet i</b>, og
+      renters rente forstørrer én god dag kraftig. Les det sammen med simuleringen nederst.</div>
+  </div>`;
+}
+
+function fane(d){
+  const b = (d.instrumenter || []).find(x => x.id === VALGT);
+  const el = document.getElementById("fane");
+  if (!b) { el.innerHTML = "<div class='hva'>Ingen tall for dette papiret.</div>"; return; }
+  const k = b.kurs || {};
+  el.innerHTML = `
+    ${aarstall(b)}
+    ${ordre(d, b)}
+    <div class="fanetopp">
+      <div>Siste lukk<b>${fmt(k.siste, 2)} ${b.valuta}</b>${k.dato || ""}</div>
+      ${k.endr_dag_pst == null ? "" : `<div>Den dagen<b>${sg(k.endr_dag_pst, 2)} %</b></div>`}
+      ${k.paagaar ? `<div>Nå, økten går<b>${fmt(k.paagaar.kurs, 2)} ${b.valuta}</b>
+        ${sg(k.paagaar.fra_aapning_pst, 2)} % fra åpning, lukker ${k.paagaar.lukker}</div>` : ""}
+      <div>Kostnad<b>${fmt(b.kost_pst, 3)} %</b>${fmt(b.kost_eur, 0)} euro per handel</div>
+    </div>
+    ${kort(d, b)}
+    <h2 class="sec">Simulering, ${b.papir}</h2>
+    ${sim(d, b)}`;
+}
+
 function tegn(d, kilde){
-  try { alder(d); hero(d); kort(d); sim(d); } catch (e) {
+  try {
+    alder(d); hero(d); faner(d); fane(d);
+    document.getElementById("nye").innerHTML = nyeHandler(d);
+  } catch (e) {
     document.getElementById("hero").textContent = "Klarte ikke å tegne tallene: " + e.message;
   }
   document.getElementById("kilde").textContent =

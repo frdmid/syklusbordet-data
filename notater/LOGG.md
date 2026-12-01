@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 01.12.2026 13:27.
+Sist oppdatert 01.12.2026 14:01.
 
 - **Dashbord:** versjon 90, https://claude.ai/artifact/5fSPzKWdZhhV1vWB6DNZbF
 - **DRAM-bordet:** eget dashbord for korte handler, **versjon 6** fra
@@ -56,6 +56,24 @@ Sist oppdatert 01.12.2026 13:27.
   signal. Tre av fire kriterier falt. **Bytter vi senere, er det en NY regel
   med egen startdato**, men merk at 0 av 30 handler er gjort, så et bytte nå
   ville ikke kastet oppsamlet bevisbyrde.
+- **BORDET HAR TRE FANER fra 01.12.2026**, en per registrert regel:
+  DRAM.DE, NOD.OL og AQ.ST. Samme elementer i hver (ordre, kurs, graf, tre
+  bokser, simulering), og gevinst og tap regnes med **samme forutsetninger**:
+  10 000 euro per handel, bare lange, kjøp i åpningen og salg i lukk, med
+  Nordnet Gold-kurtasje. Den er 15 euro for DRAM.DE (0,075 % hver vei
+  utenfor Norden) og 7,3 euro for NOD og AQ (minstekurtasjen på 39 kroner).
+  Øverst i hver fane står **renters rente**: 10 000 euro med alt reinvestert.
+  Samleren er bygget om til `instrumenter`, en lik blokk per papir, og
+  `etf`/`simulering` finnes ikke lenger på toppnivå. Alle tre rutinene er
+  oppdatert til den nye formen.
+- **AQ.ST ER REGISTRERT SOM TREDJE REGEL 01.12.2026**
+  (`notater/aq_regel_registrert.md`). Frodes valg fra elektronikkurven.
+  In-sample 54 handler, **81,5 prosent treff**, netto +1,20 %, p 0,0000,
+  korrelasjon +0,367. Den slår nullfordelingen for HELE letingen på 23 navn
+  både ved 95 (0,266) og 99 prosent (0,311), og overlever at de 18 dagene
+  med mistenkelig åpningskurs tas ut (79,6 % treff). Det er det eneste
+  funnet i hele undersøkelsen som kan si det. Kostnaden forutsetter **SEK på
+  valutakontoen**; uten blir den 0,573 % og spiser mer enn hele fordelen.
 - **FØRSTE KANDIDAT SOM BESTÅR ALT: nordisk elektronikkproduksjon**
   (`sonde_kjor_dram_norden.py`, 01.12.2026). Kurv av NOTE.ST, HANZA.ST og
   AQ.ST: rå korrelasjon **+0,314**, +0,293 etter at store nordiske
@@ -290,6 +308,77 @@ Sist oppdatert 01.12.2026 13:27.
   Avgjort 18.11: onsdagsrutinen er en kopi fra repoet og er eneste vei inn. Championens evalueringsprotokoll er
   skrevet (`notater/champion_evaluering.md`, 12.11.2026). Se `notater/2026-11-11_prompt_forbedringer.md`.
 - **Eldre innslag:** `notater/logg/<år>-<mnd>.md`, en fil per måned.
+
+---
+
+### 01.12.2026 14:01, Claude Code (DRAM-økten)
+
+**AQ.ST REGISTRERT, OG BORDET BYGGET OM TIL TRE FANER** (Frodes
+beslutninger). Dette er den største endringen bordet har hatt.
+
+**1. AQ.ST er registrert** som tredje regel, `notater/aq_regel_registrert.md`.
+Frode ville bare ha AQ videre av elektronikkurven. Innvendingen måtte
+besvares før registrering, ikke etterpå: AQ ble valgt fordi den hadde det
+høyeste tallet av 23 navn målt på de samme dagene.
+
+Nullfordelingen for **hele** letingen, beste av 23 navn: snitt 0,183,
+95. persentil 0,266, 99. persentil 0,311. **AQ observert: 0,367.** Den slår
+begge. Letingen forklarer altså ikke korrelasjonen, og det er det eneste
+funnet i hele undersøkelsen som kan si det. NOD ligger til sammenligning
+under 95-terskelen.
+
+Kontroll mot dataartefakt, fordi 81,5 prosent treff er høyt nok til at
+første mistanke måtte være dataene: på 18 av 145 dager er Yahoos åpningskurs
+nøyaktig lik gårsdagens lukk, og da inneholder «økten» også nattgapet. Uten
+de 18 dagene: 49 handler, korrelasjon +0,354, treff 79,6 %, p 0,0000.
+Artefakten er utelukket.
+
+Et mønster verdt å merke seg: AQ gapper nesten ikke på nattnyheten (median
+0,42 %, korrelasjon +0,178 mot gapet) men +0,364 mot økten. DRAM.DE er
+motsatt: gap 2,32 % i median, +0,753 mot gapet. Hypotesen, ikke et funn:
+ETFen prises av market makers som leser natten straks, mens et tynt fulgt
+svensk industriselskap repriser seg sakte gjennom dagen.
+
+**2. Bordet har tre faner**, en per regel, med de samme elementene i hver:
+ordre, kurs, femdagersgraf, de tre boksene og simulering. Gevinst og tap
+regnes med **samme forutsetninger** overalt, som Frode ba om: 10 000 euro
+per handel, bare lange, kjøp i åpningen og salg i lukk, bare ferdige økter.
+Det eneste som varierer er kurtasjen, fordi den faktisk er ulik: Nordnet
+Gold gir 15 euro for DRAM.DE (0,075 % hver vei utenfor Norden) og 7,3 euro
+for NOD og AQ, der minstekurtasjen på 39 kroner slår inn.
+
+**3. Renters rente øverst i hver fane**, også Frodes bestilling: 10 000 euro
+med alt reinvestert i neste handel. Kurtasjen regnes av kapitalen etter hvert
+som den vokser, så prosentsatsen synker når beløpet passerer minstekurtasjen.
+
+| Papir | Bare lange | Alle signaler |
+|---|---|---|
+| DRAM.DE | 13 007 € (+30,1 %), 17 handler | 22 285 € (+122,9 %), 44 handler |
+| NOD.OL | 10 254 € (+2,5 %), 23 handler | 14 370 € (+43,7 %), 54 handler |
+| AQ.ST | 12 545 € (+25,4 %), 23 handler | 18 964 € (+89,6 %), 54 handler |
+
+Verste fall underveis er 3,4 til 8,6 prosent. Tallene er in-sample, og
+renters rente forstørrer én god dag kraftig, så de står med den teksten ved
+siden av seg.
+
+**4. To feil funnet og rettet underveis:**
+- Dokumentet ble **952 kB**, fordi NOD og AQ har kurshistorikk tilbake til
+  nittitallet og hele serien ble lagret som hukommelse. Kappet til 400 dager
+  per papir, som er langt mer enn perpens 145. Nå 90 kB.
+- `kost_pst` betydde to ulike ting: regelens målegrunnlag og Frodes faktiske
+  kurtasje. Fanen viste «0,250 % / 15 euro», som motsier seg selv. Skilt i
+  `maalt_med_kost_pst` og `kost_pst`.
+
+**5. Alle tre rutinene er oppdatert** til den nye dokumentformen. De lette
+før etter `etf` og `simulering` på toppnivå, og de feltene finnes ikke
+lenger. De sjekker nå at `instrumenter` har tre blokker med `kurs.siste`
+over null, og at `dager[papir]` ikke har færre rader enn før.
+
+Bordet er publisert som **versjon 13**.
+
+Filer: `dram_dashbord.py`, `dashbord/dram.html`, `dashbord/dram_data.json`,
+`notater/aq_regel_registrert.md` (ny), `sonde_kjor_aq_registrering.py` (ny),
+`sonder/aq_registrering.json` (ny), `sonder/sonde_kjor_aq_registrering.txt` (ny).
 
 ---
 

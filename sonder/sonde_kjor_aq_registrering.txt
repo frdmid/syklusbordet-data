@@ -1,0 +1,27 @@
+==============================================================================================
+TALLENE AQ-REGELEN REGISTRERES MED
+==============================================================================================
+   145 boersdager, 54 over grensen
+   omsetning median 17,323,999 SEK per dag, en handel paa 107,000 er 0.6 % av dagen
+   dagsspenn median 2.82 %
+
+   AQ.ST med SEK paa valutakonto       54 handler, treff  81.5 %, netto +1.20 %, median +1.17 %, p 0.0000
+   AQ.ST uten de 18 mistenkte dagene   49 handler, treff  79.6 %, netto +1.16 %, median +1.10 %, p 0.0000
+   AQ.ST UTEN SEK, automatisk veksling  54 handler, treff  81.5 %, netto +0.70 %, median +0.67 %, p 0.0000
+   DRAM.DE til sammenligning           44 handler, treff  70.5 %, netto +1.80 %, median +1.84 %, p 0.0048
+
+==============================================================================================
+HVA SOM REGISTRERES
+==============================================================================================
+   Instrument      AQ.ST, AQ Group AB, Nasdaq Stockholm, SEK
+   Signal          perpens bevegelse 22:00 til 09:00 norsk tid, grense 3.0 %
+   Handel          kjoep i aapningsauksjonen 09:00, salg i sluttauksjonen
+   Kostnad         0.073 % MED SEK paa valutakonto, 0.573 % uten
+   Startdato       2026-12-01
+   Krav            30 nye handler, treff minst 60 %, netto over null, p under 0,10
+   In-sample       54 handler, 81.5 % treff, +1.20 %, p 0.0
+   Korrelasjon     +0.367, mot nullfordelingens 0.266 (95 %) og 0.311 (99 %) for beste av 23 navn
+   BRIST           Stockholms auksjon avgjoeres 09:00, samtidig som signalet
+                   er ferdig. Foer per handel om du handlet 08:55 eller etter aapning.
+
+Lagret sonder\aq_registrering.json

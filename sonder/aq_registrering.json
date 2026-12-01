@@ -1,0 +1,85 @@
+{
+ "laget": "2026-12-01 13:49",
+ "instrument": "AQ.ST",
+ "navn": "AQ Group AB",
+ "boers": "Nasdaq Stockholm",
+ "valuta": "SEK",
+ "grense_pst": 3.0,
+ "kost_pst": 0.073,
+ "kost_uten_sek_pst": 0.573,
+ "startdato": "2026-12-01",
+ "vindu": "22:00 til 09:00 norsk tid",
+ "krav": {
+  "handler": 30,
+  "treffrate_pst": 60,
+  "netto_over": 0,
+  "p_under": 0.1
+ },
+ "nullfordeling": {
+  "navn_testet": 23,
+  "p95": 0.266,
+  "p99": 0.311,
+  "observert": 0.367,
+  "slaar_p99": true
+ },
+ "likviditet": {
+  "oms_median_sek": 17323999,
+  "handel_andel_pst": 0.6,
+  "spenn_median_pst": 2.82
+ },
+ "in_sample": {
+  "aq": {
+   "handler": 54,
+   "treff": 44,
+   "treffrate": 81.5,
+   "netto_snitt": 1.2,
+   "netto_median": 1.17,
+   "korr": 0.367,
+   "p": 0.0,
+   "lange": 23,
+   "korte": 31,
+   "verste": -2.89,
+   "beste": 5.55
+  },
+  "aq_rene_dager": {
+   "handler": 49,
+   "treff": 39,
+   "treffrate": 79.6,
+   "netto_snitt": 1.16,
+   "netto_median": 1.1,
+   "korr": 0.354,
+   "p": 0.0,
+   "lange": 23,
+   "korte": 26,
+   "verste": -2.89,
+   "beste": 5.55
+  },
+  "aq_uten_sek": {
+   "handler": 54,
+   "treff": 44,
+   "treffrate": 81.5,
+   "netto_snitt": 0.7,
+   "netto_median": 0.67,
+   "korr": 0.367,
+   "p": 0.0,
+   "lange": 23,
+   "korte": 31,
+   "verste": -3.39,
+   "beste": 5.05
+  },
+  "dram": {
+   "handler": 44,
+   "treff": 31,
+   "treffrate": 70.5,
+   "netto_snitt": 1.8,
+   "netto_median": 1.84,
+   "korr": 0.283,
+   "p": 0.0048,
+   "lange": 17,
+   "korte": 27,
+   "verste": -4.86,
+   "beste": 13.88
+  }
+ },
+ "brist": "Stockholms auksjon avgjoeres 09:00, samtidig som signalet er ferdig"
+}

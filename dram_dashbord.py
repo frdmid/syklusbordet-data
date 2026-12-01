@@ -45,13 +45,36 @@ ETF_EU, ETF_US = "DRAM.DE", "DRAM"
 # De to registrerte reglene, med hver sin startdato og kostnad. Telleverket
 # under foelger dem begge framover. Dette er hele poenget med bordet: uten
 # en teller forblir "0 av 30" en paastand ingen kontrollerer.
+# De tre registrerte reglene. Signalet er det SAMME for alle tre, perpens
+# nattbevegelse; det er instrumentet som skiller dem. Bordet viser en fane
+# per regel med de samme elementene, og gevinst og tap regnes med de samme
+# forutsetningene: 10 000 euro, bare lange handler, kjoep i aapningen og
+# salg i lukk. Det eneste som varierer er kurtasjen, som faktisk er ulik.
 REGLER = [
     {"id": "dram", "papir": "DRAM.DE", "navn": "Defiance Memory UCITS ETF",
-     "boers": "Xetra", "start": "2026-11-30", "kost_pst": 0.25, "krav": 30,
-     "i_utvalget": {"handler": 44, "treffrate": 70.5, "netto_snitt": 1.80, "p": 0.005}},
+     "boers": "Xetra", "valuta": "EUR", "isin": "IE000CEUZ052",
+     "start": "2026-11-30", "maalt_med_kost_pst": 0.25, "krav": 30,
+     "kost_kilde": "Nordnet Gold utenfor Norden, 0,075 % hver vei, med valutakonto",
+     "kurt_pst_side": 0.075, "kurt_min_nok": 69,
+     "aapner": "09:00", "lukker": "17:30",
+     "i_utvalget": {"handler": 44, "treffrate": 70.5, "netto_snitt": 1.80, "p": 0.005,
+                    "korr": 0.283}},
     {"id": "nod", "papir": "NOD.OL", "navn": "Nordic Semiconductor",
-     "boers": "Oslo Boers", "start": "2026-12-01", "kost_pst": 0.073, "krav": 30,
-     "i_utvalget": {"handler": 54, "treffrate": 59.3, "netto_snitt": 0.70, "p": 0.110}},
+     "boers": "Oslo Børs", "valuta": "NOK", "isin": None,
+     "start": "2026-12-01", "maalt_med_kost_pst": 0.073, "krav": 30,
+     "kost_kilde": "Nordnet Gold i Norden, 39 kroner hver vei",
+     "kurt_pst_side": 0.035, "kurt_min_nok": 39,
+     "aapner": "09:00", "lukker": "16:25",
+     "i_utvalget": {"handler": 54, "treffrate": 59.3, "netto_snitt": 0.70, "p": 0.110,
+                    "korr": 0.261}},
+    {"id": "aq", "papir": "AQ.ST", "navn": "AQ Group",
+     "boers": "Nasdaq Stockholm", "valuta": "SEK", "isin": None,
+     "start": "2026-12-01", "maalt_med_kost_pst": 0.073, "krav": 30,
+     "kost_kilde": "Nordnet Gold i Norden, 39 kroner hver vei, krever SEK paa valutakonto",
+     "kurt_pst_side": 0.035, "kurt_min_nok": 39,
+     "aapner": "09:00", "lukker": "17:25",
+     "i_utvalget": {"handler": 54, "treffrate": 81.5, "netto_snitt": 1.20, "p": 0.0001,
+                    "korr": 0.367}},
 ]
 UT_TIME, INN_TIME = 22, 9            # norsk tid: amerikansk lukk, Xetra aapner
 GRENSE_PST, KOST_PST = 3.0, 0.25
@@ -177,13 +200,13 @@ def yahoo_timer(sym, dager=5):
     return ut
 
 
-def graf(c1, dager=5):
+def graf(c1, sym=None, dager=5):
     """Perp og ETF i samme bilde, begge indeksert til 100 ved start, slik at
     40 dollar og 3,70 euro kan sammenlignes. x er timer fra start, saa
     hullene der Xetra er stengt blir staaende som hull og ikke strekkes ut.
     Nattvinduene foelger med, slik at siden kan skyggelegge dem: det er
     nettopp der perpen beveger seg alene."""
-    etf = yahoo_timer(ETF_EU, dager)
+    etf = yahoo_timer(sym or ETF_EU, dager)
     if not etf or not c1:
         return None
     start = etf[0][0]
@@ -285,7 +308,7 @@ def husk(eu_hele, forrige):
     Ferske tall vinner alltid for en dag som finnes begge steder: en
     revisjon vi faktisk ser, er en rettelse vi skal ta imot. Det er bare
     dager som er BORTE vi holder paa."""
-    gamle = {r["dato"]: r for r in (forrige.get("dager") or [])
+    gamle = {r["dato"]: r for r in (forrige or [])
              if isinstance(r, dict) and r.get("dato")}
     nye = {r["dato"]: r for r in eu_hele}
     hentet = [d for d in gamle if d not in nye]
@@ -314,7 +337,7 @@ def teller(natt, dager, regel, naa):
     """Handlene regelen har utloest ETTER startdatoen sin. Dette er det
     eneste som teller mot kravet paa 30. In-sample-tallene gjoer ikke det,
     uansett hvor pene de er."""
-    kost = regel["kost_pst"]
+    kost = regel["maalt_med_kost_pst"]
     liste = []
     for rad in dager:
         if rad["dato"] <= regel["start"]:
@@ -333,7 +356,7 @@ def teller(natt, dager, regel, naa):
     treff = sum(1 for x in liste if x["riktig"])
     netto = [x["netto_pst"] for x in liste]
     return {**{k: regel[k] for k in ("id", "papir", "navn", "boers", "start",
-                                     "kost_pst", "krav", "i_utvalget")},
+                                     "maalt_med_kost_pst", "krav", "i_utvalget")},
             "handler": n_h, "igjen": max(0, regel["krav"] - n_h),
             "treff": treff,
             "treffrate": round(100 * treff / n_h, 1) if n_h else None,
@@ -352,7 +375,7 @@ def ferdige(eu, naa):
     return eu, None
 
 
-def simuler(c1, eu, dagens=None):
+def simuler(c1, eu, dagens=None, kost=None):
     """Bare lange handler: natten over grensen og opp, kjoep paa aapning,
     salg paa lukk samme dag. Dette er de SAMME dagene regelen ble funnet i,
     altsaa i utvalget. Det er ingen prognose."""
@@ -369,6 +392,7 @@ def simuler(c1, eu, dagens=None):
     # Trenden ved inngang: lukk i gaar mot snittet av de 20 foregaaende
     # dagene. Punkt-i-tid, altsaa bare dager FOER handelen, ellers maaler vi
     # med fasit i haanden.
+    kost = SIM_KOST if kost is None else kost
     lukk = [r["lukk"] for r in eu]
     handler, sum_netto = [], 0.0
     for i, rad in enumerate(eu):
@@ -383,7 +407,7 @@ def simuler(c1, eu, dagens=None):
             trend = "opp" if lukk[i - 1] > snitt else "ned"
         avk = rad["lukk"] / rad["aapen"] - 1
         brutto = SIM_BELOP * avk
-        netto = brutto - SIM_KOST
+        netto = brutto - kost
         sum_netto += netto
         handler.append({"dato": rad["dato"], "natt_pst": round(n, 2), "trend": trend,
                         "okt_pst": round(100 * avk, 2), "brutto_eur": round(brutto),
@@ -397,7 +421,7 @@ def simuler(c1, eu, dagens=None):
             avk = dagens["lukk"] / dagens["aapen"] - 1
             aapen = {"dato": dagens["dato"], "natt_pst": round(n, 2),
                      "saa_langt_pst": round(100 * avk, 2),
-                     "netto_eur": round(SIM_BELOP * avk - SIM_KOST)}
+                     "netto_eur": round(SIM_BELOP * avk - kost)}
     if not handler:
         return {"antall": 0, "aapen": aapen}
     netto = [h["netto_eur"] for h in handler]
@@ -406,7 +430,7 @@ def simuler(c1, eu, dagens=None):
     # koster like mye til. Begge staar paa bordet, saa kurtasjen alene ikke
     # leses som hele regningen.
     brutto = [h["brutto_eur"] for h in handler]
-    sum_spread = sum(brutto) - len(handler) * (SIM_KOST + SIM_BELOP * SIM_SPREAD_PST / 100)
+    sum_spread = sum(brutto) - len(handler) * (kost + SIM_BELOP * SIM_SPREAD_PST / 100)
     # Uten den beste handelen. Samme kontroll som papirportefoeljen fikk med
     # «uten 2020» 16.11.2026: baeres summen av ett enkelt utfall, skal det
     # staa paa bordet og ikke i en fotnote.
@@ -414,13 +438,13 @@ def simuler(c1, eu, dagens=None):
     return {"antall": len(handler), "treff": treff,
             "uten_beste_sum_eur": round(sum(uten)) if uten else 0,
             "uten_beste_snitt_eur": round(sum(uten) / len(uten)) if uten else 0,
-            "belop_eur": SIM_BELOP, "kost_eur": SIM_KOST,
+            "belop_eur": SIM_BELOP, "kost_eur": round(kost, 1),
             "sum_eur": round(sum_netto), "snitt_eur": round(sum_netto / len(handler)),
             "median_eur": round(sorted(netto)[len(netto) // 2]),
             "beste_eur": max(netto), "verste_eur": min(netto),
             "treff_uten_kost": sum(1 for x in brutto if x > 0),
             "med_spread_sum_eur": round(sum_spread),
-            "med_spread_kost_eur": round(SIM_KOST + SIM_BELOP * SIM_SPREAD_PST / 100),
+            "med_spread_kost_eur": round(kost + SIM_BELOP * SIM_SPREAD_PST / 100),
             "spread_pst": SIM_SPREAD_PST,
             "trend": {k: {"antall": len(v), "treff": sum(1 for x in v if x > 0),
                           "sum_eur": round(sum(v)), "snitt_eur": round(sum(v) / len(v)),
@@ -429,101 +453,197 @@ def simuler(c1, eu, dagens=None):
                       for v in [[h["netto_eur"] for h in handler if h["trend"] == k]] if v},
             "fra": handler[0]["dato"], "til": handler[-1]["dato"],
             "handler": handler[-12:], "aapen": aapen,
-            "kost_pst": round(100 * SIM_KOST / SIM_BELOP, 2)}
+            "kost_pst": round(100 * kost / SIM_BELOP, 3)}
 
 
-def kommando(natt, grense=GRENSE_PST):
+def kommando(natt, regel=None, grense=GRENSE_PST):
     """Frodes bestilling 30.11.2026: en skriftlig ordre, ikke bare et tall.
     Bare den LANGE halvdelen er en kjoepsordre. Et signal NED er ikke et
     kjoep: der sier regelen shorting, som krever marginkonto og laan, og
     for Frode er svaret da at han ikke kjoeper."""
+    r = regel or REGLER[0]
+    papir, boers = r["papir"], r["boers"]
     if natt is None:
         return {"farge": "grå", "ordre": "Ingen ordre",
                 "hvorfor": "Nattbevegelsen mangler. Kjør samleren på nytt."}
     if abs(natt) < grense:
-        return {"farge": "rød", "ordre": "Ikke kjøp DRAM på åpning",
+        return {"farge": "rød", "ordre": f"Ikke kjøp {papir} på åpning",
                 "hvorfor": (f"Bevegelsen er {abs(natt):.2f} prosent, under grensen på "
                             f"{grense:.0f}. Regelen handler ikke i dag.")}
     if natt > 0:
-        return {"farge": "grønn", "ordre": "Kjøp DRAM på åpning",
+        return {"farge": "grønn", "ordre": f"Kjøp {papir} på åpning",
                 "hvorfor": (f"Natten er +{natt:.2f} prosent, over grensen på {grense:.0f}. "
-                            "Kjøp DRAM.DE i åpningsauksjonen 09:00 og selg i lukk 17:30. "
-                            "Ingen posisjon over natten.")}
-    return {"farge": "rød", "ordre": "Ikke kjøp DRAM på åpning",
+                            f"Kjøp {papir} i åpningsauksjonen {r['aapner']} på {boers} "
+                            f"og selg i lukk {r['lukker']}. Ingen posisjon over natten.")}
+    return {"farge": "rød", "ordre": f"Ikke kjøp {papir} på åpning",
             "hvorfor": (f"Natten er {natt:.2f} prosent, altså over grensen, men NED. "
                         "Regelen vil da være kort, ikke lang. Shorting krever marginkonto "
                         "og at papiret kan lånes; uten det gjør du ingenting i dag.")}
+
+
+def eurokurs(valuta):
+    """Kurtasjen betales i kroner, simuleringen regnes i euro. En kurs er
+    nok: handelen varer en dag, saa valutabevegelsen innenfor dagen er
+    stoey mot kurtasjen."""
+    if valuta == "EUR":
+        return 1.0
+    try:
+        d = _hent(f"https://query1.finance.yahoo.com/v8/finance/chart/EUR{valuta}=X"
+                  f"?range=5d&interval=1d")["chart"]["result"][0]
+        return float(d["meta"]["regularMarketPrice"])
+    except Exception:
+        return 10.7 if valuta == "NOK" else 11.0
+
+
+def kurtasje(regel, kapital, kurs_nok):
+    """Nordnet Gold, tur og retur, paa en gitt kapital. Prosentsatsen gjelder
+    over minstebeloepet, og minstebeloepet er i kroner. Det betyr at
+    kurtasjen i prosent SYNKER naar kapitalen vokser forbi minstebeloepet,
+    og det maa med naar gevinsten reinvesteres."""
+    side = max(regel["kurt_min_nok"] / kurs_nok, kapital * regel["kurt_pst_side"] / 100)
+    return 2 * side
+
+
+def renter(n_dato, eu, regel, kurs_nok, start=None):
+    """Frodes spoersmaal 01.12.2026: hva hadde kapitalen blitt hvis ALLE
+    signaler ble fulgt og hele gevinsten reinvestert i neste handel?
+
+    To tall, fordi spoersmaalet kan leses to veier: bare de lange handlene
+    (det Frode kan gjoere uten marginkonto) og alle signaler, der et signal
+    ned betyr shorting. Begge fra samme startkapital.
+
+    Dette er in-sample, altsaa de samme dagene regelen ble funnet i. Renters
+    rente gjoer en enkelt god dag mye stoerre enn den var, saa tallet skal
+    leses sammen med det som staar om den beste handelen."""
+    start = SIM_BELOP if start is None else start
+    ut = {}
+    for merke, bare_lange in (("lange", True), ("alle", False)):
+        kap, topp, mdd, n, treff = start, start, 0.0, 0, 0
+        foerste = siste = None
+        for rad in eu:
+            nat = n_dato.get(rad["dato"])
+            if nat is None or abs(nat) < GRENSE_PST:
+                continue
+            if bare_lange and nat < 0:
+                continue
+            if not rad["aapen"] or not rad["lukk"]:
+                continue
+            retn = 1 if nat > 0 else -1
+            avk = (rad["lukk"] / rad["aapen"] - 1) * retn
+            kap = kap + kap * avk - kurtasje(regel, kap, kurs_nok)
+            topp = max(topp, kap)
+            mdd = min(mdd, 100 * (kap / topp - 1))
+            n += 1
+            treff += 1 if avk > 0 else 0
+            foerste = foerste or rad["dato"]
+            siste = rad["dato"]
+        ut[merke] = {"start_eur": round(start), "slutt_eur": round(kap),
+                     "avkastning_pst": round(100 * (kap / start - 1), 1),
+                     "handler": n, "treff": treff,
+                     "verste_fall_pst": round(mdd, 1),
+                     "fra": foerste, "til": siste}
+    return ut
+
+
+def instrument(regel, c1, naa, n_dato, forrige, kurs_nok):
+    """En hel blokk for ett papir: kurs, ordre, trend, graf, simulering og
+    telleverk. De tre blokkene er bygget likt med vilje, slik at fanene paa
+    bordet kan vise det samme og tallene kan sammenlignes."""
+    serie = yahoo(regel["papir"])
+    hele, dagens = ferdige(serie, naa)
+    hele, hentet = husk(hele, (forrige.get("dager") or {}).get(regel["papir"])
+                        if isinstance(forrige.get("dager"), dict) else
+                        (forrige.get("dager") if regel["papir"] == ETF_EU else None))
+    if hentet:
+        print(f"  {regel['papir']}: hukommelsen holdt paa {len(hentet)} dag(er): "
+              f"{', '.join(hentet)}", file=sys.stderr)
+    # Kurtasjen i euro paa en handel av fast stoerrelse, altsaa den
+    # simuleringen under bruker. Samme regnestykke som i kurtasje().
+    kost_eur = round(kurtasje(regel, SIM_BELOP, kurs_nok), 1)
+    natt_n = n_dato.get(naa.date().isoformat())
+    return {
+        **{k: regel[k] for k in ("id", "papir", "navn", "boers", "valuta", "isin",
+                                 "start", "maalt_med_kost_pst", "krav", "kost_kilde",
+                                 "aapner", "lukker", "i_utvalget")},
+        # Frodes faktiske kurtasje, Nordnet Gold, paa 10 000 euro per handel.
+        # maalt_med_kost_pst er noe annet: forutsetningen regelen ble MAALT
+        # med. De to er blitt forvekslet paa siden, og skilles naa.
+        "kost_eur": kost_eur,
+        "kost_pst": round(100 * kost_eur / SIM_BELOP, 3),
+        "kurs": {"siste": round(hele[-1]["lukk"], 3) if hele else None,
+                 "dato": hele[-1]["dato"] if hele else None,
+                 "endr_dag_pst": (round(100 * (hele[-1]["lukk"] / hele[-2]["lukk"] - 1), 2)
+                                  if len(hele) > 1 else None),
+                 "paagaar": (None if not dagens else
+                             {"dato": dagens["dato"], "kurs": round(dagens["lukk"], 3),
+                              "fra_aapning_pst": (round(100 * (dagens["lukk"] / dagens["aapen"] - 1), 2)
+                                                  if dagens["aapen"] else None),
+                              "lukker": regel["lukker"] + " norsk tid"})},
+        "kommando": kommando(natt_n, regel),
+        "trend": trendregime(hele),
+        "graf": graf(c1, regel["papir"]),
+        "simulering": simuler(c1, hele, dagens, kost_eur),
+        "teller": teller(n_dato, hele, regel, naa),
+        "renters_rente": renter(n_dato, hele, regel, kurs_nok),
+        # Bare de siste 400 dagene lagres som hukommelse. NOD og AQ har
+        # kurshistorikk tilbake til nittitallet, og uten denne kappingen ble
+        # dokumentet 952 kB. Perpens timescandles rekker rundt 145 dager, saa
+        # ingenting eldre kan brukes til noe uansett.
+        "dager": hele[-400:],
+        "dager_fra_hukommelsen": hentet,
+    }
 
 
 def bygg():
     naa = dt.datetime.now(OSLO)
     c1 = candles("1h")
     k = ctx()
-    eu, us = yahoo(ETF_EU), yahoo(ETF_US)
-    eu_hele, eu_dagens = ferdige(eu, naa)
-    eu_hele, hentet_fram = husk(eu_hele, les_forrige())
-    if hentet_fram:
-        print(f"  hukommelsen holdt paa {len(hentet_fram)} dag(er) Yahoo ikke "
-              f"hadde: {', '.join(hentet_fram)}", file=sys.stderr)
     natt, start, slutt = natt_saa_langt(c1, naa)
-    # Telleverket for begge regler. NOD hentes bare for dette.
     n_dato = natt_per_dato(c1)
-    nye = []
+    forrige = les_forrige()
+    kurs_nok = eurokurs("NOK")
+    fund = k.get("funding")
+
+    blokker = []
     for regel in REGLER:
         try:
-            serie = eu_hele if regel["papir"] == ETF_EU else ferdige(yahoo(regel["papir"]), naa)[0]
-            nye.append(teller(n_dato, serie, regel, naa))
+            blokker.append(instrument(regel, c1, naa, n_dato, forrige, kurs_nok))
         except Exception as e:
-            nye.append({**{k: regel[k] for k in ("id", "papir", "navn", "start", "krav")},
-                        "feil": f"{type(e).__name__}"})
-    fund = k.get("funding")
-    sti = os.path.join(ROT, "sonder", "dram_natt.json")
-    sonde = json.load(open(sti, encoding="utf-8")) if os.path.exists(sti) else {}
+            print(f"  {regel['papir']}: {type(e).__name__} {e}", file=sys.stderr)
+            blokker.append({**{x: regel[x] for x in ("id", "papir", "navn", "boers",
+                                                     "start", "krav", "i_utvalget")},
+                            "feil": type(e).__name__})
     return {
         "id": "dram",
         "laget": naa.strftime("%Y-%m-%d %H:%M"),
         "laget_tz": "Europe/Oslo",
-        "om": ("Tallene til DRAM-bordet, EU-varianten. Fylt av dram_dashbord.py. "
-               "En publisert artifact faar ikke hente selv, saa alderen er alt siden er."),
+        "om": ("Tallene til DRAM-bordet. Tre registrerte regler med samme signal og "
+               "ulikt instrument. Fylt av dram_dashbord.py. En publisert artifact faar "
+               "ikke hente selv, saa alderen er alt siden er."),
+        "eurnok": round(kurs_nok, 3),
         "perp": {"marked": PERP, "mark": k["markPx"], "orakel": k["oraclePx"],
                  "premie_pst": (None if not k.get("oraclePx") else
                                 round(100 * (k["markPx"] / k["oraclePx"] - 1), 3)),
                  "doegnvolum_usd": k.get("dayNtlVlm"), "aapen_balanse": k.get("openInterest"),
                  "funding_time_pst": None if fund is None else round(100 * fund, 5),
                  "funding_aar_pst": None if fund is None else round(100 * fund * 24 * 365, 1)},
-        "etf": {"ticker": ETF_EU, "navn": "Defiance Memory UCITS ETF", "isin": "IE000CEUZ052",
-                "boers": "Xetra", "valuta": "EUR",
-                "siste": round(eu_hele[-1]["lukk"], 2) if eu_hele else None,
-                "dato": eu_hele[-1]["dato"] if eu_hele else None,
-                "endr_dag_pst": (round(100 * (eu_hele[-1]["lukk"] / eu_hele[-2]["lukk"] - 1), 2)
-                                 if len(eu_hele) > 1 else None),
-                # Dagens kurs staar for seg, merket med at oekten gaar enda.
-                "paagaar": (None if not eu_dagens else
-                            {"dato": eu_dagens["dato"], "kurs": round(eu_dagens["lukk"], 2),
-                             "fra_aapning_pst": round(100 * (eu_dagens["lukk"] / eu_dagens["aapen"] - 1), 2)
-                             if eu_dagens["aapen"] else None,
-                             "lukker": "17:30 norsk tid"}),
-                "us_siste": round(us[-1]["lukk"], 2) if us else None},
+        # Signalet er felles for alle tre. Det er instrumentet som skiller dem.
         "natt": {"vindu": f"{UT_TIME}:00 til {INN_TIME:02d}:00 norsk tid",
                  "fra": start.strftime("%Y-%m-%d %H:%M"), "til": slutt.strftime("%Y-%m-%d %H:%M"),
                  "saa_langt_pst": None if natt is None else round(natt, 2),
                  "ferdig": bool(naa >= slutt),
                  "grense_pst": GRENSE_PST,
                  "utloest": None if natt is None else bool(abs(natt) >= GRENSE_PST),
-                 "retning": None if natt is None else ("opp" if natt > 0 else "ned"),
-                 "kommando": kommando(natt)},
-        "trend": trendregime(eu_hele),
-        # Hele serien av ferdige oekter foelger med dokumentet, slik at neste
-        # kjoering kan bruke den som hukommelse. Rundt 120 rader i dag.
-        "dager": eu_hele,
-        "dager_fra_hukommelsen": hentet_fram,
-        "nye_handler": nye,
-        "graf": graf(c1),
-        "simulering": simuler(c1, eu_hele, eu_dagens),
-        "regel": {"versjon": "EU", "kost_pst": KOST_PST, "registrert": "2026-11-30",
-                  "min_handler": 30,
-                  "i_utvalget": (sonde.get("eu") or {}),
-                  "handel": {"kjop": "Xetra-aapningen 09:00", "salg": "Xetra-lukk 17:30"}},
+                 "retning": None if natt is None else ("opp" if natt > 0 else "ned")},
+        "instrumenter": blokker,
+        "nye_handler": [x.get("teller") or {**x, "handler": 0} for x in blokker],
+        "dager": {x["papir"]: x.get("dager", []) for x in blokker},
+        "sim_forutsetninger": {
+            "belop_eur": SIM_BELOP, "spread_pst": SIM_SPREAD_PST,
+            "om": ("Like for alle tre: 10 000 euro, bare lange handler, kjoep i "
+                   "aapningen og salg i lukk, bare ferdige oekter. Bare kurtasjen "
+                   "varierer, fordi den faktisk er ulik."),
+        },
     }
 
 
