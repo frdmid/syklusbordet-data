@@ -1,0 +1,365 @@
+{
+ "laget": "2026-12-01 14:37",
+ "vindu": "17:00 til 9:00 norsk tid",
+ "kost_pst": 0.073,
+ "papirer": [
+  {
+   "gruppe": "Brent (BZ=F)",
+   "sym": "EQNR.OL",
+   "oms_eur": 73723104.67034706,
+   "b_gap": 0.422,
+   "t_gap": 20.23,
+   "b_okt": 0.022,
+   "t_okt": 0.75,
+   "b_tot": 0.444,
+   "andel_okt": 0.049,
+   "dager": 573,
+   "handel": {
+    "1": {
+     "signaler": 257,
+     "treffrate": 52.1,
+     "netto_snitt": 0.049,
+     "netto_sum": 12.6
+    },
+    "2": {
+     "signaler": 113,
+     "treffrate": 57.5,
+     "netto_snitt": 0.215,
+     "netto_sum": 24.2
+    },
+    "3": {
+     "signaler": 67,
+     "treffrate": 52.2,
+     "netto_snitt": 0.164,
+     "netto_sum": 11.0
+    }
+   }
+  },
+  {
+   "gruppe": "Brent (BZ=F)",
+   "sym": "AKRBP.OL",
+   "oms_eur": 25777713.834332574,
+   "b_gap": 0.356,
+   "t_gap": 17.78,
+   "b_okt": 0.034,
+   "t_okt": 1.16,
+   "b_tot": 0.39,
+   "andel_okt": 0.086,
+   "dager": 573,
+   "handel": {
+    "1": {
+     "signaler": 257,
+     "treffrate": 59.5,
+     "netto_snitt": 0.215,
+     "netto_sum": 55.2
+    },
+    "2": {
+     "signaler": 113,
+     "treffrate": 60.2,
+     "netto_snitt": 0.236,
+     "netto_sum": 26.7
+    },
+    "3": {
+     "signaler": 67,
+     "treffrate": 56.7,
+     "netto_snitt": 0.034,
+     "netto_sum": 2.3
+    }
+   }
+  },
+  {
+   "gruppe": "Brent (BZ=F)",
+   "sym": "VAR.OL",
+   "oms_eur": 16350464.21110851,
+   "b_gap": 0.4,
+   "t_gap": 18.13,
+   "b_okt": 0.039,
+   "t_okt": 1.28,
+   "b_tot": 0.439,
+   "andel_okt": 0.089,
+   "dager": 573,
+   "handel": {
+    "1": {
+     "signaler": 257,
+     "treffrate": 56.0,
+     "netto_snitt": 0.164,
+     "netto_sum": 42.2
+    },
+    "2": {
+     "signaler": 113,
+     "treffrate": 61.1,
+     "netto_snitt": 0.22,
+     "netto_sum": 24.9
+    },
+    "3": {
+     "signaler": 67,
+     "treffrate": 55.2,
+     "netto_snitt": 0.049,
+     "netto_sum": 3.3
+    }
+   }
+  },
+  {
+   "gruppe": "Brent (BZ=F)",
+   "sym": "SUBC.OL",
+   "oms_eur": 7351180.176660522,
+   "b_gap": 0.118,
+   "t_gap": 5.17,
+   "b_okt": 0.037,
+   "t_okt": 1.08,
+   "b_tot": 0.155,
+   "andel_okt": 0.237,
+   "dager": 573,
+   "handel": {
+    "1": {
+     "signaler": 257,
+     "treffrate": 53.3,
+     "netto_snitt": 0.028,
+     "netto_sum": 7.3
+    },
+    "2": {
+     "signaler": 113,
+     "treffrate": 54.9,
+     "netto_snitt": 0.121,
+     "netto_sum": 13.7
+    },
+    "3": {
+     "signaler": 67,
+     "treffrate": 53.7,
+     "netto_snitt": 0.108,
+     "netto_sum": 7.2
+    }
+   }
+  },
+  {
+   "gruppe": "Brent (BZ=F)",
+   "sym": "AKSO.OL",
+   "oms_eur": 2420401.9412580444,
+   "b_gap": 0.202,
+   "t_gap": 4.7,
+   "b_okt": 0.045,
+   "t_okt": 1.35,
+   "b_tot": 0.246,
+   "andel_okt": 0.181,
+   "dager": 573,
+   "handel": {
+    "1": {
+     "signaler": 257,
+     "treffrate": 55.6,
+     "netto_snitt": 0.141,
+     "netto_sum": 36.2
+    },
+    "2": {
+     "signaler": 113,
+     "treffrate": 53.1,
+     "netto_snitt": -0.059,
+     "netto_sum": -6.7
+    },
+    "3": {
+     "signaler": 67,
+     "treffrate": 53.7,
+     "netto_snitt": -0.11,
+     "netto_sum": -7.3
+    }
+   }
+  },
+  {
+   "gruppe": "Brent (BZ=F)",
+   "sym": "DNO.OL",
+   "oms_eur": 2693901.5588111808,
+   "b_gap": 0.296,
+   "t_gap": 12.0,
+   "b_okt": 0.116,
+   "t_okt": 3.26,
+   "b_tot": 0.412,
+   "andel_okt": 0.281,
+   "dager": 573,
+   "handel": {
+    "1": {
+     "signaler": 257,
+     "treffrate": 59.9,
+     "netto_snitt": 0.264,
+     "netto_sum": 67.8
+    },
+    "2": {
+     "signaler": 113,
+     "treffrate": 58.4,
+     "netto_snitt": 0.354,
+     "netto_sum": 40.0
+    },
+    "3": {
+     "signaler": 67,
+     "treffrate": 61.2,
+     "netto_snitt": 0.338,
+     "netto_sum": 22.6
+    }
+   }
+  },
+  {
+   "gruppe": "Brent (BZ=F)",
+   "sym": "OKEA.OL",
+   "oms_eur": 654307.0629933485,
+   "b_gap": 0.362,
+   "t_gap": 12.82,
+   "b_okt": 0.091,
+   "t_okt": 2.15,
+   "b_tot": 0.453,
+   "andel_okt": 0.2,
+   "dager": 573,
+   "handel": {
+    "1": {
+     "signaler": 257,
+     "treffrate": 55.3,
+     "netto_snitt": 0.282,
+     "netto_sum": 72.6
+    },
+    "2": {
+     "signaler": 113,
+     "treffrate": 59.3,
+     "netto_snitt": 0.501,
+     "netto_sum": 56.6
+    },
+    "3": {
+     "signaler": 67,
+     "treffrate": 58.2,
+     "netto_snitt": 0.579,
+     "netto_sum": 38.8
+    }
+   }
+  },
+  {
+   "gruppe": "Brent (BZ=F)",
+   "sym": "BWE.OL",
+   "oms_eur": 297206.3036785715,
+   "b_gap": 0.216,
+   "t_gap": 5.43,
+   "b_okt": 0.122,
+   "t_okt": 2.36,
+   "b_tot": 0.338,
+   "andel_okt": 0.36,
+   "dager": 573,
+   "handel": {
+    "1": {
+     "signaler": 257,
+     "treffrate": 55.6,
+     "netto_snitt": 0.341,
+     "netto_sum": 87.5
+    },
+    "2": {
+     "signaler": 113,
+     "treffrate": 54.9,
+     "netto_snitt": 0.48,
+     "netto_sum": 54.3
+    },
+    "3": {
+     "signaler": 67,
+     "treffrate": 59.7,
+     "netto_snitt": 0.73,
+     "netto_sum": 48.9
+    }
+   }
+  },
+  {
+   "gruppe": "Aluminium (ALI=F)",
+   "sym": "NHY.OL",
+   "oms_eur": 24689456.836100046,
+   "b_gap": 0.621,
+   "t_gap": 11.98,
+   "b_okt": 0.409,
+   "t_okt": 6.13,
+   "b_tot": 1.03,
+   "andel_okt": 0.397,
+   "dager": 551,
+   "handel": {
+    "1": {
+     "signaler": 145,
+     "treffrate": 64.1,
+     "netto_snitt": 0.551,
+     "netto_sum": 80.0
+    },
+    "2": {
+     "signaler": 18,
+     "treffrate": 66.7,
+     "netto_snitt": 1.283,
+     "netto_sum": 23.1
+    },
+    "3": {
+     "signaler": 5,
+     "treffrate": 60.0,
+     "netto_snitt": 1.158,
+     "netto_sum": 5.8
+    }
+   }
+  },
+  {
+   "gruppe": "Aluminium (ALI=F)",
+   "sym": "ELK.OL",
+   "oms_eur": 1926742.838669983,
+   "b_gap": 0.272,
+   "t_gap": 4.75,
+   "b_okt": 0.175,
+   "t_okt": 1.82,
+   "b_tot": 0.447,
+   "andel_okt": 0.391,
+   "dager": 551,
+   "handel": {
+    "1": {
+     "signaler": 145,
+     "treffrate": 51.7,
+     "netto_snitt": 0.19,
+     "netto_sum": 27.6
+    },
+    "2": {
+     "signaler": 18,
+     "treffrate": 72.2,
+     "netto_snitt": 0.628,
+     "netto_sum": 11.3
+    },
+    "3": {
+     "signaler": 5,
+     "treffrate": 60.0,
+     "netto_snitt": 0.203,
+     "netto_sum": 1.0
+    }
+   }
+  },
+  {
+   "gruppe": "Henry Hub gass (NG=F)",
+   "sym": "YAR.OL",
+   "oms_eur": 18174896.488074794,
+   "b_gap": 0.019,
+   "t_gap": 1.63,
+   "b_okt": 0.007,
+   "t_okt": 0.39,
+   "b_tot": 0.026,
+   "andel_okt": 0.279,
+   "dager": 567,
+   "handel": {
+    "1": {
+     "signaler": 352,
+     "treffrate": 54.8,
+     "netto_snitt": 0.08,
+     "netto_sum": 28.3
+    },
+    "2": {
+     "signaler": 204,
+     "treffrate": 51.5,
+     "netto_snitt": -0.002,
+     "netto_sum": -0.4
+    },
+    "3": {
+     "signaler": 114,
+     "treffrate": 49.1,
+     "netto_snitt": -0.081,
+     "netto_sum": -9.3
+    }
+   }
+  }
+ ],
+ "k1": {
+  "helning": -0.113,
+  "t": -4.09,
+  "p": 0.0
+ },
+ "merknad": "TTF utelatt: fem nattetimer i hele materialet, altsaa ingen handel mens Oslo er stengt. Henry Hub er en daarlig stedfortreder for europeisk gass. Aluminium er CME, ikke LME."
+}

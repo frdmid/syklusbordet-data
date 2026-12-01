@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 01.12.2026 14:27.
+Sist oppdatert 01.12.2026 14:37.
 
 - **Dashbord:** versjon 90, https://claude.ai/artifact/5fSPzKWdZhhV1vWB6DNZbF
 - **DRAM-bordet:** eget dashbord for korte handler, **versjon 6** fra
@@ -56,6 +56,29 @@ Sist oppdatert 01.12.2026 14:27.
   signal. Tre av fire kriterier falt. **Bytter vi senere, er det en NY regel
   med egen startdato**, men merk at 0 av 30 handler er gjort, så et bytte nå
   ville ikke kastet oppsamlet bevisbyrde.
+- **RÅVAREFUTURES MOT OSLO: prediksjonen holdt 01.12.2026**
+  (`sonde_kjor_leadlag_raavare.py`). Brent om natten mot åtte norske
+  oljepapirer med SAMME eksponering, fra Equinor (74 mill. euro/dag) til BW
+  Energy (0,3). Andelen av responsen som kommer i økten faller med
+  omsetningen: helning −0,113 per tierpotens, p under 0,001. **Equinor 0,049
+  og Aker BP 0,086**, altså at gapet tar 95 prosent. Frodes to første
+  eksempler er nettopp de som ikke virker, og det var forutsagt.
+  DNO (0,281), BW Energy (0,360) og OKEA (0,200) viser derimot drift med
+  t-verdier over 2. **Aker Solutions er kontrollen som skjerper det:** tynn
+  (2,4 mill.) men et serviceselskap uten direkte råvarepris, og den viser
+  ingenting. Det er ikke tynnhet alene, det er tynnhet PLUSS direkte
+  eksponering.
+- **NORSK HYDRO BRYTER STØRRELSESREGELEN, og det er det mest interessante**
+  (01.12.2026). Likvid (25 mill./dag), men b_økt +0,409 med t 6,13 og andel
+  0,40 mot aluminium over natten. Lekkasjehypotesen er avkreftet: natt og
+  dagtid i aluminium korrelerer −0,010, og responsen overlever at dagtiden
+  regnes bort (+0,272). Forklaringen som passer er at det er hvor godt fulgt
+  SAMMENHENGEN er som teller, ikke bare papiret. Brent mot Equinor er den
+  mest overvåkede koblingen på Oslo Børs; aluminium mot Hydro er det ikke.
+- **EUROPEISK GASS KAN IKKE BRUKES som ledende:** TTF har fem nattetimer i
+  hele materialet, altså ingen handel mens Oslo er stengt. Henry Hub mot
+  Yara gir ingenting (b 0,007, t 0,39), som ventet av en dårlig
+  stedfortreder.
 - **LEAD-LAG I NORDEN ER BEKREFTET 01.12.2026, og det er det sterkeste
   funnet i hele undersøkelsen** (`sonde_kjor_leadlag_norden.py`). 59 papirer,
   fem år, 1 253 dager, fire størrelsesordener i omsetning. Jo tynnere papir,
@@ -321,6 +344,80 @@ Sist oppdatert 01.12.2026 14:27.
   Avgjort 18.11: onsdagsrutinen er en kopi fra repoet og er eneste vei inn. Championens evalueringsprotokoll er
   skrevet (`notater/champion_evaluering.md`, 12.11.2026). Se `notater/2026-11-11_prompt_forbedringer.md`.
 - **Eldre innslag:** `notater/logg/<år>-<mnd>.md`, en fil per måned.
+
+---
+
+### 01.12.2026 14:37, Claude Code (DRAM-økten)
+
+**RÅVAREFUTURES OM NATTEN MOT OSLO NESTE DAG** (Frodes spørsmål). Ny sonde
+`sonde_kjor_leadlag_raavare.py`. Dette var ikke en åpen leting, men en
+**forhåndssagt prediksjon** fra tverrsnittet tidligere i dag: tykke papirer
+priser nyheten inn i åpningen, tynne driver videre gjennom dagen. Equinor og
+Aker BP er blant de mest likvide på Oslo Børs, så hypotesen sa at nettopp
+Frodes to første eksempler ikke skulle virke.
+
+**Testen er bedre enn den nordiske**, fordi råvaren er den samme for alle
+åtte oljepapirene. Da varierer likviditeten og ikke hva selskapet driver
+med. Vinduet er futuresprisen 17:00 mot 09:00 neste børsdag; Oslo stenger
+16:25, så begge punktene ligger utenfor økten.
+
+| Papir | Omsetning | b_gap | b_økt | t | Andel i økten |
+|---|---|---|---|---|---|
+| EQNR.OL | 74 mill. | +0,422 | +0,022 | 0,75 | **+0,049** |
+| AKRBP.OL | 26 mill. | +0,356 | +0,034 | 1,16 | +0,086 |
+| VAR.OL | 16 mill. | +0,400 | +0,039 | 1,27 | +0,089 |
+| SUBC.OL | 7 mill. | +0,118 | +0,037 | 1,08 | +0,237 |
+| DNO.OL | 2,7 mill. | +0,296 | +0,116 | **3,26** | +0,281 |
+| AKSO.OL | 2,4 mill. | +0,202 | +0,045 | 1,35 | +0,181 |
+| OKEA.OL | 0,65 mill. | +0,362 | +0,091 | **2,15** | +0,200 |
+| BWE.OL | 0,30 mill. | +0,216 | +0,122 | **2,36** | +0,360 |
+
+**K1 replikasjon:** helning −0,113 per tierpotens omsetning, t −4,09,
+p under 0,001. **K2 prediksjonen:** Equinor 0,049 og Aker BP 0,086, begge
+under 0,10. Gapet tar 95 prosent. Prediksjonen holdt presist.
+
+**Aker Solutions er kontrollen som gjør funnet skarpere.** Den er like tynn
+som DNO, men et serviceselskap uten direkte råvarepris i inntekten, og den
+viser ingenting: netto −0,059 ved 2 prosents grense. Det er altså ikke
+«tynne papirer driver», det er «tynne papirer MED direkte eksponering
+driver».
+
+**K3 og K4, handelbarhet:** ved 2 prosents nattbevegelse gir DNO +0,35,
+OKEA +0,50 og BW Energy +0,48 prosent netto per handel over 113 signaler,
+og alle tre er positive i BEGGE halvdeler. Ved 3 prosent ser tallene bedre
+ut (+0,34 til +0,73), men første halvdel har bare åtte signaler og er
+negativ, så 3 prosent er ikke bestått. **2 prosent er terskelen som holder.**
+Merk likviditeten: BW Energy omsetter 297 000 euro i median, så en handel på
+10 000 er 3,4 prosent av dagen. DNO på 2,7 millioner er den praktiske.
+
+**NORSK HYDRO BRYTER REGELEN, og det er dagens mest interessante funn.**
+Hydro er likvid (25 mill./dag), men har b_økt +0,409 med t 6,13 og andel
+0,40 mot aluminium over natten. Det skulle ikke skje etter størrelseslogikk.
+
+Jeg mistenkte lekkasje: at CME-aluminium er en dårlig stedfortreder for LME,
+og at «nattbevegelsen» i CME egentlig speiler en LME-bevegelse som skjer
+mens Oslo er åpen. **Den hypotesen er avkreftet.** Natt og dagtid i
+aluminium korrelerer −0,010, altså ingen autokorrelasjon å lekke gjennom, og
+Hydros økt korrelerer +0,272 med natten selv etter at dagtidsbevegelsen er
+regnet bort (rått +0,250).
+
+Forklaringen som passer er en forfining av hele funnet: **det er hvor godt
+fulgt SAMMENHENGEN er som teller, ikke bare hvor likvid papiret er.** Brent
+mot Equinor er den mest overvåkede koblingen på Oslo Børs, og den prises inn
+i åpningen av folk som gjør nettopp det. Aluminium mot Hydro er det ikke.
+Det gjør Hydro til det eneste papiret vi har funnet som er tynt nok til å
+drive og tykt nok til å handles.
+
+**To råvarer måtte utelates, og det er svar i seg selv:** TTF, europeisk
+gass, har fem nattetimer i hele materialet. Den handles ikke mens Oslo er
+stengt og kan ikke være ledende. Henry Hub mot Yara gir ingenting (b 0,007,
+t 0,39), som ventet av amerikansk gass som stedfortreder for europeisk.
+Aluminium er dessuten CME og ikke LME, som er den egentlige referansen.
+
+Ingenting registreres. De tre reglene står urørt.
+
+Filer: `sonde_kjor_leadlag_raavare.py` (ny), `sonder/leadlag_raavare.json`
+(ny), `sonder/sonde_kjor_leadlag_raavare.txt` (ny).
 
 ---
 
