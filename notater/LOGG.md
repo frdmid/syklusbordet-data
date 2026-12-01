@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 01.12.2026 12:35.
+Sist oppdatert 01.12.2026 12:50.
 
 - **Dashbord:** versjon 90, https://claude.ai/artifact/5fSPzKWdZhhV1vWB6DNZbF
 - **DRAM-bordet:** eget dashbord for korte handler, **versjon 6** fra
@@ -56,6 +56,18 @@ Sist oppdatert 01.12.2026 12:35.
   signal. Tre av fire kriterier falt. **Bytter vi senere, er det en NY regel
   med egen startdato**, men merk at 0 av 30 handler er gjort, så et bytte nå
   ville ikke kastet oppsamlet bevisbyrde.
+- **NORSKE AKSJER ER MÅLT OG FORKASTET 01.12.2026**
+  (`sonde_kjor_dram_oslo.py`). Tolv Oslo-papirer pluss OSEBX. Bare Nordic
+  Semiconductor viser noe: rå 0,261 og **0,272 etter at OSEBX er regnet
+  bort**, altså en ekte selskapseffekt og ikke markedsbeta. Men med tolv
+  papirer testet gir en TILFELDIG forskjøvet nattserie en beste korrelasjon
+  på 0,266 i 95. persentil, og NOD ligger under det. Treffraten er 59,3 mot
+  kravet 60. **Nordic Semiconductor er akkurat det tilfeldigheten
+  produserer.** OSEBX selv har −0,025, så det finnes ingen generell «Oslo
+  følger USA over natten» i dette vinduet, og det er logisk: amerikansk
+  børs er allerede stengt kl. 22:00. OTC er ikke testet, og det er en
+  begrunnet utelatelse: NOTC har ingen åpningsauksjon og ingen ordrebok, så
+  regelen har bokstavelig talt ingen inngang der.
 - **KOSTNADEN ER NÅ FRODES FAKTISKE, 15 EURO PER HANDEL** (01.12.2026).
   Nordnet Gold: 0,075 prosent utenfor Norden, minimum 69 NOK, altså 7,50
   euro hver vei på 10 000. Valutakonto på Investeringskonto Zero sparer
@@ -249,6 +261,61 @@ Sist oppdatert 01.12.2026 12:35.
   Avgjort 18.11: onsdagsrutinen er en kopi fra repoet og er eneste vei inn. Championens evalueringsprotokoll er
   skrevet (`notater/champion_evaluering.md`, 12.11.2026). Se `notater/2026-11-11_prompt_forbedringer.md`.
 - **Eldre innslag:** `notater/logg/<år>-<mnd>.md`, en fil per måned.
+
+---
+
+### 01.12.2026 12:50, Claude Code (DRAM-økten)
+
+**NORSKE AKSJER: målt og forkastet, men funnet er interessant** (Frodes
+spørsmål). Ny sonde `sonde_kjor_dram_oslo.py`, kriteriene skrevet før
+kjøring. Oslo Børs åpner 09:00, samme klokkeslett som Xetra, så det
+registrerte vinduet kunne brukes uendret.
+
+**Sonden er bygget rundt én felle:** nattbevegelsen er i praksis en
+temperaturmåler på amerikansk teknologi, og hvis en norsk aksje korrelerer,
+er standardforklaringen «Oslo følger USA», ikke «denne aksjen følger
+minnebrikker». Derfor måles også korrelasjonen mot det som er IGJEN av
+økten når OSEBX er regnet bort.
+
+| Papir | Rå | Etter OSEBX | Handler | Treff | Netto |
+|---|---|---|---|---|---|
+| NOD.OL | +0,261 | **+0,272** | 54 | 59,3 % | +0,52 % |
+| SCATC.OL | +0,172 | +0,185 | 54 | 55,6 % | +0,21 % |
+| DNB.OL | +0,140 | +0,155 | 54 | 55,6 % | −0,08 % |
+| ... ni til, alle under 0,07 eller negative | | | | | |
+| OSEBX.OL | −0,025 | | 54 | 53,7 % | −0,22 % |
+| DRAM.DE | +0,283 | | 44 | 70,5 % | +1,80 % |
+
+**To ting er verdt å merke seg, og de peker hver sin vei.**
+
+Det positive: Nordic Semiconductor er den eneste med noe, og effekten blir
+**sterkere** når markedet regnes bort (0,261 til 0,272). Det er altså ikke
+markedsbeta, det er selskapet. OSEBX selv har −0,025, så det finnes ingen
+generell «Oslo åpner i takt med USA» her. Det er logisk når man tenker på
+vinduet: amerikansk børs er stengt fra 22:00, så natten måler bare det som
+kommer ETTER stengning, og det er stort sett minnenyheter.
+
+Det avgjørende: **med tolv papirer testet samtidig gir en tilfeldig
+forskjøvet nattserie en beste korrelasjon på 0,266 i 95. persentil.** NOD
+ligger på 0,261, altså under. Treffraten er 59,3 mot kravet på 60, og netto
++0,52 % mot DRAM.DE sine +1,80 %. Nordic Semiconductor er med andre ord
+akkurat det man skal forvente å finne ved et uhell når man leter i tolv
+navn. K4 var skrevet nettopp for dette, og den gjorde jobben sin.
+
+**OTC er ikke testet, og det er en begrunnet utelatelse.** NOTC er ingen
+regulert børs med ordrebok, men en rapporteringsplass med avtalte handler,
+uten åpningsauksjon og ofte uten en eneste handel på en gitt dag. En regel
+som krever kjøp på åpningskursen og salg på lukk har ingen inngang der.
+Peker Frode på et konkret papir med en prisserie, kan det måles, men da må
+regelen formuleres på nytt.
+
+**Hvis dette skal forfølges**, er den ærlige veien å forhåndsregistrere
+NOD.OL alene, uten de elleve andre. Da forsvinner straffen for å ha testet
+tolv, og spørsmålet blir rent: holder 0,27 på nye data? Prisen er en regel
+til som står på 0 av 30, ved siden av den vi alt har. Frodes valg.
+
+Filer: `sonde_kjor_dram_oslo.py` (ny), `sonder/dram_oslo.json` (ny),
+`sonder/sonde_kjor_dram_oslo.txt` (ny).
 
 ---
 
