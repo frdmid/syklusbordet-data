@@ -1,0 +1,76 @@
+{
+ "laget": "2026-12-01 13:26",
+ "dager": 146,
+ "kurver": [
+  {
+   "kurv": "A halvledere",
+   "papirer": [
+    "NOD.OL",
+    "MYCR.ST",
+    "SIVE.ST",
+    "NAPA.OL"
+   ],
+   "raa": 0.272,
+   "etter_C": 0.261,
+   "handler": 54,
+   "treffrate": 64.8,
+   "netto_snitt": 1.1,
+   "netto_median": 1.12,
+   "verste": -7.64
+  },
+  {
+   "kurv": "B elektronikkproduksjon",
+   "papirer": [
+    "NOTE.ST",
+    "HANZA.ST",
+    "AQ.ST"
+   ],
+   "raa": 0.314,
+   "etter_C": 0.293,
+   "handler": 54,
+   "treffrate": 74.1,
+   "netto_snitt": 0.67,
+   "netto_median": 0.85,
+   "verste": -4.14
+  },
+  {
+   "kurv": "C store teknologiselskaper",
+   "papirer": [
+    "NOKIA.HE",
+    "ERIC-B.ST",
+    "HEXA-B.ST"
+   ],
+   "raa": 0.192,
+   "etter_C": null,
+   "handler": 54,
+   "treffrate": 68.5,
+   "netto_snitt": 0.34,
+   "netto_median": 0.26,
+   "verste": -5.21
+  }
+ ],
+ "null_95": 0.217,
+ "dram_korr": 0.283,
+ "beste": "B elektronikkproduksjon",
+ "enkeltpapirer": {
+  "NOD.OL": 0.261,
+  "MYCR.ST": 0.259,
+  "SIVE.ST": 0.185,
+  "NAPA.OL": 0.234,
+  "NOTE.ST": 0.252,
+  "HANZA.ST": 0.179,
+  "AQ.ST": 0.367,
+  "NOKIA.HE": 0.301,
+  "ERIC-B.ST": 0.0,
+  "HEXA-B.ST": -0.048,
+  "DRAM.DE": 0.283
+ },
+ "dom": {
+  "K1": true,
+  "K2": true,
+  "K3": true,
+  "K4": true,
+  "K5": true,
+  "kandidat": true
+ }
+}

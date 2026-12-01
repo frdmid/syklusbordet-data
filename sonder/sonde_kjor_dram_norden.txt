@@ -1,0 +1,41 @@
+================================================================================================
+VIRKER SIGNALET PAA NORDISKE HALVLEDERE?
+================================================================================================
+   146 boersdager, 54 over grensen paa 3.0 %
+   Oslo, Stockholm og Helsinki aapner alle 09:00 norsk tid
+
+   kurv                             raa   etter C  handler   treff    netto
+   ----------------------------------------------------------------------
+   A halvledere                  +0.272    +0.261       54   64.8 %   +1.10 %
+   B elektronikkproduksjon       +0.314    +0.293       54   74.1 %   +0.67 %
+   C store teknologiselskaper    +0.192                 54   68.5 %   +0.34 %
+   ----------------------------------------------------------------------
+   enkeltpapirene i kurvene, bare som beskrivelse:
+      AQ.ST       +0.367
+      ERIC-B.ST   +0.000
+      HANZA.ST    +0.179
+      HEXA-B.ST   -0.048
+      MYCR.ST     +0.259
+      NAPA.OL     +0.234
+      NOD.OL      +0.261
+      NOKIA.HE    +0.301
+      NOTE.ST     +0.252
+      SIVE.ST     +0.185
+   DRAM.DE til sammenligning: +0.283
+
+   NULLFORDELING for tre kurver: 95. persentil 0.217
+
+================================================================================================
+MOT KRITERIENE, for den beste (B elektronikkproduksjon)
+================================================================================================
+   K1 raa minst 0,20            ja   (+0.314)
+   K2 igjen etter kurv C        ja   (0.293)
+   K3 handel holder             ja   (74 % treff, +0.67 %)
+   K4 slaar nullfordelingen     ja   (0.314 mot 0.217)
+   K5 slaar DRAM.DE             ja   (0.314 mot 0.283)
+
+   KANDIDAT
+
+   De to registrerte reglene staar uroert.
+
+Lagret sonder\dram_norden.json

@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 01.12.2026 13:06.
+Sist oppdatert 01.12.2026 13:27.
 
 - **Dashbord:** versjon 90, https://claude.ai/artifact/5fSPzKWdZhhV1vWB6DNZbF
 - **DRAM-bordet:** eget dashbord for korte handler, **versjon 6** fra
@@ -56,6 +56,16 @@ Sist oppdatert 01.12.2026 13:06.
   signal. Tre av fire kriterier falt. **Bytter vi senere, er det en NY regel
   med egen startdato**, men merk at 0 av 30 handler er gjort, så et bytte nå
   ville ikke kastet oppsamlet bevisbyrde.
+- **FØRSTE KANDIDAT SOM BESTÅR ALT: nordisk elektronikkproduksjon**
+  (`sonde_kjor_dram_norden.py`, 01.12.2026). Kurv av NOTE.ST, HANZA.ST og
+  AQ.ST: rå korrelasjon **+0,314**, +0,293 etter at store nordiske
+  teknologiselskaper er regnet bort, 54 handler, **74,1 prosent treff**,
+  netto +0,67 prosent. Den slår alle fem kriterier, inkludert det strengeste
+  (høyere korrelasjon enn DRAM.DE sine 0,283). Halvlederkurven (NOD, MYCR,
+  SIVE, NAPA) ga +0,272 og 64,8 prosent. **IKKE REGISTRERT ENNÅ**, venter på
+  Frode. Forbeholdet er det samme som alltid: samme 145 dager, samme ene
+  regime, og kontrollkurven med store teknologiselskaper traff 68,5 prosent,
+  så en god del av dette er nordisk teknologi generelt.
 - **NOD.OL ER REGISTRERT SOM EGEN REGEL 01.12.2026** (Frodes beslutning,
   `notater/nod_regel_registrert.md`). Startdato 01.12, krav 30 nye handler,
   treffrate minst 60 prosent, netto over null, p under 0,10. In-sample: 54
@@ -280,6 +290,61 @@ Sist oppdatert 01.12.2026 13:06.
   Avgjort 18.11: onsdagsrutinen er en kopi fra repoet og er eneste vei inn. Championens evalueringsprotokoll er
   skrevet (`notater/champion_evaluering.md`, 12.11.2026). Se `notater/2026-11-11_prompt_forbedringer.md`.
 - **Eldre innslag:** `notater/logg/<år>-<mnd>.md`, en fil per måned.
+
+---
+
+### 01.12.2026 13:27, Claude Code (DRAM-økten)
+
+**NORDISKE HALVLEDERE OG ELEKTRONIKK: første kandidat som består alt**
+(Frodes spørsmål). Ny sonde `sonde_kjor_dram_norden.py`.
+
+**Designet er valgt stikk i strid med hva som føles naturlig, og det er
+poenget.** Vi hadde alt målt femten navn på de samme 145 dagene. Å teste
+åtte nye enkeltaksjer ville ikke gitt åtte nye sjanser, det ville gjort
+funnene vi alt har svakere, fordi terskelen følger antallet. Derfor tre
+KURVER, altså tre hypoteser om en mekanisme:
+
+| Kurv | Rå | Etter kurv C | Handler | Treff | Netto |
+|---|---|---|---|---|---|
+| A halvledere (NOD, MYCR, SIVE, NAPA) | +0,272 | +0,261 | 54 | 64,8 % | +1,10 % |
+| **B elektronikkproduksjon (NOTE, HANZA, AQ)** | **+0,314** | **+0,293** | 54 | **74,1 %** | +0,67 % |
+| C store teknologiselskaper (kontroll) | +0,192 | | 54 | 68,5 % | +0,34 % |
+| DRAM.DE til sammenligning | +0,283 | | 44 | 70,5 % | +1,80 % |
+
+**Kurv B består alle fem kriteriene**, også K5, som var satt strengt med
+vilje: etter alt vi har lett gjennom måtte en ny kandidat ha HØYERE
+korrelasjon enn instrumentet vi alt bruker. 0,314 mot 0,283. Det er første
+gang noe har klart det.
+
+Mekanismen er ikke urimelig: NOTE, HANZA og AQ bygger elektronikk, og de
+kjøper minnebrikkene. Etterspørselen etter det de lager er den samme
+etterspørselen som driver minneprisen.
+
+**Tre grunner til at jeg likevel ikke ville handlet på det i morgen:**
+
+1. **Kontrollkurven traff 68,5 prosent.** Den skulle ikke vise noe. At tre
+   store nordiske teknologiselskaper også følger natten, betyr at en god del
+   av dette er bred teknologi og ikke minne. K2 sier at B overlever når C
+   regnes bort, men C er bare tre navn og en grov faktor.
+2. **Samme 145 dager, samme ene regime.** En historisk minneboom og et
+   krakk. Alt som trendet sammen med minne i de månedene ser bra ut nå.
+   Dette er den samme innvendingen som rammer alt annet på bordet.
+3. **Nettoen er lavere enn DRAM.DE**, +0,67 mot +1,80, og en kurv betyr tre
+   handler per signal. Med Nordnet Gold i Norden slår minstekurtasjen på 39
+   kroner inn tre ganger hver vei, altså 234 kroner på 107 000, som er
+   0,22 prosent. Sonden regnet med 0,25, så det stemmer omtrent, men
+   fordelen er mindre og arbeidet tre ganger større.
+
+Enkeltpapirene, bare som beskrivelse: AQ.ST +0,367 (høyest av alt vi har
+målt), NOKIA.HE +0,301, MYCR.ST +0,259, NOTE.ST +0,252, NAPA.OL +0,234,
+SIVE.ST +0,185, HANZA.ST +0,179, ERIC-B.ST 0,000, HEXA-B.ST −0,048.
+
+**Ikke registrert.** Det ville vært den tredje uprøvde regelen på 0 av 30,
+og det er Frodes avgjørelse, ikke min. Registreres den, må den ha egen
+startdato og egne 30 handler, som de to andre.
+
+Filer: `sonde_kjor_dram_norden.py` (ny), `sonder/dram_norden.json` (ny),
+`sonder/sonde_kjor_dram_norden.txt` (ny).
 
 ---
 
