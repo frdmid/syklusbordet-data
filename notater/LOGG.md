@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 02.12.2026 11:39.
+Sist oppdatert 02.12.2026 12:34.
 
 - **Dashbord:** versjon 90, https://claude.ai/artifact/5fSPzKWdZhhV1vWB6DNZbF
 - **Nattsignaler:** eget dashbord for korte handler, **versjon 17** fra
@@ -464,6 +464,28 @@ Sist oppdatert 02.12.2026 11:39.
   skrevet (`notater/champion_evaluering.md`, 12.11.2026) og kjørbar fra
   02.12.2026 (`shadow_protokoll.py`). Se `notater/2026-11-11_prompt_forbedringer.md`.
 - **Eldre innslag:** `notater/logg/<år>-<mnd>.md`, en fil per måned.
+
+---
+
+### 02.12.2026 12:34, Claude Code (Syklusbord-økten)
+
+**LENKEN HETER NÅ «NATTSIGNALER» I REPOET.** `dashbord/index.html` linje 380
+sa fortsatt «DRAM-bordet, korte handler». Bordet skiftet navn 01.12.2026, og
+lenken er Syklusbord-øktens fil, så den måtte endres her. Den heter nå
+«Nattsignaler, korte handler». Kommentaren over CSS-klassen er oppdatert med
+navneskiftet.
+
+Klassenavnet `til-dram` står som det er, av samme grunn som filnavnene på
+Nattsignaler-siden: å endre det ville rørt tre steder uten å gi noe.
+
+`python3 dashbord/kontroller.py` kjørt etter endringen: alt i orden, 755 549
+byte, filen kan publiseres som den er. **Den er ikke publisert fra denne
+økten.** Cowork sa 02.12 at lenken var endret der; den endringen var ikke i
+repoet, så den ble gjort rett i artifacten. Nå er repoet og det Frode ba om
+likt, og neste publisering fra repoet overskriver ikke navnet tilbake.
+
+Filer: `dashbord/index.html`, `notater/LOGG.md`.
+For Cowork: publiser fra `dashbord/index.html` i repoet, aldri fra artifacten.
 
 ---
 
