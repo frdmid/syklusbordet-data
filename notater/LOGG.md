@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 02.12.2026 13:47.
+Sist oppdatert 02.12.2026 14:00.
 
 - **TIDSKONTROLL FRA 02.12.2026 13:47** (Frodes krav: «vi kan ikke ha feil som
   skyldes slurv med tid som faktor»). `python3 tidskontroll.py` prøver hvordan
@@ -569,6 +569,47 @@ Sist oppdatert 02.12.2026 13:47.
 
 ---
 
+### 02.12.2026 13:52, Claude Code (Syklusbord-økten)
+
+**EN RUTINESTARTET ØKT HAR TOMT ARBEIDSOMRÅDE. MÅLT 02.12.2026.** Frode spurte
+om innlimingen kunne unngås, og den nærmeste veien var å erstatte de fire
+Nattsignal-rutinene med rutiner laget herfra, som jeg da kunne endre selv. Den
+veien er død, og det ble målt før den ble foreslått:
+
+```
+pwd                                   /home/user
+ls -a                                 . ..        (tomt)
+git rev-parse --show-toplevel         fatal: not a git repository
+ls /home/user/syklusbordet-data       No such file or directory
+dram_dashbord.py                      MANGLER
+tidlig_varsel.py                      MANGLER
+python3 -c "import pandas"            ModuleNotFoundError
+```
+
+**Konsekvensen:** en rutine laget med `create_trigger` fra en skyøkt kan ikke
+kjøre noe som ligger i repoet. De fire Nattsignal-rutinene kjører
+`dram_dashbord.py` og `tidlig_varsel.py`, og de leser og rydder i filer i
+repoet med `git checkout`. De MÅ altså bli stående på flaten de kjører på nå,
+der repoet er utsjekket og pandas er installert. Flytting er ikke en mulighet,
+ikke bare uklokt.
+
+**Dette forklarer også hvorfor de to nye rutinene fra i dag virker:**
+07:08-rutinen henter data.json over `raw.githubusercontent` og skriver med
+`ArtifactData`, og 06:45-rutinen bruker bare `gh`. Ingen av dem rører en fil i
+repoet. Det var flaks i utformingen, ikke innsikt. **Regel framover: en rutine
+laget herfra kan bare bruke nett og artifact-verktøy, aldri repoets filer
+eller python-pakker utenfor standardbiblioteket.**
+
+Samme prøve bekreftet 403 på GitHub en tredje gang, og at `gh auth status`
+melder GH_TOKEN som ugyldig i en slik økt.
+
+Prøven endret ingenting og startet ingen arbeidsflyt.
+
+Filer: `notater/LOGG.md`.
+For Cowork: de fire Nattsignal-rutinene skal ikke flyttes til skyrutiner.
+
+---
+
 ### 02.12.2026 13:47, Claude Code (skyøkten, Nattsignaler)
 
 **TIDSKONTROLL, SKILL OG MINNE** (Frodes bestilling: «Kan du lage et minne
@@ -613,6 +654,38 @@ Filer: `tidskontroll.py` (ny), `.claude/skills/tid-og-tidssoner/SKILL.md`
 
 **Den andre økten må vite:** skillen gjelder hele repoet, også
 Syklusbordet. Kjør `tidskontroll.py` før endringer som berører tid.
+
+---
+
+### 02.12.2026 13:45, Claude Code (Syklusbord-økten)
+
+**EN AGENT KAN IKKE ENDRE EN RUTINE SOM ER OPPRETTET VIA http_api. MÅLT.**
+Frode ba denne økten lime inn de nye rutinetekstene for Nattsignaler, fra
+`notater/rutinetekster_nattsignaler_2026-12-02.md` på grenen
+`claude/charming-cannon-q6cuxh`. Det går ikke. `update_trigger` svarte:
+«this routine was created via "http_api", not by an agent. Agents can only
+update routines they created (via create_trigger).» Det er samme sperre
+Nattsignal-økten traff, og notatet hadde rett: bare Frode kan redigere dem.
+
+**Dette er en regel verdt å kjenne, ikke et uhell.** Rutiner opprettet med
+`create_trigger` fra en økt kan den samme flaten endre, slik 07:08-rutinen ble
+endret i dag. Rutiner Frode har laget selv, eller som er laget via http_api
+(de fire Nattsignal-rutinene, vakthunden 08:45 for Syklusbordet), kan ingen
+agent endre. En rutine kan bare slå seg selv AV. Ikke prøv på nytt, og ikke
+lag en ny rutine som erstatning uten at Frode ber om det: en ny rutine mister
+kjøringshistorikken og klokkeslettet, og den vil stå ved siden av den gamle.
+
+De fire tekstene er delt i én fil per rutine i denne øktens scratchpad, så
+Frode kan lime dem inn én for én. Scratchpad forsvinner med økten; kilden er
+notatet på grenen.
+
+Rekkefølgen er viktig: tekstene har en overgangsregel som godtar både gammel
+kode (to signaler, fire blokker) og ny (tre signaler, fem blokker), så de skal
+limes inn FØR grenen flettes inn i main. Flettes grenen først, kan de gamle
+tekstene nekte å skrive når de ser fem blokker.
+
+Filer: `notater/LOGG.md`. Ingen rutine er endret, og grenen er ikke flettet.
+For Cowork: ingenting å gjøre. Nattsignal-øktens gren står urørt.
 
 ---
 
