@@ -15,8 +15,19 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 02.12.2026 13:39.
+Sist oppdatert 02.12.2026 13:47.
 
+- **TIDSKONTROLL FRA 02.12.2026 13:47** (Frodes krav: «vi kan ikke ha feil som
+  skyldes slurv med tid som faktor»). `python3 tidskontroll.py` prøver hvordan
+  hver kilde merker barene (på ekte data), vinduene på 42 dager rundt hver
+  overgang mellom sommer- og vintertid, kalenderen og kjente feilmønstre i
+  koden. Skal kjøres før endringer i tidslogikk, før publisering og før nye
+  sonder; første linje er OK, ADVARSEL eller FEIL. Skillen
+  `.claude/skills/tid-og-tidssoner/SKILL.md` har sjekklisten. Skyrutinen
+  «Nattsignaler: tidskontroll mandag» (`trig_015f1iGdPpixvFyNAycRrzWP`,
+  mandag 09:47) kjører den fra main. **Regel: medgått tid regnes bare i UTC**
+  (`timer_mellom()`, `legg_til_timer()`); i Python er `b - a` og
+  `t + timedelta` veggklokke når tidspunktene har samme tidssone.
 - **HYDRO-SHANGHAI ER REGISTRERT SOM FEMTE REGEL 02.12.2026 13:39** (Frodes
   beslutning). Nytt signal `shfe` i `SIGNALER`: SHFE-aluminium (AL0 hos
   Sina), dagsbarens åpning til lukk, 21:00 til 15:00 Beijing, grense 1,0 %.
@@ -555,6 +566,53 @@ Sist oppdatert 02.12.2026 13:39.
   skrevet (`notater/champion_evaluering.md`, 12.11.2026) og kjørbar fra
   02.12.2026 (`shadow_protokoll.py`). Se `notater/2026-11-11_prompt_forbedringer.md`.
 - **Eldre innslag:** `notater/logg/<år>-<mnd>.md`, en fil per måned.
+
+---
+
+### 02.12.2026 13:47, Claude Code (skyøkten, Nattsignaler)
+
+**TIDSKONTROLL, SKILL OG MINNE** (Frodes bestilling: «Kan du lage et minne
+eller en skill som sikrer at vi alltid tar hensyn til riktig tid i slike
+prosjekter. Og at vi rutinemessig kontrollerer at logikken rundt tidssoner er
+korrekt»).
+
+- `tidskontroll.py` (ny, bare standardbiblioteket). A: kildene på ekte data
+  (Hyperliquid t og T, Yahoo timesbar mot femminuttersbarer for CL=F og
+  ALI=F, Sina kvartersbar 15:00 mot dagsbaren). B: vinduene på kunstige
+  serier for fredag, søndag og mandag rundt hver overgang fra i fjor til om
+  to år, avlesningen før vinduet er ferdig, `_slutt()`, medgått tid,
+  grafens nattskygger, `sina_vindu()` over overgangene, `sina_natt()` med
+  falske svar fra Sina (dagøkt, mellom øktene, nattøkt, sommer 08:55 og
+  09:05), og `ferdige()`. C: kalender med neste overganger og ukene der USA
+  og Europa har ulik sommertid. D: kjente feilmønstre i koden. 35 prøver
+  består. Prøvd motsatt vei: med den gamle merkingen (barens start) slår A1
+  og begge A2 ut.
+- Gjennomgangen fant feil i GRAFEN: nattskyggene og dagsmerkene ble regnet
+  som veggklokke-forskjeller (`d - d_no` med samme tidssone), mens kursene
+  regnes i medgått tid. Natten klokka stilles, sto skyggen en time feil.
+  `graf_med_signal()` la til timer med veggklokke-aritmetikk. Begge er
+  rettet med `timer_mellom()`, `legg_til_timer()` og `nattvinduer()`.
+  `natt_per_dato()` bruker nå `nattvindu()` (veggklokke eksplisitt); den
+  gamle «slutt minus 11 timer» var riktig, men bare fordi Python regner
+  veggklokke for tidspunkter med tidssone. `yahoo()` leser datoen i norsk tid.
+- Kalenderen viser at «amerikansk stengning 22:00» ikke stemmer i ukene med
+  ulik sommertid (14.03 til 27.03.2027 og 31.10 til 06.11.2027): da stenger
+  New York 21:00 norsk tid. Perpvinduet er definert i norsk tid og er
+  uendret, men beskrivelsen gjelder ikke de ukene.
+- D-delen advarer om 42 mulige tidsfeil i eldre sonder. De sondene som målte
+  reglene på bordet, er alt målt på nytt med riktig vindu.
+- Skill: `.claude/skills/tid-og-tidssoner/SKILL.md`. Minne: notatet
+  «tid-og-tidssoner-krav» i Claude Code-minnet for repoet.
+- Skyrutine «Nattsignaler: tidskontroll mandag»
+  (`trig_015f1iGdPpixvFyNAycRrzWP`), mandag 09:47 norsk tid, ny økt hver
+  gang, svarer med utskriften. Laget av denne økten, så den kan endres
+  herfra.
+
+Filer: `tidskontroll.py` (ny), `.claude/skills/tid-og-tidssoner/SKILL.md`
+(ny), `dram_dashbord.py`.
+
+**Den andre økten må vite:** skillen gjelder hele repoet, også
+Syklusbordet. Kjør `tidskontroll.py` før endringer som berører tid.
 
 ---
 

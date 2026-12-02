@@ -220,6 +220,53 @@ def _slutt(start_utc, steg, naa_utc):
     return min(start_utc + steg, naa_utc)
 
 
+UTC = dt.timezone.utc
+
+
+def timer_mellom(a, b):
+    """Medgaatt tid fra a til b, i timer. ALLTID regnet i UTC.
+    FELLEN (funnet 02.12.2026): trekker man fra to tidspunkter med SAMME
+    tidssone i Python, faar man forskjellen paa veggklokka, ikke tiden som
+    faktisk gikk. Over en natt med overgang til eller fra sommertid blir det
+    en time feil. Det samme gjelder t + timedelta: det er veggklokke-aritmetikk
+    naar t har tidssone. Medgaatt tid regnes derfor bare i UTC."""
+    return (b.astimezone(UTC) - a.astimezone(UTC)).total_seconds() / 3600
+
+
+def legg_til_timer(t, timer):
+    """t pluss et antall MEDGAATTE timer, i t sin tidssone. Se timer_mellom()."""
+    return (t.astimezone(UTC) + dt.timedelta(hours=timer)).astimezone(t.tzinfo)
+
+
+def nattvindu(dag, ut_t, inn_t):
+    """Vinduet som slutter paa morgenen `dag`, i norsk VEGGKLOKKE: fra ut_t
+    dagen foer til inn_t paa dagen. Over en overgang til sommertid er vinduet
+    en time kortere, og over overgangen til vintertid en time lengre. Det er
+    riktig: boersene aapner paa veggklokka."""
+    slutt = dt.datetime.combine(dag, dt.time(inn_t), OSLO)
+    start = dt.datetime.combine(dag - dt.timedelta(days=1) if ut_t > inn_t else dag,
+                                dt.time(ut_t), OSLO)
+    return start, slutt
+
+
+def nattvinduer(start, slutt, ut_t, inn_t, vindu_fn=None):
+    """Nattvinduene som begynner mellom start og slutt, som [[a, b]] i
+    MEDGAATTE timer fra start: samme akse som kursene i grafen."""
+    ut, dag = [], start.astimezone(OSLO).date()
+    while dag <= slutt.astimezone(OSLO).date() + dt.timedelta(days=1):
+        if vindu_fn is None:
+            s0, e0 = nattvindu(dag, ut_t, inn_t)
+        elif dag.weekday() < 5:
+            s0, e0 = vindu_fn(dag)
+        else:
+            dag += dt.timedelta(days=1)
+            continue
+        if start <= s0 <= slutt:
+            ut.append([round(timer_mellom(start, s0), 2), round(timer_mellom(start, e0), 2)])
+        dag += dt.timedelta(days=1)
+    return ut
+
+
 def candles(interval):
     naa = dt.datetime.now(dt.timezone.utc)
     na = int(naa.timestamp() * 1000)
@@ -240,7 +287,10 @@ def yahoo(sym):
     for i, ts in enumerate(d["timestamp"]):
         if q["close"][i] is None or q["open"][i] is None:
             continue
-        ut.append({"dato": dt.datetime.fromtimestamp(ts, dt.timezone.utc).date().isoformat(),
+        # Datoen i norsk tid, ikke UTC: alle papirene handles i Europa, og
+        # en dato skal alltid leses i boersens egen tidssone.
+        ut.append({"dato": dt.datetime.fromtimestamp(ts, dt.timezone.utc).astimezone(OSLO)
+                   .date().isoformat(),
                    "aapen": q["open"][i], "lukk": q["close"][i]})
     return ut
 
@@ -442,7 +492,7 @@ def yahoo_timer(sym, dager=5):
     return ut
 
 
-def graf(c1, sym=None, dager=5, ut_t=None, inn_t=None, lead_navn="Perp"):
+def graf(c1, sym=None, dager=5, ut_t=None, inn_t=None, lead_navn="Perp", vindu_fn=None):
     """Perp og ETF i samme bilde, begge indeksert til 100 ved start, slik at
     40 dollar og 3,70 euro kan sammenlignes. x er timer fra start, saa
     hullene der Xetra er stengt blir staaende som hull og ikke strekkes ut.
@@ -465,22 +515,19 @@ def graf(c1, sym=None, dager=5, ut_t=None, inn_t=None, lead_navn="Perp"):
     # Nattvinduene i perioden, i timer fra start, samme akse som seriene.
     ut_t2 = UT_TIME if ut_t is None else ut_t
     inn_t2 = INN_TIME if inn_t is None else inn_t
-    netter, d_no = [], start.astimezone(OSLO)
-    d = d_no.replace(hour=ut_t2, minute=0, second=0, microsecond=0)
-    if d < d_no:
-        d += dt.timedelta(days=1)
-    while d <= slutt.astimezone(OSLO):
-        a = (d - d_no).total_seconds() / 3600
-        b = a + (24 - ut_t2 + inn_t2)
-        netter.append([round(a, 2), round(b, 2)])
-        d += dt.timedelta(days=1)
+    # Medgaatt tid regnes i UTC (timer_mellom), og vinduene i norsk
+    # veggklokke (nattvindu). Foer 02.12.2026 ble begge regnet som
+    # veggklokke-forskjeller, og skyggen sto en time feil natten klokka ble
+    # stilt.
+    d_no = start.astimezone(OSLO)
+    netter = nattvinduer(start, slutt, ut_t2, inn_t2, vindu_fn)
     # Dagskiftene, ferdig merket, slik at siden ikke maa regne om tidssoner:
     # en leser i en annen sone skal se de norske datoene.
     navn = ["man", "tir", "ons", "tor", "fre", "lør", "søn"]
     dager_merke, m = [], d_no.replace(hour=0, minute=0, second=0, microsecond=0)
     while m <= slutt.astimezone(OSLO):
-        timer = (m - d_no).total_seconds() / 3600
-        if 0 <= timer <= (slutt - start).total_seconds() / 3600:
+        timer = timer_mellom(start, m)
+        if 0 <= timer <= timer_mellom(start, slutt):
             dager_merke.append([round(timer, 2),
                                 f"{navn[m.weekday()]} {m.day}.{m.month}."])
         m += dt.timedelta(days=1)
@@ -504,6 +551,7 @@ def graf(c1, sym=None, dager=5, ut_t=None, inn_t=None, lead_navn="Perp"):
                          "utloest": bool(abs(pst) >= GRENSE_PST),
                          "retning": "opp" if pst > 0 else "ned"})
     return {"start": start.astimezone(OSLO).strftime("%Y-%m-%d %H:%M"),
+            "start_utc": start.astimezone(UTC).isoformat(),
             "signaler": signaler,
             "lead_navn": lead_navn, "dagmerker": dager_merke,
             "timer": round((slutt - start).total_seconds() / 3600, 2),
@@ -587,8 +635,7 @@ def natt_per_dato(c1, ut_t=None, inn_t=None):
     datoer = sorted({t_utc.astimezone(OSLO).date() for t_utc, _ in sortert})
     ut = {}
     for d0 in datoer:
-        slutt = dt.datetime(d0.year, d0.month, d0.day, inn_t, tzinfo=OSLO)
-        start = slutt - dt.timedelta(hours=24 - ut_t + inn_t)
+        start, slutt = nattvindu(d0, ut_t, inn_t)
         a = _naermeste(sortert, start.astimezone(dt.timezone.utc))
         b2 = _naermeste(sortert, slutt.astimezone(dt.timezone.utc))
         if a and b2:
@@ -821,13 +868,15 @@ def graf_med_signal(kilde, papir, ut_t, inn_t, sig, n_dato):
     """Grafen. For Shanghai er kilden kvartersbarer med hull mellom oektene,
     saa signalmerkene regnes ikke ut av grafen, men hentes fra dagsbarene,
     som er det regelen faktisk bruker."""
-    g = graf(kilde, papir, 5, ut_t, inn_t, sig["navn"])
-    if not g or sig["kilde_type"] != "sina":
+    sina = sig["kilde_type"] == "sina"
+    g = graf(kilde, papir, 5, ut_t, inn_t, sig["navn"],
+             (lambda dag: sina_vindu(dag)) if sina else None)
+    if not g or not sina:
         return g
-    start = dt.datetime.strptime(g["start"], "%Y-%m-%d %H:%M").replace(tzinfo=OSLO)
+    start = dt.datetime.fromisoformat(g["start_utc"])
     nye = []
     for a, b2 in g["natt"]:
-        dag = (start + dt.timedelta(hours=b2)).date().isoformat()
+        dag = legg_til_timer(start, b2).astimezone(OSLO).date().isoformat()
         pst = n_dato.get(dag)
         if pst is None:
             continue
