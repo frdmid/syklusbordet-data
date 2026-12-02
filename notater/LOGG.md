@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 02.12.2026 10:25.
+Sist oppdatert 02.12.2026 10:33.
 
 - **Dashbord:** versjon 90, https://claude.ai/artifact/5fSPzKWdZhhV1vWB6DNZbF
 - **Nattsignaler:** eget dashbord for korte handler, **versjon 17** fra
@@ -360,6 +360,22 @@ Sist oppdatert 02.12.2026 10:25.
   (tolv forsøk borte, så én eller to kjøringer tre til sju timer for sent)
   ser ut som at GitHub holder én kø per arbeidsflyt og forkaster resten som
   dubletter. Er det riktig, hjelper det ikke å legge til flere forsøk.
+- **TO SKYRUTINER GJØR ONSDAGEN FRA 09.12.2026** (Frodes beslutning
+  02.12.2026). 06:45 starter innhentingen, og 07:08 flytter tallene inn i
+  dashbordets database, altså et kvarter etter, som Frode ba om. Kjøringen
+  tar 9,3 til 11,5 minutter målt over de tre siste ekte kjøringene, så
+  marginen holder. Frodes egne rutiner 10:15 og 13:15 står som før og hopper
+  av seg selv når uken alt er skrevet, så de er nå reserve, ikke hovedvei.
+- **«Syklusbordet: oppdater dashbordet»**,
+  `trig_01RmXrYePNnmjhYJMDxama2E`, onsdag 07:08 norsk tid (07:00 ba om,
+  planleggeren la på åtte minutter). Den henter
+  `notater/onsdagsrutine_prompt_2026-11-18.txt` fra repoet og følger den ord
+  for ord, så prompten finnes bare ett sted og kan ikke gli fra seg selv.
+  Fire avvik står i rutinens egen tekst: den venter ikke når data.json er
+  gammel, den endrer ikke rutinefilen, den gjør databaseskrivingen selv om
+  ukeloggen ikke kan føres, og den publiserer ikke siden på nytt.
+  **En rutinestartet økt har `ArtifactData`**, men som utsatt verktøy: den må
+  hentes med `ToolSearch` «select:ArtifactData» først. Målt 02.12.2026.
 - **SKYRUTINEN STARTER INNHENTINGEN fra 09.12.2026** (Frodes beslutning
   02.12.2026, alternativ 2 av fire). «Syklusbordet: start ukentlig
   innhenting», `trig_01Jtvt5AzAD3KXpz9KJSUMKb`, onsdag 06:45 norsk tid. Den
@@ -439,6 +455,53 @@ Sist oppdatert 02.12.2026 10:25.
   skrevet (`notater/champion_evaluering.md`, 12.11.2026) og kjørbar fra
   02.12.2026 (`shadow_protokoll.py`). Se `notater/2026-11-11_prompt_forbedringer.md`.
 - **Eldre innslag:** `notater/logg/<år>-<mnd>.md`, en fil per måned.
+
+---
+
+### 02.12.2026 10:33, Claude Code (Syklusbord-økten)
+
+**DASHBORDET OPPDATERES NÅ AV EN SKYRUTINE, ET KVARTER ETTER INNHENTINGEN.**
+Frodes bestilling: samme økt skal også oppdatere bordet når GitHub-kjøringen er
+ferdig, regnet som 15 minutter fra start. Ny rutine «Syklusbordet: oppdater
+dashbordet», `trig_01RmXrYePNnmjhYJMDxama2E`, onsdag 07:08 norsk tid. 07:00 ble
+bestilt; planleggeren la på åtte minutter av seg selv.
+
+**Marginen er målt, ikke gjettet.** De tre siste ekte kjøringene tok 9,4, 9,3
+og 11,5 minutter (02.12, 25.11 og 18.11, fra Actions-API). Et kvarter holder
+med god margin, og rutinen skriver ingenting hvis `laget` i data.json ikke er
+fra i dag, så en sen kjøring gir ikke gale tall, bare en linje om at den venter.
+
+**Prompten ligger ETT sted.** Rutinen henter
+`notater/onsdagsrutine_prompt_2026-11-18.txt` fra repoet og følger den ord for
+ord, i stedet for å ha en kopi av de 98 linjene i rutineteksten. Da kan de ikke
+gli fra hverandre. Rutinens egen tekst har bare sammenhengen og fire avvik:
+den venter ikke, den endrer ikke rutinefilen, den gjør databaseskrivingen selv
+om ukeloggen ikke kan føres, og den publiserer ikke siden på nytt.
+
+**En rutinestartet økt HAR `ArtifactData`.** Det var usikkert, siden
+`create_trigger` advarer om at rutinen ikke lagrer connectors. Målt i en
+prøvekjøring 02.12.2026: verktøyet finnes, men som utsatt verktøy, så det må
+hentes med `ToolSearch` «select:ArtifactData» før det kan brukes. Advarselen
+gjelder altså andre connectors, ikke artifact-databasen.
+
+**SVAKHETEN SOM MÅ KJENNES:** skriver rutinen uken kl. 07:08, kommer Frodes
+egen rutine kl. 10:15 til å se at uke.ny_dato alt er satt og hoppe av, og da
+fører den heller ingen oppføring i ukeloggen `claude/syklusbordet-ukelogg.md`.
+Har den nye rutinen ikke Projects-verktøyet, mangler uken i ukeloggen selv om
+tallene står på bordet. Rutinen er bedt om å si det tydelig i rapporten hver
+gang det skjer. Skal det lukkes, må Frodes 10:15-rutine endres til å føre
+ukeloggen også når databasen alt er skrevet, og det er en endring i hans egen
+rutine og i rutinefilen, ikke her.
+
+Prøvekjøringen ble startet for hånd 02.12 kl. 10:33, fordi databasen da fortsatt
+sto på forrige uke (uke.ny_dato 25.11 07:38) mens data.json i repoet var fra i
+dag kl. 10:27. Frodes rutine kl. 10:15 hadde gått for tidlig: arbeidsflyten ble
+startet 10:18 og la fila i repoet 10:27.
+
+Filer: `notater/LOGG.md` («Status nå»: onsdagen beskrevet som to skyrutiner).
+Ingen kode er endret, og rutinefilen er urørt.
+For Cowork: onsdagstallene skal nå stå på bordet før kl. 07:30. Blir de ikke
+det, varsler vakthunden 08:45, og rutinene 10:15 og 13:15 er fortsatt reserve.
 
 ---
 
