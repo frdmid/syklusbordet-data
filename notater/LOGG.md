@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 02.12.2026 13:52.
+Sist oppdatert 02.12.2026 13:58.
 
 - **Dashbord:** versjon 90, https://claude.ai/artifact/5fSPzKWdZhhV1vWB6DNZbF
 - **Nattsignaler:** eget dashbord for korte handler, **versjon 17** fra
@@ -415,6 +415,22 @@ Sist oppdatert 02.12.2026 13:52.
   `schedule`. En `workflow_dispatch` slipper alltid gjennom, så dublettvernet
   ligger i rutinens egen prompt, ikke i vakta. Endrer du den prompten, må
   kontrollen bli med. Cron-forsøkene i `ukentlig.yml` står urørt som reserve.
+- **RUTINETEKSTENE BOR I REPOET fra 02.12.2026.** De fire
+  Nattsignal-rutinene får korte prompter som bare henter sin egen instruks fra
+  `notater/rutiner/nattsignaler_<klokkeslett>.txt` på main og følger den ord
+  for ord. **Filene er den levende kilden; endre dem der, ikke i rutinen.**
+  Grunnen: ingen agent kan endre de fire rutinene (opprettet via http_api), så
+  hver tekstendring krevde at Frode limte inn 4 kB for hånd. Nå limer han inn
+  én kort prompt per rutine én gang, og alt senere er en filendring.
+  Notatet `notater/rutinetekster_nattsignaler_2026-12-02.md` på grenen
+  `claude/charming-cannon-q6cuxh` er Nattsignal-øktens overleveringsnotat og
+  blir historikk når grenen flettes. Tekstene i `notater/rutiner/` er klippet
+  ord for ord fra det, kontrollert tegn for tegn. **Hold dem ikke dobbelt:
+  etter fletting er filene i `notater/rutiner/` eneste sted å endre.**
+  De harde reglene (ingen IAI-data i det offentlige repoet, ikke commit, ikke
+  push, ikke publiser, norsk tid, ingen tankestrek) står i den KORTE prompten
+  og ikke bare i filen, fordi den korte prompten er den delen bare Frode kan
+  endre. Flytt dem ikke inn i filen.
 - **ONSDAGSRUTINEN TRENGER IKKE GITHUB-TILGANG** (presisering fra
   rutinechatten 02.12.2026). `trig_01HoJvyjwZRq5J4QNcXoFkr3` leser repoet over
   `raw.githubusercontent`, som virker uten GitHub-tilgang, og skriver til
@@ -494,6 +510,40 @@ Sist oppdatert 02.12.2026 13:52.
   skrevet (`notater/champion_evaluering.md`, 12.11.2026) og kjørbar fra
   02.12.2026 (`shadow_protokoll.py`). Se `notater/2026-11-11_prompt_forbedringer.md`.
 - **Eldre innslag:** `notater/logg/<år>-<mnd>.md`, en fil per måned.
+
+---
+
+### 02.12.2026 13:58, Claude Code (Syklusbord-økten)
+
+**DE FIRE RUTINETEKSTENE LIGGER NÅ I REPOET, OG RUTINENE SKAL BARE PEKE PÅ
+DEM.** Frodes valg etter at tre andre veier var målt og forkastet. Nye filer:
+`notater/rutiner/nattsignaler_0730.txt`, `_0845.txt`, `_0855.txt` og
+`_1745.txt`, klippet ord for ord fra Nattsignal-øktens notat på grenen
+`claude/charming-cannon-q6cuxh` og kontrollert tegn for tegn mot det (alle
+fire IDENTISK).
+
+Frode limer inn fire korte prompter, én per rutine, som henter sin egen fil
+med cache-brekk og følger den. Etter det er hver framtidige tekstendring en
+filendring jeg kan gjøre, og han limer aldri inn igjen. Det er samme mønster
+som 07:08-rutinen for Syklusbordet.
+
+**Hva som IKKE skal gjøres:** ingen rutine slettes, ingen erstattes med en ny.
+De fire beholder id, klokkeslett, modell, varsling og kjøringshistorikk. Bare
+promptteksten byttes, hele, ikke tillegg.
+
+**Designvalget verdt å huske:** de harde reglene står i den KORTE prompten, og
+ikke bare i filen. Den korte prompten er den delen bare Frode kan endre, så
+den er stedet sperrene hører hjemme: ingen IAI-data eller private data til det
+offentlige repoet, ikke commit, ikke push, ikke publiser siden, norsk tid,
+ingen tankestrek, og at ingen av reglene er bevist. Kan filen en dag ikke
+hentes, skal rutinen si det og gjøre INGENTING, ikke improvisere fra
+hukommelsen. Det er viktigst for 08:45 og 08:55, som går før børsåpning.
+
+Filer: `notater/rutiner/` (fire nye), `notater/LOGG.md`.
+For Nattsignal-økten: etter at grenen din er flettet, er filene i
+`notater/rutiner/` eneste levende kilde for de fire promptene. Notatet ditt
+blir stående som historikk. Endrer du signaler eller blokker, endre filene, og
+ikke rutinene: de peker nå på filene.
 
 ---
 
