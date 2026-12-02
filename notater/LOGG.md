@@ -15,8 +15,13 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 02.12.2026 14:15.
+Sist oppdatert 02.12.2026 17:22.
 
+- **SHANGHAI STÅR FØRST** på bordet, i varselet 07:30 og i rutinetekstene
+  fra 02.12.2026 17:22 (Frodes beslutning: «Det er det mest interessante»). I samleren
+  sorteres `SIGNALER` og `REGLER` etter `REKKEFOLGE_SIGNAL` og
+  `REKKEFOLGE_REGEL`; siden sorterer også selv (`ordne()`), så rekkefølgen
+  gjelder uansett hvilken utgave av samleren som skrev tallene.
 - **BARE NORSK TID i prosjektet og på bordet fra 02.12.2026 14:09** (Frodes
   beslutning: «Jeg bor i Norge og min klokke viser norsk tid»). Alt som vises
   (bordet, varsler, rapporter, rutinetekster, loggen og svar) skal ha norsk
@@ -96,8 +101,8 @@ Sist oppdatert 02.12.2026 14:15.
   bort. Shanghai bærer altså det CME-kontrakten bordet bruker i dag ikke
   har. Ingenting registrert.
 - **Dashbord:** versjon 90, https://claude.ai/artifact/5fSPzKWdZhhV1vWB6DNZbF
-- **Nattsignaler:** eget dashbord for korte handler, **versjon 19** fra
-  02.12.2026 14:09, https://claude.ai/artifact/5k3ksWYG7HybsCUJR4qTzd . Kilden er
+- **Nattsignaler:** eget dashbord for korte handler, **versjon 20** fra
+  02.12.2026 17:22, https://claude.ai/artifact/5k3ksWYG7HybsCUJR4qTzd . Kilden er
   `dashbord/dram.html`, tallene fylles av `dram_dashbord.py` til samlingen
   `data`, dokumentet `dram`. Lenket fra Syklusbordet. Siden henter ingenting
   selv; alderen på tallene vises stort og blir rød etter et døgn.
@@ -594,6 +599,38 @@ Sist oppdatert 02.12.2026 14:15.
   skrevet (`notater/champion_evaluering.md`, 12.11.2026) og kjørbar fra
   02.12.2026 (`shadow_protokoll.py`). Se `notater/2026-11-11_prompt_forbedringer.md`.
 - **Eldre innslag:** `notater/logg/<år>-<mnd>.md`, en fil per måned.
+
+---
+
+### 02.12.2026 17:22, Claude Code (skyøkten, Nattsignaler)
+
+**SHANGHAI FØRST** (Frodes bestilling: «Legg shanghaisignalet først/øverst i
+dashbord og varsling. Det er det mest interessante.» Skyøkten er enig: det er
+det eneste signalet som er prøvd utenfor perioden det ble funnet i, det gir
+flest handler, og det blir ferdig først).
+
+- `dram_dashbord.py`: `SIGNALER` sorteres shfe, perp, alu og `REGLER`
+  hydro_shfe, dram, nod, aq, hydro. Standardregelen i `kommando()` hentes nå
+  ved navn (dram) og ikke som første i listen.
+- `dashbord/dram.html`: `ordne()` sorterer signalkortene, fanene og telleren.
+  Testet i Chromium: fanene er Signaler, Hydro-Shanghai, DRAM.DE, NOD.OL,
+  AQ.ST, NHY.OL; ingen feil i konsollen. Publisert som versjon 20.
+- `tidlig_varsel.py`: Shanghai først, og «Styrer Hydro-Shanghai (NHY.OL)»
+  så de to Hydro-reglene kan skilles.
+- `notater/rutiner/nattsignaler_*.txt` (Syklusbord-øktens pekerfiler, som
+  rutinene henter fra main): bare norsk tid for Shanghai (Beijing-tiden var
+  med fra notatet før det ble rettet 14:09), Shanghai først i bakgrunnen, i
+  sjekkene og i svarene. Virker når grenen er flettet inn.
+- Main er flettet inn i grenen igjen (loggkonflikt løst ved å sortere
+  innslagene etter tid), så PR-en kan flettes.
+
+Arbeidet ble avbrutt av brukergrensen mellom 14:20 og 17:20.
+
+Filer: `dram_dashbord.py`, `dashbord/dram.html`, `tidlig_varsel.py`,
+`notater/rutiner/nattsignaler_0730.txt`, `_0845.txt`, `_0855.txt`, `_1745.txt`.
+
+**Den andre økten må vite:** de fire rutinefilene er endret på grenen
+`claude/charming-cannon-q6cuxh`; ikke rett dem i main før den er flettet.
 
 ---
 

@@ -3,7 +3,7 @@ Tidlig varsel for Nattsignaler, hverdager kl. 07:30 norsk tid. Kjoer dette selv,
 HVORFOR DU FINNES: Frode vil vite kl. 07:30 om han maa foelge med foer boersene aapner 09:00. Svaret ditt sendes paa e-post, og det er hele poenget. Boks og forklaringer fra deg er stoey; han vil ha tallene.
 
 1. Kjoer: python3 tidlig_varsel.py
-   Skriptet leser bare. Det regner hvor langt nattsignalene har kommet naa: DRAM-perpen fra 22:00 og CME-aluminium fra 17:00, begge lukkes 09:00, mot grensene 3,0 og 1,6 prosent, og Shanghai-aluminium fra 14:00 (15:00 om sommeren), som lukkes 08:00 om vinteren og 09:00 om sommeren, mot grensen 1,0 prosent. Shanghai kom til 02.12.2026 og er med naar grenen claude/charming-cannon-q6cuxh er flettet inn i main; foer det viser skriptet bare de to foerste, og det er i orden.
+   Skriptet leser bare. Det regner hvor langt nattsignalene har kommet naa: Shanghai-aluminium foerst, fra 14:00 (15:00 om sommeren), som lukkes 08:00 om vinteren og 09:00 om sommeren, mot grensen 1,0 prosent; saa DRAM-perpen fra 22:00 og CME-aluminium fra 17:00, begge lukkes 09:00, mot grensene 3,0 og 1,6 prosent. Shanghai kom til 02.12.2026 og er med naar grenen claude/charming-cannon-q6cuxh er flettet inn i main; foer det viser skriptet bare de to foerste, og det er i orden.
 
 2. Gikk det bra? Da er svaret ditt UTSKRIFTEN, ord for ord, og ingenting annet. Ingen innledning, ingen oppsummering, ingen raad. Foerste linje er overskriften, la den staa foerst.
 

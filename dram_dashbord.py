@@ -140,6 +140,15 @@ REGLER = [
                     "korr": 0.165},
      "fane": "Hydro-Shanghai", "fane_under": "NHY.OL"},
 ]
+
+# REKKEFØLGEN på bordet, i varselet 07:30 og i rutinene (Frodes beslutning
+# 02.12.2026): Shanghai først. Det er det eneste signalet som er prøvd
+# utenfor perioden det ble funnet i (2014 til 2017, og før nattøkten), det
+# gir flest handler, og det blir ferdig først (08:00 norsk tid om vinteren).
+REKKEFOLGE_SIGNAL = ["shfe", "perp", "alu"]
+REKKEFOLGE_REGEL = ["hydro_shfe", "dram", "nod", "aq", "hydro"]
+SIGNALER.sort(key=lambda s: REKKEFOLGE_SIGNAL.index(s["id"]))
+REGLER.sort(key=lambda r: REKKEFOLGE_REGEL.index(r["id"]))
 # i_utvalget ble RETTET 02.12.2026 (sonde_kjor_nattvindu_tid.py): tallene
 # fra registreringen var maalt med vinduet til 10:00, fordi timesbarene var
 # merket med starttid. De rettede tallene er maalt paa de samme dagene med
@@ -774,7 +783,7 @@ def kommando(natt, regel=None, grense=None):
     Bare den LANGE halvdelen er en kjoepsordre. Et signal NED er ikke et
     kjoep: der sier regelen shorting, som krever marginkonto og laan, og
     for Frode er svaret da at han ikke kjoeper."""
-    r = regel or REGLER[0]
+    r = regel or next(x for x in REGLER if x["id"] == "dram")
     grense = (r.get("grense_pst") or GRENSE_PST) if grense is None else grense
     papir, boers = r["papir"], r["boers"]
     if natt is None:

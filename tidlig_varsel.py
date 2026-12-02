@@ -74,7 +74,8 @@ def main():
     naa = dt.datetime.now(D.OSLO)
     linjer, overskrift = [], []
     for s in D.SIGNALER:
-        papirer = ", ".join(r["papir"] for r in D.REGLER if r["signal"] == s["id"])
+        papirer = ", ".join(f"{r['fane']} ({r['papir']})" if r.get("fane") and r["fane"] != r["papir"]
+                            else r["papir"] for r in D.REGLER if r["signal"] == s["id"])
         try:
             n, start, slutt, sist = les(s, naa)
         except Exception as e:  # en kilde som svarer daarlig skal ikke stoppe den andre
