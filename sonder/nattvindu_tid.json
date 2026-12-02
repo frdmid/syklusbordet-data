@@ -1,0 +1,121 @@
+{
+ "laget": "2026-12-02 12:55",
+ "regler": [
+  {
+   "papir": "DRAM.DE",
+   "signal": "perp",
+   "dager": 117,
+   "gammel": {
+    "dager": 117,
+    "korr": 0.284,
+    "handler": 44,
+    "treff": 70.5,
+    "netto": 1.8,
+    "t": 3.3,
+    "lange": 17,
+    "lange_netto": 1.529
+   },
+   "riktig": {
+    "dager": 117,
+    "korr": 0.158,
+    "handler": 39,
+    "treff": 64.1,
+    "netto": 0.747,
+    "t": 1.26,
+    "lange": 17,
+    "lange_netto": -0.394
+   },
+   "r1": true,
+   "r2": true,
+   "r3": false,
+   "ekstra_time_sd": 1.365
+  },
+  {
+   "papir": "NOD.OL",
+   "signal": "perp",
+   "dager": 145,
+   "gammel": {
+    "dager": 145,
+    "korr": 0.256,
+    "handler": 53,
+    "treff": 58.5,
+    "netto": 0.679,
+    "t": 2.14,
+    "lange": 22,
+    "lange_netto": 0.062
+   },
+   "riktig": {
+    "dager": 145,
+    "korr": 0.156,
+    "handler": 50,
+    "treff": 52.0,
+    "netto": 0.343,
+    "t": 1.13,
+    "lange": 22,
+    "lange_netto": -0.291
+   },
+   "r1": true,
+   "r2": false,
+   "r3": true,
+   "ekstra_time_sd": 1.263
+  },
+  {
+   "papir": "AQ.ST",
+   "signal": "perp",
+   "dager": 145,
+   "gammel": {
+    "dager": 145,
+    "korr": 0.365,
+    "handler": 53,
+    "treff": 81.1,
+    "netto": 1.205,
+    "t": 5.26,
+    "lange": 22,
+    "lange_netto": 1.0
+   },
+   "riktig": {
+    "dager": 145,
+    "korr": 0.303,
+    "handler": 50,
+    "treff": 74.0,
+    "netto": 0.75,
+    "t": 3.05,
+    "lange": 22,
+    "lange_netto": 0.456
+   },
+   "r1": false,
+   "r2": false,
+   "r3": false,
+   "ekstra_time_sd": 1.263
+  },
+  {
+   "papir": "NHY.OL",
+   "signal": "alu",
+   "dager": 403,
+   "gammel": {
+    "dager": 403,
+    "korr": 0.248,
+    "handler": 29,
+    "treff": 69.0,
+    "netto": 0.681,
+    "t": 1.59,
+    "lange": 15,
+    "lange_netto": 0.241
+   },
+   "riktig": {
+    "dager": 403,
+    "korr": 0.179,
+    "handler": 31,
+    "treff": 61.3,
+    "netto": 0.349,
+    "t": 0.9,
+    "lange": 17,
+    "lange_netto": 0.198
+   },
+   "r1": false,
+   "r2": false,
+   "r3": false,
+   "ekstra_time_sd": 0.585
+  }
+ ]
+}

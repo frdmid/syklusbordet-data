@@ -15,8 +15,34 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 02.12.2026 09:48.
+Sist oppdatert 02.12.2026 13:20.
 
+- **TIDSSTEMPELFEIL I NATTVINDUET, FUNNET 02.12.2026** (skyøkten,
+  `sonde_kjor_nattvindu_tid.py`). Hyperliquid og Yahoo merker timesbaren med
+  tidspunktet den ÅPNER. `natt_per_dato()` i `dram_dashbord.py` og sondene
+  som fant reglene tok derfor sluttkursen 10:00, ikke 09:00, og 23:00 i
+  stedet for 22:00 (18:00 i stedet for 17:00 for aluminium). Den siste
+  timen ligger inne i økten handelen gjør. Med riktig vindu, på samme dager:
+  **DRAM.DE** korrelasjon 0,284 til 0,158, netto +1,80 til +0,75 %, lange
+  handler +1,53 til −0,39 %. **NOD.OL** 0,256 til 0,156, treff 58,5 til
+  52,0 %. **AQ.ST holder**: 0,365 til 0,303, treff 81,1 til 74,0 %, t 3,05.
+  **NHY.OL** 0,248 til 0,179, netto +0,68 til +0,35 %. Etter sondens egne
+  kriterier var grunnlaget for DRAM.DE og NOD i hovedsak den ekstra timen.
+  Avlesningene 07:30, 08:45 og 08:55 er IKKE rammet (der er siste bar
+  uferdig), men **telleverket er det**: det bruker `natt_per_dato()` på de
+  nye handlene. Ingenting er endret i reglene, samleren eller bordet; det er
+  Frodes valg.
+- **BREDT NATTSØK FOR OSLO BØRS 02.12.2026** (`sonde_kjor_nattsok_oslo.py`
+  og `sonde_kjor_nattsok_kina_kontroll.py`). 91 Oslo-papirer over 5 mill.
+  kroner om dagen mot 54 Yahoo-futures, 76 Hyperliquid-perper og 63
+  kinesiske futures, med USA (ES=F) regnet bort. Alle tre familiene har mer
+  enn tilfeldigheten gir, men det meste er kjente ting: amerikansk teknologi
+  (Nasdaq ut over S&P mot Pexip og Autostore) og Brent sett gjennom
+  kinesiske oljekontrakter. **Ett funn er både nytt og overlever: aluminium
+  i Shanghai (SHFE AL) mot Hydro**, t 8,17 over 2018 til 2026, og t 2,60 de
+  siste to årene ETTER at CME-aluminium (t 0,31), kobber og ES er regnet
+  bort. Shanghai bærer altså det CME-kontrakten bordet bruker i dag ikke
+  har. Ingenting registrert.
 - **Dashbord:** versjon 90, https://claude.ai/artifact/5fSPzKWdZhhV1vWB6DNZbF
 - **Nattsignaler:** eget dashbord for korte handler, **versjon 17** fra
   02.12.2026, https://claude.ai/artifact/5k3ksWYG7HybsCUJR4qTzd . Kilden er
@@ -409,6 +435,85 @@ Sist oppdatert 02.12.2026 09:48.
   Avgjort 18.11: onsdagsrutinen er en kopi fra repoet og er eneste vei inn. Championens evalueringsprotokoll er
   skrevet (`notater/champion_evaluering.md`, 12.11.2026). Se `notater/2026-11-11_prompt_forbedringer.md`.
 - **Eldre innslag:** `notater/logg/<år>-<mnd>.md`, en fil per måned.
+
+---
+
+### 02.12.2026 13:20, Claude Code (skyøkten, Nattsignaler)
+
+Skyøkten har tatt over eierskapet til Nattsignaler fra den lokale
+DRAM-økten. Frode ba om et større søk: finnes det Oslo-papirer som
+korrelerer med obskure futures eller perper natten før, og der bevegelsen
+ikke er tatt ut i åpningskursen, men kommer gjennom dagen?
+
+**1. TIDSSTEMPELFEIL (funnet underveis, `sonde_kjor_nattvindu_tid.py`).**
+Begge kildene merker timesbaren med starttid. Kontrollert 02.12: Hyperliquid
+oppgir selv t og T i baren, og for CL=F er Yahoos timesbar merket 08:00 lik
+siste femminuttersbar før 09:00. `natt_per_dato()` velger baren merket
+09:00, altså sluttkurs 10:00. Samme feil ligger i sondene som fant reglene
+(`sonde_kjor_dram_natt.py` bruker `time_h.loc[t1]` med t1 = 09:00).
+Kriteriene R1 til R3 sto i sonden før kjøring.
+
+| Regel | Korr gammel | Korr riktig | Treff | Netto per handel | Lange netto |
+|---|---|---|---|---|---|
+| DRAM.DE | 0,284 | 0,158 | 70,5 til 64,1 % | +1,80 til +0,75 % | +1,53 til −0,39 % |
+| NOD.OL | 0,256 | 0,156 | 58,5 til 52,0 % | +0,68 til +0,34 % | +0,06 til −0,29 % |
+| AQ.ST | 0,365 | 0,303 | 81,1 til 74,0 % | +1,21 til +0,75 % | +1,00 til +0,46 % |
+| NHY.OL | 0,248 | 0,179 | 69,0 til 61,3 % | +0,68 til +0,35 % | +0,24 til +0,20 % |
+
+DRAM.DE og NOD treffer to av tre rettelseskriterier: grunnlaget var i
+hovedsak den ekstra timen. AQ og Hydro treffer ingen. Det forklarer også
+to gamle funn i ettertid: at forsinket inngang beholdt det meste av
+fordelen, og at limitordre på åpningskursen tapte nettopp dagene signalet
+traff. Den levende avlesningen er riktig, telleverket er det ikke.
+
+**2. DET BREDE SØKET (`sonde_kjor_nattsok_oslo.py`).** Kriteriene K0 til K4
+sto i sonden før kjøring, med riktig tidsstempel fra start. Universet: de
+91 papirene på Oslo-listen med median omsetning minst 5 mill. kroner.
+Signalets nattbevegelse mot papirets økt (åpning til lukk), med ES=F i
+samme vindu regnet bort fra begge, og ekstreme dager klippet. Nullfordeling:
+300 forskyvninger av alle signalene samtidig.
+
+| Familie | Dager | Par | Par med \|t\| ≥ 3 | Null 95 % | K1-grense | Kandidater |
+|---|---|---|---|---|---|---|
+| F1 Yahoo-futures, V17 og V22 | 494 | 6 910 | 118 | 39 | 4,44 | 2 |
+| F2 Hyperliquid-perper, V17 og V22 | 146 | 12 462 | 99 | 63 | 4,67 | 0 |
+| F3 kinesiske futures, dagsbar | 2 225 | 5 606 | 176 | 27 | 4,44 | 9 |
+
+- F1: Nasdaq ut over S&P (NQ=F) mot Pexip (t 5,43) og Autostore (4,58).
+  Det er lead-lag fra amerikansk teknologi, kjent fra 01.12, ikke obskurt.
+  Rett under grensen: aluminium mot Hydro (V22 4,25, V17 4,04) og palladium
+  mot Hydro (4,21).
+- F2: ingen par over grensen. **DRAM-perpen mot NOD gir t +0,16** med riktig
+  vindu og USA regnet bort. Telenor går MOT risikonetter (XYZ100 −5,37,
+  JP225 −4,83, og NQ=F −3,97 i F1): defensiv rotasjon, men K4 falt.
+- F3: alle ni kandidater ble kontrollert mot vestlige tvillinger i samme
+  vindu (`sonde_kjor_nattsok_kina_kontroll.py`, kriteriet C1 skrevet før
+  kjøring), fordi den kinesiske dagsbaren begynner 21:00 Beijing kvelden før
+  og spenner over hele den amerikanske økten. **Bare SHFE-aluminium mot
+  Hydro består**: t 2,60 etter IF, ES, ALI=F (0,31) og HG=F. LU mot BlueNord
+  og PP og PF mot TGS forsvinner når Brent tas med. TF, TS og jernmalm mot
+  Hydro og PF mot Subsea 7 har ingenting de siste to årene selv før
+  tvillingen tas med; der er C1-merket «vestlig» strengt tatt «svakt nå».
+- AL mot Hydro i hovedsøket: andel i økten 0,50, grense 1,5 sd = 1,64 %,
+  andre halvdel 78 handler med +0,42 % netto etter 0,30 %, lange 35 med
+  +0,47 %. Sommertid gjør at den kinesiske dagøkten slutter 09:00 norsk tid,
+  samme sekund som Oslo åpner: samme brist som for NOD.
+
+To kodefeil ble rettet under kjøringen, før noe resultat ble brukt: en
+tidsenhet (mikro- mot nanosekunder ga bare tomme serier) og at
+kontrollkolonnene ES=F og IF sto igjen i rutenettet. Toppen av sonden sa
+allerede at de skulle ut. Kriteriene ble ikke endret.
+
+Filer: `sonde_kjor_nattvindu_tid.py`, `sonde_kjor_nattsok_oslo.py`,
+`sonde_kjor_nattsok_kina_kontroll.py` (nye), `sonder/nattvindu_tid.json`,
+`sonder/nattsok_oslo.json`, `sonder/nattsok_oslo_par.csv.gz`,
+`sonder/nattsok_kina_kontroll.json` og utskriftene i `sonder/`,
+`sonder_ferdige.txt`.
+
+**Den andre økten må vite:** telleverket og in-sample-tallene på bordet
+bygger på vinduet til 10:00. Ingenting er rettet ennå. Hydro-regelen bruker
+CME-aluminium, og Shanghai-aluminium ser ut til å være det bedre signalet,
+men det er en ny regel og krever egen sonde.
 
 ---
 

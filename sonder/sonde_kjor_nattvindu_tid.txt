@@ -1,0 +1,33 @@
+============================================================================================
+NATTVINDUET: GAMMELT TIDSSTEMPEL (bar merket med start) MOT RIKTIG (bar merket med slutt)
+============================================================================================
+   DRAM-perpen: 5000 timesbarer fra 08.05.2026
+   Aluminium: 9984 timesbarer fra 12.07.2024
+
+DRAM.DE (DRAM-perpen, grense 3.0 %, kost 0.25 %), 117 felles dager
+               korr  handler   treff    netto      t  lange  netto lange
+   gammel    +0.284       44   70.5 %  +1.800 %  +3.30     17      +1.529 %
+   riktig    +0.158       39   64.1 %  +0.747 %  +1.26     17      -0.394 %
+   R1 korrelasjonen faller over en tredel: JA   R2 netto under halvparten: JA   R3 treff under 55 %: nei
+   -> grunnlaget for regelen var i hovedsak den ekstra timen
+
+NOD.OL (DRAM-perpen, grense 3.0 %, kost 0.073 %), 145 felles dager
+               korr  handler   treff    netto      t  lange  netto lange
+   gammel    +0.256       53   58.5 %  +0.679 %  +2.14     22      +0.062 %
+   riktig    +0.156       50   52.0 %  +0.343 %  +1.13     22      -0.291 %
+   R1 korrelasjonen faller over en tredel: JA   R2 netto under halvparten: nei   R3 treff under 55 %: JA
+   -> grunnlaget for regelen var i hovedsak den ekstra timen
+
+AQ.ST (DRAM-perpen, grense 3.0 %, kost 0.073 %), 145 felles dager
+               korr  handler   treff    netto      t  lange  netto lange
+   gammel    +0.365       53   81.1 %  +1.205 %  +5.26     22      +1.000 %
+   riktig    +0.303       50   74.0 %  +0.750 %  +3.05     22      +0.456 %
+   R1 korrelasjonen faller over en tredel: nei   R2 netto under halvparten: nei   R3 treff under 55 %: nei
+
+NHY.OL (Aluminium, grense 1.6 %, kost 0.073 %), 403 felles dager
+               korr  handler   treff    netto      t  lange  netto lange
+   gammel    +0.248       29   69.0 %  +0.681 %  +1.59     15      +0.241 %
+   riktig    +0.179       31   61.3 %  +0.349 %  +0.90     17      +0.198 %
+   R1 korrelasjonen faller over en tredel: nei   R2 netto under halvparten: nei   R3 treff under 55 %: nei
+
+Lagret sonder/nattvindu_tid.json
