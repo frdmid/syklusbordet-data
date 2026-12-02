@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 02.12.2026 10:20.
+Sist oppdatert 02.12.2026 10:25.
 
 - **Dashbord:** versjon 90, https://claude.ai/artifact/5fSPzKWdZhhV1vWB6DNZbF
 - **Nattsignaler:** eget dashbord for korte handler, **versjon 17** fra
@@ -349,12 +349,30 @@ Sist oppdatert 02.12.2026 10:20.
   altså tolv forsøk onsdag 01:48 til 12:48 norsk vintertid (en time senere
   om sommeren). Vakthunden `trig_01NsfjGaHztBo9zs7JxZs6fJ` ser kl. 08:45 om
   index.json er fra i dag og sender e-post hvis ikke. Onsdagsrutinen 10:15
-  og 13:15. Neste planlagte kjøring 02.12.2026. Historikken: GitHub har
-  kommet 6,6 til 8,8 timer for sent, og 25.11 fyrte ingen av de fire
-  nattetidene i det hele tatt, fjerde uke på rad der tallene måtte startes
-  for hånd. Vakta stopper de overflødige kjøringene etter 10 til 14 sekunder,
-  så tolv forsøk koster rundt to minutter maskintid i uka. `GH_DISPATCH_TOKEN`
-  er IKKE satt på vakthunden, så den varsler, men starter ikke.
+  og 13:15. Vakta stopper de overflødige kjøringene etter 10 til 14 sekunder,
+  så tolv forsøk koster rundt to minutter maskintid i uka.
+- **CRON-FORSØKENE VIRKER IKKE, MÅLT 02.12.2026.** Hele historikken er hentet
+  fra Actions-API: i sju uker på rad, 21.10 til 02.12, har Frode startet
+  kjøringen for hånd, og **ingen av cron-forsøkene har fyrt innenfor vinduet
+  sitt en eneste gang**. Vinduet er 00:48 til 11:48 UTC; den tidligste
+  planlagte kjøringen i hele historikken kom 14:31 UTC, og 21.10, 18.11 og
+  02.12 fyrte ikke i det hele tatt. Det er null av rundt 84 forsøk. Mønsteret
+  (tolv forsøk borte, så én eller to kjøringer tre til sju timer for sent)
+  ser ut som at GitHub holder én kø per arbeidsflyt og forkaster resten som
+  dubletter. Er det riktig, hjelper det ikke å legge til flere forsøk.
+- **SKYRUTINEN STARTER INNHENTINGEN fra 09.12.2026** (Frodes beslutning
+  02.12.2026, alternativ 2 av fire). «Syklusbordet: start ukentlig
+  innhenting», `trig_01Jtvt5AzAD3KXpz9KJSUMKb`, onsdag 06:45 norsk tid. Den
+  leser `index.json` på main, og starter `ukentlig.yml` med
+  `gh api -X POST .../dispatches -f ref=main` bare hvis tallene ikke alt er
+  fra i dag og ingen kjøring står i kø. **Den trenger ikke noe token:** en
+  skyøkt har rett til å starte arbeidsflyten selv, målt 02.12.2026 (422 på
+  ugyldig gren, ikke 403). `GH_DISPATCH_TOKEN` er derfor ikke nødvendig, og
+  spørsmålet om å sette det på vakthunden er ikke lenger åpent.
+  **MERK FELLEN:** `vakt_ukentlig.py` stopper bare kjøringer av typen
+  `schedule`. En `workflow_dispatch` slipper alltid gjennom, så dublettvernet
+  ligger i rutinens egen prompt, ikke i vakta. Endrer du den prompten, må
+  kontrollen bli med. Cron-forsøkene i `ukentlig.yml` står urørt som reserve.
 - **Championens evalueringsprotokoll er kjørbar fra 02.12.2026.**
   `shadow_protokoll.py` (`python3 shadow_protokoll.py`) samler segmentradene
   til makroklynger, bruker avsnitt 5 i `notater/champion_evaluering.md` og
@@ -421,6 +439,63 @@ Sist oppdatert 02.12.2026 10:20.
   skrevet (`notater/champion_evaluering.md`, 12.11.2026) og kjørbar fra
   02.12.2026 (`shadow_protokoll.py`). Se `notater/2026-11-11_prompt_forbedringer.md`.
 - **Eldre innslag:** `notater/logg/<år>-<mnd>.md`, en fil per måned.
+
+---
+
+### 02.12.2026 10:25, Claude Code (Syklusbord-økten)
+
+**EN SKYRUTINE STARTER NÅ UKEKJØRINGEN. GITHUBS CRON HAR ALDRI VIRKET.**
+Frode startet innhentingen for hånd i dag, og sa at det ikke så ut som den
+hadde prøvd å kjøre i det hele tatt. Det stemte. Jeg hentet hele historikken
+fra Actions-API, og den er verre enn det som sto i «Status nå»: i sju uker på
+rad, 21.10 til 02.12.2026, har Frode startet kjøringen selv, og ingen av
+cron-forsøkene har fyrt innenfor vinduet sitt en eneste gang. Vinduet er
+00:48 til 11:48 UTC. Den tidligste planlagte kjøringen i hele historikken kom
+14:31 UTC, og 21.10, 18.11 og 02.12 fyrte ikke i det hele tatt. Null av rundt
+84 forsøk. Det som sto i loggen før, «6,6 til 8,8 timer for sent, fjerde uke
+på rad», var altså for mildt.
+
+Mønsteret er tolv forsøk som blir borte, og så én eller to kjøringer tre til
+sju timer for sent. Det ser ut som at GitHub holder én kø per arbeidsflyt og
+forkaster de elleve andre som dubletter, og at køen tømmes når det er
+kapasitet. Er det riktig, hjelper det ikke å legge til flere cron-forsøk; det
+er den samme køen som forkastes flere ganger.
+
+Fire veier ble lagt fram for Frode: gi vakthunden `GH_DISPATCH_TOKEN` så den
+trykker på knappen, la en egen skyrutine gjøre det, flytte cron til tirsdag
+kveld så forsinkelsen lander onsdag morgen, eller flytte innhentingen ut av
+Actions. **Frode valgte skyrutinen.** De to første er de eneste som løser at
+kjøringen forsvinner helt; tirsdag kveld er et plaster, og å flytte ut av
+Actions er for stort for et problem som er ett knappetrykk.
+
+**Rutinen:** «Syklusbordet: start ukentlig innhenting»,
+`trig_01Jtvt5AzAD3KXpz9KJSUMKb`, onsdag 06:45 norsk tid, første gang
+09.12.2026. Den leser `index.json` på main, regner om til norsk tid med
+zoneinfo, og starter `ukentlig.yml` bare hvis tallene ikke alt er fra i dag og
+ingen kjøring står i kø. Den venter ikke på kjøringen, skriver ingen filer og
+committer ingenting. 06:45 er valgt for å ligge to timer foran vakthunden
+08:45 og godt foran onsdagsrutinen 10:15.
+
+**Den trenger ikke noe token.** Jeg målte det før rutinen ble laget: en skyøkt
+har selv rett til å starte arbeidsflyten. En dispatch mot en ugyldig gren gir
+422 «No ref found», ikke 403. Spørsmålet om å sette `GH_DISPATCH_TOKEN` på
+vakthunden, som har stått som åpen avgjørelse siden 21.10, er dermed ikke
+lenger nødvendig å svare på.
+
+**FELLEN SOM MÅ HUSKES:** `vakt_ukentlig.py` stopper bare kjøringer av typen
+`schedule`. En `workflow_dispatch` slipper alltid gjennom, uten kontroll. Hele
+dublettvernet for den nye rutinen ligger derfor i rutinens egen prompt, ikke i
+vakta. Endrer noen den prompten, må kontrollen av `index.json` bli med, ellers
+kan det bli to innhentinger samme dag. Cron-forsøkene i `ukentlig.yml` står
+urørt som reserve, og vakta stopper dem som før.
+
+Rutinen lagrer ingen connectors, men den trenger ingen: den bruker bare `gh`
+og Python.
+
+Filer: `notater/LOGG.md` («Status nå»: Ukeflyt delt i tre punkter, med målingen
+og rutinen). Ingen kode er endret.
+For Cowork: ingenting å gjøre. Fra 09.12 skal tallene komme av seg selv; blir
+de ikke det, varsler vakthunden 08:45 som før.
 
 ---
 
