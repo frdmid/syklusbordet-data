@@ -27,7 +27,10 @@ Sist oppdatert 02.12.2026 13:39.
   periode. Kilde: `sina_natt()`, `sina_sanntid()` og `sina_kvarter()` i
   `dram_dashbord.py`. Dagens tall tas fra sanntidskursen bare mens dagøkten i
   Shanghai går (09:00 til 15:00 Beijing); under nattøkten tilhører kursen
-  NESTE handelsdag. Varselet 07:30 tar med Shanghai. **De gamle tallene i
+  NESTE handelsdag. Varselet 07:30 tar med Shanghai. **Rutinetekstene må
+  byttes for hånd** av Frode, fra
+  `notater/rutinetekster_nattsignaler_2026-12-02.md`, helst før grenen
+  flettes inn. **De gamle tallene i
   utvalget er fjernet fra bordet** (Frode: «de var feil uansett»); de står i
   loggen og i `sonder/nattvindu_tid.json`.
 - **SAMLEREN BRUKER RIKTIG TIDSSTEMPEL fra 02.12.2026 13:27** (Frodes bestilling).
@@ -585,12 +588,17 @@ shanghai og ny fane for Hydro-Shanghai»).
 - Dagens tall: Shanghai +0,92 %, under grensen; ingen handel i dag. Første
   mulige handel som teller er 03.12.
 
-**Rutinene:** tekstene i 08:45, 08:55, 17:45 og 07:30 er oppdatert til tre
-signaler og fem regler, med en overgangsregel: viser samleren fortsatt to
-signaler og fire blokker, er det koden i main før denne grenen er flettet
-inn, og det er i orden.
+**Rutinene er IKKE oppdatert.** Skyøkten fikk ikke endre dem: de er laget
+via API av en annen økt, og agenter kan bare endre rutiner de selv har
+laget. De nye tekstene for 08:45, 08:55, 17:45 og 07:30 ligger i
+`notater/rutinetekster_nattsignaler_2026-12-02.md`, med lenke til hver
+rutineside, til Frode. De har en overgangsregel (to signaler og fire blokker
+er også i orden), så de kan limes inn før grenen flettes inn, og bør være
+det: de gamle tekstene krever FIRE blokker og kan nekte å skrive når de ser
+fem.
 
-Filer: `dram_dashbord.py`, `dashbord/dram.html`, `tidlig_varsel.py`.
+Filer: `dram_dashbord.py`, `dashbord/dram.html`, `tidlig_varsel.py`,
+`notater/rutinetekster_nattsignaler_2026-12-02.md` (ny).
 
 **Den andre økten må vite:** ingenting i dens filer er endret.
 
