@@ -15,11 +15,11 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 02.12.2026 08:50.
+Sist oppdatert 02.12.2026 08:54.
 
 - **Dashbord:** versjon 90, https://claude.ai/artifact/5fSPzKWdZhhV1vWB6DNZbF
-- **Nattsignaler:** eget dashbord for korte handler, **versjon 16** fra
-  01.12.2026, https://claude.ai/artifact/5k3ksWYG7HybsCUJR4qTzd . Kilden er
+- **Nattsignaler:** eget dashbord for korte handler, **versjon 17** fra
+  02.12.2026, https://claude.ai/artifact/5k3ksWYG7HybsCUJR4qTzd . Kilden er
   `dashbord/dram.html`, tallene fylles av `dram_dashbord.py` til samlingen
   `data`, dokumentet `dram`. Lenket fra Syklusbordet. Siden henter ingenting
   selv; alderen på tallene vises stort og blir rød etter et døgn.
@@ -400,6 +400,24 @@ Sist oppdatert 02.12.2026 08:50.
   Avgjort 18.11: onsdagsrutinen er en kopi fra repoet og er eneste vei inn. Championens evalueringsprotokoll er
   skrevet (`notater/champion_evaluering.md`, 12.11.2026). Se `notater/2026-11-11_prompt_forbedringer.md`.
 - **Eldre innslag:** `notater/logg/<år>-<mnd>.md`, en fil per måned.
+
+---
+
+### 02.12.2026 08:54, Claude Code (DRAM-økten)
+
+**SIGNALENE STÅR RETT UNDER KNAPPEN** (Frodes beslutning). Forklaringen til
+«Hent nyeste tall» sto mellom knappen og fanene og dyttet signalkortene ned.
+Den er flyttet til under faneinnholdet, og teksten er rettet: den nevner nå
+varselet 07:30 og sier «feltet øverst» i stedet for «feltet over». På
+signalsiden er innledningen «Dette er signalene, ikke papirene ...» fjernet,
+etter Frodes ønske. Rekkefølgen er nå alderen, knappen, fanerekken og så
+signalkortene. Fanerekken står fortsatt mellom knappen og kortene, så den
+ikke hopper når man bytter fane.
+
+Bordet er publisert som **versjon 17**. Kontrollert lokalt: to signalkort
+rett under fanene, ingen feil i konsollen.
+
+Filer: `dashbord/dram.html`.
 
 ---
 

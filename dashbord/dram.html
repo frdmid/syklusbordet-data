@@ -210,14 +210,15 @@ code{font-family:"IBM Plex Mono",monospace; font-size:12px; background:var(--sur
     <button id="hent" disabled>Hent nyeste tall</button>
     <span class="svar" id="hentsvar">Leser databasen...</span>
   </div>
-  <p class="hentforklar">Knappen leser <b>databasen</b> om igjen, ikke markedet. En publisert artifact får ikke
-    hente fra et eksternt nettsted; det ble målt 18. november 2026. Nye priser kommer derfor først når
-    <code>dram_dashbord.py</code> har kjørt og skrevet dem til databasen. Det gjør tre rutiner på hverdager:
-    <b>08:45</b> før åpning, <b>08:55</b> vakthund som henter selv hvis den første ikke skrev og sender
-    e-post uansett, og <b>17:45</b> etter Xetra-lukk. Står det likevel ingen ferske tall, sier feltet over
-    det med store bokstaver, og ordren slås av.</p>
   <div class="faner" id="faner" role="tablist"></div>
   <div id="fane"></div>
+  <p class="hentforklar" style="margin-top:18px">Knappen øverst leser <b>databasen</b> om igjen, ikke
+    markedet. En publisert artifact får ikke hente fra et eksternt nettsted; det ble målt 18. november 2026.
+    Nye priser kommer derfor først når <code>dram_dashbord.py</code> har kjørt og skrevet dem til databasen.
+    Det gjør rutiner i skyen på hverdager: <b>08:45</b> før åpning, <b>08:55</b> vakthund som henter selv
+    hvis den første ikke skrev og sender e-post uansett, og <b>17:45</b> etter Xetra-lukk. I tillegg går
+    et varsel på e-post <b>07:30</b> som bare leser signalene. Står det likevel ingen ferske tall, sier
+    feltet øverst det med store bokstaver, og ordren slås av.</p>
 
   <h2 class="sec">De 30 nye handlene</h2>
   <div id="nye"></div>
@@ -685,11 +686,7 @@ function signalSide(d){
       <div class="om">${s.om}</div>
     </div>`;
   };
-  return `<div class="hva" style="margin-top:14px">Dette er signalene, ikke papirene. Hvert signal
-    måles i et vindu der børsene er stengt, og kan styre flere regler. Flere signaler kan komme til:
-    det som kreves er en døgnåpen kilde, et vindu der børsen er stengt, og en grense satt på
-    forhånd.</div>
-    ${liste.map(kort).join("")}`;
+  return liste.map(kort).join("");
 }
 
 function faner(d){
