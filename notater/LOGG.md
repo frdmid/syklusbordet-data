@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 02.12.2026 10:33.
+Sist oppdatert 02.12.2026 11:39.
 
 - **Dashbord:** versjon 90, https://claude.ai/artifact/5fSPzKWdZhhV1vWB6DNZbF
 - **Nattsignaler:** eget dashbord for korte handler, **versjon 17** fra
@@ -372,8 +372,17 @@ Sist oppdatert 02.12.2026 10:33.
   `notater/onsdagsrutine_prompt_2026-11-18.txt` fra repoet og følger den ord
   for ord, så prompten finnes bare ett sted og kan ikke gli fra seg selv.
   Fire avvik står i rutinens egen tekst: den venter ikke når data.json er
-  gammel, den endrer ikke rutinefilen, den gjør databaseskrivingen selv om
-  ukeloggen ikke kan føres, og den publiserer ikke siden på nytt.
+  gammel, den endrer ikke rutinefilen, den hopper over ukeloggen, og den
+  publiserer ikke siden på nytt.
+- **ARBEIDSDELINGEN PÅ ONSDAG, fra 02.12.2026:** 06:45 starter kjøringen,
+  07:08 skriver tallene til databasen, 10:15 fører UKELOGGEN og er reserve,
+  13:15 er andre reserve. Punkt 3 i onsdagsrutinen er endret samme dag
+  (Cowork-økten) slik at 10:15 fører ukeloggen OGSÅ når tallene alt er
+  skrevet, og med et vern mot dobbel oppføring: finnes det alt en oppføring
+  med samme dato som «laget», skriver den ingenting. Uten den endringen
+  hadde uken falt ut av ukeloggen hver gang 07:08 virket.
+  **Merk at 10:15 og 13:15 er ÉN rutine** (`trig_01HoJvyjwZRq5J4QNcXoFkr3`,
+  cron `15 10,13 * * 3`), så den ene tiden kan ikke slettes uten den andre.
   **En rutinestartet økt har `ArtifactData`**, men som utsatt verktøy: den må
   hentes med `ToolSearch` «select:ArtifactData» først. Målt 02.12.2026.
 - **SKYRUTINEN STARTER INNHENTINGEN fra 09.12.2026** (Frodes beslutning
@@ -455,6 +464,47 @@ Sist oppdatert 02.12.2026 10:33.
   skrevet (`notater/champion_evaluering.md`, 12.11.2026) og kjørbar fra
   02.12.2026 (`shadow_protokoll.py`). Se `notater/2026-11-11_prompt_forbedringer.md`.
 - **Eldre innslag:** `notater/logg/<år>-<mnd>.md`, en fil per måned.
+
+---
+
+### 02.12.2026 11:39, Claude Code (Syklusbord-økten)
+
+**ONSDAGSRUTINEN FØRER NÅ UKELOGGEN SELV OM TALLENE ALT ER SKREVET.** Dette
+lukker svakheten som ble loggført 10:33 i dag. Endringen i selve rutinen er
+gjort av Cowork-økten; denne økten har lagt den samme teksten i repoet, ord
+for ord hentet fra rutinen med `get_trigger`, ikke gjenskapt fra en
+oppsummering. Filen og rutinen er dermed identiske.
+
+Bakgrunnen: 07:08-rutinen kan ikke føre ukeloggen, fordi en Claude
+Code-skyøkt ikke har Projects-verktøyet (målt i prøvekjøringen 10:33, og det
+lå ikke blant de utsatte verktøyene heller). Uten endringen ville 10:15 sett
+at uken alt var skrevet, hoppet av, og da hadde uken falt ut av
+`claude/syklusbordet-ukelogg.md` hver uke 07:08-rutinen virket.
+
+**De sju endringene i rutineteksten:** punkt 3 heter nå «ER TALLENE ALLEREDE
+SKREVET?» og hopper over punkt 4, 6 og 7, men lager rapporten og fører
+ukeloggen; et vern mot dobbel oppføring leser loggen først og stopper hvis
+det alt finnes en oppføring med samme dato som «laget»; bevaringskontrollen
+mot databasen hoppes over når tallene alt er skrevet, men «avvist» og
+«bevart» tas med; avsnittet heter nå «TRE FORSØK OG NORSK TID» og beskriver
+07:08-rutinen; setningen om at «denne rutinen er eneste vei til databasen» er
+borte, siden 07:08 også skriver; første kulepunkt i punkt 8 kan si at tallene
+alt lå der; og punkt 9 sier at loggføringen ofte er hele jobben kl. 10:15.
+
+**Punkt 3 i avvikslisten til 07:08-rutinen er rettet samtidig.** Den sa at
+10:15 ville hoppe av og at uken da manglet i ukeloggen. Det stemmer ikke
+lenger. Den sier nå at ukeloggen ikke er dens jobb, at den skal hoppe over
+punkt 9 og si det i én linje, og at det ikke er et hull fordi 10:15 fører
+loggen.
+
+Merk at 10:15 og 13:15 er ÉN rutine med cron `15 10,13 * * 3`, ikke to. Det
+kom opp fordi Frode spurte om 10:15 kunne slettes. Svaret er at den ikke kan
+slettes alene, og at den nå har en jobb ingen annen kjøring kan gjøre.
+
+Filer: `notater/onsdagsrutine_prompt_2026-11-18.txt` (19 linjer inn, 8 ut),
+`notater/LOGG.md`. Rutinen `trig_01RmXrYePNnmjhYJMDxama2E` er oppdatert.
+For Cowork: filen i repoet er nå lik rutinen din. Endrer du rutinen igjen, må
+filen endres i samme slengen, ellers følger 07:08-rutinen en gammel tekst.
 
 ---
 
