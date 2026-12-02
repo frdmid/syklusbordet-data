@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 02.12.2026 14:00.
+Sist oppdatert 02.12.2026 14:03.
 
 - **TIDSKONTROLL FRA 02.12.2026 13:47** (Frodes krav: «vi kan ikke ha feil som
   skyldes slurv med tid som faktor»). `python3 tidskontroll.py` prøver hvordan
@@ -90,8 +90,8 @@ Sist oppdatert 02.12.2026 14:00.
   bort. Shanghai bærer altså det CME-kontrakten bordet bruker i dag ikke
   har. Ingenting registrert.
 - **Dashbord:** versjon 90, https://claude.ai/artifact/5fSPzKWdZhhV1vWB6DNZbF
-- **Nattsignaler:** eget dashbord for korte handler, **versjon 17** fra
-  02.12.2026, https://claude.ai/artifact/5k3ksWYG7HybsCUJR4qTzd . Kilden er
+- **Nattsignaler:** eget dashbord for korte handler, **versjon 18** fra
+  02.12.2026 14:03, https://claude.ai/artifact/5k3ksWYG7HybsCUJR4qTzd . Kilden er
   `dashbord/dram.html`, tallene fylles av `dram_dashbord.py` til samlingen
   `data`, dokumentet `dram`. Lenket fra Syklusbordet. Siden henter ingenting
   selv; alderen på tallene vises stort og blir rød etter et døgn.
@@ -566,6 +566,31 @@ Sist oppdatert 02.12.2026 14:00.
   skrevet (`notater/champion_evaluering.md`, 12.11.2026) og kjørbar fra
   02.12.2026 (`shadow_protokoll.py`). Se `notater/2026-11-11_prompt_forbedringer.md`.
 - **Eldre innslag:** `notater/logg/<år>-<mnd>.md`, en fil per måned.
+
+---
+
+### 02.12.2026 14:03, Claude Code (skyøkten, Nattsignaler)
+
+**NATTSIGNALER PUBLISERT SOM VERSJON 18** (Frodes bestilling: «Oppdater
+artifact nå»). Siden fra `dashbord/dram.html` (riktig tidsstempel, fem
+faner med Hydro-Shanghai, de gamle tallene fjernet). `tidskontroll.py` ga OK
+før publisering, og main ble flettet inn først (loggkonflikt løst ved å
+sortere innslagene etter tid).
+
+Databasen (`data/dram`) er skrevet med `merge` fra en kjøring kl. 14:00 med
+den nye samleren, versjon 17 til 18. Kurshistorikken (`dager`) ble utelatt
+fra skrivingen og står derfor urørt i databasen som rutinenes hukommelse;
+dokumentet uten den er 35 kB. **Kveldsrutinen 17:45 kjører koden i main**,
+som ikke har rettelsen. Er grenen ikke flettet inn da, skriver den tallene
+med vinduet til 10:00 og fire faner tilbake, og siden viser dem til
+grenen er inne og neste rutine har kjørt.
+
+Den ukentlige tidskontrollen (`trig_015f1iGdPpixvFyNAycRrzWP`) er rettet:
+en rutine laget fra en skyøkt har tomt arbeidsområde (den andre øktens måling
+13:52), så den henter nå `dram_dashbord.py` og `tidskontroll.py` med curl fra
+raw.githubusercontent til `/tmp/tk`. Prøvd her med bare de to filene: OK.
+
+Filer: `notater/LOGG.md`.
 
 ---
 
