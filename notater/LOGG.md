@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 02.12.2026 14:10.
+Sist oppdatert 02.12.2026 14:15.
 
 - **BARE NORSK TID i prosjektet og på bordet fra 02.12.2026 14:09** (Frodes
   beslutning: «Jeg bor i Norge og min klokke viser norsk tid»). Alt som vises
@@ -572,6 +572,38 @@ Sist oppdatert 02.12.2026 14:10.
   skrevet (`notater/champion_evaluering.md`, 12.11.2026) og kjørbar fra
   02.12.2026 (`shadow_protokoll.py`). Se `notater/2026-11-11_prompt_forbedringer.md`.
 - **Eldre innslag:** `notater/logg/<år>-<mnd>.md`, en fil per måned.
+
+---
+
+### 02.12.2026 14:15, Claude Code (skyøkten, Nattsignaler)
+
+**SHANGHAI MOT HYDRO FØR NATTØKTEN, 2005 TIL 2013** (Frodes bestilling: «Test
+shanghai mot perioden før nattsignalet. Fra 2005»). Sonde
+`sonde_kjor_shfe_foer_natt.py`, kriteriene F1 til F4 skrevet før kjøring,
+nivået låst på 1,00. Før desember 2013 hadde Shanghai bare dagøkt, 02:00 til
+08:00 norsk tid om vinteren og 03:00 til 09:00 om sommeren, uten noe av
+Vestens ettermiddag. Sluttdato 29.11.2013 med sikkerhetsrom. Perioden er aldri
+sett før. Tidskontrollen ga OK (kjent advarsel) før kjøring.
+
+- F1 korrelasjon +0,093, t 4,28 over 2 106 dager. Ja.
+- F2 på 1,00: 306 handler, treff 54,6 % (krav 55), netto +0,31 %, t 1,92. NEI,
+  på treffraten.
+- F3 bare lange: 153 handler, +0,14 %. Ja.
+- F4 2005 til 09.2007 (Hydro med olje og gass): 101 handler, 48,5 %, −0,04 %.
+  NEI. 10.2007 til 2013 (etter fusjonen med Statoil): 205 handler, 57,6 %,
+  +0,48 %, korrelasjon +0,107 (t 4,11). Ja.
+- Kontroller: DNB −0,30 %, Telenor +0,04 %. Hydro høyere enn begge.
+- Vinter (ferdig 08:00) 138 handler, +0,54 %; sommer (ferdig 09:00) 168
+  handler, +0,11 %.
+- Kurven: 1,50 gir 167 handler og +0,59 %, 2,00 gir 81 og +0,78 %; 0,50 og
+  0,75 gir nær null.
+
+Sammenhengen fantes altså uten nattøkt, men svakere enn 2018 til 2026
+(korrelasjon 0,09 mot 0,17), og bare etter at Hydro ble et rent
+aluminiumsselskap. Ingenting endret.
+
+Filer: `sonde_kjor_shfe_foer_natt.py` (ny), `sonder/shfe_foer_natt.json`,
+`sonder/sonde_kjor_shfe_foer_natt.txt`, `sonder_ferdige.txt`.
 
 ---
 

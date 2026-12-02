@@ -1,0 +1,253 @@
+{
+ "laget": "2026-12-02 14:14",
+ "periode": [
+  "2005-01-04",
+  "2013-11-29"
+ ],
+ "korr": {
+  "r": 0.093,
+  "t": 4.28,
+  "n": 2106
+ },
+ "niva": 1.0,
+ "alle": {
+  "handler": 306,
+  "treff": 54.6,
+  "netto": 0.306,
+  "median": 0.282,
+  "sum": 93.7,
+  "t": 1.92,
+  "p_binom": 0.0613,
+  "per_aar": 34.4
+ },
+ "lange": {
+  "handler": 153,
+  "treff": 52.9,
+  "netto": 0.144,
+  "median": 0.181,
+  "sum": 22.1,
+  "t": 0.64,
+  "p_binom": 0.259,
+  "per_aar": 17.2
+ },
+ "delperioder": [
+  {
+   "periode": "2005-01-04 til 2007-09-30",
+   "navn": "Hydro med olje og gass",
+   "korr": 0.041,
+   "t_korr": 1.05,
+   "dager": 658,
+   "handler": 101,
+   "treff": 48.5,
+   "netto": -0.036,
+   "median": -0.073,
+   "sum": -3.6,
+   "t": -0.25,
+   "p_binom": 0.6546,
+   "per_aar": 37.0
+  },
+  {
+   "periode": "2007-10-01 til 2013-11-29",
+   "navn": "Hydro etter fusjonen",
+   "korr": 0.107,
+   "t_korr": 4.11,
+   "dager": 1448,
+   "handler": 205,
+   "treff": 57.6,
+   "netto": 0.475,
+   "median": 0.469,
+   "sum": 97.3,
+   "t": 2.1,
+   "p_binom": 0.0179,
+   "per_aar": 33.4
+  }
+ ],
+ "kontroller": {
+  "DNB": {
+   "handler": 306,
+   "treff": 43.8,
+   "netto": -0.302,
+   "median": -0.208,
+   "sum": -92.4,
+   "t": -1.62,
+   "p_binom": 0.9872,
+   "per_aar": 34.4
+  },
+  "TEL": {
+   "handler": 306,
+   "treff": 45.1,
+   "netto": 0.036,
+   "median": -0.073,
+   "sum": 11.0,
+   "t": 0.24,
+   "p_binom": 0.9619,
+   "per_aar": 34.4
+  }
+ },
+ "kontroll_ok": true,
+ "kurve": [
+  {
+   "grense": 0.5,
+   "alle": {
+    "handler": 753,
+    "treff": 53.5,
+    "netto": 0.106,
+    "median": 0.196,
+    "sum": 80.0,
+    "t": 1.19,
+    "p_binom": 0.029,
+    "per_aar": 84.6
+   },
+   "lange": {
+    "handler": 357,
+    "treff": 50.4,
+    "netto": -0.079,
+    "median": 0.006,
+    "sum": -28.4,
+    "t": -0.6,
+    "p_binom": 0.4579,
+    "per_aar": 40.1
+   }
+  },
+  {
+   "grense": 0.75,
+   "alle": {
+    "handler": 454,
+    "treff": 51.8,
+    "netto": 0.08,
+    "median": 0.077,
+    "sum": 36.1,
+    "t": 0.64,
+    "p_binom": 0.2407,
+    "per_aar": 51.0
+   },
+   "lange": {
+    "handler": 227,
+    "treff": 48.5,
+    "netto": -0.11,
+    "median": -0.073,
+    "sum": -24.9,
+    "t": -0.62,
+    "p_binom": 0.7022,
+    "per_aar": 25.5
+   }
+  },
+  {
+   "grense": 1.0,
+   "alle": {
+    "handler": 306,
+    "treff": 54.6,
+    "netto": 0.306,
+    "median": 0.282,
+    "sum": 93.7,
+    "t": 1.92,
+    "p_binom": 0.0613,
+    "per_aar": 34.4
+   },
+   "lange": {
+    "handler": 153,
+    "treff": 52.9,
+    "netto": 0.144,
+    "median": 0.181,
+    "sum": 22.1,
+    "t": 0.64,
+    "p_binom": 0.259,
+    "per_aar": 17.2
+   }
+  },
+  {
+   "grense": 1.25,
+   "alle": {
+    "handler": 229,
+    "treff": 53.3,
+    "netto": 0.273,
+    "median": 0.24,
+    "sum": 62.5,
+    "t": 1.4,
+    "p_binom": 0.1775,
+    "per_aar": 25.7
+   },
+   "lange": {
+    "handler": 116,
+    "treff": 50.9,
+    "netto": 0.078,
+    "median": 0.034,
+    "sum": 9.1,
+    "t": 0.29,
+    "p_binom": 0.463,
+    "per_aar": 13.0
+   }
+  },
+  {
+   "grense": 1.5,
+   "alle": {
+    "handler": 167,
+    "treff": 56.9,
+    "netto": 0.588,
+    "median": 0.369,
+    "sum": 98.2,
+    "t": 2.41,
+    "p_binom": 0.0442,
+    "per_aar": 18.8
+   },
+   "lange": {
+    "handler": 84,
+    "treff": 57.1,
+    "netto": 0.436,
+    "median": 0.366,
+    "sum": 36.6,
+    "t": 1.27,
+    "p_binom": 0.1149,
+    "per_aar": 9.4
+   }
+  },
+  {
+   "grense": 2.0,
+   "alle": {
+    "handler": 81,
+    "treff": 63.0,
+    "netto": 0.781,
+    "median": 0.473,
+    "sum": 63.3,
+    "t": 2.53,
+    "p_binom": 0.0128,
+    "per_aar": 9.1
+   },
+   "lange": {
+    "handler": 41,
+    "treff": 65.9,
+    "netto": 1.163,
+    "median": 0.564,
+    "sum": 47.7,
+    "t": 3.12,
+    "p_binom": 0.0298,
+    "per_aar": 4.6
+   }
+  }
+ ],
+ "vinter": {
+  "handler": 138,
+  "treff": 57.2,
+  "netto": 0.544,
+  "median": 0.461,
+  "sum": 75.1,
+  "t": 2.25,
+  "p_binom": 0.0527,
+  "per_aar": 15.5
+ },
+ "sommer": {
+  "handler": 168,
+  "treff": 52.4,
+  "netto": 0.111,
+  "median": 0.231,
+  "sum": 18.6,
+  "t": 0.52,
+  "p_binom": 0.2946,
+  "per_aar": 19.6
+ },
+ "f1": true,
+ "f2": false,
+ "f3": true,
+ "f4": false,
+ "bestaatt": false
+}
