@@ -15,8 +15,27 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 02.12.2026 13:20.
+Sist oppdatert 02.12.2026 13:27.
 
+- **SAMLEREN BRUKER RIKTIG TIDSSTEMPEL fra 02.12.2026 13:27** (Frodes bestilling).
+  `candles()`, `yahoo_timer_lang()` og `yahoo_timer()` i `dram_dashbord.py`
+  merker nå hver timesbar med tidspunktet den SLUTTER, og baren som pågår med
+  «nå» (`_slutt()`). Alt som bygger på dem følger med: telleverket,
+  simuleringen, renters rente, grafen, ordren og varselet 07:30.
+  `natt_saa_langt()` tar startkursen med `_naermeste()`, som `natt_per_dato()`.
+  `i_utvalget` i `REGLER` er byttet til de rettede tallene, med
+  `foer_rettelse` ved siden av, og siden sier hvorfor. Simuleringen (lange,
+  10 000 euro) går for DRAM.DE fra +2 769 til −499 euro, NOD fra +298 til
+  −640, AQ til +1 003 og Hydro til +337. **Rutinene kjører koden fra main**,
+  så rettelsen virker først når grenen er flettet inn. Reglene, grensene og
+  startdatoene er ikke endret.
+- **SHANGHAI-ALUMINIUM MOT HYDRO: NIVÅ 1,00 PROSENT, BESTÅR ALT**
+  (02.12.2026 13:27, `sonde_kjor_shfe_alu_hydro.py`). Nivået ble valgt på 2018 til 2026
+  (høyest t, 474 handler, 63,3 % treff, +0,56 % netto) og prøvd uendret på
+  2014 til 2017, som aldri var sett: 200 handler, 60,5 % treff, +0,31 %
+  netto, t 2,62; bare lange 101 handler og +0,45 %. Vinterdagene, der
+  signalet er ferdig 08:00, er like gode som sommerdagene. DNB og Telenor gir
+  ingenting. **IKKE REGISTRERT**, venter på Frode.
 - **TIDSSTEMPELFEIL I NATTVINDUET, FUNNET 02.12.2026** (skyøkten,
   `sonde_kjor_nattvindu_tid.py`). Hyperliquid og Yahoo merker timesbaren med
   tidspunktet den ÅPNER. `natt_per_dato()` i `dram_dashbord.py` og sondene
@@ -520,6 +539,81 @@ Sist oppdatert 02.12.2026 13:20.
   skrevet (`notater/champion_evaluering.md`, 12.11.2026) og kjørbar fra
   02.12.2026 (`shadow_protokoll.py`). Se `notater/2026-11-11_prompt_forbedringer.md`.
 - **Eldre innslag:** `notater/logg/<år>-<mnd>.md`, en fil per måned.
+
+---
+
+### 02.12.2026 13:27, Claude Code (skyøkten, Nattsignaler)
+
+**1. TIDSSTEMPELET ER RETTET I SAMLEREN** (Frodes bestilling: «Korriger
+beregninger i dashbord som endres med nytt tidspunkt for signal»).
+`dram_dashbord.py`: ny `_slutt()`, og `candles()`, `yahoo_timer_lang()` og
+`yahoo_timer()` merker barene med slutten. Baren som pågår, merkes med nå,
+fordi sluttkursen dens er kursen nå; ellers ville avlesningen 08:45 mistet
+siste tre kvarter. `natt_saa_langt()` henter startkursen med `_naermeste()`
+(siste sluttkurs på eller før 22:00 eller 17:00), samme regel som
+`natt_per_dato()`. Kontrollert: dagens natt blir lik i begge (perp −2,49,
+aluminium +0,47), og NOD får 50 handler, som i `sonde_kjor_nattvindu_tid.py`.
+
+`i_utvalget` i `REGLER` er byttet til de rettede tallene, med p som ensidig
+binomisk på treffraten, slik de gamle var regnet:
+
+| Regel | Handler | Treff | Netto | p | Korr |
+|---|---|---|---|---|---|
+| DRAM.DE | 44 til 39 | 70,5 til 64,1 % | 1,80 til 0,75 % | 0,005 til 0,054 | 0,283 til 0,158 |
+| NOD.OL | 54 til 50 | 59,3 til 52,0 % | 0,70 til 0,34 % | 0,110 til 0,444 | 0,261 til 0,156 |
+| AQ.ST | 54 til 50 | 81,5 til 74,0 % | 1,20 til 0,75 % | 0,0001 til 0,0005 | 0,367 til 0,303 |
+| NHY.OL | 38 til 31 | 68,4 til 61,3 % | 0,90 til 0,35 % | 0,017 til 0,141 | 0,251 til 0,179 |
+
+Hydro er målt på 403 dager mot 558 ved registreringen, fordi Yahoos
+timesbarer nå begynner 12.07.2024. Siden (`dashbord/dram.html`): telleren
+viser de gamle tallene i parentes, avsnittet om de nordiske reglene sier
+hva som er rettet og at AQ sin sammenligning med nullfordelingen ikke er
+kjørt på nytt, og grafens forklaring viser riktig vindu per signal (før
+sto det 22:00 til 09:00 også for Hydro). Ikke publisert ennå: rutinene
+kjører koden fra main, så siden og databasen må følge med når grenen er
+flettet inn.
+
+Simuleringen med riktig vindu (lange, 10 000 euro, bare ferdige økter):
+DRAM.DE 17 handler, 8 treff, −499 euro (var +2 769); NOD 22 handler,
+−640 (var +298); AQ 22 handler, 13 treff, +1 003 (var +2 310); Hydro 17
+handler, +337 (var +666).
+
+**2. SHANGHAI-ALUMINIUM MOT HYDRO, NIVÅET** (`sonde_kjor_shfe_alu_hydro.py`,
+kriteriene skrevet før kjøring). Signal: SHFE AL, hovedkontrakten, dagsbarens
+åpning til lukk (21:00 Beijing kvelden før til 15:00 Beijing). Handel: Hydro
+i signalets retning, kjøp 09:00, salg 16:25, kostnad 0,073 %. Nivået velges
+på funnperioden 2018 til 2026 og prøves uendret på 2014 til 2017, som verken
+nattsøket eller noen annen sonde har sett.
+
+| Grense | Handler 2018–26 | Per år | Treff | Netto | t | Lange netto |
+|---|---|---|---|---|---|---|
+| 0,50 | 1 019 | 114 | 58,3 % | +0,32 % | 5,24 | +0,35 % |
+| 0,75 | 687 | 77 | 61,0 % | +0,44 % | 5,72 | +0,49 % |
+| **1,00** | **474** | **53** | **63,3 %** | **+0,56 %** | **5,88** | **+0,57 %** |
+| 1,25 | 324 | 36 | 62,3 % | +0,60 % | 4,98 | +0,64 % |
+| 1,50 | 232 | 26 | 64,7 % | +0,69 % | 4,81 | +0,71 % |
+| 2,00 | 128 | 14 | 65,6 % | +0,62 % | 2,96 | +0,71 % |
+
+Kurven er flat over 0,75 til 1,75, så nivået henger ikke på én verdi.
+- H1 holdeperioden: korrelasjon +0,138, t 4,30 over 949 dager. Ja.
+- H2 på 1,00: 200 handler, 60,5 % treff, +0,31 % netto, t 2,62. Ja.
+- H3 bare lange: 101 handler, 62,4 % treff, +0,45 %. Ja.
+- V1 vinter (ferdig 08:00): 211 handler, 64,5 %, +0,59 %; sommer (ferdig
+  09:00): 263, 62,4 %, +0,53 %. Ja, effekten ligger ikke i siste minutt.
+- Kontroller: DNB −0,01 %, Telenor −0,27 %.
+- Mot dagens regel (CME 1,6, rettet) på 384 felles dager: CME 30 handler,
+  60,0 %, +0,24 %; SHFE 1,00 62 handler, 64,5 %, +0,53 %. AL og CME
+  korrelerer +0,68.
+
+Forbehold: kostnaden er kurtasje alene; spreaden i Hydro kommer i tillegg,
+men er liten. En levende avlesning av SHFE før 09:00 er ikke bygget eller
+testet; dagsbaren fra Sina er hentet etter stengning.
+
+Filer: `dram_dashbord.py`, `dashbord/dram.html`, `sonde_kjor_shfe_alu_hydro.py`
+(ny), `sonder/shfe_alu_hydro.json`, `sonder/sonde_kjor_shfe_alu_hydro.txt`,
+`sonder_ferdige.txt`.
+
+**Den andre økten må vite:** ingenting. Begge filene er Nattsignalers.
 
 ---
 

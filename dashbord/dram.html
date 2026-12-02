@@ -463,7 +463,7 @@ function grafSvg(d, b){
         ${sg(sisteP[1] - 100, 1)} % i perioden</span>
       <span><i style="background:var(--ink)"></i><code>${b.papir}</code>,
         ${sg(sisteE[1] - 100, 1)} %</span>
-      <span><i class="natt"></i>Nattvinduet 22:00 til 09:00</span>
+      <span><i class="natt"></i>Nattvinduet ${((d.signaler || []).find(s => s.id === b.signal) || {}).vindu || "22:00 til 09:00"}</span>
       <span><b style="color:var(--good)">&#9650;</b> kjøpssignal</span>
       <span><b style="color:var(--crit)">&#9660;</b> signal ned</span>
       <span><b style="color:var(--muted)">&#9711;</b> under grensen</span>
@@ -494,7 +494,9 @@ function nyeHandler(d){
         ? "Ingen nye handler ennå."
         : `Treff ${fmt(r.treffrate, 0)} prosent, netto ${sg(r.netto_snitt, 2)} prosent per handel.`}
         <br>I utvalget: ${iu.handler} handler, ${fmt(iu.treffrate, 1)} prosent treff,
-        ${sg(iu.netto_snitt, 2)} prosent, p ${fmt(iu.p, 3)}.
+        ${sg(iu.netto_snitt, 2)} prosent, p ${fmt(iu.p, 3)}${iu.foer_rettelse
+          ? ` (rettet ${iu.rettet}; før rettelsen ${fmt(iu.foer_rettelse.treffrate, 1)} prosent og
+             ${sg(iu.foer_rettelse.netto_snitt, 2)} prosent)` : ""}.
         <br>Kostnad ${fmt(r.kost_pst, 3)} prosent tur og retur.</div>
     </div>`;
   };
@@ -504,12 +506,17 @@ function nyeHandler(d){
       tallene teller. En regel er bestått når 30 nye handler gir minst 60 prosent treff og netto over
       null, med p under 0,10. Under det er den forkastet, uten forlengelse.</div>
     <div class="teller">${rader.map(boks).join("")}</div>
-    <div class="hva" style="margin:10px 0 0"><b>De to nordiske reglene kom til 01.12.2026, og de
-      står ikke like sterkt.</b> NOD.OL ble funnet ved å lete i tolv Oslo-aksjer, og 0,261 i
-      korrelasjon er omtrent det slik leting gir av seg selv. AQ.ST er det motsatte: 0,367 slår
-      nullfordelingen for hele letingen på 23 navn, også ved 99 prosent, og resultatet overlever
-      når de 18 dagene med mistenkelig åpningskurs tas ut. Begge registreres likevel på samme
-      vilkår, for det er bare nye handler som avgjør.
+    <div class="hva" style="margin:10px 0 0"><b>Tallene i utvalget ble rettet 02.12.2026.</b>
+      Timesbarene fra Hyperliquid og Yahoo er merket med tidspunktet de starter, så «kursen 09:00»
+      var i alle målingene kursen 10:00, en time inn i økten handelen gjør. Med riktig vindu faller
+      korrelasjonen for DRAM.DE fra 0,283 til 0,158 og for NOD.OL fra 0,261 til 0,156, og de lange
+      handlene i begge går i minus. AQ.ST holder best (0,367 til 0,303, 74 prosent treff), og
+      Hydro faller fra 0,251 til 0,179. Telleren og alt annet på bordet regnes nå med riktig vindu.
+      Reglene, grensene og startdatoene er ikke endret.
+      <b>De to nordiske reglene står ikke like sterkt.</b> NOD.OL ble funnet ved å lete i tolv
+      Oslo-aksjer, og med riktig vindu er det nesten ingenting igjen. AQ.ST slo nullfordelingen for
+      hele letingen på 23 navn med 0,367, men den sammenligningen er ikke kjørt på nytt med riktig
+      vindu. Alle registreres på samme vilkår, for det er bare nye handler som avgjør.
       <b>En brist gjelder begge:</b> Oslo og Stockholm avgjør åpningsauksjonen 09:00, i samme
       sekund som signalet er ferdig. Før for hver handel om du handlet på avlesningen 08:55 eller
       rett etter åpning, ellers måler de 30 handlene et gjennomsnitt av to ulike regler.

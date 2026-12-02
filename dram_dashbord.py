@@ -75,24 +75,30 @@ REGLER = [
      "kost_kilde": "Nordnet Gold utenfor Norden, 0,075 % hver vei, med valutakonto",
      "kurt_pst_side": 0.075, "kurt_min_nok": 69,
      "aapner": "09:00", "lukker": "17:30",
-     "i_utvalget": {"handler": 44, "treffrate": 70.5, "netto_snitt": 1.80, "p": 0.005,
-                    "korr": 0.283}},
+     "i_utvalget": {"handler": 39, "treffrate": 64.1, "netto_snitt": 0.75, "p": 0.054,
+                    "korr": 0.158, "rettet": "2026-12-02",
+                    "foer_rettelse": {"handler": 44, "treffrate": 70.5, "netto_snitt": 1.80,
+                                      "p": 0.005, "korr": 0.283}}},
     {"id": "nod", "signal": "perp", "papir": "NOD.OL", "navn": "Nordic Semiconductor",
      "boers": "Oslo Børs", "valuta": "NOK", "isin": None,
      "start": "2026-12-01", "maalt_med_kost_pst": 0.073, "krav": 30,
      "kost_kilde": "Nordnet Gold i Norden, 39 kroner hver vei",
      "kurt_pst_side": 0.035, "kurt_min_nok": 39,
      "aapner": "09:00", "lukker": "16:25",
-     "i_utvalget": {"handler": 54, "treffrate": 59.3, "netto_snitt": 0.70, "p": 0.110,
-                    "korr": 0.261}},
+     "i_utvalget": {"handler": 50, "treffrate": 52.0, "netto_snitt": 0.34, "p": 0.444,
+                    "korr": 0.156, "rettet": "2026-12-02",
+                    "foer_rettelse": {"handler": 54, "treffrate": 59.3, "netto_snitt": 0.70,
+                                      "p": 0.110, "korr": 0.261}}},
     {"id": "aq", "signal": "perp", "papir": "AQ.ST", "navn": "AQ Group",
      "boers": "Nasdaq Stockholm", "valuta": "SEK", "isin": None,
      "start": "2026-12-01", "maalt_med_kost_pst": 0.073, "krav": 30,
      "kost_kilde": "Nordnet Gold i Norden, 39 kroner hver vei, krever SEK paa valutakonto",
      "kurt_pst_side": 0.035, "kurt_min_nok": 39,
      "aapner": "09:00", "lukker": "17:25",
-     "i_utvalget": {"handler": 54, "treffrate": 81.5, "netto_snitt": 1.20, "p": 0.0001,
-                    "korr": 0.367}},
+     "i_utvalget": {"handler": 50, "treffrate": 74.0, "netto_snitt": 0.75, "p": 0.0005,
+                    "korr": 0.303, "rettet": "2026-12-02",
+                    "foer_rettelse": {"handler": 54, "treffrate": 81.5, "netto_snitt": 1.20,
+                                      "p": 0.0001, "korr": 0.367}}},
     # Norsk Hydro mot aluminium, Frodes valg 01.12.2026. Grensen er 1,6 og
     # ikke 1,9: 1,9 ga stoerre gevinst per handel, men bare ti lange handler
     # paa 2,3 aar, altsaa sju aar foer kravet om 30 kunne vaert innfridd.
@@ -103,9 +109,18 @@ REGLER = [
      "kost_kilde": "Nordnet Gold i Norden, 39 kroner hver vei",
      "kurt_pst_side": 0.035, "kurt_min_nok": 39,
      "aapner": "09:00", "lukker": "16:25",
-     "i_utvalget": {"handler": 38, "treffrate": 68.4, "netto_snitt": 0.90, "p": 0.0168,
-                    "korr": 0.251}},
+     "i_utvalget": {"handler": 31, "treffrate": 61.3, "netto_snitt": 0.35, "p": 0.141,
+                    "korr": 0.179, "rettet": "2026-12-02",
+                    "foer_rettelse": {"handler": 38, "treffrate": 68.4, "netto_snitt": 0.90,
+                                      "p": 0.0168, "korr": 0.251}}},
 ]
+# i_utvalget ble RETTET 02.12.2026 (sonde_kjor_nattvindu_tid.py): tallene
+# fra registreringen var maalt med vinduet til 10:00, fordi timesbarene var
+# merket med starttid. De rettede tallene er maalt paa de samme dagene med
+# vinduet til 09:00; foer_rettelse staar igjen for sporbarhet. p er ensidig
+# binomisk paa treffraten, som foer. Hydro er maalt paa 403 dager mot 558 ved
+# registreringen, fordi Yahoos timesbarer naa begynner 12.07.2024.
+# Reglene, grensene og startdatoene er IKKE endret: det er Frodes valg.
 UT_TIME, INN_TIME = 22, 9            # norsk tid: amerikansk lukk, Xetra aapner
 GRENSE_PST, KOST_PST = 3.0, 0.25
 # Simuleringen nederst paa bordet. Beloepet er Frodes (10 000 euro per
@@ -169,11 +184,26 @@ def hl(kropp):
     return _hent("https://api.hyperliquid.xyz/info", kropp)
 
 
+def _slutt(start_utc, steg, naa_utc):
+    """Tidspunktet en bar SLUTTER, og dermed naar sluttkursen er kjent.
+    RETTET 02.12.2026: baade Hyperliquid og Yahoo merker baren med tidspunktet
+    den STARTER. Foer rettelsen ble baren som starter 09:00 brukt som "kursen
+    09:00", men sluttkursen dens er fra 10:00, altsaa en time inn i oekten som
+    handelen gjoer (se sonde_kjor_nattvindu_tid.py). Naa merkes hver bar med
+    slutten sin. Baren som paagaar, merkes med naa, for sluttkursen dens er
+    kursen akkurat naa."""
+    return min(start_utc + steg, naa_utc)
+
+
 def candles(interval):
-    na = int(dt.datetime.now(dt.timezone.utc).timestamp() * 1000)
+    naa = dt.datetime.now(dt.timezone.utc)
+    na = int(naa.timestamp() * 1000)
     d = hl({"type": "candleSnapshot",
             "req": {"coin": PERP, "interval": interval, "startTime": 0, "endTime": na}})
-    return {dt.datetime.fromtimestamp(x["t"] / 1000, dt.timezone.utc): float(x["c"]) for x in d}
+    steg = dt.timedelta(hours=1) if interval == "1h" else dt.timedelta(
+        minutes=int(interval[:-1]) if interval.endswith("m") else 60 * int(interval[:-1]))
+    return {_slutt(dt.datetime.fromtimestamp(x["t"] / 1000, dt.timezone.utc), steg, naa):
+            float(x["c"]) for x in d}
 
 
 def yahoo(sym):
@@ -210,11 +240,15 @@ def natt_saa_langt(c1, naa, ut_t=None, inn_t=None):
     slutt = naa.replace(hour=inn_t, minute=0, second=0, microsecond=0)
     if slutt <= start:
         slutt += dt.timedelta(days=1)
-    s_utc = start.astimezone(dt.timezone.utc).replace(minute=0, second=0, microsecond=0)
-    etter = sorted(t for t in c1 if t >= s_utc and t <= min(naa, slutt).astimezone(dt.timezone.utc))
-    if len(etter) < 2:
+    s_utc = start.astimezone(dt.timezone.utc)
+    etter = sorted(t for t in c1 if t > s_utc and t <= min(naa, slutt).astimezone(dt.timezone.utc))
+    # Startkursen er siste sluttkurs paa eller foer start, som i
+    # natt_per_dato(). Slik maales samme vindu morgen og kveld, ogsaa for
+    # aluminium, der en time kan mangle.
+    a = _naermeste(sorted(c1.items()), s_utc)
+    if a is None or not etter:
         return None, start, slutt
-    return 100 * (c1[etter[-1]] / c1[etter[0]] - 1), start, slutt
+    return 100 * (c1[etter[-1]] / a - 1), start, slutt
 
 
 def yahoo_timer_lang(sym, omraade="730d"):
@@ -223,12 +257,13 @@ def yahoo_timer_lang(sym, omraade="730d"):
     d = _hent(f"https://query1.finance.yahoo.com/v8/finance/chart/{sym}"
               f"?range={omraade}&interval=60m")["chart"]["result"][0]
     q = d["indicators"]["quote"][0]
+    naa = dt.datetime.now(dt.timezone.utc)
     ut = {}
     for i, ts in enumerate(d["timestamp"]):
         if q["close"][i] is None:
             continue
         t = dt.datetime.fromtimestamp(ts, dt.timezone.utc)
-        ut[t.replace(minute=0, second=0, microsecond=0)] = float(q["close"][i])
+        ut[_slutt(t, dt.timedelta(hours=1), naa)] = float(q["close"][i])
     return ut
 
 
@@ -238,12 +273,16 @@ def yahoo_timer(sym, dager=5):
     d = _hent(f"https://query1.finance.yahoo.com/v8/finance/chart/{sym}"
               f"?range={dager}d&interval=1h")["chart"]["result"][0]
     q = d["indicators"]["quote"][0]
+    naa = dt.datetime.now(dt.timezone.utc)
     ut = []
     for i, ts in enumerate(d["timestamp"]):
         c = q["close"][i]
         if c is None:
             continue
-        ut.append((dt.datetime.fromtimestamp(ts, dt.timezone.utc), float(c)))
+        # Merket med slutten, som perpen, saa de to linjene i grafen
+        # staar paa samme klokke.
+        ut.append((_slutt(dt.datetime.fromtimestamp(ts, dt.timezone.utc),
+                          dt.timedelta(hours=1), naa), float(c)))
     return ut
 
 
