@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 01.12.2026 15:19.
+Sist oppdatert 02.12.2026 08:39.
 
 - **Dashbord:** versjon 90, https://claude.ai/artifact/5fSPzKWdZhhV1vWB6DNZbF
 - **Nattsignaler:** eget dashbord for korte handler, **versjon 16** fra
@@ -71,6 +71,14 @@ Sist oppdatert 01.12.2026 15:19.
   startsiden, og grunnlagstallene står i telleren nederst. Legg dem ikke
   tilbake. Fjerningen avdekket at premie-kortet viste PERPENS tall på
   Hydro-fanen, som ikke hører hjemme der.
+- **TIDLIG VARSEL PÅ E-POST 07:30 HVERDAGER fra 02.12.2026** (Frodes
+  bestilling). Skyrutinen «Nattsignaler: tidlig varsel 07:30»
+  (`trig_01FSmsCrSvK69FcirUxas8FV`) kjører `tidlig_varsel.py`, som bare
+  leser: hvor langt perpen og aluminium har kommet i vinduene sine, hvor
+  mye som mangler til grensen, og en overskrift som sier om noe er nær.
+  «Nær» er to tredeler av veien til grensen (2,0 % for perpen, 1,07 % for
+  aluminium). Den skriver ikke til databasen. Rutinene er nå fire:
+  07:30 varsel, 08:45 ferske tall, 08:55 vakthund, 17:45 dagen lukkes.
 - **3,0-GRENSEN ER TESTET OG STÅR 01.12.2026**
   (`sonde_kjor_perp_terskel.py`). Frode spurte om 2,9 eller 3,1 var bedre.
   Svaret er at **2,8, 2,9 og 3,0 er samme regel**: ingen natt i utvalget
@@ -388,6 +396,35 @@ Sist oppdatert 01.12.2026 15:19.
   Avgjort 18.11: onsdagsrutinen er en kopi fra repoet og er eneste vei inn. Championens evalueringsprotokoll er
   skrevet (`notater/champion_evaluering.md`, 12.11.2026). Se `notater/2026-11-11_prompt_forbedringer.md`.
 - **Eldre innslag:** `notater/logg/<år>-<mnd>.md`, en fil per måned.
+
+---
+
+### 02.12.2026 08:39, Claude Code (DRAM-økten)
+
+**TIDLIG VARSEL PÅ E-POST KL. 07:30 HVERDAGER** (Frodes bestilling: «Da vet
+jeg om jeg må følge med senere»). Ny skyrutine «Nattsignaler: tidlig varsel
+07:30», `trig_01FSmsCrSvK69FcirUxas8FV`, cron `CRON_TZ=Europe/Oslo 30 7 * *
+1-5`, e-post på, ingen tilkoblinger. Den går i skyen og ikke på PCen, som
+er av før 08-09.
+
+Rutinen kjører `tidlig_varsel.py` og svarer med utskriften ord for ord.
+Skriptet bruker samlerens egne funksjoner, så tallene er de samme som
+bordet viser, og det **skriver ingenting**: ikke databasen, ikke repoet.
+For hvert signal står bevegelsen så langt, hvor mange prosentpoeng som
+mangler til grensen, når siste kurs i kilden er fra, og hvilke papirer
+signalet styrer. Første linje er en overskrift, for eksempel
+«Nattsignaler 07:30: begge langt unna grensen».
+
+**Klassene, satt før første kjøring:** OVER GRENSEN, NÆR GRENSEN (to
+tredeler av veien, altså 2,0 % for perpen og 1,07 % for aluminium) og LANGT
+UNNA. Første utkast brukte et fast bånd på 1,0 prosentpoeng, men det ville
+sagt «nær» for aluminium allerede ved 0,6 %, og varselet ville ropt ulv de
+fleste morgener. Grensene er ulike, så båndet må være en andel.
+
+Merk: aluminium er en tynn kontrakt, og siste timesbar kan være flere timer
+gammel. Varselet sier derfor alltid hvor gammel siste kurs er.
+
+Filer: `tidlig_varsel.py` (ny).
 
 ---
 
