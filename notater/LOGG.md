@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 02.12.2026 12:42.
+Sist oppdatert 02.12.2026 12:45.
 
 - **Dashbord:** versjon 90, https://claude.ai/artifact/5fSPzKWdZhhV1vWB6DNZbF
 - **Nattsignaler:** eget dashbord for korte handler, **versjon 17** fra
@@ -401,9 +401,13 @@ Sist oppdatert 02.12.2026 12:42.
   tallene startes for hånd som de sju foregående ukene.
   **Selvreparasjon er målt og utelukket:** `add_repo` finnes ikke i en
   rutinestartet økt. `ToolSearch` svarte «No matching deferred tools found»,
-  selv om 403-meldingen peker på verktøyet. Den eneste veien som står igjen
-  er et token, altså alternativ 1 av de fire fra 02.12, og det venter på
-  Frode. Merk at bare DISPATCH krever
+  selv om 403-meldingen peker på verktøyet. **AVGJORT 02.12.2026: SAKEN ER
+  LUKKET, DET BLIR IKKE NOE TOKEN.** Frodes beslutning, da det ble lagt fram
+  som tre veier. Rutinen står enabled og feiler synlig med push-varsel, så
+  den er en påminnelse om å trykke selv, ved siden av vakthunden 08:45 på
+  e-post. Frode starter kjøringen for hånd, og 07:08-rutinen fyller
+  dashbordet etterpå. **Ikke be om et token igjen, og ikke bygg om rutinen,
+  uten at Frode tar det opp selv.** Merk at bare DISPATCH krever
   tilgang: index.json kan leses over `raw.githubusercontent`, og
   kjøringslisten over api.github.com uten pålogging, siden repoet er
   offentlig.
@@ -490,6 +494,28 @@ Sist oppdatert 02.12.2026 12:42.
   skrevet (`notater/champion_evaluering.md`, 12.11.2026) og kjørbar fra
   02.12.2026 (`shadow_protokoll.py`). Se `notater/2026-11-11_prompt_forbedringer.md`.
 - **Eldre innslag:** `notater/logg/<år>-<mnd>.md`, en fil per måned.
+
+---
+
+### 02.12.2026 12:45, Claude Code (Syklusbord-økten)
+
+**FRODE: «LA DET STÅ.» INGEN TOKEN, SAKEN ER LUKKET.** Han spurte om vi lagde
+en stor sak uten grunn, og det gjorde vi. Kostnaden ved å ikke rette
+403-problemet er ett knappetrykk i uka, og det kommer to varsler som minner om
+det: push fra 06:45-rutinen som feiler synlig, og e-post fra vakthunden 08:45.
+
+Vei 2 av tre er altså valgt: 06:45-rutinen står enabled som varsler, Frode
+starter ukekjøringen for hånd, og 07:08-rutinen fyller dashbordet etterpå uten
+å trenge GitHub-tilgang. Det er samme arbeidsmengde for ham som de sju
+foregående ukene, og dashbordet er det som ble bedre i dag.
+
+Ikke be om et GitHub-token igjen, og ikke bygg om rutinen for å komme rundt
+403-en, uten at Frode tar det opp selv. Målingene står i de to innslagene
+over, så en ny økt trenger ikke gjøre dem på nytt.
+
+Filer: `notater/LOGG.md`. Ingen kode, ingen rutine og ingen hemmelighet er
+endret.
+For Cowork: ingenting å gjøre.
 
 ---
 
