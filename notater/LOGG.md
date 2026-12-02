@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 02.12.2026 13:58.
+Sist oppdatert 02.12.2026 14:03.
 
 - **Dashbord:** versjon 90, https://claude.ai/artifact/5fSPzKWdZhhV1vWB6DNZbF
 - **Nattsignaler:** eget dashbord for korte handler, **versjon 17** fra
@@ -415,10 +415,16 @@ Sist oppdatert 02.12.2026 13:58.
   `schedule`. En `workflow_dispatch` slipper alltid gjennom, så dublettvernet
   ligger i rutinens egen prompt, ikke i vakta. Endrer du den prompten, må
   kontrollen bli med. Cron-forsøkene i `ukentlig.yml` står urørt som reserve.
-- **RUTINETEKSTENE BOR I REPOET fra 02.12.2026.** De fire
-  Nattsignal-rutinene får korte prompter som bare henter sin egen instruks fra
+- **RUTINETEKSTENE BOR I REPOET fra 02.12.2026, I DRIFT kl. 13:01.** Frode
+  limte inn de fire korte promptene selv, og de er verifisert kl. 14:03: hver
+  rutine peker på SIN egen fil, klokkeslett, modell, varsling og
+  kjøringshistorikk er uendret, og alle fire adressene leverer en fil som er
+  tegn for tegn lik repoet og nevner Shanghai og grensen 1,0 prosent. De fire
+  Nattsignal-rutinene henter altså sin egen instruks fra
   `notater/rutiner/nattsignaler_<klokkeslett>.txt` på main og følger den ord
-  for ord. **Filene er den levende kilden; endre dem der, ikke i rutinen.**
+  for ord. **Ikke verifisert ved en ekte kjøring:** `fire_trigger` har samme
+  sperre som `update_trigger`, så bare Frode kan prøvekjøre dem. Første
+  virkelige prøve er 17:45 i dag. **Filene er den levende kilden; endre dem der, ikke i rutinen.**
   Grunnen: ingen agent kan endre de fire rutinene (opprettet via http_api), så
   hver tekstendring krevde at Frode limte inn 4 kB for hånd. Nå limer han inn
   én kort prompt per rutine én gang, og alt senere er en filendring.
