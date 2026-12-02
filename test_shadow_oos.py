@@ -13,6 +13,7 @@ import glob, json, os, shutil, tempfile
 os.environ["KONTEKST_AV"] = "1"     # ingen nettkall til kontekstfilene i testene (07.10.2026)
 import shadow_oos as so
 import shadow_utfall as su          # fase 2, utfallene (12.11.2026)
+import shadow_protokoll as sp       # avgjoerelsesreglene (02.12.2026)
 
 ROT = os.path.dirname(os.path.abspath(__file__))
 UTC = dt.timezone.utc
@@ -557,6 +558,106 @@ def test_utfall_bare_tillegg():
     meld = []
     su.kjor(Daarlig(), note=meld.append)
     assert any("feilet" in m for m in meld), meld
+
+
+# --------------------------------------------------------------- protokollen
+# Tester for shadow_protokoll.py (02.12.2026): avgjoerelsesreglene i avsnitt 5
+# av notater/champion_evaluering.md. Radene lages for haand, fordi
+# shadow/shadow_outcomes.csv er tom og skal vaere det til foerste inngang.
+
+
+def _p_rad(klynge, mer, seg="jernmalm", hor=24, modnet="2028-11-01", inngang="hypothetical_entry",
+           status="ok", papir=""):
+    return {"event_id": f"{so.MODELL}|2026-11-01|{seg}|-|{inngang}", "model_version": so.MODELL,
+            "segment": seg, "instrument": papir, "portfolio_id": klynge, "signal_date": "2026-11-01",
+            "horizon": str(hor), "maturity_date": modnet,
+            "excess_return": "" if mer is None else str(mer), "outcome_status": status}
+
+
+def _p_klynger(mer_per_klynge, hor=24):
+    """En rad per klynge, modningsdatoene i samme rekkefoelge som listen."""
+    return [_p_rad(f"k{i + 1}", m, hor=hor, modnet=f"20{28 + i}-11-01")
+            for i, m in enumerate(mer_per_klynge)]
+
+
+def test_protokoll_klyngen_er_snittet_og_d95_er_utenfor():
+    """Klyngen er snittet av segmentene, og d95-inngangene teller ikke."""
+    rader = [_p_rad("k1", 0.10, seg="jernmalm"), _p_rad("k1", 0.30, seg="henryhub"),
+             _p_rad("k9", -0.50, seg="kull", inngang="hypothetical_entry_d95")]
+    ks = sp.klynger(rader)
+    assert len(ks) == 1, [k["id"] for k in ks]
+    assert abs(ks[0]["meravkastning"] - 0.20) < 1e-9, ks[0]
+    assert ks[0]["segmenter"] == ["henryhub", "jernmalm"]
+
+
+def test_protokoll_varsel_ved_tre_men_ikke_forkastet():
+    """Tre klynger med negativ median gir varsel, og forkaster ingenting."""
+    d = sp.dom(sp.klynger(_p_klynger([-0.05, -0.02, 0.01])))
+    assert d["varsel"] is True and d["status"] == "ikke avgjort", d
+    assert any("5a" in b for b in d["begrunnelse"]), d["begrunnelse"]
+
+
+def test_protokoll_forkastet_naar_begge_kravene_holder():
+    """Fem klynger, negativ median og hoeyst en som slo: forkastet."""
+    d = sp.dom(sp.klynger(_p_klynger([-0.20, -0.10, -0.05, -0.02, 0.03])))
+    assert d["status"] == "forkastet", d
+    assert d["slo_fem"] == 1 and d["median_fem"] < 0, d
+
+
+def test_protokoll_ikke_forkastet_naar_bare_ett_krav_holder():
+    """Negativ median er ikke nok: to av fem som slo, og regelen staar."""
+    d = sp.dom(sp.klynger(_p_klynger([-0.20, -0.10, -0.05, 0.02, 0.03])))
+    assert d["status"] == "ikke avgjort" and d["slo_fem"] == 2, d
+
+
+def test_protokoll_bestaatt_krever_bade_antall_og_stoerrelse():
+    """Fem av seks som slo OG median minst 10 prosentpoeng."""
+    god = sp.dom(sp.klynger(_p_klynger([0.30, 0.25, 0.20, 0.15, 0.12, -0.05])))
+    assert god["status"] == "bestaatt", god
+    assert any("ikke «bevist»" in b.lower() for b in god["begrunnelse"]), god["begrunnelse"]
+    # samme antall, men medianen er for liten
+    smaa = sp.dom(sp.klynger(_p_klynger([0.09, 0.08, 0.07, 0.06, 0.05, -0.01])))
+    assert smaa["status"] == "ikke avgjort" and smaa["slo_seks"] == 5, smaa
+
+
+def test_protokoll_reglene_brukes_paa_de_foerste_n():
+    """En god sjette klynge opphever ikke forkastingen fra de fem foerste."""
+    d = sp.dom(sp.klynger(_p_klynger([-0.20, -0.10, -0.05, -0.02, 0.03, 0.90])))
+    assert d["status"] == "forkastet", d
+    assert d["median_alle"] is not None and d["median_alle"] > d["median_fem"], d
+
+
+def test_protokoll_uten_kjoepbart_papir_staar_i_nevneren():
+    """Klyngen telles, men den har ingen avkastning og ingen plass i medianen."""
+    rader = _p_klynger([0.10, 0.20]) + [_p_rad("k3", None, status="ingen_kjopbare", modnet="2030-11-01")]
+    d = sp.dom(sp.klynger(rader))
+    assert d["n_modne"] == 3 and d["n_med_tall"] == 2 and d["n_uten_kjopbart"] == 1, d
+    assert abs(d["median_alle"] - 0.15) < 1e-9, d
+
+
+def test_protokoll_sekundaere_avgjoer_ingenting():
+    """3, 6 og 12 maaneder regnes, men dommen leser bare 24."""
+    rader = _p_klynger([-0.40, -0.40, -0.40, -0.40, -0.40], hor=12)
+    assert sp.dom(sp.klynger(rader))["status"] == "ikke avgjort"
+    assert sp.sekundaert(rader)[12]["n"] == 5
+
+
+def test_protokoll_skriver_ingenting_og_feiler_pent():
+    """Modulen leser bare. En kilde som er nede gir en melding, ikke et kast."""
+    l = _u_lager()
+    foer = sorted(glob.glob(os.path.join(l.ut, "**", "*"), recursive=True))
+    meld = []
+    sp.kjor(l, note=meld.append)
+    assert sorted(glob.glob(os.path.join(l.ut, "**", "*"), recursive=True)) == foer
+    assert any("EVALUERINGSPROTOKOLLEN" in m for m in meld), meld
+
+    class Daarlig:
+        def les(self, sti):
+            raise RuntimeError("nede")
+
+    meld2 = []
+    sp.kjor(Daarlig(), note=meld2.append)
+    assert any("kunne ikke leses" in m for m in meld2), meld2
 
 
 if __name__ == "__main__":

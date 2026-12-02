@@ -256,3 +256,52 @@ stedet for et gjett, og at overskriften står og en feil ikke kaster.
 - **MSCI World er ikke risikojustert.** Protokollen sammenligner rå
   avkastning. Papirene er mer volatile enn verdensindeksen, så et positivt
   resultat er ikke uten videre en god byttehandel. Det skal stå i rapporten.
+
+## 11. Modulen som leser protokollen
+
+**Lagt til 02.12.2026.** Ingenting i avsnitt 1 til 10 er endret; grensene står
+som de ble forhåndsregistrert 12.11.2026.
+
+Avsnitt 5 var et løfte: en økt skulle regne klyngene og si fra. Med 24
+måneders modning må løftet holdes av økter som ikke finnes ennå, og et løfte
+som ikke er kode blir tolket på nytt hver gang. `shadow_protokoll.py` gjør
+regnestykket i avsnitt 5 kjørbart, slik at svaret blir det samme uansett hvem
+som spør. Den regner og rapporterer; den avgjør ingenting, og Frode avgjør
+fortsatt i prosjektchatten.
+
+- **Kjøres for hånd:** `python3 shadow_protokoll.py`. Den er med vilje IKKE
+  koblet til ukekjøringen, fordi onsdagsrutinen ikke skal vise shadow-status
+  (Frodes regel 05.10.2026). Varsel går i prosjektchatten.
+- **Den skriver ingenting**, verken til repoet eller til nett. Den leser
+  `shadow/shadow_outcomes.csv`, `shadow/shadow_events.csv` og snapshotene.
+- **Ikke hashet av Championen**, av samme grunn som `shadow_utfall.py`: en
+  feil her skal kunne rettes uten å gjøre Championen ugyldig.
+- **D95 holdes utenfor**, slik avsnitt 1 sier: bare innganger av typen
+  `hypothetical_entry` teller, ikke `hypothetical_entry_d95`.
+- Rapporten inneholder alltid de faste forbeholdene avsnitt 3, 4, 7 og 10
+  krever: at papir- og segmenttall ikke er uavhengige observasjoner, at MSCI
+  World ikke er risikojustert, og hva falsk godkjenning er ved seks klynger.
+- **Ni tester i `test_shadow_oos.py`** (02.12.2026, alle består sammen med de
+  23 gamle, altså 32): at klyngen er snittet av segmentene og at d95 ikke
+  teller, at tre klynger med negativ median gir varsel og ikke forkasting, at
+  forkasting krever begge kravene i 5b, at bestått krever både antall og
+  størrelse i 5c, at reglene brukes på de første N, at en klynge uten kjøpbart
+  papir står i nevneren men ikke i medianen, at de sekundære horisontene ikke
+  avgjør, og at modulen ikke skriver filer og ikke kaster når en kilde er nede.
+
+### Presiseringen, registrert før første inngang
+
+Protokollen sier «etter tre modne klynger», «etter fem» og «etter seks». Når
+klynge nummer seks modnes, finnes det da flere måter å lese femklyngeregelen
+på: de fem første, de fem siste, eller alle som er modne. Modulen leser den
+slik: **regelen for N klynger brukes på de N første modne klyngene, i
+rekkefølge etter modningsdato.** Det følger av ordet «etter», og det er den
+eneste lesningen som ikke lar utfallet henge av hvor mange klynger som har
+kommet senere. Tallene for alle modne klynger rapporteres ved siden av, men
+avgjør ikke.
+
+Presiseringen er gjort 02.12.2026, da `shadow/shadow_events.csv` fortsatt
+hadde null innganger og `shadow/shadow_outcomes.csv` bare overskriften, altså
+uten at noe utfall er kjent. Den er ført i loggen. Dette er samme type
+presisering som den i avsnitt 3 fra 12.11.2026, og den er gjort på samme
+vilkår: før klokken begynte å gå.

@@ -271,6 +271,7 @@ kriterium skrives i toppen før kjøring. Ferdig sonde føres i
 | `dashbord/bygg.py` | Setter sammen `dashbord/data.json` av filene i repoet, med samme krav som rutinen og bevaring av felt mot forrige fil |
 | `dashbord/kontroller.py` | Kjøres før publisering, avslutter med kode 1 hvis noe er galt |
 | `shadow_utfall.py` | Fase 2: modne utfall til `shadow/shadow_outcomes.csv`, bare tillegg, ingen nettkall, ikke hashet av Championen |
+| `shadow_protokoll.py` | Leser utfallene og sier hvor evalueringsprotokollen står (avsnitt 5 i `notater/champion_evaluering.md`). Kjøres for hånd, skriver ingenting, ikke koblet til ukekjøringen, ikke hashet av Championen |
 | `miljo_logg.py` | Hvilke biblioteksversjoner som kjørte, `logg/miljo.csv`, med avvik mot `config/miljo_kjent.json` |
 | `ukerapport.py` | Ukens tall til `logg/uke/<uke>.md`. Tillegg til rutinens rapport, ikke erstatning |
 | `test_shadow_oos.py` | Testene for shadow (`python test_shadow_oos.py`, lokalt, skriver ikke til repoet) |
@@ -314,6 +315,14 @@ kriterium skrives i toppen før kjøring. Ferdig sonde føres i
   Fase 2 ble bygget 12.11.2026 (`shadow_utfall.py`), og regner utfallene
   automatisk hver uke. `shadow/shadow_outcomes.csv` er fortsatt tom, men
   bare fordi Championen ikke har hatt noen inngang ennå.
+  **Avgjørelsesreglene ble gjort kjørbare 02.12.2026** med
+  `shadow_protokoll.py` (`python3 shadow_protokoll.py`): den samler
+  segmentradene til klynger, bruker avsnitt 5 og skriver status, men avgjør
+  ingenting og skriver ingen filer. Den kalles med vilje ikke fra
+  ukekjøringen, siden onsdagsrutinen ikke skal vise shadow-status. Avsnitt 11
+  i protokollen beskriver den og presiseringen som ble registrert samtidig:
+  regelen for N klynger brukes på de N første modne klyngene, etter
+  modningsdato.
 - **Shadow-OOS:** filene i `shadow/` og `config/champion_*.json` rettes
   aldri for hånd. En feil føres i `shadow/correction_log.csv` (ny linje,
   originalen står). Endringer i en av de 16 kodefilene i config merkes som
