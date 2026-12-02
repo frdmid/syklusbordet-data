@@ -1,5 +1,5 @@
 {
- "oppdatert": "2026-11-25 07:36:23",
+ "oppdatert": "2026-12-02 09:22:31",
  "segmenter": [
   "brent",
   "wti",
@@ -24,12 +24,12 @@
   {
    "kilde": "GitHub-speil cpi-us",
    "status": "OK",
-   "detalj": "siste 2026-09"
+   "detalj": "siste 2026-10"
   },
   {
    "kilde": "deflator, alder",
    "status": "OK",
-   "detalj": "GitHub-speil cpi-us, siste 2026-09, 2 mnd gammel"
+   "detalj": "GitHub-speil cpi-us, siste 2026-10, 2 mnd gammel"
   },
   {
    "kilde": "deflator, kontroll mot BLS",
@@ -49,7 +49,7 @@
   {
    "kilde": "segment henryhub",
    "status": "OK",
-   "detalj": "A=94.7 detr=76.5 rull=85.0 oppsikt  siste 2026-10"
+   "detalj": "A=94.7 detr=76.8 rull=85.0 oppsikt  siste 2026-10"
   },
   {
    "kilde": "avkorting gold",
@@ -64,22 +64,22 @@
   {
    "kilde": "uran, kontroll av Cameco",
    "status": "OK",
-   "detalj": "mot IMF 1992-2021: median avvik 1.8 % over 357 mnd, mot futures fra 2022: 1.6 % over 51 mnd"
+   "detalj": "mot IMF 1992-2021: median avvik 1.8 % over 357 mnd, mot futures fra 2022: 1.6 % over 52 mnd"
   },
   {
    "kilde": "segment uran",
    "status": "OK",
-   "detalj": "A=7.1 detr=26.2 rull=5.8   siste 2026-10"
+   "detalj": "A=9.0 detr=28.5 rull=10.8   siste 2026-11"
   },
   {
    "kilde": "segment laks",
    "status": "OK",
-   "detalj": "A=46.4 detr=60.0 rull=56.7   siste 2026-10"
+   "detalj": "A=66.5 detr=69.8 rull=73.3   siste 2026-11"
   },
   {
    "kilde": "laks",
    "status": "OK",
-   "detalj": "margin 1.381 (A 90.4), kostnad 2025 56.96 kr/kg, uke 2026-11-19 76.15 kr/kg"
+   "detalj": "margin 1.394 (A 88.8), kostnad 2025 56.96 kr/kg, uke 2026-11-26 77.17 kr/kg"
   },
   {
    "kilde": "segment oljeservice",
@@ -99,7 +99,7 @@
   {
    "kilde": "segment kobber",
    "status": "OK",
-   "detalj": "A=4.2 detr=3.0 rull=0.0   siste 2026-10"
+   "detalj": "A=4.4 detr=3.0 rull=0.0   siste 2026-10"
   },
   {
    "kilde": "avkorting nikkel",
@@ -109,7 +109,7 @@
   {
    "kilde": "segment nikkel",
    "status": "OK",
-   "detalj": "A=71.7 detr=80.8 rull=87.5   siste 2026-10"
+   "detalj": "A=71.9 detr=81.0 rull=88.3   siste 2026-10"
   },
   {
    "kilde": "avkorting aluminium",
@@ -119,7 +119,7 @@
   {
    "kilde": "segment aluminium",
    "status": "OK",
-   "detalj": "A=51.6 detr=17.1 rull=17.5   siste 2026-10"
+   "detalj": "A=51.8 detr=17.4 rull=17.5   siste 2026-10"
   },
   {
    "kilde": "segment sink",
@@ -129,7 +129,7 @@
   {
    "kilde": "segment bly",
    "status": "OK",
-   "detalj": "A=66.0 detr=62.8 rull=98.3   siste 2026-10"
+   "detalj": "A=66.1 detr=63.0 rull=99.2   siste 2026-10"
   },
   {
    "kilde": "segment tinn",
@@ -179,7 +179,7 @@
   {
    "kilde": "segment palmeolje",
    "status": "OK",
-   "detalj": "A=61.1 detr=17.6 rull=30.8   siste 2026-10"
+   "detalj": "A=61.3 detr=17.8 rull=31.7   siste 2026-10"
   },
   {
    "kilde": "NVE magasinstatistikk",
@@ -224,37 +224,37 @@
   {
    "kilde": "COT brent",
    "status": "OK",
-   "detalj": "2026-11-17, forvaltere +2.0 % av OI, persentil 23.7 (3 aar) / 63.2 (fra 2011), 777 uker"
+   "detalj": "2026-11-24, forvaltere +2.2 % av OI, persentil 27.6 (3 aar) / 64.5 (fra 2011), 778 uker"
   },
   {
    "kilde": "COT wti",
    "status": "OK",
-   "detalj": "2026-11-17, forvaltere +0.8 % av OI, persentil 10.3 (3 aar) / 3.4 (fra 2006), 1067 uker"
+   "detalj": "2026-11-24, forvaltere +0.7 % av OI, persentil 9.0 (3 aar) / 2.8 (fra 2006), 1068 uker"
   },
   {
    "kilde": "COT henryhub",
    "status": "OK",
-   "detalj": "2026-11-17, forvaltere -13.0 % av OI, persentil 1.9 (3 aar) / 18.7 (fra 2006), 1067 uker"
+   "detalj": "2026-11-24, forvaltere -15.3 % av OI, persentil 0.6 (3 aar) / 12.1 (fra 2006), 1068 uker"
   },
   {
    "kilde": "COT gold",
    "status": "OK",
-   "detalj": "2026-11-17, forvaltere +25.2 % av OI, persentil 25.0 (3 aar) / 52.8 (fra 2006), 1067 uker"
+   "detalj": "2026-11-24, forvaltere +27.1 % av OI, persentil 39.1 (3 aar) / 58.9 (fra 2006), 1068 uker"
   },
   {
    "kilde": "COT kobber",
    "status": "OK",
-   "detalj": "2026-11-17, forvaltere +9.1 % av OI, persentil 30.8 (3 aar) / 59.1 (fra 2006), 1067 uker"
+   "detalj": "2026-11-24, forvaltere +8.0 % av OI, persentil 27.6 (3 aar) / 55.8 (fra 2006), 1068 uker"
   },
   {
    "kilde": "COT kakao",
    "status": "OK",
-   "detalj": "2026-11-17, forvaltere -11.3 % av OI, persentil 1.3 (3 aar) / 5.2 (fra 2006), 1067 uker"
+   "detalj": "2026-11-24, forvaltere -9.9 % av OI, persentil 4.5 (3 aar) / 7.1 (fra 2006), 1068 uker"
   },
   {
    "kilde": "COT palmeolje",
    "status": "OK",
-   "detalj": "2026-11-17, forvaltere -4.0 % av OI, persentil 34.6 (3 aar) / 21.3 (fra 2021), 253 uker"
+   "detalj": "2026-11-24, forvaltere -5.4 % av OI, persentil 27.6 (3 aar) / 16.9 (fra 2021), 254 uker"
   },
   {
    "kilde": "COT totalt",
@@ -264,32 +264,32 @@
   {
    "kilde": "fersk pris jernmalm",
    "status": "OK",
-   "detalj": "90.67 per 2026-11-24"
+   "detalj": "91.28 per 2026-12-01"
   },
   {
    "kilde": "kurveform",
    "status": "OK",
-   "detalj": "6 segmenter, rente 4.168000221252441, historikk brent 3 mnd, wti 3 mnd, henryhub 3 mnd, gold 3 mnd, kobber 3 mnd, kakao 3 mnd"
+   "detalj": "6 segmenter, rente 4.206999778747559, historikk brent 4 mnd, wti 4 mnd, henryhub 4 mnd, gold 4 mnd, kobber 4 mnd, kakao 4 mnd"
   },
   {
    "kilde": "VIX",
    "status": "OK",
-   "detalj": "26.36 per 2026-11-24, persentil 86.9 (fra 1990-01) / 87.5 (10 aar)"
+   "detalj": "19.77 per 2026-12-02, persentil 62.1 (fra 1990-01) / 68.3 (10 aar)"
   },
   {
    "kilde": "DXY",
    "status": "OK",
-   "detalj": "104.034 per 2026-11-25, persentil 84.3 (fra 1985-01), 12 mnd 4.6 %"
+   "detalj": "104.746 per 2026-12-02, persentil 85.7 (fra 1985-01), 12 mnd 6.6 %"
   },
   {
    "kilde": "USD/NOK",
    "status": "OK",
-   "detalj": "9.792 per 2026-11-24, persentil 93.3 (fra 1971-01), 12 mnd -3.6 %"
+   "detalj": "9.7977 per 2026-12-01, persentil 93.3 (fra 1971-01), 12 mnd -3.2 %"
   },
   {
    "kilde": "flagglogg",
    "status": "OK",
-   "detalj": "uke 2026-W48: 18 segmenter, 51 kurser, 0 hendelser, hypotese 3 mnd: 0 ferdige av 0, 60/40: 0 ferdige av 0; dom hypotese_3mnd venter, regel_6040 venter"
+   "detalj": "uke 2026-W49: 18 segmenter, 51 kurser, 0 hendelser, hypotese 3 mnd: 0 ferdige av 0, 60/40: 0 ferdige av 0; dom hypotese_3mnd venter, regel_6040 venter"
   }
  ]
 }

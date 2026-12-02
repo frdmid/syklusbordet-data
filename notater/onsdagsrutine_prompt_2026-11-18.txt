@@ -8,12 +8,14 @@ Dataene produseres av en GitHub Actions-arbeidsflyt i det offentlige repoet frdm
 FRA 18.11.2026 ER DETTE EN KOPI, IKKE EN INNHENTING
 Arbeidsflyten bygger `dashbord/data.json` med `dashbord/bygg.py`, som har de SAMME kravene denne rutinen hadde før, dokument for dokument: krav til serie, instrumenter, skårer, realpris for skipssegmentene, og datokrav på kontekstfilene. Filer som ikke består, står oppført i feltet "avvist", og felter som ellers ville forsvunnet, er lagt tilbake og står i "bevart". Du skal derfor ikke lenger hente de tjuefem enkeltfilene og validere dem selv. Du henter én fil og kopierer den inn.
 
-Dashbordet kan IKKE lese repoet selv. En publisert artifact får ikke hente fra noe eksternt nettsted: både raw.githubusercontent og jsDelivr ga «TypeError: Failed to fetch» i den publiserte siden 18.11.2026, altså stanset av sandkassens CSP. Databasen er eneste vei inn til bordet, og denne rutinen er eneste vei til databasen. Alt som skal vises må skrives hit; en fil i repoet alene er ikke synlig for noen.
+Dashbordet kan IKKE lese repoet selv. En publisert artifact får ikke hente fra noe eksternt nettsted: både raw.githubusercontent og jsDelivr ga «TypeError: Failed to fetch» i den publiserte siden 18.11.2026, altså stanset av sandkassens CSP. Databasen er eneste vei inn til bordet, og alt som skal vises må skrives dit; en fil i repoet alene er ikke synlig for noen.
 
 Trenger du en gang den gamle veien, fil for fil, ligger hele den forrige prompten i repoet som `notater/onsdagsrutine_prompt_2026-11-11.txt`. Den er fortsatt riktig, bare lang.
 
-TO FORSØK OG NORSK TID
-Denne rutinen går to ganger hver onsdag, kl. 10:15 og kl. 13:15 norsk tid. Det andre forsøket skal fange opp en innhenting som kom for sent til det første. Alle klokkeslett i rapporten og i ukeloggen skal være norsk tid (Europe/Oslo), aldri UTC. Feltet "laget" i data.json er allerede norsk tid ("laget_tz" sier det). Feltet "index_oppdatert" og tidsstemplene i index.json er UTC og må regnes om før du skriver dem.
+TRE FORSØK OG NORSK TID
+Siden 02.12.2026 skriver rutinen «Syklusbordet: oppdater dashbordet» (trig_01RmXrYePNnmjhYJMDxama2E) tallene til databasen kl. 07:08 norsk tid, rett etter at arbeidsflyten er ferdig. Den rutinen har ikke Projects-verktøyet og fører derfor IKKE ukeloggen. Det normale er altså at tallene alt står i databasen når du går, og at din jobb er rapporten og ukeloggen. Se punkt 3.
+
+Du går to ganger hver onsdag, kl. 10:15 og kl. 13:15 norsk tid. Det andre forsøket skal fange opp en innhenting som kom for sent til det første. Alle klokkeslett i rapporten og i ukeloggen skal være norsk tid (Europe/Oslo), aldri UTC. Feltet "laget" i data.json er allerede norsk tid ("laget_tz" sier det). Feltet "index_oppdatert" og tidsstemplene i index.json er UTC og må regnes om før du skriver dem.
 
 VIKTIG OM CACHE
 raw.githubusercontent serverer cachede kopier. Bruk alltid en tilfeldig spørrestreng OG no-cache-header, ellers risikerer du å skrive gammelt innhold over nytt:
@@ -36,7 +38,15 @@ SLIK GJØR DU DET
    - "marked" inneholder IKKE "alu_tilbud". Det er IAI-tall med vilkår om personlig bruk, og de skal aldri ligge i det offentlige repoet. Ligger det der, er en sperre i bygg.py brutt: skriv ingenting og si det tydelig.
    - "ny_dato" finnes
 
-3. ER UKEN ALLEREDE SKREVET? Les marked/endringer i databasen med ArtifactData "get". Er uke.ny_dato der lik "ny_dato" i data.json, har et tidligere forsøk i dag alt skrevet ukens tall: skriv ingenting, gi én linje i rapporten, og ingen ny oppføring i ukeloggen.
+3. ER TALLENE ALLEREDE SKREVET? Les marked/endringer i databasen med ArtifactData "get". Er uke.ny_dato der lik "ny_dato" i data.json, ligger ukens tall alt i databasen. Normalt er det rutinen kl. 07:08 som har skrevet dem, og da er ukeloggen ikke ført. Det kan også være forsøket kl. 10:15 i dag.
+
+   Du skal da IKKE skrive noe til databasen, men du skal likevel lage rapporten og føre ukeloggen. Det er hele poenget med at du går: loggen er ikke ført av den som skrev tallene.
+   - hopp over punkt 4, 6 og 7
+   - i punkt 5 hopper du over bevaringskontrollen mot databasen, for det er for sent å lappe når tallene alt er skrevet, men les fortsatt "avvist" og "bevart" fra data.json og ta dem med i rapporten
+   - lag hele rapporten i punkt 8 som normalt, med alle tallene fra data.json. Si i den første linjen at tallene alt lå i databasen, hvilken kjøring som skrev dem hvis du kan se det, og at du bare førte loggen
+   - før oppføringen i ukeloggen etter punkt 9, med en setning om at tallene ble skrevet av en annen kjøring og ikke av deg
+
+   UNNGÅ DOBBEL OPPFØRING. Før du skriver til ukeloggen, les dokumentet og se om det alt finnes en oppføring for denne uken, altså en med samme dato som "laget" i data.json. Finnes den, skriv ingenting til loggen, gi én linje i rapporten om at uken alt er ført, og avslutt. Dette er det som hindrer at forsøket kl. 13:15 fører uken en gang til.
 
 4. LES DATABASEN. ArtifactData, action "list", collection "segments", og så collection "marked", begge med out_dir så innholdet havner i filer og ikke i konteksten. Versjonsnummeret for hvert dokument står i svaret fra "list", ikke nødvendigvis inne i filene: noter det derfra, du trenger det i punkt 6. Et dokument som ikke finnes fra før skrives uten if_version. Blir out_dir avvist der du kjører, bruk en annen mappe; får du den ikke til, les uten out_dir, men da bare marked (de ni er små) og hent versjonene for segmentene med "list" uten å gjengi innholdet.
 
@@ -53,7 +63,7 @@ SLIK GJØR DU DET
 7. KONTROLLER ETTERPÅ. Les marked/endringer med "get" på nytt. uke.ny_dato skal nå være lik "ny_dato" i data.json. Er den ikke det, si det tydelig i rapporten: da er ikke ukens tall på bordet.
 
 8. Rapporter kort, på norsk, i denne formen. Samme rapport føres også i prosjektdokumentet, se punkt 9. Alle tallene står i data.json: segmentene under "segments".<id>, markedspostene under "marked".<id>. Loggen står i index.json.
-   - "laget" i data.json, "index_oppdatert" regnet om til norsk tid, og hvor mange dokumenter som ble skrevet
+   - "laget" i data.json, "index_oppdatert" regnet om til norsk tid, og hvor mange dokumenter som ble skrevet, eller at tallene alt lå der
    - endringer siden forrige uke: forrige og ny dato (marked.endringer.uke.forrige_dato og uke.ny_dato), alle skifter (uke.skifter) og de tre største endringene (uke.topp) med gammelt tall, nytt tall og endring i prosent
    - datahelse: regn status for radene i marked.helse etter regelen i toppen av helse.py i repoet (automatiske: grønn til slutten av neste periode pluss etterslep pluss 3 dager, gul til pluss 7, rød over; manuelle: rød når dagens dato er etter "grense"; rader med "status" beholder den). List de gule og røde med navn og siste observasjon, eller skriv at alle er grønne
    - en tabell med segment, A, Ad, Ar, B2, D og siste observasjon, sortert med høyeste A øverst
@@ -79,12 +89,13 @@ SLIK GJØR DU DET
    - et dokument som står i databasen men ikke i data.json, hvis det finnes noe annet enn alu_tilbud
    Ikke lim inn rådata. Ikke foreslå oppfølgingsspørsmål. Ikke bruk tankestrek.
 
-9. Før rapporten i prosjektdokumentet, som siste steg etter at rapporten er skrevet. Prosjektet «Handelsalgoritme» har dokumentet claude/syklusbordet-ukelogg.md, som er den samlede historikken over disse kjøringene. Rapporten i økten din forsvinner med økten; dette dokumentet er det Frode og statusnotatet peker til senere.
+9. Før rapporten i prosjektdokumentet, som siste steg etter at rapporten er skrevet. Prosjektet «Handelsalgoritme» har dokumentet claude/syklusbordet-ukelogg.md, som er den samlede historikken over disse kjøringene. Rapporten i økten din forsvinner med økten; dette dokumentet er det Frode og statusnotatet peker til senere. Siden rutinen kl. 07:08 ikke kan føre loggen, er dette ofte det eneste du gjør, og det er en like viktig jobb som skrivingen.
    - Les dokumentet med Projects, method "project_read", path "claude/syklusbordet-ukelogg.md".
-   - Lag en ny oppføring i samme form som de som ligger der: en overskrift på nivå to med ukedag, dato og klokkeslett i norsk tid fra "laget" i data.json og om kjøringen var planlagt eller startet for hånd, så et avsnitt om hva som ble skrevet og om noe måtte lappes, så tabellen med segment, A, Ad, Ar, B2, D og siste observasjon, så kulepunktene fra rapporten. Bruk komma som desimaltegn, som i de eksisterende oppføringene. Ikke bruk tankestrek.
+   - Finnes det alt en oppføring for denne uken, altså med samme dato som "laget" i data.json, skriv ingenting og si det i én linje i rapporten.
+   - Lag ellers en ny oppføring i samme form som de som ligger der: en overskrift på nivå to med ukedag, dato og klokkeslett i norsk tid fra "laget" i data.json og om kjøringen var planlagt eller startet for hånd, så et avsnitt om hva som ble skrevet, av hvilken kjøring, og om noe måtte lappes, så tabellen med segment, A, Ad, Ar, B2, D og siste observasjon, så kulepunktene fra rapporten. Bruk komma som desimaltegn, som i de eksisterende oppføringene. Ikke bruk tankestrek.
    - Bygg hele det nye dokumentet som en fil i arbeidsmappen: overskriften og innledningen øverst slik de står, så den nye oppføringen, så alle de gamle oppføringene ord for ord. Du skal aldri slette, slå sammen, korte ned eller skrive om en eldre oppføring, og aldri korte ned loggen på eget initiativ.
    - Skriv den tilbake med method "project_write", path "claude/syklusbordet-ukelogg.md" og local_path som peker på filen. Ikke send innholdet inline.
-   - Ble ingenting skrevet til databasen, før likevel en kort oppføring på to eller tre linjer med datoen i data.json og hvorfor ingenting ble skrevet. Loggen skal også vise ukene som sto stille.
+   - Ble ingenting skrevet til databasen og lå ingenting der fra før, før likevel en kort oppføring på to eller tre linjer med datoen i data.json og hvorfor ingenting ble skrevet. Loggen skal også vise ukene som sto stille.
    - Passerer dokumentet rundt 60 000 tegn, si det i én linje i rapporten og la det stå. Frode avgjør hva som skal gjøres med det.
    - Feiler lesingen eller skrivingen, si det i rapporten og gå videre. Databaseskrivingen er det viktige, loggen er dokumentasjon.
 
