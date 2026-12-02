@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 02.12.2026 08:39.
+Sist oppdatert 02.12.2026 08:50.
 
 - **Dashbord:** versjon 90, https://claude.ai/artifact/5fSPzKWdZhhV1vWB6DNZbF
 - **Nattsignaler:** eget dashbord for korte handler, **versjon 16** fra
@@ -79,6 +79,10 @@ Sist oppdatert 02.12.2026 08:39.
   «Nær» er to tredeler av veien til grensen (2,0 % for perpen, 1,07 % for
   aluminium). Den skriver ikke til databasen. Rutinene er nå fire:
   07:30 varsel, 08:45 ferske tall, 08:55 vakthund, 17:45 dagen lukkes.
+  **De tre eldre ble oppdatert 02.12.2026** til to signaler og fire regler
+  og heter nå «Nattsignaler: ...». Endrer du signaler eller regler i
+  samleren, må tekstene i rutinene endres samtidig: de sjekker antall
+  blokker og signaler ved navn.
 - **3,0-GRENSEN ER TESTET OG STÅR 01.12.2026**
   (`sonde_kjor_perp_terskel.py`). Frode spurte om 2,9 eller 3,1 var bedre.
   Svaret er at **2,8, 2,9 og 3,0 er samme regel**: ingen natt i utvalget
@@ -396,6 +400,38 @@ Sist oppdatert 02.12.2026 08:39.
   Avgjort 18.11: onsdagsrutinen er en kopi fra repoet og er eneste vei inn. Championens evalueringsprotokoll er
   skrevet (`notater/champion_evaluering.md`, 12.11.2026). Se `notater/2026-11-11_prompt_forbedringer.md`.
 - **Eldre innslag:** `notater/logg/<år>-<mnd>.md`, en fil per måned.
+
+---
+
+### 02.12.2026 08:50, Claude Code (DRAM-økten)
+
+**DE TRE ELDRE RUTINENE ER OPPDATERT TIL TO SIGNALER OG FIRE REGLER**
+(Frodes ja). Ombyggingen 01.12 til Hydro og signalfane ble ikke fulgt opp i
+rutinetekstene, og det skulle vært gjort samme dag. De sa fortsatt «TRE
+regler», sjekket at instrumenter hadde «tre blokker», og rapporterte bare
+perpen. Morgenrutinen 02.12 klarte seg ved skjønn (den så fire blokker og
+skrev likevel), men det var flaks.
+
+Endret i alle tre (08:45 `trig_01MyQsq5HuWfv8tEAAAng8Dp`, 08:55
+`trig_01Sj6Zjghn5RYbr3usiX3hD4`, 17:45 `trig_01FL7jBNedu3k5QeNd1DN9mD`),
+klokkeslett uendret:
+- navnet er «Nattsignaler: ...» i stedet for «DRAM-bordet: ...»
+- bakgrunnen beskriver begge signalene, vinduene, grensene og hvilke papirer
+  hvert styrer, og sier at signalene ligger i listen `signaler`
+- sjekken krever FIRE blokker og to signaler, perp og alu
+- svarene rapporterer begge signalene og alle fire papirene
+- **ny rydderegel:** samleren skriver `dashbord/dram_data.json` i repoet, og
+  da ba en stop hook i skyen kjøringen 02.12 om å committe. Kjøringen nektet,
+  riktig nok, men da ble svaret om hooken den siste meldingen, og det er den
+  siste meldingen som går på e-post. Nå kjører rutinene `git checkout --
+  dashbord/dram_data.json` etter at tallene er i databasen.
+- 17:45 leser morgenens signaler fra det GAMLE dokumentet, for kl. 17:45 har
+  aluminiumsvinduet for neste natt alt åpnet.
+
+**Kveldsrutinen 01.12 gikk ikke.** Den traff kontoens femtimersgrense og
+stoppet etter ett sekund. Morgenrutinen 02.12 hentet det som manglet, så
+ingenting er tapt, men det betyr at mange kjøringer tett kan sperre
+rutinene.
 
 ---
 
