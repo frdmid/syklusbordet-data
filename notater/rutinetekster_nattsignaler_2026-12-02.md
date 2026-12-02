@@ -25,7 +25,7 @@ Nattsignaler, hverdager kl. 08:45 norsk tid, foer boersene aapner 09:00. Kjoer d
 BAKGRUNN: bordet heter Nattsignaler, https://claude.ai/artifact/5k3ksWYG7HybsCUJR4qTzd , og leser bare sin egen database, samlingen data, dokumentet dram. Det foelger TRE signaler og FEM registrerte regler:
 - signalet perp: DRAM-perpen xyz:DRAM, vinduet 22:00 til 09:00, grense 3,0 %. Styrer DRAM.DE (Xetra, lukker 17:30), NOD.OL (Oslo, 16:25) og AQ.ST (Stockholm, 17:25).
 - signalet alu: CME-aluminium ALI=F, vinduet 17:00 til 09:00, grense 1,6 %. Styrer NHY.OL (Oslo, 16:25), blokken hydro.
-- signalet shfe: Shanghai-aluminium SHFE AL fra Sina, dagsbaren 21:00 til 15:00 Beijing, altsaa 14:00 til 08:00 norsk vintertid og 15:00 til 09:00 sommertid, grense 1,0 %. Styrer ogsaa NHY.OL, blokken hydro_shfe (fanen Hydro-Shanghai).
+- signalet shfe: Shanghai-aluminium SHFE AL fra Sina, vinduet 14:00 til 08:00 norsk tid om vinteren og 15:00 til 09:00 om sommeren (Kina stiller ikke klokka), grense 1,0 %. Styrer ogsaa NHY.OL, blokken hydro_shfe (fanen Hydro-Shanghai).
 I dashbord/dram_data.json ligger signalene i listen signaler (feltene id, saa_langt_pst, grense_pst, ferdig, utloest, retning, til) og reglene i listen instrumenter, med fem blokker: dram, nod, aq, hydro og hydro_shfe. NHY.OL har to blokker, en per signal; feltet fane skiller dem. Feltet natt er bare perpsignalet og staar for bakoverkompatibilitet; bruk signaler.
 
 OVERGANG: shfe og hydro_shfe kom 02.12.2026 og virker foerst naar grenen claude/charming-cannon-q6cuxh er flettet inn i main. Viser dram_data.json bare perp og alu og fire blokker (dram, nod, aq, hydro), er det den gamle koden, og da er to signaler og fire blokker i orden. Si det i en linje.
@@ -71,7 +71,7 @@ HVORFOR DU FINNES: morgenrutinen 08:45 (trig_01MyQsq5HuWfv8tEAAAng8Dp) skriver t
 BAKGRUNN: bordet heter Nattsignaler, https://claude.ai/artifact/5k3ksWYG7HybsCUJR4qTzd , og leser bare sin egen database, samlingen data, dokumentet dram. Det foelger TRE signaler og FEM registrerte regler:
 - signalet perp: DRAM-perpen xyz:DRAM, vinduet 22:00 til 09:00, grense 3,0 %. Styrer DRAM.DE (Xetra, lukker 17:30), NOD.OL (Oslo, 16:25) og AQ.ST (Stockholm, 17:25).
 - signalet alu: CME-aluminium ALI=F, vinduet 17:00 til 09:00, grense 1,6 %. Styrer NHY.OL (Oslo, 16:25), blokken hydro.
-- signalet shfe: Shanghai-aluminium SHFE AL fra Sina, dagsbaren 21:00 til 15:00 Beijing, altsaa 14:00 til 08:00 norsk vintertid og 15:00 til 09:00 sommertid, grense 1,0 %. Styrer ogsaa NHY.OL, blokken hydro_shfe (fanen Hydro-Shanghai).
+- signalet shfe: Shanghai-aluminium SHFE AL fra Sina, vinduet 14:00 til 08:00 norsk tid om vinteren og 15:00 til 09:00 om sommeren (Kina stiller ikke klokka), grense 1,0 %. Styrer ogsaa NHY.OL, blokken hydro_shfe (fanen Hydro-Shanghai).
 I dashbord/dram_data.json ligger signalene i listen signaler (feltene id, saa_langt_pst, grense_pst, ferdig, utloest, retning, til) og reglene i listen instrumenter, med fem blokker: dram, nod, aq, hydro og hydro_shfe. NHY.OL har to blokker, en per signal; feltet fane skiller dem. Feltet natt er bare perpsignalet og staar for bakoverkompatibilitet; bruk signaler.
 
 OVERGANG: shfe og hydro_shfe kom 02.12.2026 og virker foerst naar grenen claude/charming-cannon-q6cuxh er flettet inn i main. Viser tallene bare perp og alu og fire blokker (dram, nod, aq, hydro), er det den gamle koden, og da er to signaler og fire blokker i orden. Si det i en linje.
@@ -111,7 +111,7 @@ Nattsignaler, hverdager kl. 17:45 norsk tid, etter at alle tre boersene har lukk
 BAKGRUNN: bordet heter Nattsignaler, https://claude.ai/artifact/5k3ksWYG7HybsCUJR4qTzd , og leser bare sin egen database, samlingen data, dokumentet dram. Det foelger TRE signaler og FEM registrerte regler:
 - signalet perp: DRAM-perpen xyz:DRAM, vinduet 22:00 til 09:00, grense 3,0 %. Styrer DRAM.DE (Xetra, lukker 17:30), NOD.OL (Oslo, 16:25) og AQ.ST (Stockholm, 17:25).
 - signalet alu: CME-aluminium ALI=F, vinduet 17:00 til 09:00, grense 1,6 %. Styrer NHY.OL (Oslo, 16:25), blokken hydro.
-- signalet shfe: Shanghai-aluminium SHFE AL fra Sina, dagsbaren 21:00 til 15:00 Beijing, altsaa 14:00 til 08:00 norsk vintertid og 15:00 til 09:00 sommertid, grense 1,0 %. Styrer ogsaa NHY.OL, blokken hydro_shfe (fanen Hydro-Shanghai).
+- signalet shfe: Shanghai-aluminium SHFE AL fra Sina, vinduet 14:00 til 08:00 norsk tid om vinteren og 15:00 til 09:00 om sommeren (Kina stiller ikke klokka), grense 1,0 %. Styrer ogsaa NHY.OL, blokken hydro_shfe (fanen Hydro-Shanghai).
 I dashbord/dram_data.json ligger signalene i listen signaler (feltene id, saa_langt_pst, grense_pst, ferdig, utloest, retning, til) og reglene i listen instrumenter, med fem blokker: dram, nod, aq, hydro og hydro_shfe. NHY.OL har to blokker, en per signal; feltet fane skiller dem. Feltet natt er bare perpsignalet og staar for bakoverkompatibilitet; bruk signaler.
 
 OVERGANG: shfe og hydro_shfe kom 02.12.2026 og virker foerst naar grenen claude/charming-cannon-q6cuxh er flettet inn i main. Viser tallene bare perp og alu og fire blokker (dram, nod, aq, hydro), er det den gamle koden, og da er to signaler og fire blokker i orden. Si det i en linje.

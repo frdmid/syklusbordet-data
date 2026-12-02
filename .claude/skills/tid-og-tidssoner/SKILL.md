@@ -24,9 +24,10 @@ veggklokke der den skulle regne medgått tid.
      femminuttersbarer.
    - Yahoo `interval=1d`: tidsstempelet er åpningen; datoen skal leses i
      børsens tidssone, ikke UTC. `range=max` gir månedsbarer; bruk `period1`.
-   - Sina (kinesiske futures): minuttbarer er merket med SLUTTEN i
-     Beijing-tid. Dagsbaren for dag D begynner med nattøkten 21:00 Beijing
-     kvelden før (fredag kveld for mandag) og slutter 15:00 Beijing.
+   - Sina (kinesiske futures): minuttbarer er merket med SLUTTEN, i kinesisk
+     tid. Dagsbaren for dag D begynner med nattøkten 14:00 norsk tid dagen før
+     (15:00 om sommeren, fredag for mandag) og slutter 08:00 norsk tid (09:00
+     om sommeren).
    - En ny kilde: sammenlign en grov bar med de fine barene inni den før du
      bruker den, og skriv svaret i koden.
 2. **Merk alltid en bar med tidspunktet sluttkursen er kjent**, og en bar
@@ -53,11 +54,11 @@ veggklokke der den skulle regne medgått tid.
 
 - Europa: siste søndag i mars (02:00 til 03:00) og siste søndag i oktober
   (03:00 til 02:00).
-- USA: andre søndag i mars og første søndag i november. I ukene mellom er New
-  York 5 og ikke 6 timer bak Oslo: amerikansk stengning er 21:00 norsk tid,
-  og New York åpner 14:30.
-- Kina har ikke sommertid. Shanghai-vinduet er 14:00 til 08:00 norsk
-  vintertid og 15:00 til 09:00 sommertid. Om sommeren er det ferdig i samme
+- USA: andre søndag i mars (08:00 norsk tid) og første søndag i november
+  (07:00 norsk tid). I ukene mellom er New York 5 og ikke 6 timer bak Oslo:
+  amerikansk stengning er 21:00 norsk tid, og New York åpner 14:30.
+- Kina stiller ikke klokka. Shanghai-vinduet er 14:00 til 08:00 norsk tid om
+  vinteren og 15:00 til 09:00 om sommeren. Om sommeren er det ferdig i samme
   sekund som Oslo åpner.
 - Et vindu som spenner over en overgang er en time kortere eller lengre i
   medgått tid. Det er riktig når børsene følger veggklokka.
@@ -91,6 +92,9 @@ funksjonene i `dram_dashbord.py` i stedet for å skrive tidslogikken på nytt.
 
 ## Når du rapporterer
 
-Alle klokkeslett i norsk tid, med «norsk tid» der det kan misforstås. Står et
-klokkeslett i en annen sone (Beijing, New York), skriv sonen og omregningen
-for både vinter og sommer.
+**Bare norsk tid** (Frodes beslutning 02.12.2026: «Jeg bor i Norge og min
+klokke viser norsk tid»). Det gjelder alt som vises: bordet, rapporter,
+e-poster, loggen og svar. Regn om alle tidspunkter fra andre soner. Flytter
+et tidspunkt seg med sommertiden, skriv begge, for eksempel «08:00 norsk tid
+om vinteren og 09:00 om sommeren». Andre tidssoner og UTC hører bare hjemme
+inne i koden, der de trengs for å regne riktig.

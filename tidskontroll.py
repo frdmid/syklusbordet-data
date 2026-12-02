@@ -283,7 +283,8 @@ def kalender(idag):
     for navn, tz in (("Oslo", OSLO), ("New York", NY)):
         for t, a, b in overganger(tz, idag, til)[:2]:
             retning = "sommertid" if b > a else "vintertid"
-            linjer.append(f"   {navn}: {retning} fra {t.astimezone(tz):%d.%m.%Y %H:%M} lokal tid")
+            # Bare norsk tid i det som vises (Frodes beslutning 02.12.2026).
+            linjer.append(f"   {navn}: {retning} fra {t.astimezone(OSLO):%d.%m.%Y kl. %H:%M} norsk tid")
     # Uker der avstanden New York til Oslo ikke er 6 timer.
     t, ulik, start = dt.datetime.combine(idag, dt.time(12), UTC), [], None
     while t.date() < til:

@@ -75,11 +75,13 @@ SIGNALER = [
      # renters rente maales paa de dagene grensen ble valgt paa. Sina har
      # dagsbarer fra 2005, men nattoekten kom foerst i desember 2013.
      "fra": "2018-01-02",
-     "om": ("Aluminium paa Shanghai-boersen, hovedkontrakten. Dagsbaren begynner "
-            "med nattoekten 21:00 Beijing kvelden foer og slutter 15:00 Beijing, "
-            "altsaa 08:00 norsk tid om vinteren og 09:00 om sommeren. Signalet er "
-            "aapning til lukk i den baren. Maalt mot Hydro var den sterkere enn "
-            "CME-aluminium, ogsaa etter at CME var regnet bort.")},
+     # Teksten under vises paa bordet, og der skal bare norsk tid staa
+     # (Frodes beslutning 02.12.2026). Beijing-tid hoerer bare hjemme i koden.
+     "om": ("Aluminium paa Shanghai-boersen, hovedkontrakten. Vinduet er 14:00 til "
+            "08:00 norsk tid om vinteren og 15:00 til 09:00 om sommeren: Kina "
+            "stiller ikke klokka, saa vinduet flytter seg en time naar vi gjoer det. "
+            "Signalet er aapning til lukk i dagsbaren paa Shanghai-boersen. Maalt mot "
+            "Hydro var den sterkere enn CME-aluminium, ogsaa etter at CME var regnet bort.")},
 ]
 
 # De registrerte reglene. Hver henger paa ETT signal. Bordet viser en fane
@@ -957,8 +959,7 @@ def bygg():
                 # Vinduet i norsk tid flytter seg med sommertid; grafen
                 # trenger klokkeslettene for i dag.
                 sig = {**sig, "ut_t": st.hour, "inn_t": sl.hour}
-                vindu = (f"21:00 til 15:00 Beijing, altså {st:%H:%M} til {sl:%H:%M} "
-                         f"norsk tid")
+                vindu = f"{st:%H:%M} til {sl:%H:%M} norsk tid"
             else:
                 serier[sig["id"]] = (candles("1h") if sig["kilde_type"] == "hl"
                                      else yahoo_timer_lang(sig["marked"]))

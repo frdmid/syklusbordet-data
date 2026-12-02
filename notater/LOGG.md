@@ -15,8 +15,14 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 02.12.2026 14:03.
+Sist oppdatert 02.12.2026 14:09.
 
+- **BARE NORSK TID i prosjektet og på bordet fra 02.12.2026 14:09** (Frodes
+  beslutning: «Jeg bor i Norge og min klokke viser norsk tid»). Alt som vises
+  (bordet, varsler, rapporter, rutinetekster, loggen og svar) skal ha norsk
+  tid. Flytter et tidspunkt seg med sommertiden, skrives begge: Shanghai er
+  «14:00 til 08:00 norsk tid om vinteren og 15:00 til 09:00 om sommeren».
+  Beijing-tid, New York-tid og UTC hører bare hjemme inne i koden.
 - **TIDSKONTROLL FRA 02.12.2026 13:47** (Frodes krav: «vi kan ikke ha feil som
   skyldes slurv med tid som faktor»). `python3 tidskontroll.py` prøver hvordan
   hver kilde merker barene (på ekte data), vinduene på 42 dager rundt hver
@@ -90,8 +96,8 @@ Sist oppdatert 02.12.2026 14:03.
   bort. Shanghai bærer altså det CME-kontrakten bordet bruker i dag ikke
   har. Ingenting registrert.
 - **Dashbord:** versjon 90, https://claude.ai/artifact/5fSPzKWdZhhV1vWB6DNZbF
-- **Nattsignaler:** eget dashbord for korte handler, **versjon 18** fra
-  02.12.2026 14:03, https://claude.ai/artifact/5k3ksWYG7HybsCUJR4qTzd . Kilden er
+- **Nattsignaler:** eget dashbord for korte handler, **versjon 19** fra
+  02.12.2026 14:09, https://claude.ai/artifact/5k3ksWYG7HybsCUJR4qTzd . Kilden er
   `dashbord/dram.html`, tallene fylles av `dram_dashbord.py` til samlingen
   `data`, dokumentet `dram`. Lenket fra Syklusbordet. Siden henter ingenting
   selv; alderen på tallene vises stort og blir rød etter et døgn.
@@ -566,6 +572,39 @@ Sist oppdatert 02.12.2026 14:03.
   skrevet (`notater/champion_evaluering.md`, 12.11.2026) og kjørbar fra
   02.12.2026 (`shadow_protokoll.py`). Se `notater/2026-11-11_prompt_forbedringer.md`.
 - **Eldre innslag:** `notater/logg/<år>-<mnd>.md`, en fil per måned.
+
+---
+
+### 02.12.2026 14:09, Claude Code (skyøkten, Nattsignaler)
+
+**BARE NORSK TID** (Frodes beslutning: «Bruk bare norsk tid i prosjektet og
+dashbordet. Jeg bor i norge og min klokke viser norsk tid»).
+
+- Bordet: Shanghai-vinduet står nå som «14:00 til 08:00 norsk tid» (vintertid,
+  regnet ut per dag, så det blir 15:00 til 09:00 om sommeren), og teksten om
+  signalet og forklaringen under nattsignalet sier begge tidene i norsk tid.
+  Pausene i Shanghai står som 18:00 og 02:00 norsk tid (19:00 og 03:00 om
+  sommeren). «Ikke UTC» er tatt ut av teksten for de andre signalene, og en
+  gammel tekst som sa «før klokka 15:00 norsk tid» om perpen (feil vindu) sier
+  nå «før vinduet lukkes». Publisert som versjon 19, og signaltekstene er
+  skrevet til databasen (versjon 19, bare feltet `signaler`).
+- `tidskontroll.py`: kalenderen viser overgangene i norsk tid. New York
+  stiller klokka 14.03.2027 kl. 08:00 og 07.11.2027 kl. 07:00 norsk tid.
+- `notater/rutinetekster_nattsignaler_2026-12-02.md`: Shanghai-vinduet i
+  norsk tid i alle tre tekstene. Er de alt limt inn, står Beijing-tid
+  fortsatt i dem; ingenting annet i dem er endret.
+- Skillene (`tid-og-tidssoner` i repoet og den personlige `tid-i-finans`):
+  regelen er nå «bare norsk tid i alt som vises», og tabellen over
+  sommertid står i norsk tid. Minnenotatet om tid er oppdatert med samme regel.
+- Kodekommentarer som forklarer Beijing-tid er beholdt: koden må regne i
+  kinesisk tid og UTC for å bli riktig, og det vises ikke.
+
+Filer: `dram_dashbord.py`, `dashbord/dram.html`, `tidskontroll.py`,
+`notater/rutinetekster_nattsignaler_2026-12-02.md`,
+`.claude/skills/tid-og-tidssoner/SKILL.md`.
+
+**Den andre økten må vite:** regelen gjelder hele prosjektet, også
+Syklusbordet og loggen.
 
 ---
 
