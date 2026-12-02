@@ -15,8 +15,21 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 02.12.2026 13:27.
+Sist oppdatert 02.12.2026 13:39.
 
+- **HYDRO-SHANGHAI ER REGISTRERT SOM FEMTE REGEL 02.12.2026 13:39** (Frodes
+  beslutning). Nytt signal `shfe` i `SIGNALER`: SHFE-aluminium (AL0 hos
+  Sina), dagsbarens åpning til lukk, 21:00 til 15:00 Beijing, grense 1,0 %.
+  Ny regel `hydro_shfe` i `REGLER`, startdato 02.12.2026, krav 30 nye handler,
+  egen fane «Hydro-Shanghai». Den gamle Hydro-fanen heter «NHY.OL» med
+  «CME-aluminium» under. `i_utvalget` er funnperioden 2018 til 2026 (474
+  handler, 63,3 %, +0,56 %); simuleringen og renters rente dekker samme
+  periode. Kilde: `sina_natt()`, `sina_sanntid()` og `sina_kvarter()` i
+  `dram_dashbord.py`. Dagens tall tas fra sanntidskursen bare mens dagøkten i
+  Shanghai går (09:00 til 15:00 Beijing); under nattøkten tilhører kursen
+  NESTE handelsdag. Varselet 07:30 tar med Shanghai. **De gamle tallene i
+  utvalget er fjernet fra bordet** (Frode: «de var feil uansett»); de står i
+  loggen og i `sonder/nattvindu_tid.json`.
 - **SAMLEREN BRUKER RIKTIG TIDSSTEMPEL fra 02.12.2026 13:27** (Frodes bestilling).
   `candles()`, `yahoo_timer_lang()` og `yahoo_timer()` i `dram_dashbord.py`
   merker nå hver timesbar med tidspunktet den SLUTTER, og baren som pågår med
@@ -539,6 +552,47 @@ Sist oppdatert 02.12.2026 13:27.
   skrevet (`notater/champion_evaluering.md`, 12.11.2026) og kjørbar fra
   02.12.2026 (`shadow_protokoll.py`). Se `notater/2026-11-11_prompt_forbedringer.md`.
 - **Eldre innslag:** `notater/logg/<år>-<mnd>.md`, en fil per måned.
+
+---
+
+### 02.12.2026 13:39, Claude Code (skyøkten, Nattsignaler)
+
+**NYTT SIGNAL OG NY FANE: HYDRO-SHANGHAI** (Frodes bestilling: «Push. Fjern
+gamle tall fra dashbord. De var feil uansett. Legg til nytt signal for
+shanghai og ny fane for Hydro-Shanghai»).
+
+- `dram_dashbord.py`: signalet `shfe` og regelen `hydro_shfe` (grense 1,0,
+  start 02.12.2026, kost 0,073 %). Tre nye funksjoner mot Sina: dagsbarer
+  (`getDailyKLine`), sanntid (`hq.sinajs.cn`, feltene åpning [2], siste [8],
+  dato [17]) og kvartersbarer for grafen (`getFewMinLine`, merket med
+  slutten i Beijing-tid). En bar regnes bare når den er ferdig (15:00
+  Beijing), eller mens dagøkten pågår; under nattøkten (21:00 til 01:00)
+  hører kursen til neste handelsdag og holdes utenfor dagens tall. Serien
+  begynner 02.01.2018, samme periode som `i_utvalget`. Signalmerkene i
+  grafen hentes fra dagsbarene, ikke fra kvartersbarene. `simuler()` tar nå
+  natt-ordboken direkte, så alle signaltyper regnes likt. Fanene har feltene
+  `fane` og `fane_under`, så de to Hydro-fanene kan skilles.
+- `foer_rettelse` er fjernet fra `REGLER`, og siden viser ikke lenger de
+  gamle tallene. Avsnittet under telleren forteller om Hydro-Shanghai.
+- `dashbord/dram.html`: faner med eget navn, grafens forklaring og overskrift
+  følger signalet (før sto «Perp xyz:DRAM» også på Hydro-fanen), vinduet
+  forklares i Beijing-tid for Shanghai, «Kostnad mangler» i telleren er
+  rettet (eldre feil: telleren hadde ikke `kost_pst`), og de innbakte
+  reservedataene (`SEED`) er byttet fra 01.12 til en kjøring i dag. Testet
+  lokalt i Chromium: seks faner, tre signalkort, ingen feil i konsollen.
+- `tidlig_varsel.py`: Shanghai er med. Kjørt i dag 13:38: +0,92 %, nær
+  grensen.
+- Dagens tall: Shanghai +0,92 %, under grensen; ingen handel i dag. Første
+  mulige handel som teller er 03.12.
+
+**Rutinene:** tekstene i 08:45, 08:55, 17:45 og 07:30 er oppdatert til tre
+signaler og fem regler, med en overgangsregel: viser samleren fortsatt to
+signaler og fire blokker, er det koden i main før denne grenen er flettet
+inn, og det er i orden.
+
+Filer: `dram_dashbord.py`, `dashbord/dram.html`, `tidlig_varsel.py`.
+
+**Den andre økten må vite:** ingenting i dens filer er endret.
 
 ---
 

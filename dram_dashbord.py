@@ -62,6 +62,24 @@ SIGNALER = [
      "om": ("Aluminium handles mens Oslo er stengt. Merk at ALI=F er "
             "CME-kontrakten; LME er den egentlige referansen og finnes ikke "
             "gratis, saa signalet er en stoeyete utgave av det ekte.")},
+    # Shanghai-aluminium, Frodes beslutning 02.12.2026 etter
+    # sonde_kjor_shfe_alu_hydro.py: grensen 1,00 ble valgt paa 2018 til 2026 og
+    # bestod uendret paa 2014 til 2017, som aldri var sett. Signalet er
+    # dagsbarens aapning til lukk paa SHFE, altsaa 21:00 Beijing kvelden foer
+    # til 15:00 Beijing. Det er 14:00 til 08:00 norsk vintertid og 15:00 til
+    # 09:00 sommertid, saa ut_t og inn_t regnes ut per dag (sina_vindu()).
+    {"id": "shfe", "navn": "Shanghai-aluminium", "marked": "SHFE AL",
+     "kilde": "Shanghai Futures Exchange via Sina",
+     "ut_t": None, "inn_t": None, "grense_pst": 1.0, "kilde_type": "sina", "sina": "AL0",
+     # Samme periode som i_utvalget for regelen, slik at simuleringen og
+     # renters rente maales paa de dagene grensen ble valgt paa. Sina har
+     # dagsbarer fra 2005, men nattoekten kom foerst i desember 2013.
+     "fra": "2018-01-02",
+     "om": ("Aluminium paa Shanghai-boersen, hovedkontrakten. Dagsbaren begynner "
+            "med nattoekten 21:00 Beijing kvelden foer og slutter 15:00 Beijing, "
+            "altsaa 08:00 norsk tid om vinteren og 09:00 om sommeren. Signalet er "
+            "aapning til lukk i den baren. Maalt mot Hydro var den sterkere enn "
+            "CME-aluminium, ogsaa etter at CME var regnet bort.")},
 ]
 
 # De registrerte reglene. Hver henger paa ETT signal. Bordet viser en fane
@@ -76,9 +94,7 @@ REGLER = [
      "kurt_pst_side": 0.075, "kurt_min_nok": 69,
      "aapner": "09:00", "lukker": "17:30",
      "i_utvalget": {"handler": 39, "treffrate": 64.1, "netto_snitt": 0.75, "p": 0.054,
-                    "korr": 0.158, "rettet": "2026-12-02",
-                    "foer_rettelse": {"handler": 44, "treffrate": 70.5, "netto_snitt": 1.80,
-                                      "p": 0.005, "korr": 0.283}}},
+                    "korr": 0.158}},
     {"id": "nod", "signal": "perp", "papir": "NOD.OL", "navn": "Nordic Semiconductor",
      "boers": "Oslo Børs", "valuta": "NOK", "isin": None,
      "start": "2026-12-01", "maalt_med_kost_pst": 0.073, "krav": 30,
@@ -86,9 +102,7 @@ REGLER = [
      "kurt_pst_side": 0.035, "kurt_min_nok": 39,
      "aapner": "09:00", "lukker": "16:25",
      "i_utvalget": {"handler": 50, "treffrate": 52.0, "netto_snitt": 0.34, "p": 0.444,
-                    "korr": 0.156, "rettet": "2026-12-02",
-                    "foer_rettelse": {"handler": 54, "treffrate": 59.3, "netto_snitt": 0.70,
-                                      "p": 0.110, "korr": 0.261}}},
+                    "korr": 0.156}},
     {"id": "aq", "signal": "perp", "papir": "AQ.ST", "navn": "AQ Group",
      "boers": "Nasdaq Stockholm", "valuta": "SEK", "isin": None,
      "start": "2026-12-01", "maalt_med_kost_pst": 0.073, "krav": 30,
@@ -96,9 +110,7 @@ REGLER = [
      "kurt_pst_side": 0.035, "kurt_min_nok": 39,
      "aapner": "09:00", "lukker": "17:25",
      "i_utvalget": {"handler": 50, "treffrate": 74.0, "netto_snitt": 0.75, "p": 0.0005,
-                    "korr": 0.303, "rettet": "2026-12-02",
-                    "foer_rettelse": {"handler": 54, "treffrate": 81.5, "netto_snitt": 1.20,
-                                      "p": 0.0001, "korr": 0.367}}},
+                    "korr": 0.303}},
     # Norsk Hydro mot aluminium, Frodes valg 01.12.2026. Grensen er 1,6 og
     # ikke 1,9: 1,9 ga stoerre gevinst per handel, men bare ti lange handler
     # paa 2,3 aar, altsaa sju aar foer kravet om 30 kunne vaert innfridd.
@@ -110,17 +122,30 @@ REGLER = [
      "kurt_pst_side": 0.035, "kurt_min_nok": 39,
      "aapner": "09:00", "lukker": "16:25",
      "i_utvalget": {"handler": 31, "treffrate": 61.3, "netto_snitt": 0.35, "p": 0.141,
-                    "korr": 0.179, "rettet": "2026-12-02",
-                    "foer_rettelse": {"handler": 38, "treffrate": 68.4, "netto_snitt": 0.90,
-                                      "p": 0.0168, "korr": 0.251}}},
+                    "korr": 0.179},
+     "fane": "NHY.OL", "fane_under": "CME-aluminium"},
+    # Norsk Hydro mot Shanghai-aluminium, Frodes beslutning 02.12.2026.
+    # Grense 1,00 prosent. i_utvalget er funnperioden 2018 til 2026 i
+    # sonde_kjor_shfe_alu_hydro.py; holdeperioden 2014 til 2017 ga 200
+    # handler, 60,5 % treff og +0,31 % netto.
+    {"id": "hydro_shfe", "signal": "shfe", "papir": "NHY.OL", "navn": "Norsk Hydro",
+     "boers": "Oslo Børs", "valuta": "NOK", "isin": None,
+     "start": "2026-12-02", "maalt_med_kost_pst": 0.073, "krav": 30,
+     "kost_kilde": "Nordnet Gold i Norden, 39 kroner hver vei",
+     "kurt_pst_side": 0.035, "kurt_min_nok": 39,
+     "aapner": "09:00", "lukker": "16:25",
+     "i_utvalget": {"handler": 474, "treffrate": 63.3, "netto_snitt": 0.56, "p": 0.0000,
+                    "korr": 0.165},
+     "fane": "Hydro-Shanghai", "fane_under": "NHY.OL"},
 ]
 # i_utvalget ble RETTET 02.12.2026 (sonde_kjor_nattvindu_tid.py): tallene
 # fra registreringen var maalt med vinduet til 10:00, fordi timesbarene var
 # merket med starttid. De rettede tallene er maalt paa de samme dagene med
-# vinduet til 09:00; foer_rettelse staar igjen for sporbarhet. p er ensidig
-# binomisk paa treffraten, som foer. Hydro er maalt paa 403 dager mot 558 ved
-# registreringen, fordi Yahoos timesbarer naa begynner 12.07.2024.
-# Reglene, grensene og startdatoene er IKKE endret: det er Frodes valg.
+# vinduet til 09:00. De gamle er fjernet fra bordet etter Frodes beslutning
+# («de var feil uansett»); de staar i loggen og i sonder/nattvindu_tid.json.
+# p er ensidig binomisk paa treffraten. Hydro (CME) er maalt paa 403 dager
+# mot 558 ved registreringen, fordi Yahoos timesbarer naa begynner 12.07.2024.
+# Reglene, grensene og startdatoene er ikke endret av rettelsen.
 UT_TIME, INN_TIME = 22, 9            # norsk tid: amerikansk lukk, Xetra aapner
 GRENSE_PST, KOST_PST = 3.0, 0.25
 # Simuleringen nederst paa bordet. Beloepet er Frodes (10 000 euro per
@@ -228,6 +253,137 @@ def ctx():
             return {k: (float(c[k]) if c.get(k) is not None else None)
                     for k in ("markPx", "oraclePx", "dayNtlVlm", "openInterest", "funding")}
     raise RuntimeError(f"fant ikke {PERP}")
+
+
+# ------------------------------------------------------------------ Shanghai
+# Shanghai-aluminium (fra 02.12.2026) har ingen doegnaapen timesserie som de
+# to andre. Signalet er SHFE-dagsbaren, aapning til lukk, og den hentes fra
+# Sina paa tre maater: dagsbarer for historikken, sanntidskursen for dagens
+# bar, og kvartersbarer for grafen.
+#
+# HANDELSDAGEN: baren for dag D begynner med nattoekten 21:00 Beijing kvelden
+# foer (fredag kveld for en mandag) og slutter 15:00 Beijing paa dag D. En bar
+# regnes bare med naar den er ferdig, eller naar dagoekten D er i gang (09:00
+# til 15:00 Beijing, altsaa 02:00 til 08:00 norsk vintertid). Da staar dagens
+# tall som "saa langt", som perpen gjoer foer 09:00. Under nattoekten tilhoerer
+# kursen NESTE handelsdag og skal ikke regnes som dagens.
+BJ = ZoneInfo("Asia/Shanghai")
+SINA_REF = "https://finance.sina.com.cn"
+
+
+def _hent_tekst(url, koding="utf-8"):
+    siste = None
+    for i in range(FORSOEK):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": UA, "Referer": SINA_REF})
+            with urllib.request.urlopen(req, timeout=60) as r:
+                return r.read().decode(koding, errors="replace")
+        except urllib.error.HTTPError as e:
+            siste = e
+            if e.code not in (429, 500, 502, 503, 504):
+                raise
+        except (urllib.error.URLError, TimeoutError) as e:
+            siste = e
+        if i < FORSOEK - 1:
+            time.sleep(PAUSE[i])
+    raise siste
+
+
+def _jsonp(tekst):
+    a, b = tekst.find("("), tekst.rfind(")")
+    return json.loads(tekst[a + 1:b])
+
+
+def _neste_handelsdag(d):
+    d += dt.timedelta(days=1)
+    while d.weekday() >= 5:
+        d += dt.timedelta(days=1)
+    return d
+
+
+def _forrige_handelsdag(d):
+    d -= dt.timedelta(days=1)
+    while d.weekday() >= 5:
+        d -= dt.timedelta(days=1)
+    return d
+
+
+def sina_vindu(dag):
+    """Start og slutt for baren til handelsdagen `dag`, i norsk tid."""
+    start = dt.datetime.combine(_forrige_handelsdag(dag), dt.time(21), BJ)
+    slutt = dt.datetime.combine(dag, dt.time(15), BJ)
+    return start.astimezone(OSLO), slutt.astimezone(OSLO)
+
+
+def sina_sanntid(kode):
+    """Sanntidskursen for hovedkontrakten: (aapning, siste, dato) eller None.
+    Feltene i hq.sinajs.cn: [2] aapning, [8] siste, [17] dato."""
+    t = _hent_tekst(f"https://hq.sinajs.cn/list=nf_{kode}", "gbk")
+    a, b = t.find('"'), t.rfind('"')
+    f = t[a + 1:b].split(",")
+    try:
+        aapen, siste = float(f[2]), float(f[8])
+    except (IndexError, ValueError):
+        return None
+    return (aapen, siste, f[17] if len(f) > 17 else None) if aapen > 0 and siste > 0 else None
+
+
+def sina_natt(kode, naa, fra="2014-01-01"):
+    """Signalet per handelsdag, {dato: prosent}, og dagens tall saa langt.
+    Returnerer (per_dato, saa_langt, start, slutt, ferdig)."""
+    d = _jsonp(_hent_tekst(
+        f"https://stock2.finance.sina.com.cn/futures/api/jsonp.php/var%20_{kode}="
+        f"/InnerFuturesNewService.getDailyKLine?symbol={kode}"))
+    per = {}
+    for x in d:
+        try:
+            dag = dt.date.fromisoformat(x["d"][:10])
+            o, c = float(x["o"]), float(x["c"])
+        except (KeyError, ValueError):
+            continue
+        if o > 0 and c > 0 and x["d"][:10] >= fra and sina_vindu(dag)[1] <= naa:
+            per[dag.isoformat()] = 100 * (c / o - 1)
+    # Hvilken handelsdag gaar akkurat naa, eller ble sist ferdig?
+    bj = naa.astimezone(BJ)
+    if bj.weekday() < 5 and dt.time(9) <= bj.time() < dt.time(15):
+        dag, gaar = bj.date(), True                      # dagoekten
+    elif (bj.weekday() < 5 and bj.time() >= dt.time(21)) or \
+            (bj.weekday() == 5 and bj.time() < dt.time(9)):
+        dag, gaar = _neste_handelsdag(bj.date() if bj.weekday() < 5
+                                      else bj.date() - dt.timedelta(days=1)), True
+    elif bj.weekday() < 5 and bj.time() < dt.time(9):
+        dag, gaar = bj.date(), True                      # etter nattoekten, foer dagoekten
+    else:
+        dag, gaar = None, False                          # mellom oektene
+    saa_langt = None
+    if gaar:
+        rt = sina_sanntid(kode)
+        if rt:
+            saa_langt = 100 * (rt[1] / rt[0] - 1)
+            if bj.time() >= dt.time(9) and bj.time() < dt.time(15):
+                per[dag.isoformat()] = saa_langt
+    if dag is None:
+        siste = max(per) if per else None
+        dag = dt.date.fromisoformat(siste) if siste else bj.date()
+        saa_langt = per.get(dag.isoformat())
+    start, slutt = sina_vindu(dag)
+    return per, saa_langt, start, slutt, bool(naa >= slutt)
+
+
+def sina_kvarter(kode):
+    """Kvartersbarer for grafen, {utc: sluttkurs}. Sina merker dem med
+    slutten, i Beijing-tid."""
+    d = _jsonp(_hent_tekst(
+        f"https://stock2.finance.sina.com.cn/futures/api/jsonp.php/var%20_{kode}_15="
+        f"/InnerFuturesNewService.getFewMinLine?symbol={kode}&type=15"))
+    ut = {}
+    for x in d:
+        try:
+            t = dt.datetime.fromisoformat(x["d"]).replace(tzinfo=BJ)
+            ut[t.astimezone(dt.timezone.utc)] = float(x["c"])
+        except (KeyError, ValueError):
+            continue
+    return ut
 
 
 def natt_saa_langt(c1, naa, ut_t=None, inn_t=None):
@@ -465,6 +621,7 @@ def teller(natt, dager, regel, naa):
     netto = [x["netto_pst"] for x in liste]
     return {**{k: regel[k] for k in ("id", "papir", "navn", "boers", "start",
                                      "maalt_med_kost_pst", "krav", "i_utvalget")},
+            "fane": regel.get("fane", regel["papir"]),
             "handler": n_h, "igjen": max(0, regel["krav"] - n_h),
             "treff": treff,
             "treffrate": round(100 * treff / n_h, 1) if n_h else None,
@@ -483,11 +640,11 @@ def ferdige(eu, naa):
     return eu, None
 
 
-def simuler(c1, eu, dagens=None, kost=None, ut_t=None, inn_t=None, grense=None):
+def simuler(natt, eu, dagens=None, kost=None, grense=None):
     """Bare lange handler: natten over grensen og opp, kjoep paa aapning,
     salg paa lukk samme dag. Dette er de SAMME dagene regelen ble funnet i,
-    altsaa i utvalget. Det er ingen prognose."""
-    natt = natt_per_dato(c1, ut_t, inn_t)
+    altsaa i utvalget. Det er ingen prognose. `natt` er {dato: prosent},
+    det samme som telleverket bruker."""
     grense = GRENSE_PST if grense is None else grense
     # Trenden ved inngang: lukk i gaar mot snittet av de 20 foregaaende
     # dagene. Punkt-i-tid, altsaa bare dager FOER handelen, ellers maaler vi
@@ -577,10 +734,10 @@ def kommando(natt, regel=None, grense=None):
     if abs(natt) < grense:
         return {"farge": "rød", "ordre": f"Ikke kjøp {papir} på åpning",
                 "hvorfor": (f"Bevegelsen er {_n(abs(natt))} prosent, under grensen på "
-                            f"{_n(grense, 1)}. Regelen handler ikke i dag.")}
+                            f"{f'{grense:.1f}'.replace('.', ',')}. Regelen handler ikke i dag.")}
     if natt > 0:
         return {"farge": "grønn", "ordre": f"Kjøp {papir} på åpning",
-                "hvorfor": (f"Natten er +{_n(natt)} prosent, over grensen på {_n(grense, 1)}. "
+                "hvorfor": (f"Natten er +{_n(natt)} prosent, over grensen på {f'{grense:.1f}'.replace('.', ',')}. "
                             f"Kjøp {papir} i åpningsauksjonen {r['aapner']} på {boers} "
                             f"og selg i lukk {r['lukker']}. Ingen posisjon over natten.")}
     return {"farge": "rød", "ordre": f"Ikke kjøp {papir} på åpning",
@@ -660,6 +817,26 @@ def renter(n_dato, eu, regel, kurs_nok, start=None):
     return ut
 
 
+def graf_med_signal(kilde, papir, ut_t, inn_t, sig, n_dato):
+    """Grafen. For Shanghai er kilden kvartersbarer med hull mellom oektene,
+    saa signalmerkene regnes ikke ut av grafen, men hentes fra dagsbarene,
+    som er det regelen faktisk bruker."""
+    g = graf(kilde, papir, 5, ut_t, inn_t, sig["navn"])
+    if not g or sig["kilde_type"] != "sina":
+        return g
+    start = dt.datetime.strptime(g["start"], "%Y-%m-%d %H:%M").replace(tzinfo=OSLO)
+    nye = []
+    for a, b2 in g["natt"]:
+        dag = (start + dt.timedelta(hours=b2)).date().isoformat()
+        pst = n_dato.get(dag)
+        if pst is None:
+            continue
+        nye.append({"t": b2, "pst": round(pst, 2), "utloest": bool(abs(pst) >= sig["grense_pst"]),
+                    "retning": "opp" if pst > 0 else "ned"})
+    g["signaler"] = nye
+    return g
+
+
 def instrument(regel, sig, kilde, naa, n_dato, forrige, kurs_nok):
     """En hel blokk for ett papir: kurs, ordre, trend, graf, simulering og
     telleverk. De tre blokkene er bygget likt med vilje, slik at fanene paa
@@ -681,6 +858,8 @@ def instrument(regel, sig, kilde, naa, n_dato, forrige, kurs_nok):
         **{k: regel[k] for k in ("id", "papir", "navn", "boers", "valuta", "isin",
                                  "start", "maalt_med_kost_pst", "krav", "kost_kilde",
                                  "aapner", "lukker", "i_utvalget")},
+        "fane": regel.get("fane", regel["papir"]),
+        "fane_under": regel.get("fane_under", regel["boers"]),
         # Frodes faktiske kurtasje, Nordnet Gold, paa 10 000 euro per handel.
         # maalt_med_kost_pst er noe annet: forutsetningen regelen ble MAALT
         # med. De to er blitt forvekslet paa siden, og skilles naa.
@@ -698,8 +877,8 @@ def instrument(regel, sig, kilde, naa, n_dato, forrige, kurs_nok):
         "signal": sig["id"], "signal_navn": sig["navn"], "grense_pst": grense,
         "kommando": kommando(natt_n, regel, grense),
         "trend": trendregime(hele),
-        "graf": graf(kilde, regel["papir"], 5, ut_t, inn_t, sig["navn"]),
-        "simulering": simuler(kilde, hele, dagens, kost_eur, ut_t, inn_t, grense),
+        "graf": graf_med_signal(kilde, regel["papir"], ut_t, inn_t, sig, n_dato),
+        "simulering": simuler(n_dato, hele, dagens, kost_eur, grense),
         "teller": teller(n_dato, hele, regel, naa),
         "renters_rente": renter(n_dato, hele, regel, kurs_nok),
         # Bare de siste 400 dagene lagres som hukommelse. NOD og AQ har
@@ -719,18 +898,30 @@ def bygg():
     fund = k.get("funding")
 
     # Hvert signal har sin egen kilde, sitt eget vindu og sin egen grense.
-    serier, signaler = {}, []
+    serier, signaler, per_dato, sig_naa = {}, [], {}, {}
     for sig in SIGNALER:
         try:
-            serier[sig["id"]] = (candles("1h") if sig["kilde_type"] == "hl"
-                                 else yahoo_timer_lang(sig["marked"]))
+            if sig["kilde_type"] == "sina":
+                per, n, st, sl, _ = sina_natt(sig["sina"], naa, sig.get("fra", "2014-01-01"))
+                serier[sig["id"]] = sina_kvarter(sig["sina"])
+                per_dato[sig["id"]] = per
+                # Vinduet i norsk tid flytter seg med sommertid; grafen
+                # trenger klokkeslettene for i dag.
+                sig = {**sig, "ut_t": st.hour, "inn_t": sl.hour}
+                vindu = (f"21:00 til 15:00 Beijing, altså {st:%H:%M} til {sl:%H:%M} "
+                         f"norsk tid")
+            else:
+                serier[sig["id"]] = (candles("1h") if sig["kilde_type"] == "hl"
+                                     else yahoo_timer_lang(sig["marked"]))
+                n, st, sl = natt_saa_langt(serier[sig["id"]], naa, sig["ut_t"], sig["inn_t"])
+                vindu = f"{sig['ut_t']}:00 til {sig['inn_t']:02d}:00 norsk tid"
         except Exception as e:
             print(f"  signal {sig['id']}: {type(e).__name__} {e}", file=sys.stderr)
             continue
-        n, st, sl = natt_saa_langt(serier[sig["id"]], naa, sig["ut_t"], sig["inn_t"])
+        sig_naa[sig["id"]] = sig
         signaler.append({
             **{x: sig[x] for x in ("id", "navn", "marked", "kilde", "grense_pst", "om")},
-            "vindu": f"{sig['ut_t']}:00 til {sig['inn_t']:02d}:00 norsk tid",
+            "vindu": vindu,
             "fra": st.strftime("%Y-%m-%d %H:%M"), "til": sl.strftime("%Y-%m-%d %H:%M"),
             "saa_langt_pst": None if n is None else round(n, 2),
             "ferdig": bool(naa >= sl),
@@ -742,10 +933,12 @@ def bygg():
     blokker = []
     for regel0 in REGLER:
         regel = med_grense(regel0)
-        sig = next(s for s in SIGNALER if s["id"] == regel["signal"])
+        sig = sig_naa.get(regel["signal"]) or next(s for s in SIGNALER
+                                                     if s["id"] == regel["signal"])
         try:
             serie = serier[sig["id"]]
-            n_dato = natt_per_dato(serie, sig["ut_t"], sig["inn_t"])
+            n_dato = (per_dato[sig["id"]] if sig["kilde_type"] == "sina"
+                      else natt_per_dato(serie, sig["ut_t"], sig["inn_t"]))
             blokker.append(instrument(regel, sig, serie, naa, n_dato, forrige, kurs_nok))
         except Exception as e:
             print(f"  {regel['papir']}: {type(e).__name__} {e}", file=sys.stderr)
@@ -756,7 +949,7 @@ def bygg():
         "id": "dram",
         "laget": naa.strftime("%Y-%m-%d %H:%M"),
         "laget_tz": "Europe/Oslo",
-        "om": ("Tallene til Nattsignaler. Fire registrerte regler paa to signaler. "
+        "om": ("Tallene til Nattsignaler. Fem registrerte regler paa tre signaler. "
                "Fylt av dram_dashbord.py. En publisert artifact faar ikke hente selv, "
                "saa alderen er alt siden er."),
         "eurnok": round(kurs_nok, 3),
@@ -777,7 +970,7 @@ def bygg():
         "dager": {x["papir"]: x.get("dager", []) for x in blokker},
         "sim_forutsetninger": {
             "belop_eur": SIM_BELOP, "spread_pst": SIM_SPREAD_PST,
-            "om": ("Like for alle tre: 10 000 euro, bare lange handler, kjoep i "
+            "om": ("Like for alle: 10 000 euro, bare lange handler, kjoep i "
                    "aapningen og salg i lukk, bare ferdige oekter. Bare kurtasjen "
                    "varierer, fordi den faktisk er ulik."),
         },
