@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 02.12.2026 12:41.
+Sist oppdatert 02.12.2026 12:42.
 
 - **Dashbord:** versjon 90, https://claude.ai/artifact/5fSPzKWdZhhV1vWB6DNZbF
 - **Nattsignaler:** eget dashbord for korte handler, **versjon 17** fra
@@ -399,9 +399,11 @@ Sist oppdatert 02.12.2026 12:41.
   upresishet i loggen: repotilgang arves ikke fra økten som opprettet
   rutinen. Uten en retting gjør rutinen ingenting onsdag 09.12, og da må
   tallene startes for hånd som de sju foregående ukene.
-  Mulige veier: at rutinen kaller `add_repo` med access «push» selv ved hver
-  kjøring (måles nå), eller at den får `GH_DISPATCH_TOKEN` og bruker curl,
-  altså alternativ 1 av de fire fra 02.12. Merk at bare DISPATCH krever
+  **Selvreparasjon er målt og utelukket:** `add_repo` finnes ikke i en
+  rutinestartet økt. `ToolSearch` svarte «No matching deferred tools found»,
+  selv om 403-meldingen peker på verktøyet. Den eneste veien som står igjen
+  er et token, altså alternativ 1 av de fire fra 02.12, og det venter på
+  Frode. Merk at bare DISPATCH krever
   tilgang: index.json kan leses over `raw.githubusercontent`, og
   kjøringslisten over api.github.com uten pålogging, siden repoet er
   offentlig.
@@ -488,6 +490,45 @@ Sist oppdatert 02.12.2026 12:41.
   skrevet (`notater/champion_evaluering.md`, 12.11.2026) og kjørbar fra
   02.12.2026 (`shadow_protokoll.py`). Se `notater/2026-11-11_prompt_forbedringer.md`.
 - **Eldre innslag:** `notater/logg/<år>-<mnd>.md`, en fil per måned.
+
+---
+
+### 02.12.2026 12:42, Claude Code (Syklusbord-økten)
+
+**SELVREPARASJON ER UTELUKKET. 06:45-RUTINEN TRENGER ET TOKEN.** Prøve nummer
+to kl. 12:45 målte om rutinen kan kalle `add_repo` med access «push» selv ved
+hver kjøring. Den kan ikke: `ToolSearch` med
+`select:mcp__claude-code-remote__add_repo,...` svarte «No matching deferred
+tools found». Verktøyet finnes ikke i en rutinestartet økt, selv om
+403-meldingen fra GitHub uttrykkelig peker på det. Det er en felle verdt å
+huske: feilmeldingen foreslår en utvei økten ikke har.
+
+**Hva prøven likevel viste at VIRKER:** økten leste `index.json` over
+`raw.githubusercontent` uten problem, og rapporterte riktig at ukens tall alt
+var hentet kl. 10:22. Rutinens egen logikk er altså i orden; det er bare
+knappetrykket som mangler rettighet. Og 07:08-rutinen er uberørt: den bruker
+`raw.githubusercontent` og `ArtifactData`, som begge virket i prøven 10:33.
+**Halvparten av det Frode ba om i dag virker: dashbordet oppdateres av seg
+selv. Det som ikke virker, er å starte innhentingen.**
+
+**Veien videre er tilbake til alternativ 1 fra i dag:** et GitHub-token med
+rett til å starte arbeidsflyter, lagt inn som nettverkshemmelighet på
+miljøet, slik at proxyen legger det på kall til api.github.com fra alle økter
+i miljøet. Da trenger ikke rutinen `gh`, bare curl, og tokenet står ingen
+steder i repoet eller i prompten. Det krever at Frode lager tokenet, og det
+er bedt om i chatten. **Ikke opprett det selv, og ikke legg et token i en
+fil.**
+
+**Rutinen står enabled.** Den feiler synlig og sender push-varsel, altså
+virker den som en påminnelse om å trykke på knappen selv, i tillegg til
+vakthunden 08:45 på e-post. Slå den ikke av uten at Frode ber om det.
+
+Begge prøvekjøringene startet ingenting og endret ingen filer.
+
+Filer: `notater/LOGG.md`.
+For Cowork: 09.12 må ukekjøringen startes for hånd med mindre tokenet er på
+plass. Dashbordet fylles uansett av 07:08-rutinen, så lenge tallene er i
+repoet.
 
 ---
 
