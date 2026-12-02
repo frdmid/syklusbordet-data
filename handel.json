@@ -1,7 +1,7 @@
 {
  "id": "handel",
- "oppdatert": "2026-11-25",
- "mnd": "2026-10",
+ "oppdatert": "2026-12-02",
+ "mnd": "2026-11",
  "evidens": {
   "nivaa": {
    "sterk": "holdt kravene satt før kjøring, og ikke motsagt senere",
@@ -61,15 +61,15 @@
    "id": "henryhub",
    "navn": "Naturgass US (Henry Hub)",
    "A": 94.7,
-   "Ad": 76.5,
+   "Ad": 76.8,
    "Ar": 85.0,
-   "D": 27.2,
+   "D": 22.8,
    "gate": "aapen",
    "trend": "nei",
    "observasjon": false,
-   "avstand": 3.5,
+   "avstand": 3.2,
    "mangler": [
-    "A detrendet 76,5 (mangler 3,5)"
+    "A detrendet 76,8 (mangler 3,2)"
    ],
    "merknad": [],
    "signaler": [
@@ -85,7 +85,7 @@
    "A": 84.7,
    "Ad": 70.8,
    "Ar": 91.7,
-   "D": 77.6,
+   "D": 75.8,
    "gate": "aapen",
    "trend": "nei",
    "observasjon": false,
@@ -104,16 +104,16 @@
   {
    "id": "nikkel",
    "navn": "Nikkel",
-   "A": 71.7,
-   "Ad": 80.8,
-   "Ar": 87.5,
-   "D": 32.5,
+   "A": 71.9,
+   "Ad": 81.0,
+   "Ar": 88.3,
+   "D": 26.5,
    "gate": "aapen",
    "trend": "nei",
    "observasjon": false,
-   "avstand": 8.3,
+   "avstand": 8.1,
    "mangler": [
-    "A rå 71,7 (mangler 8,3)"
+    "A rå 71,9 (mangler 8,1)"
    ],
    "merknad": [],
    "signaler": []
@@ -121,17 +121,17 @@
   {
    "id": "bly",
    "navn": "Bly",
-   "A": 66.0,
-   "Ad": 62.8,
-   "Ar": 98.3,
-   "D": 32.5,
+   "A": 66.1,
+   "Ad": 63.0,
+   "Ar": 99.2,
+   "D": 26.5,
    "gate": "aapen",
    "trend": "nei",
    "observasjon": false,
-   "avstand": 31.2,
+   "avstand": 30.9,
    "mangler": [
-    "A rå 66,0 (mangler 14,0)",
-    "A detrendet 62,8 (mangler 17,2)"
+    "A rå 66,1 (mangler 13,9)",
+    "A detrendet 63,0 (mangler 17,0)"
    ],
    "merknad": [],
    "signaler": []
@@ -142,7 +142,7 @@
    "A": 20.2,
    "Ad": 63.7,
    "Ar": 30.8,
-   "D": 20.0,
+   "D": 18.5,
    "gate": "aapen",
    "trend": "bekreftet",
    "observasjon": false,
@@ -157,17 +157,17 @@
   {
    "id": "palmeolje",
    "navn": "Palmeolje",
-   "A": 61.1,
-   "Ad": 17.6,
-   "Ar": 30.8,
-   "D": 23.2,
+   "A": 61.3,
+   "Ad": 17.8,
+   "Ar": 31.7,
+   "D": 15.7,
    "gate": "aapen",
    "trend": "begynnende",
    "observasjon": false,
-   "avstand": 81.3,
+   "avstand": 80.9,
    "mangler": [
-    "A rå 61,1 (mangler 18,9)",
-    "A detrendet 17,6 (mangler 62,4)"
+    "A rå 61,3 (mangler 18,7)",
+    "A detrendet 17,8 (mangler 62,2)"
    ],
    "merknad": [],
    "signaler": []
@@ -175,17 +175,17 @@
   {
    "id": "aluminium",
    "navn": "Aluminium",
-   "A": 51.6,
-   "Ad": 17.1,
+   "A": 51.8,
+   "Ad": 17.4,
    "Ar": 17.5,
-   "D": 57.6,
+   "D": 55.0,
    "gate": "aapen",
    "trend": "begynnende",
    "observasjon": false,
-   "avstand": 91.3,
+   "avstand": 90.8,
    "mangler": [
-    "A rå 51,6 (mangler 28,4)",
-    "A detrendet 17,1 (mangler 62,9)"
+    "A rå 51,8 (mangler 28,2)",
+    "A detrendet 17,4 (mangler 62,6)"
    ],
    "merknad": [],
    "signaler": []
@@ -196,7 +196,7 @@
    "A": 20.0,
    "Ad": 40.2,
    "Ar": 5.8,
-   "D": 14.3,
+   "D": 8.1,
    "gate": "aapen",
    "trend": "bekreftet",
    "observasjon": false,
@@ -214,7 +214,7 @@
    "A": 16.5,
    "Ad": 39.7,
    "Ar": 6.7,
-   "D": 15.4,
+   "D": 8.0,
    "gate": "aapen",
    "trend": "bekreftet",
    "observasjon": false,
@@ -229,17 +229,17 @@
   {
    "id": "uran",
    "navn": "Uran",
-   "A": 7.1,
-   "Ad": 26.2,
-   "Ar": 5.8,
+   "A": 9.0,
+   "Ad": 28.5,
+   "Ar": 10.8,
    "D": 39.7,
    "gate": "aapen",
    "trend": "bekreftet",
    "observasjon": false,
-   "avstand": 126.7,
+   "avstand": 122.5,
    "mangler": [
-    "A rå 7,1 (mangler 72,9)",
-    "A detrendet 26,2 (mangler 53,8)"
+    "A rå 9,0 (mangler 71,0)",
+    "A detrendet 28,5 (mangler 51,5)"
    ],
    "merknad": [],
    "signaler": []
@@ -250,7 +250,7 @@
    "A": 15.3,
    "Ad": 15.3,
    "Ar": 22.5,
-   "D": 41.0,
+   "D": 35.2,
    "gate": "aapen",
    "trend": "bekreftet",
    "observasjon": false,
@@ -268,7 +268,7 @@
    "A": 19.9,
    "Ad": 8.2,
    "Ar": 20.8,
-   "D": 77.8,
+   "D": 77.3,
    "gate": "aapen",
    "trend": "begynnende",
    "observasjon": false,
@@ -286,7 +286,7 @@
    "A": 4.7,
    "Ad": 7.1,
    "Ar": 12.5,
-   "D": 16.8,
+   "D": 9.6,
    "gate": "aapen",
    "trend": "bekreftet",
    "observasjon": false,
@@ -304,7 +304,7 @@
    "A": 9.0,
    "Ad": 1.7,
    "Ar": 5.0,
-   "D": 30.7,
+   "D": 24.8,
    "gate": "aapen",
    "trend": "begynnende",
    "observasjon": false,
@@ -319,16 +319,16 @@
   {
    "id": "kobber",
    "navn": "Kobber",
-   "A": 4.2,
+   "A": 4.4,
    "Ad": 3.0,
    "Ar": 0.0,
-   "D": 36.2,
+   "D": 36.0,
    "gate": "aapen",
    "trend": "bekreftet",
    "observasjon": false,
-   "avstand": 152.8,
+   "avstand": 152.6,
    "mangler": [
-    "A rå 4,2 (mangler 75,8)",
+    "A rå 4,4 (mangler 75,6)",
     "A detrendet 3,0 (mangler 77,0)"
    ],
    "merknad": [],
@@ -340,7 +340,7 @@
    "A": 1.8,
    "Ad": 4.8,
    "Ar": 10.0,
-   "D": 62.2,
+   "D": 59.5,
    "gate": "uaktuell",
    "trend": "nei",
    "observasjon": false,
@@ -353,18 +353,19 @@
    "signaler": []
   },
   {
-   "id": "oljeservice",
-   "navn": "Oljeservice (boring)",
-   "A": 47.3,
-   "Ad": 98.8,
-   "Ar": 79.2,
-   "D": 23.4,
-   "gate": "aapen",
+   "id": "laks",
+   "navn": "Laks (sesongjustert)",
+   "A": 66.5,
+   "Ad": 69.8,
+   "Ar": 73.3,
+   "D": 47.3,
+   "gate": "ukjent",
    "trend": "begynnende",
    "observasjon": true,
-   "avstand": 32.7,
+   "avstand": 23.7,
    "mangler": [
-    "A rå 47,3 (mangler 32,7)"
+    "A rå 66,5 (mangler 13,5)",
+    "A detrendet 69,8 (mangler 10,2)"
    ],
    "merknad": [
     "observasjon, Championen har ikke flagg her"
@@ -372,19 +373,18 @@
    "signaler": []
   },
   {
-   "id": "laks",
-   "navn": "Laks (sesongjustert)",
-   "A": 46.4,
-   "Ad": 60.0,
-   "Ar": 56.7,
-   "D": 42.0,
-   "gate": "ukjent",
+   "id": "oljeservice",
+   "navn": "Oljeservice (boring)",
+   "A": 47.3,
+   "Ad": 98.8,
+   "Ar": 79.2,
+   "D": 17.0,
+   "gate": "aapen",
    "trend": "begynnende",
    "observasjon": true,
-   "avstand": 53.6,
+   "avstand": 32.7,
    "mangler": [
-    "A rå 46,4 (mangler 33,6)",
-    "A detrendet 60,0 (mangler 20,0)"
+    "A rå 47,3 (mangler 32,7)"
    ],
    "merknad": [
     "observasjon, Championen har ikke flagg her"
@@ -639,8 +639,8 @@
    },
    {
     "t": "2015-09",
-    "flagg": 153.16,
-    "bred": 153.16,
+    "flagg": 153.17,
+    "bred": 153.17,
     "n": 2,
     "world": 169.14,
     "osebx": 123.47
@@ -1192,7 +1192,7 @@
    {
     "t": "2021-06",
     "flagg": 1221.59,
-    "bred": 1076.8,
+    "bred": 1076.79,
     "n": 4,
     "world": 364.53,
     "osebx": 237.89
@@ -1711,11 +1711,19 @@
    },
    {
     "t": "2026-11",
-    "flagg": 3988.38,
-    "bred": 2737.04,
+    "flagg": 4061.12,
+    "bred": 2786.96,
     "n": 0,
-    "world": 688.23,
-    "osebx": 430.84
+    "world": 700.78,
+    "osebx": 442.43
+   },
+   {
+    "t": "2026-12",
+    "flagg": 4099.35,
+    "bred": 2813.2,
+    "n": 0,
+    "world": 707.38,
+    "osebx": 450.84
    }
   ],
   "posisjoner": [
@@ -2114,9 +2122,9 @@
   ],
   "aarlig": {
    "flagg": 31.0,
-   "bred": 27.4,
-   "world": 15.2,
-   "osebx": 11.3
+   "bred": 27.5,
+   "world": 15.3,
+   "osebx": 11.6
   },
   "uten_2020": {
    "aar": "2020",
