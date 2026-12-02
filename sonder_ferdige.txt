@@ -106,3 +106,4 @@ sonde_kjor_nattvindu_tid
 sonde_kjor_nattsok_oslo
 sonde_kjor_nattsok_kina_kontroll
 sonde_kjor_shfe_alu_hydro
+sonde_kjor_hydro_begge

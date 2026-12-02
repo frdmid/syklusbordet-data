@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 02.12.2026 14:09.
+Sist oppdatert 02.12.2026 14:10.
 
 - **BARE NORSK TID i prosjektet og på bordet fra 02.12.2026 14:09** (Frodes
   beslutning: «Jeg bor i Norge og min klokke viser norsk tid»). Alt som vises
@@ -572,6 +572,38 @@ Sist oppdatert 02.12.2026 14:09.
   skrevet (`notater/champion_evaluering.md`, 12.11.2026) og kjørbar fra
   02.12.2026 (`shadow_protokoll.py`). Se `notater/2026-11-11_prompt_forbedringer.md`.
 - **Eldre innslag:** `notater/logg/<år>-<mnd>.md`, en fil per måned.
+
+---
+
+### 02.12.2026 14:10, Claude Code (skyøkten, Nattsignaler)
+
+**BEGGE HYDRO-SIGNALENE SAMTIDIG** (Frodes spørsmål: hvor ofte slår begge ut,
+og hva gir de handlene mot dagene med bare ett signal?). Sonde
+`sonde_kjor_hydro_begge.py`, beskrivende, kriteriene for hva som rapporteres
+skrevet før kjøring. Det første signalet er CME-aluminium, ikke LME.
+Tidskontrollen ga OK (med den kjente advarselen) før kjøring.
+
+384 handelsdager, 16.07.2024 til 01.12.2026 (2,4 år; CME-timesbarene rekker
+ikke lenger). De to nattbevegelsene korrelerer +0,68.
+
+| Gruppe | Handler | Per år | Treff | Netto | t |
+|---|---|---|---|---|---|
+| Begge, samme retning | 19 | 8,0 | 73,7 % | +0,56 % | 1,08 |
+| Bare CME | 11 | 4,6 | 36,4 % | −0,30 % | −0,53 |
+| Bare Shanghai | 43 | 18,1 | 60,5 % | +0,52 % | 2,07 |
+| Begge, mot hverandre | 0 | | | | |
+| CME-regelen alene | 30 | 12,6 | 60,0 % | +0,24 % | 0,63 |
+| Shanghai-regelen alene | 62 | 26,1 | 64,5 % | +0,53 % | 2,29 |
+
+Når CME slår ut, slår Shanghai også ut i 63 % av dagene; motsatt 31 %. De har
+aldri pekt hver sin vei. Bare lange: begge 11 handler +0,50 %, bare CME 6
+handler −0,35 %, bare Shanghai 20 handler +0,24 %. Alle gruppene utenom
+«bare Shanghai» er under 15 handler, og ingenting er signifikant i seg selv.
+Den verste dagen med begge (10.04.2025, tollkaoset, Hydro −5,18 %) trekker
+snittet for «begge» mye ned.
+
+Filer: `sonde_kjor_hydro_begge.py` (ny), `sonder/hydro_begge.json`,
+`sonder/sonde_kjor_hydro_begge.txt`, `sonder_ferdige.txt`.
 
 ---
 
