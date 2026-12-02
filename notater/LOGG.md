@@ -493,6 +493,28 @@ Sist oppdatert 02.12.2026 14:15.
   `schedule`. En `workflow_dispatch` slipper alltid gjennom, så dublettvernet
   ligger i rutinens egen prompt, ikke i vakta. Endrer du den prompten, må
   kontrollen bli med. Cron-forsøkene i `ukentlig.yml` står urørt som reserve.
+- **RUTINETEKSTENE BOR I REPOET fra 02.12.2026, I DRIFT kl. 13:01.** Frode
+  limte inn de fire korte promptene selv, og de er verifisert kl. 14:03: hver
+  rutine peker på SIN egen fil, klokkeslett, modell, varsling og
+  kjøringshistorikk er uendret, og alle fire adressene leverer en fil som er
+  tegn for tegn lik repoet og nevner Shanghai og grensen 1,0 prosent. De fire
+  Nattsignal-rutinene henter altså sin egen instruks fra
+  `notater/rutiner/nattsignaler_<klokkeslett>.txt` på main og følger den ord
+  for ord. **Ikke verifisert ved en ekte kjøring:** `fire_trigger` har samme
+  sperre som `update_trigger`, så bare Frode kan prøvekjøre dem. Første
+  virkelige prøve er 17:45 i dag. **Filene er den levende kilden; endre dem der, ikke i rutinen.**
+  Grunnen: ingen agent kan endre de fire rutinene (opprettet via http_api), så
+  hver tekstendring krevde at Frode limte inn 4 kB for hånd. Nå limer han inn
+  én kort prompt per rutine én gang, og alt senere er en filendring.
+  Notatet `notater/rutinetekster_nattsignaler_2026-12-02.md` på grenen
+  `claude/charming-cannon-q6cuxh` er Nattsignal-øktens overleveringsnotat og
+  blir historikk når grenen flettes. Tekstene i `notater/rutiner/` er klippet
+  ord for ord fra det, kontrollert tegn for tegn. **Hold dem ikke dobbelt:
+  etter fletting er filene i `notater/rutiner/` eneste sted å endre.**
+  De harde reglene (ingen IAI-data i det offentlige repoet, ikke commit, ikke
+  push, ikke publiser, norsk tid, ingen tankestrek) står i den KORTE prompten
+  og ikke bare i filen, fordi den korte prompten er den delen bare Frode kan
+  endre. Flytt dem ikke inn i filen.
 - **ONSDAGSRUTINEN TRENGER IKKE GITHUB-TILGANG** (presisering fra
   rutinechatten 02.12.2026). `trig_01HoJvyjwZRq5J4QNcXoFkr3` leser repoet over
   `raw.githubusercontent`, som virker uten GitHub-tilgang, og skriver til
@@ -694,6 +716,40 @@ en rutine laget fra en skyøkt har tomt arbeidsområde (den andre øktens målin
 raw.githubusercontent til `/tmp/tk`. Prøvd her med bare de to filene: OK.
 
 Filer: `notater/LOGG.md`.
+
+---
+
+### 02.12.2026 13:58, Claude Code (Syklusbord-økten)
+
+**DE FIRE RUTINETEKSTENE LIGGER NÅ I REPOET, OG RUTINENE SKAL BARE PEKE PÅ
+DEM.** Frodes valg etter at tre andre veier var målt og forkastet. Nye filer:
+`notater/rutiner/nattsignaler_0730.txt`, `_0845.txt`, `_0855.txt` og
+`_1745.txt`, klippet ord for ord fra Nattsignal-øktens notat på grenen
+`claude/charming-cannon-q6cuxh` og kontrollert tegn for tegn mot det (alle
+fire IDENTISK).
+
+Frode limer inn fire korte prompter, én per rutine, som henter sin egen fil
+med cache-brekk og følger den. Etter det er hver framtidige tekstendring en
+filendring jeg kan gjøre, og han limer aldri inn igjen. Det er samme mønster
+som 07:08-rutinen for Syklusbordet.
+
+**Hva som IKKE skal gjøres:** ingen rutine slettes, ingen erstattes med en ny.
+De fire beholder id, klokkeslett, modell, varsling og kjøringshistorikk. Bare
+promptteksten byttes, hele, ikke tillegg.
+
+**Designvalget verdt å huske:** de harde reglene står i den KORTE prompten, og
+ikke bare i filen. Den korte prompten er den delen bare Frode kan endre, så
+den er stedet sperrene hører hjemme: ingen IAI-data eller private data til det
+offentlige repoet, ikke commit, ikke push, ikke publiser siden, norsk tid,
+ingen tankestrek, og at ingen av reglene er bevist. Kan filen en dag ikke
+hentes, skal rutinen si det og gjøre INGENTING, ikke improvisere fra
+hukommelsen. Det er viktigst for 08:45 og 08:55, som går før børsåpning.
+
+Filer: `notater/rutiner/` (fire nye), `notater/LOGG.md`.
+For Nattsignal-økten: etter at grenen din er flettet, er filene i
+`notater/rutiner/` eneste levende kilde for de fire promptene. Notatet ditt
+blir stående som historikk. Endrer du signaler eller blokker, endre filene, og
+ikke rutinene: de peker nå på filene.
 
 ---
 

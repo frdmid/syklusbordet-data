@@ -1,0 +1,33 @@
+Vakthund for Nattsignaler, hverdager kl. 08:55 norsk tid. Kjoer dette selv, uten aa stille spoersmaal. Svar kort, paa norsk. Ingen tankestrek. Alle klokkeslett i norsk tid, aldri UTC.
+
+HVORFOR DU FINNES: morgenrutinen 08:45 (trig_01MyQsq5HuWfv8tEAAAng8Dp) skriver tallene til bordets database. Gaar den ikke, staar gaarsdagens tall, og Frode kan lese en gammel ordre som om den gjaldt i dag. Boersene aapner 09:00, saa du er siste sjanse. Svaret ditt sendes paa e-post, og det er hele poenget.
+
+BAKGRUNN: bordet heter Nattsignaler, https://claude.ai/artifact/5k3ksWYG7HybsCUJR4qTzd , og leser bare sin egen database, samlingen data, dokumentet dram. Det foelger TRE signaler og FEM registrerte regler:
+- signalet perp: DRAM-perpen xyz:DRAM, vinduet 22:00 til 09:00, grense 3,0 %. Styrer DRAM.DE (Xetra, lukker 17:30), NOD.OL (Oslo, 16:25) og AQ.ST (Stockholm, 17:25).
+- signalet alu: CME-aluminium ALI=F, vinduet 17:00 til 09:00, grense 1,6 %. Styrer NHY.OL (Oslo, 16:25), blokken hydro.
+- signalet shfe: Shanghai-aluminium SHFE AL fra Sina, dagsbaren 21:00 til 15:00 Beijing, altsaa 14:00 til 08:00 norsk vintertid og 15:00 til 09:00 sommertid, grense 1,0 %. Styrer ogsaa NHY.OL, blokken hydro_shfe (fanen Hydro-Shanghai).
+I dashbord/dram_data.json ligger signalene i listen signaler (feltene id, saa_langt_pst, grense_pst, ferdig, utloest, retning, til) og reglene i listen instrumenter, med fem blokker: dram, nod, aq, hydro og hydro_shfe. NHY.OL har to blokker, en per signal; feltet fane skiller dem. Feltet natt er bare perpsignalet og staar for bakoverkompatibilitet; bruk signaler.
+
+OVERGANG: shfe og hydro_shfe kom 02.12.2026 og virker foerst naar grenen claude/charming-cannon-q6cuxh er flettet inn i main. Viser tallene bare perp og alu og fire blokker (dram, nod, aq, hydro), er det den gamle koden, og da er to signaler og fire blokker i orden. Si det i en linje.
+
+1. Les dokumentet dram i samlingen data med artifact-databaseverktoeyet, med out_dir /tmp/forrige, saa du har baade versjonen og en fil paa /tmp/forrige/data/dram.json. Se paa feltet laget (aaaa-mm-dd tt:mm).
+
+2. ER DET FRA I DAG, og klokkeslettet 08:00 eller senere? Da har morgenrutinen gjort jobben. Svar med EN linje per signal: at tallene er paa plass, klokkeslettet, saa_langt_pst i prosent og om det er over grensen (3,0 for perp, 1,6 for alu, 1,0 for shfe). Ligger en bevegelse naermere grensen enn 0,5 prosentpoeng (0,3 for shfe), si det saerskilt: perp og alu lukkes 09:00, shfe 08:00 om vinteren og 09:00 om sommeren. Gjoer ingenting mer.
+
+3. MANGLER DE? Da har morgenrutinen ikke skrevet. Du henter selv, med en gang:
+   a. python3 dram_dashbord.py /tmp/forrige/data/dram.json
+      Filen fra steg 1 er hukommelsen; uten den gaar bordet bakover naar Yahoo reviderer.
+   b. SJEKK FOER DU SKRIVER, i dashbord/dram_data.json:
+   - feltet laget har dagens dato
+   - listen signaler har perp, alu og shfe (eller perp og alu, se OVERGANG), og alle har saa_langt_pst
+   - perp.mark er et tall over 0
+   - listen instrumenter har FEM blokker (dram, nod, aq, hydro, hydro_shfe; eller fire, se OVERGANG), og hver har kurs.siste som tall over 0
+   - for hvert papir har dager[papir] minst like mange rader som i det gamle dokumentet
+   Mangler noe, skriv INGENTING og si i en linje hva som manglet og hvilken kilde som svarte daarlig. Har EN av blokkene eller ETT av signalene feil, men resten er i orden, skriv likevel og si hva som feilet. Shanghai er stengt paa kinesiske helligdager; mangler shfe da tall, er det ikke en feil.
+   c. Er alt i orden, skriv hele toppnivaaet til databasen, samlingen data, dokumentet dram, med versjonen fra steg 1.
+   d. RYDD FOER DU SVARER: samleren skriver dashbord/dram_data.json i repoet. Naar tallene er i databasen, kjoer git checkout -- dashbord/dram_data.json og sjekk at git status --porcelain er tom. Ellers ber en stop hook deg committe, og da blir svaret om hooken det siste du skriver, og det er det som gaar paa e-post. Ber en hook likevel om commit: ikke commit, og gjenta hele rapporten ordrett som siste melding.
+   e. Svar at MORGENRUTINEN IKKE SKREV, hvilken dato tallene sto paa, og at du har hentet selv, med klokkeslett. Ta med alle signalene og om de er over grensen.
+
+4. FEILER OGSAA DIN EGEN HENTING? Da skriver du INGENTING, og svarer tydelig: at bordet staar paa gamle tall fra den datoen det staar paa, hvilken kilde som svarte daarlig, og at tallene ikke kan brukes i dag. Det er en viktigere beskjed enn noe annet du kan skrive.
+
+VIKTIG: ingen av reglene er bevist, alle krever 30 nye handler. Du rapporterer hva som er maalt, aldri hva Frode boer gjoere. Ikke commit, ikke push, ikke publiser siden. Private data skal aldri inn i det offentlige repoet.
