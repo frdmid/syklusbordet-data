@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 02.12.2026 12:45.
+Sist oppdatert 02.12.2026 13:45.
 
 - **Dashbord:** versjon 90, https://claude.ai/artifact/5fSPzKWdZhhV1vWB6DNZbF
 - **Nattsignaler:** eget dashbord for korte handler, **versjon 17** fra
@@ -494,6 +494,38 @@ Sist oppdatert 02.12.2026 12:45.
   skrevet (`notater/champion_evaluering.md`, 12.11.2026) og kjørbar fra
   02.12.2026 (`shadow_protokoll.py`). Se `notater/2026-11-11_prompt_forbedringer.md`.
 - **Eldre innslag:** `notater/logg/<år>-<mnd>.md`, en fil per måned.
+
+---
+
+### 02.12.2026 13:45, Claude Code (Syklusbord-økten)
+
+**EN AGENT KAN IKKE ENDRE EN RUTINE SOM ER OPPRETTET VIA http_api. MÅLT.**
+Frode ba denne økten lime inn de nye rutinetekstene for Nattsignaler, fra
+`notater/rutinetekster_nattsignaler_2026-12-02.md` på grenen
+`claude/charming-cannon-q6cuxh`. Det går ikke. `update_trigger` svarte:
+«this routine was created via "http_api", not by an agent. Agents can only
+update routines they created (via create_trigger).» Det er samme sperre
+Nattsignal-økten traff, og notatet hadde rett: bare Frode kan redigere dem.
+
+**Dette er en regel verdt å kjenne, ikke et uhell.** Rutiner opprettet med
+`create_trigger` fra en økt kan den samme flaten endre, slik 07:08-rutinen ble
+endret i dag. Rutiner Frode har laget selv, eller som er laget via http_api
+(de fire Nattsignal-rutinene, vakthunden 08:45 for Syklusbordet), kan ingen
+agent endre. En rutine kan bare slå seg selv AV. Ikke prøv på nytt, og ikke
+lag en ny rutine som erstatning uten at Frode ber om det: en ny rutine mister
+kjøringshistorikken og klokkeslettet, og den vil stå ved siden av den gamle.
+
+De fire tekstene er delt i én fil per rutine i denne øktens scratchpad, så
+Frode kan lime dem inn én for én. Scratchpad forsvinner med økten; kilden er
+notatet på grenen.
+
+Rekkefølgen er viktig: tekstene har en overgangsregel som godtar både gammel
+kode (to signaler, fire blokker) og ny (tre signaler, fem blokker), så de skal
+limes inn FØR grenen flettes inn i main. Flettes grenen først, kan de gamle
+tekstene nekte å skrive når de ser fem blokker.
+
+Filer: `notater/LOGG.md`. Ingen rutine er endret, og grenen er ikke flettet.
+For Cowork: ingenting å gjøre. Nattsignal-øktens gren står urørt.
 
 ---
 
