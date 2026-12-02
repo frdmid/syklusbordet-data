@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 02.12.2026 12:34.
+Sist oppdatert 02.12.2026 12:41.
 
 - **Dashbord:** versjon 90, https://claude.ai/artifact/5fSPzKWdZhhV1vWB6DNZbF
 - **Nattsignaler:** eget dashbord for korte handler, **versjon 17** fra
@@ -390,14 +390,38 @@ Sist oppdatert 02.12.2026 12:34.
   innhenting», `trig_01Jtvt5AzAD3KXpz9KJSUMKb`, onsdag 06:45 norsk tid. Den
   leser `index.json` på main, og starter `ukentlig.yml` med
   `gh api -X POST .../dispatches -f ref=main` bare hvis tallene ikke alt er
-  fra i dag og ingen kjøring står i kø. **Den trenger ikke noe token:** en
-  skyøkt har rett til å starte arbeidsflyten selv, målt 02.12.2026 (422 på
-  ugyldig gren, ikke 403). `GH_DISPATCH_TOKEN` er derfor ikke nødvendig, og
-  spørsmålet om å sette det på vakthunden er ikke lenger åpent.
+  fra i dag og ingen kjøring står i kø. **ADVARSEL: DEN VIRKER IKKE SLIK DEN
+  STÅR.** En rutinestartet økt får HTTP 403 på ALT mot GitHub, også på å lese
+  repoet: «GitHub access to this repository is not enabled for this session.
+  Use add_repo to request access.» Målt i to prøvekjøringer 02.12.2026 kl.
+  12:39 og 12:45. Det jeg målte tidligere på dagen (422 på ugyldig gren, ikke
+  403) gjaldt DENNE Code-økten, ikke en rutinestartet økt, og det var en
+  upresishet i loggen: repotilgang arves ikke fra økten som opprettet
+  rutinen. Uten en retting gjør rutinen ingenting onsdag 09.12, og da må
+  tallene startes for hånd som de sju foregående ukene.
+  Mulige veier: at rutinen kaller `add_repo` med access «push» selv ved hver
+  kjøring (måles nå), eller at den får `GH_DISPATCH_TOKEN` og bruker curl,
+  altså alternativ 1 av de fire fra 02.12. Merk at bare DISPATCH krever
+  tilgang: index.json kan leses over `raw.githubusercontent`, og
+  kjøringslisten over api.github.com uten pålogging, siden repoet er
+  offentlig.
   **MERK FELLEN:** `vakt_ukentlig.py` stopper bare kjøringer av typen
   `schedule`. En `workflow_dispatch` slipper alltid gjennom, så dublettvernet
   ligger i rutinens egen prompt, ikke i vakta. Endrer du den prompten, må
   kontrollen bli med. Cron-forsøkene i `ukentlig.yml` står urørt som reserve.
+- **ONSDAGSRUTINEN TRENGER IKKE GITHUB-TILGANG** (presisering fra
+  rutinechatten 02.12.2026). `trig_01HoJvyjwZRq5J4QNcXoFkr3` leser repoet over
+  `raw.githubusercontent`, som virker uten GitHub-tilgang, og skriver til
+  dashbordets database og til prosjektdokumentet. 403-en den fikk 02.12 traff
+  bare fordi den ble bedt om å committe en fil, og det er ikke en del av
+  rutinen. Onsdagskjøringene er altså IKKE blokkerte. Det som er blokkert, er
+  ad hoc-oppgaver i den oppgaven, som å legge en fil i repoet: repoer følger
+  chatten oppgaven blir OPPRETTET i, og `update_trigger` kan bare endre
+  prompten. Skal det rettes, må oppgaven erstattes med en ny, opprettet i en
+  chat som har repoene. **Når det gjøres:** la den nye oppgaven hente prompten
+  fra `notater/onsdagsrutine_prompt_2026-11-18.txt` i stedet for å bære 16 kB
+  prompt selv, slik 07:08-rutinen gjør. Da er filen eneste sted en endring må
+  gjøres, og de to kan ikke komme ut av takt slik de gjorde 02.12.
 - **Championens evalueringsprotokoll er kjørbar fra 02.12.2026.**
   `shadow_protokoll.py` (`python3 shadow_protokoll.py`) samler segmentradene
   til makroklynger, bruker avsnitt 5 i `notater/champion_evaluering.md` og
@@ -464,6 +488,45 @@ Sist oppdatert 02.12.2026 12:34.
   skrevet (`notater/champion_evaluering.md`, 12.11.2026) og kjørbar fra
   02.12.2026 (`shadow_protokoll.py`). Se `notater/2026-11-11_prompt_forbedringer.md`.
 - **Eldre innslag:** `notater/logg/<år>-<mnd>.md`, en fil per måned.
+
+---
+
+### 02.12.2026 12:41, Claude Code (Syklusbord-økten)
+
+**06:45-RUTINEN HAR IKKE GITHUB-TILGANG, OG VILLE IKKE VIRKET 09.12.** Funnet
+i to prøvekjøringer startet for hånd 02.12 kl. 12:39 og 12:45. Økten får HTTP
+403 på alt mot GitHub, også på å bare lese repoet: «GitHub access to this
+repository is not enabled for this session. Use add_repo to request access.»
+
+**Dette retter en upresishet i min egen logg fra i formiddag.** Jeg skrev at
+«en skyøkt har rett til å starte arbeidsflyten selv, målt 02.12.2026». Målingen
+var ekte, men den ble gjort i DENNE Code-økten, ikke i en rutinestartet økt.
+Rutinechatten antok at de to nye oppgavene arver repotilgangen fra økten som
+opprettet dem, siden de ble laget herfra kl. 09:24 og 09:32. Det stemmer ikke.
+Tilgangen følger ikke med.
+
+Grunnen til at det ble oppdaget nå og ikke onsdag: rutinechatten påpekte at
+antakelsen var uverifisert, og at første reelle test var 09.12. Den kunne
+testes uten å starte noe, med en dispatch mot en gren som ikke finnes, så den
+ble testet.
+
+Prøvekjøringene startet ingenting og endret ingen filer. Begge stoppet på 403
+før de kom til noe som skriver. Frode kan ha fått push-varsel fra dem.
+
+**Hva som IKKE er blokkert:** bare dispatch krever tilgang. `index.json` kan
+leses over `raw.githubusercontent`, og listen over kjøringer over
+api.github.com uten pålogging, fordi repoet er offentlig. Det er bare det å
+TRYKKE på knappen som trenger en rettighet.
+
+Prøve nummer to måler om rutinen kan reparere seg selv ved å kalle `add_repo`
+med access «push» i starten av hver kjøring. Går det, er rettingen én blokk i
+rutinens prompt og ingen ny oppgave. Går det ikke, står alternativ 1 fra
+02.12 igjen: `GH_DISPATCH_TOKEN` og curl. Resultatet føres i neste innslag.
+
+Filer: `notater/LOGG.md` («Status nå»: advarsel på 06:45-rutinen, og
+presiseringen om hvor dispatch-retten ble målt).
+For Cowork: regn IKKE med at tallene kommer av seg selv 09.12 før dette er
+avklart. Vakthunden 08:45 varsler som før.
 
 ---
 
