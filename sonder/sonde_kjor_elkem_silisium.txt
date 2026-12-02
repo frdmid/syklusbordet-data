@@ -1,0 +1,44 @@
+================================================================================================
+FORUTSIER KINESISK SILISIUM ELKEMS OEKT?
+================================================================================================
+
+SI  industrielt silisium (GFEX)   922 felles dager fra 22.12.2022, signalets standardavvik 1.36 %
+   K1 Elkems oekt mot signalet: b +0.106, t +2.13, korr +0.070   (gapet: korr +0.019)
+   terskel 0.5 sd (0.68 %)               485 handler, treff  54.4 %, netto +0.131 %, median +0.12 %, p 0.0282
+   terskel 1.0 sd (1.36 %)               238 handler, treff  56.3 %, netto +0.193 %, median +0.23 %, p 0.0300
+   terskel 1.5 sd (2.04 %)               116 handler, treff  52.6 %, netto +0.180 %, median +0.08 %, p 0.3213
+   foerste halvdel, 1,0 sd               118 handler, treff  51.7 %, netto +0.079 %, median +0.02 %, p 0.3913
+   andre halvdel, 1,0 sd                 120 handler, treff  60.8 %, netto +0.305 %, median +0.31 %, p 0.0110
+   K4a samme signal mot kontrollaksjene:
+      Borregaard     b +0.027, t +0.81   handel 1,0 sd: netto +0.033 %, treff 46.6 %
+      Norske Skog    b +0.024, t +0.36   handel 1,0 sd: netto +0.092 %, treff 52.9 %
+   K4b samtidig regresjon (922 dager): signal b +0.086 t +1.72, CSI 300 b +0.144 t +2.23, SPY b -0.106 t -1.29
+       CSI 300 alene mot Elkem: b +0.165, t +2.59
+   K5 uten de tre beste handlene: netto 0.105
+   vinter, signalet ferdig 08:00          71 handler, treff  57.7 %, netto +0.317 %, median +0.30 %, p 0.1175
+   sommer, signalet ferdig 09:00         167 handler, treff  55.7 %, netto +0.140 %, median +0.11 %, p 0.0817
+   DOM: K1 NEI  K2 JA  K3 JA  K4a JA  K4b NEI  K5 JA
+
+SF  ferrosilisium (ZCE)   2037 felles dager fra 22.03.2018, signalets standardavvik 1.54 %
+   K1 Elkems oekt mot signalet: b +0.068, t +2.04, korr +0.045   (gapet: korr +0.030)
+   terskel 0.5 sd (0.77 %)               912 handler, treff  55.0 %, netto +0.161 %, median +0.20 %, p 0.0013
+   terskel 1.0 sd (1.54 %)               425 handler, treff  56.2 %, netto +0.173 %, median +0.21 %, p 0.0058
+   terskel 1.5 sd (2.31 %)               214 handler, treff  55.1 %, netto +0.118 %, median +0.21 %, p 0.0755
+   foerste halvdel, 1,0 sd               271 handler, treff  53.9 %, netto +0.101 %, median +0.14 %, p 0.1122
+   andre halvdel, 1,0 sd                 154 handler, treff  60.4 %, netto +0.300 %, median +0.43 %, p 0.0061
+   K4a samme signal mot kontrollaksjene:
+      Borregaard     b +0.041, t +1.67   handel 1,0 sd: netto +0.011 %, treff 48.2 %
+      Norske Skog    b +0.035, t +0.88   handel 1,0 sd: netto -0.027 %, treff 51.3 %
+   K4b samtidig regresjon (2037 dager): signal b +0.063 t +1.88, CSI 300 b +0.073 t +1.58, SPY b -0.033 t -0.57
+       CSI 300 alene mot Elkem: b +0.081, t +1.77
+   K5 uten de tre beste handlene: netto 0.117
+   vinter, signalet ferdig 08:00         175 handler, treff  56.0 %, netto +0.046 %, median +0.19 %, p 0.0652
+   sommer, signalet ferdig 09:00         250 handler, treff  56.4 %, netto +0.263 %, median +0.24 %, p 0.0249
+   DOM: K1 NEI  K2 JA  K3 JA  K4a JA  K4b NEI  K5 JA
+
+================================================================================================
+   SI: IKKE BESTAATT
+   SF: IKKE BESTAATT
+   Sonden registrerer ingenting.
+
+Lagret sonder\elkem_silisium.json

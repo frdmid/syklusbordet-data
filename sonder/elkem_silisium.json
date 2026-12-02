@@ -1,0 +1,322 @@
+{
+ "laget": "2026-12-02 09:47",
+ "kost_pst": 0.073,
+ "signaler": {
+  "SI": {
+   "navn": "industrielt silisium (GFEX)",
+   "dager": 922,
+   "fra": "2022-12-22",
+   "sd_pst": 1.361,
+   "K1_b": 0.106,
+   "K1_t": 2.13,
+   "korr_okt": 0.07,
+   "korr_gap": 0.019,
+   "kurve": {
+    "0.5": {
+     "grense_pst": 0.681,
+     "handler": 485,
+     "lange": 192,
+     "treffrate": 54.4,
+     "netto_snitt": 0.131,
+     "netto_median": 0.116,
+     "p": 0.0282,
+     "uten_tre_beste": 0.08,
+     "verste": -9.49,
+     "beste": 9.98
+    },
+    "1.0": {
+     "grense_pst": 1.361,
+     "handler": 238,
+     "lange": 99,
+     "treffrate": 56.3,
+     "netto_snitt": 0.193,
+     "netto_median": 0.234,
+     "p": 0.03,
+     "uten_tre_beste": 0.105,
+     "verste": -9.49,
+     "beste": 8.32
+    },
+    "1.5": {
+     "grense_pst": 2.042,
+     "handler": 116,
+     "lange": 48,
+     "treffrate": 52.6,
+     "netto_snitt": 0.18,
+     "netto_median": 0.084,
+     "p": 0.3213,
+     "uten_tre_beste": 0.011,
+     "verste": -5.15,
+     "beste": 8.32
+    }
+   },
+   "halvdeler": [
+    {
+     "grense_pst": 1.361,
+     "handler": 118,
+     "lange": 40,
+     "treffrate": 51.7,
+     "netto_snitt": 0.079,
+     "netto_median": 0.02,
+     "p": 0.3913,
+     "uten_tre_beste": -0.011,
+     "verste": -9.49,
+     "beste": 4.11
+    },
+    {
+     "grense_pst": 1.361,
+     "handler": 120,
+     "lange": 59,
+     "treffrate": 60.8,
+     "netto_snitt": 0.305,
+     "netto_median": 0.31,
+     "p": 0.011,
+     "uten_tre_beste": 0.131,
+     "verste": -5.15,
+     "beste": 8.32
+    }
+   ],
+   "kontroller": {
+    "BRG.OL": {
+     "b": 0.027,
+     "t": 0.81,
+     "handel": {
+      "grense_pst": 1.361,
+      "handler": 238,
+      "lange": 99,
+      "treffrate": 46.6,
+      "netto_snitt": 0.033,
+      "netto_median": -0.073,
+      "p": 0.8648,
+      "uten_tre_beste": -0.02,
+      "verste": -3.77,
+      "beste": 5.23
+     }
+    },
+    "NSKOG.OL": {
+     "b": 0.024,
+     "t": 0.36,
+     "handel": {
+      "grense_pst": 1.361,
+      "handler": 238,
+      "lange": 99,
+      "treffrate": 52.9,
+      "netto_snitt": 0.092,
+      "netto_median": 0.143,
+      "p": 0.1997,
+      "uten_tre_beste": -0.006,
+      "verste": -7.87,
+      "beste": 9.1
+     }
+    }
+   },
+   "samtidig": {
+    "b": [
+     0.086,
+     0.144,
+     -0.106
+    ],
+    "t": [
+     1.72,
+     2.23,
+     -1.29
+    ],
+    "dager": 922
+   },
+   "csi_alene": {
+    "b": 0.165,
+    "t": 2.59
+   },
+   "vinter": {
+    "grense_pst": 1.361,
+    "handler": 71,
+    "lange": 31,
+    "treffrate": 57.7,
+    "netto_snitt": 0.317,
+    "netto_median": 0.304,
+    "p": 0.1175,
+    "uten_tre_beste": 0.039,
+    "verste": -3.94,
+    "beste": 8.32
+   },
+   "sommer": {
+    "grense_pst": 1.361,
+    "handler": 167,
+    "lange": 68,
+    "treffrate": 55.7,
+    "netto_snitt": 0.14,
+    "netto_median": 0.112,
+    "p": 0.0817,
+    "uten_tre_beste": 0.058,
+    "verste": -9.49,
+    "beste": 6.32
+   },
+   "dom": {
+    "K1": false,
+    "K2": true,
+    "K3": true,
+    "K4a": true,
+    "K4b": false,
+    "K5": true
+   },
+   "bestaatt": false
+  },
+  "SF": {
+   "navn": "ferrosilisium (ZCE)",
+   "dager": 2037,
+   "fra": "2018-03-22",
+   "sd_pst": 1.539,
+   "K1_b": 0.068,
+   "K1_t": 2.04,
+   "korr_okt": 0.045,
+   "korr_gap": 0.03,
+   "kurve": {
+    "0.5": {
+     "grense_pst": 0.769,
+     "handler": 912,
+     "lange": 424,
+     "treffrate": 55.0,
+     "netto_snitt": 0.161,
+     "netto_median": 0.195,
+     "p": 0.0013,
+     "uten_tre_beste": 0.126,
+     "verste": -9.49,
+     "beste": 11.91
+    },
+    "1.0": {
+     "grense_pst": 1.539,
+     "handler": 425,
+     "lange": 201,
+     "treffrate": 56.2,
+     "netto_snitt": 0.173,
+     "netto_median": 0.207,
+     "p": 0.0058,
+     "uten_tre_beste": 0.117,
+     "verste": -7.4,
+     "beste": 11.91
+    },
+    "1.5": {
+     "grense_pst": 2.308,
+     "handler": 214,
+     "lange": 106,
+     "treffrate": 55.1,
+     "netto_snitt": 0.118,
+     "netto_median": 0.215,
+     "p": 0.0755,
+     "uten_tre_beste": 0.012,
+     "verste": -7.4,
+     "beste": 11.91
+    }
+   },
+   "halvdeler": [
+    {
+     "grense_pst": 1.539,
+     "handler": 271,
+     "lange": 132,
+     "treffrate": 53.9,
+     "netto_snitt": 0.101,
+     "netto_median": 0.137,
+     "p": 0.1122,
+     "uten_tre_beste": 0.012,
+     "verste": -7.4,
+     "beste": 11.91
+    },
+    {
+     "grense_pst": 1.539,
+     "handler": 154,
+     "lange": 69,
+     "treffrate": 60.4,
+     "netto_snitt": 0.3,
+     "netto_median": 0.43,
+     "p": 0.0061,
+     "uten_tre_beste": 0.219,
+     "verste": -5.47,
+     "beste": 4.54
+    }
+   ],
+   "kontroller": {
+    "BRG.OL": {
+     "b": 0.041,
+     "t": 1.67,
+     "handel": {
+      "grense_pst": 1.539,
+      "handler": 425,
+      "lange": 201,
+      "treffrate": 48.2,
+      "netto_snitt": 0.011,
+      "netto_median": -0.073,
+      "p": 0.7811,
+      "uten_tre_beste": -0.032,
+      "verste": -7.14,
+      "beste": 7.83
+     }
+    },
+    "NSKOG.OL": {
+     "b": 0.035,
+     "t": 0.88,
+     "handel": {
+      "grense_pst": 1.539,
+      "handler": 372,
+      "lange": 177,
+      "treffrate": 51.3,
+      "netto_snitt": -0.027,
+      "netto_median": 0.048,
+      "p": 0.3204,
+      "uten_tre_beste": -0.101,
+      "verste": -9.43,
+      "beste": 13.13
+     }
+    }
+   },
+   "samtidig": {
+    "b": [
+     0.063,
+     0.073,
+     -0.033
+    ],
+    "t": [
+     1.88,
+     1.58,
+     -0.57
+    ],
+    "dager": 2037
+   },
+   "csi_alene": {
+    "b": 0.081,
+    "t": 1.77
+   },
+   "vinter": {
+    "grense_pst": 1.539,
+    "handler": 175,
+    "lange": 85,
+    "treffrate": 56.0,
+    "netto_snitt": 0.046,
+    "netto_median": 0.193,
+    "p": 0.0652,
+    "uten_tre_beste": -0.051,
+    "verste": -7.23,
+    "beste": 5.87
+   },
+   "sommer": {
+    "grense_pst": 1.539,
+    "handler": 250,
+    "lange": 116,
+    "treffrate": 56.4,
+    "netto_snitt": 0.263,
+    "netto_median": 0.24,
+    "p": 0.0249,
+    "uten_tre_beste": 0.167,
+    "verste": -7.4,
+    "beste": 11.91
+   },
+   "dom": {
+    "K1": false,
+    "K2": true,
+    "K3": true,
+    "K4a": true,
+    "K4b": false,
+    "K5": true
+   },
+   "bestaatt": false
+  }
+ }
+}

@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 02.12.2026 08:54.
+Sist oppdatert 02.12.2026 09:48.
 
 - **Dashbord:** versjon 90, https://claude.ai/artifact/5fSPzKWdZhhV1vWB6DNZbF
 - **Nattsignaler:** eget dashbord for korte handler, **versjon 17** fra
@@ -71,6 +71,15 @@ Sist oppdatert 02.12.2026 08:54.
   startsiden, og grunnlagstallene står i telleren nederst. Legg dem ikke
   tilbake. Fjerningen avdekket at premie-kortet viste PERPENS tall på
   Hydro-fanen, som ikke hører hjemme der.
+- **ELKEM MOT KINESISK SILISIUM ER TESTET 02.12.2026 OG FORKASTET**
+  (`sonde_kjor_elkem_silisium.py`). Silisium (GFEX) og ferrosilisium (ZCE)
+  handles 02:00 til 08:00 norsk vintertid, altså perfekt plassert. Handelen
+  så pen ut (56 % treff, +0,19 % netto per handel), men to av fem kriterier
+  falt: t-verdien nådde ikke 2,3, og **signalet mistet styrken da kinesiske
+  aksjer (CSI 300) ble tatt med**. Det er kinesisk risikostemning, ikke
+  silisium. Korrelasjonen er +0,07, mot +0,25 for aluminium og Hydro.
+  Borregaard og Norske Skog besto som kontroller (ingen effekt). Ingenting
+  registrert. Data fra Sina virker gratis og uten nøkkel.
 - **TIDLIG VARSEL PÅ E-POST 07:30 HVERDAGER fra 02.12.2026** (Frodes
   bestilling). Skyrutinen «Nattsignaler: tidlig varsel 07:30»
   (`trig_01FSmsCrSvK69FcirUxas8FV`) kjører `tidlig_varsel.py`, som bare
@@ -400,6 +409,49 @@ Sist oppdatert 02.12.2026 08:54.
   Avgjort 18.11: onsdagsrutinen er en kopi fra repoet og er eneste vei inn. Championens evalueringsprotokoll er
   skrevet (`notater/champion_evaluering.md`, 12.11.2026). Se `notater/2026-11-11_prompt_forbedringer.md`.
 - **Eldre innslag:** `notater/logg/<år>-<mnd>.md`, en fil per måned.
+
+---
+
+### 02.12.2026 09:48, Claude Code (DRAM-økten)
+
+**ELKEM MOT KINESISK SILISIUM: FORKASTET.** Frode spurte om råvarer med
+futures som kan kobles til Elkem, Borregaard eller Norske Skog. Bare Elkem
+hadde gode kandidater: industrielt silisium (GFEX, SI) og ferrosilisium
+(ZCE, SF). Begge har bare dagøkt, 09:00 til 15:00 Beijing, altså 02:00 til
+08:00 norsk vintertid og 03:00 til 09:00 sommertid. Det er målt i Sinas
+timesbarer, ikke antatt. Borregaard og Norske Skog ble kontroller.
+
+Sonden `sonde_kjor_elkem_silisium.py`, kriterier skrevet før kjøring.
+Signalet er åpning til lukk i den kinesiske dagøkten, fordi lukk til lukk
+overlapper Oslos økt og hopper når hovedkontrakten rulles.
+
+| | SI silisium | SF ferrosilisium |
+|---|---|---|
+| Dager | 922 fra 22.12.2022 | 2037 fra 22.03.2018 |
+| Korrelasjon mot Elkems økt | +0,070 | +0,045 |
+| K1 t (krav 2,3) | 2,13 **NEI** | 2,04 **NEI** |
+| Handel 1,0 sd | 238 handler, 56,3 %, +0,193 % | 425 handler, 56,2 %, +0,173 % |
+| K2, K3, K4a, K5 | ja | ja |
+| K4b med CSI 300 og SPY | t 1,72 **NEI** | t 1,88 **NEI** |
+| CSI 300 alene mot Elkem | t 2,59 | t 1,77 |
+
+**Det avgjørende er K4b.** Kinesiske aksjer i samme økt forklarer Elkems
+dag minst like godt som silisium, i SI-perioden bedre. Det er kinesisk
+risikostemning som slår gjennom, rimelig nok for et selskap med stor
+silikonvirksomhet i Kina, og ikke silisiumprisen. Effekten er dessuten en
+størrelsesorden svakere enn Hydro: korrelasjon 0,07 mot 0,25.
+
+En mulig ny hypotese, «kinesiske aksjer om natten forutsier Oslo-papirer
+med Kina-eksponering», er funnet i disse tallene og er derfor ikke testet.
+Den måtte i så fall ha egne kriterier og et bredt utvalg, ikke Elkem alene.
+
+To ting om arbeidet: CSI 300 fra Yahoo ga ingen rader, så indeksfuturen IF
+fra Sina ble brukt i stedet. Og første utkast kuttet SF til SIs periode;
+det ble endret til full historikk etter at SI-tallene var sett, men før
+noe SF-tall var sett. Begge står i sonden.
+
+Filer: `sonde_kjor_elkem_silisium.py` (ny), `sonder/elkem_silisium.json`,
+`sonder/sonde_kjor_elkem_silisium.txt`.
 
 ---
 
