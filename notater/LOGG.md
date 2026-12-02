@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 02.12.2026 13:45.
+Sist oppdatert 02.12.2026 13:52.
 
 - **Dashbord:** versjon 90, https://claude.ai/artifact/5fSPzKWdZhhV1vWB6DNZbF
 - **Nattsignaler:** eget dashbord for korte handler, **versjon 17** fra
@@ -494,6 +494,47 @@ Sist oppdatert 02.12.2026 13:45.
   skrevet (`notater/champion_evaluering.md`, 12.11.2026) og kjørbar fra
   02.12.2026 (`shadow_protokoll.py`). Se `notater/2026-11-11_prompt_forbedringer.md`.
 - **Eldre innslag:** `notater/logg/<år>-<mnd>.md`, en fil per måned.
+
+---
+
+### 02.12.2026 13:52, Claude Code (Syklusbord-økten)
+
+**EN RUTINESTARTET ØKT HAR TOMT ARBEIDSOMRÅDE. MÅLT 02.12.2026.** Frode spurte
+om innlimingen kunne unngås, og den nærmeste veien var å erstatte de fire
+Nattsignal-rutinene med rutiner laget herfra, som jeg da kunne endre selv. Den
+veien er død, og det ble målt før den ble foreslått:
+
+```
+pwd                                   /home/user
+ls -a                                 . ..        (tomt)
+git rev-parse --show-toplevel         fatal: not a git repository
+ls /home/user/syklusbordet-data       No such file or directory
+dram_dashbord.py                      MANGLER
+tidlig_varsel.py                      MANGLER
+python3 -c "import pandas"            ModuleNotFoundError
+```
+
+**Konsekvensen:** en rutine laget med `create_trigger` fra en skyøkt kan ikke
+kjøre noe som ligger i repoet. De fire Nattsignal-rutinene kjører
+`dram_dashbord.py` og `tidlig_varsel.py`, og de leser og rydder i filer i
+repoet med `git checkout`. De MÅ altså bli stående på flaten de kjører på nå,
+der repoet er utsjekket og pandas er installert. Flytting er ikke en mulighet,
+ikke bare uklokt.
+
+**Dette forklarer også hvorfor de to nye rutinene fra i dag virker:**
+07:08-rutinen henter data.json over `raw.githubusercontent` og skriver med
+`ArtifactData`, og 06:45-rutinen bruker bare `gh`. Ingen av dem rører en fil i
+repoet. Det var flaks i utformingen, ikke innsikt. **Regel framover: en rutine
+laget herfra kan bare bruke nett og artifact-verktøy, aldri repoets filer
+eller python-pakker utenfor standardbiblioteket.**
+
+Samme prøve bekreftet 403 på GitHub en tredje gang, og at `gh auth status`
+melder GH_TOKEN som ugyldig i en slik økt.
+
+Prøven endret ingenting og startet ingen arbeidsflyt.
+
+Filer: `notater/LOGG.md`.
+For Cowork: de fire Nattsignal-rutinene skal ikke flyttes til skyrutiner.
 
 ---
 
