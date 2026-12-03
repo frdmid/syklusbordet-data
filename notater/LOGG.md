@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 03.12.2026 12:09.
+Sist oppdatert 03.12.2026 12:19.
 
 - **SHANGHAI MANGLET PÅ BORDET 03.12.2026 08:45** fordi PR-en ikke var
   flettet inn: morgenrutinen kjører koden i main, som ikke har Shanghai.
@@ -617,6 +617,18 @@ Sist oppdatert 03.12.2026 12:09.
 - **Eldre innslag:** `notater/logg/<år>-<mnd>.md`, en fil per måned.
 
 ---
+
+### 03.12.2026 12:19, Claude Code (skyøkten)
+**Hva:** Fase 1 i verdsettelsesregimer startet (Frodes bestilling: «Start i
+2010 og bygg fase 1»). Sonden `sonde_kjor_regime_fase1.py` og
+kandidatlisten `config/gullgruver_kandidater.csv` (61 levende og 49 døde
+gullselskaper) er skrevet, med kriteriene for port G1 og G2 i toppen,
+committet FØR første kjøring. Funnet under forberedelsen: Yahoo har ingen
+kurser for selskaper som er kjøpt opp eller avnotert, og Stooq stenger
+automatisk henting. Universet blir i praksis dagens overlevere; hullet
+telles år for år.
+**Filer:** `sonde_kjor_regime_fase1.py`, `config/gullgruver_kandidater.csv`.
+**Cowork må vite:** Ikke kjørt ennå; resultatet føres i neste innslag.
 
 ### 03.12.2026 12:09, Claude Code (skyøkten)
 **Hva:** Børsene Frode kan handle på er avklart: New York, Toronto,
