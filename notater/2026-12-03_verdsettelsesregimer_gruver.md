@@ -402,55 +402,65 @@ B og D som målestokker verktøyet må slå. **Slår C ikke B, gjør
 regimeprosjektet ingen nytte i porteføljen**, og da er B verktøyet og
 regimene blir forklaring. Det er et ærlig og ganske sannsynlig utfall.
 
-### 9.4 Porteføljeregelen (oppdatert 03.12.2026 12:04 etter Frodes beslutninger)
+### 9.4 Porteføljeregelen (oppdatert 03.12.2026 12:07 etter Frodes korrigering)
 
 Frodes beslutninger 03.12.2026: porteføljen skal ha samme følsomhet for gull
-som sektoren og måles mot sektoren, uten sikring. 20 til 25 selskaper, store
-og små, med geografisk spredning. Kvartalsvise handler i stedet for
-månedlige.
+som sektoren og måles mot sektoren, uten sikring. Kvartalsvise handler.
+Motor C. **Korrigert 12:07: porteføljen skal ha 5 til 10 selskaper, og
+universet som analyseres 20 til 25**, store og små, med geografisk spredning.
 
 **Følger av beslutningene:**
 
 - **Regimet «giring» (R2) er ute av verktøyet.** Med beta låst til
   sektorens er det ingenting å kjøpe i det regimet. Det beholdes i
   regimeprosjektet som forklaring.
-- **Størrelse og geografi blir struktur, ikke bare signal.** Kvotene under
-  bestemmer fordelingen; skåren velger innenfor hver kvote. Fraser-skåren
-  brukes fortsatt til å velge innenfor kvotene, men kan ikke gjøre
-  porteføljen ensidig.
-- **Universet må være minst 60 til 80 selskaper.** Velges 20 til 25 av
-  30, blir porteføljen nesten lik sektoren, og det er ingenting å vinne.
-  Gevinsten vil uansett være mindre og jevnere enn i en smal portefølje.
+- **Konsentrert portefølje.** 5 til 10 av 20 til 25 er et kraftig utvalg.
+  Gevinsten mot sektoren kan bli større, men avviket i begge retninger blir
+  mye større, og enkelthendelser (ulykke i en gruve, kupp, nasjonalisering,
+  et prosjekt som feiler) kan avgjøre et helt år.
+- **Spredningen må ligge i universet.** Universet bygges med kvoter for
+  størrelse og region; porteføljen får enklere grenser (under).
+- **Motor C blir svakere med 20 til 25 selskaper.** Prisen på en egenskap
+  anslås fra hvordan multippelen henger sammen med egenskapen på tvers av
+  selskapene. Med 22 selskaper har en rangkorrelasjon en usikkerhet på rundt
+  ±0,2, så bare store skift kan skilles fra støy. Det betyr: høyst 4 til 6
+  egenskaper, hver målt for seg (rangkorrelasjon, ikke en regresjon med alle
+  samtidig), og snittet over de siste 4 kvartalene før endringen leses.
+  Alternativet er to nivåer (se 9.8).
+- **Universet bestemmes av en regel, ikke av en liste fra i dag.** Velges de
+  20 til 25 selskapene som finnes nå, er alle overlevere, og backtesten blir
+  for god. Hvert kvartal tas de som oppfylte kravene med tall kjent da.
 
-**Univers:**
+**Univers (20 til 25, regel som gjelder hvert kvartal):**
 
 - Gullprodusenter og utbyggere med regnskap, notert der Frodes megler gir
   tilgang (må avklares: New York, Toronto og London er trolig greit;
   Sydney og Johannesburg er usikkert, men flere av de store derfra har
   papirer i New York).
 - Likviditet: minst 2 mill. dollar omsetning per dag for store, minst 0,5
-  mill. for små. Kravet måles med tall kjent da.
+  mill. for små.
+- Kvoter: rundt 10 store (markedsverdi over 5 mrd. dollar) og 12 til 15
+  mellomstore og små (0,3 til 5 mrd.), de største som oppfyller kravene i hver
+  gruppe. Minst tre av fem regioner representert, målt etter hvor
+  produksjonen er (Nord-Amerika, Latin-Amerika, Afrika, Australia og
+  Stillehavet, Asia og resten).
 - Bare enkeltaksjer, ikke amerikanske fond.
 
-**Kvoter (forslag, settes endelig i fase 0):**
+**Portefølje (5 til 10):**
 
-- Størrelse: 8 til 10 store (markedsverdi over 5 mrd. dollar), 12 til 15
-  mellomstore og små (0,3 til 5 mrd.).
-- Geografi, målt etter hvor produksjonen er, ikke hvor aksjen er notert:
-  minst tre av fem regioner (Nord-Amerika, Latin-Amerika, Afrika, Australia
-  og Stillehavet, Asia og resten), høyst 35 % av porteføljen i én region.
-
-**Vekter:**
-
-- Utgangspunkt likevekt, 4 til 5 % per selskap. Skåren vipper vektene innenfor
-  2 til 7 %.
-- Beta mot gull låses til universets: vektene justeres så lite som mulig fra
-  skårvektene til porteføljens beta er lik universets. Beta estimeres på 104
-  uker mot gull og trekkes mot sektorsnittet, fordi enkeltselskapers beta er
-  støyete.
+- De høyest skårede, med disse grensene: minst 2 store og minst 2 små, minst
+  tre regioner, høyst 40 % i én region.
+- Vekter mellom 7 og 20 % per selskap, utgangspunkt likevekt, vippet av
+  skåren.
+- Beta mot gull låses til universets: vektene justeres så lite som mulig til
+  porteføljens beta er lik universets. Beta estimeres på 104 uker mot gull og
+  trekkes mot sektorsnittet. Med bare 5 til 10 selskaper kan låsingen kreve
+  skjeve vekter; går det ikke innenfor 7 til 20 %, byttes det svakeste
+  selskapet med det neste på listen som gjør det mulig.
 - **Kontrollen på at metallprisen er ute:** i backtesten skal
-  meravkastningen mot sektoren ha korrelasjon nær null med gullprisen. Er den
-  ikke det, virker låsingen ikke, og det rapporteres.
+  meravkastningen mot sektoren ha korrelasjon nær null med gullprisen. Med så
+  få selskaper vil det bli mer gull igjen enn i en bred portefølje; hvor mye,
+  rapporteres.
 
 **Kvartalsvis handel:**
 
@@ -459,9 +469,9 @@ månedlige.
   (40-F og 20-F kommer senere enn 10-K), og reservene for året før kommer i
   februar og mars. Flere sørafrikanske og australske selskaper rapporterer
   bare halvårlig; for dem brukes siste publiserte tall.
-- Buffer: et selskap byttes bare ut når det faller under 1,5 ganger kvoten
-  i sin gruppe (med 10 store: under plass 15 blant de store), så omsetningen
-  holdes nede.
+- Buffer: et selskap i porteføljen byttes bare ut når det faller under
+  1,5 ganger porteføljestørrelsen i rangeringen (med 8 i porteføljen: under
+  plass 12 av universet), så omsetningen holdes nede.
 - Ingen unntaksregel mellom kvartalene i første versjon. Det holder reglene
   enkle å forhåndsregistrere.
 - Tidspunkt og tidssoner etter `tid-og-tidssoner` (Toronto, New York,
@@ -470,15 +480,18 @@ månedlige.
 **Målestokker:**
 
 - Hovedmålestokk: det Frode ellers ville kjøpt, en blanding av GDX.L og
-  GDXJ.L i samme forhold som kvotene for store og små.
-- Ren målestokk for utvalget: universet likevektet innenfor de samme
-  kvotene. Den viser om skåren velger bedre enn tilfeldig.
+  GDXJ.L i samme forhold som store og små i universet.
+- Ren målestokk for utvalget: de 20 til 25 i universet, likevektet. Den viser
+  om skåren velger bedre enn tilfeldig.
+- Tilfeldig utvalg: 1 000 tilfeldige porteføljer av samme størrelse med de
+  samme grensene. Med så få selskaper er det den ærligste prøven på om
+  resultatet er mer enn flaks.
 
 **Hvorfor kvartalsvis, og hva det koster:**
 
 - For: egenskapene oppdateres uansett bare hvert kvartal eller år, regimer
   varer år og ikke måneder, og handelskostnadene i små gruveaksjer er høye.
-  Med 20 til 25 papirer blir månedlig handel dyrt.
+  Månedlig handel i små gruveaksjer blir dyrt.
 - Mot: verktøyet reagerer i snitt 1,5 måneder senere ved starten av et
   regime, og det er nettopp der gevinsten skal ligge.
 - Alternativer som ble vurdert: kvartalsvis med en unntaksregel når
@@ -527,13 +540,19 @@ verktøy og en målestokk tidlig.
 ### 9.8 Åpne valg for Frode
 
 Avgjort 03.12.2026: metallprisen (målt mot sektoren, ingen sikring), R2 (ute),
-antall selskaper (20 til 25), handelshyppighet (kvartalsvis) og motoren
-(C, endringen i prisen på egenskaper; Frode 12:04). B og D er fortsatt
-målestokkene C må slå. Siden C trenger regnskap og reserver punkt i tid,
-finnes den første ekte utgaven av verktøyet først etter fase 2 og 3; fase 1
-gir bare målestokkene. Gjenstår:
+handelshyppighet (kvartalsvis), motoren (C, endringen i prisen på egenskaper;
+Frode 12:04) og størrelsen: 5 til 10 selskaper i porteføljen, 20 til 25 i
+universet (Frode 12:07). B og D er fortsatt målestokkene C må slå. Siden C
+trenger regnskap og reserver punkt i tid, finnes den første ekte utgaven av
+verktøyet først etter fase 2 og 3; fase 1 gir bare målestokkene. Gjenstår:
 
 1. Hvilke børser Frodes megler gir tilgang til. Det avgjør universet.
 2. Kvotene for størrelse og geografi i 9.4 er forslag; de settes endelig i
    fase 0.
-3. Om fase 1 skal startes.
+3. Ett eller to nivåer for motor C. Ett nivå: prisen på egenskapene anslås
+   på de samme 20 til 25 som handles; enklest og minst håndarbeid, men
+   støyete. To nivåer: prisen anslås på et bredere analyseunivers (60 til
+   80, bare for å lese hva markedet betaler for), og porteføljen velges
+   fortsatt fra de 20 til 25. Sikrere anslag, men rundt tre ganger så mye
+   håndarbeid i fase 2.
+4. Om fase 1 skal startes.
