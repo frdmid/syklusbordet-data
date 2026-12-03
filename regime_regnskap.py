@@ -18,6 +18,12 @@
 #      KONTROLL: hver kobling godtas bare hvis SECs bransjekode (SIC, fra
 #      submissions) er gruvedrift: 1000, 1040, 1090 eller 6795. Andre koder
 #      avvises og skrives ut. Koblingen skrives til serier/regnskap_sec_cik.csv.
+#      MANUELLE KOBLINGER: selskaper som har en annen ticker i New York enn i
+#      kandidatlisten og derfor falt ut av den strenge navnekontrollen.
+#      Kontrollert av Cowork 03.12.2026: Centerra er «Centerra Gold Inc.»
+#      (CIK 1854640), Skeena er «Skeena Resources Ltd» (CIK 1713748). De går
+#      også gjennom bransjekontrollen. Aris Mining prøves med ARMN (ikke
+#      kontrollert for hånd; bransjekontrollen avgjør).
 #   2. companyfacts for hver CIK. Bare taggene i TAGGER under, bare fakta
 #      med periodeslutt fra 2015, og bare fra årsrapporter (10-K, 20-F, 40-F
 #      og endringer) og kvartalsrapporter (10-Q). Kvartalstall brukes ikke i
@@ -102,6 +108,8 @@ def hent(url):
 SELSKAPSFORMER = {"inc", "corp", "corporation", "ltd", "limited", "plc", "co", "company", "nl",
                   "sa", "saa", "s", "a", "the", "de", "del", "cia", "compania", "compa"}
 GRUVE_SIC = {"1000", "1040", "1090", "6795"}
+MANUELL_CIK = {"Centerra": 1854640, "Skeena": 1713748}
+EKSTRA_TICKER = {"Aris Mining": ["ARMN"]}
 
 
 def ord_(s):
@@ -120,7 +128,11 @@ per_ticker = dict(zip(sec.ticker, zip(sec.cik_str, sec.title)))
 kobling = []
 for _, k in kand.iterrows():
     treff, hvordan = None, ""
-    for t in [t for t in k.tickere.split("|") if t and "." not in t]:
+    if k.navn in MANUELL_CIK:
+        cik_m = MANUELL_CIK[k.navn]
+        tittel = sec.loc[sec.cik_str == cik_m, "title"]
+        treff, hvordan = (cik_m, tittel.iloc[0] if len(tittel) else ""), "manuell"
+    for t in [] if treff else [t for t in k.tickere.split("|") if t and "." not in t] + EKSTRA_TICKER.get(k.navn, []):
         if t in per_ticker:
             treff, hvordan = per_ticker[t], f"ticker {t}"
             break

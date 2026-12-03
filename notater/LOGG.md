@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 03.12.2026 12:52.
+Sist oppdatert 03.12.2026 13:03.
 
 - **SHANGHAI MANGLET PÅ BORDET 03.12.2026 08:45** fordi PR-en ikke var
   flettet inn: morgenrutinen kjører koden i main, som ikke har Shanghai.
@@ -625,6 +625,22 @@ Sist oppdatert 03.12.2026 12:52.
 - **Eldre innslag:** `notater/logg/<år>-<mnd>.md`, en fil per måned.
 
 ---
+
+### 03.12.2026 13:03, Claude Code (skyøkten)
+**Hva:** Coworks kontroll av SEC-koblingen (formidlet av Frode): den
+rettede hentingen ga 25 koblinger, alle riktige, 13 227 fakta. 11
+feilkoblinger fra første henting er borte (blant annet Endeavour Mining
+koblet til Endeavour Silver). Men Centerra og Skeena falt ut, fordi de har
+en annen ticker i New York enn i kandidatlisten. De er nå lagt inn som
+manuelle koblinger (CIK 1854640 og 1713748, kontrollert av Cowork), og
+Aris Mining prøves med ARMN. Bransjekontrollen gjelder fortsatt alle.
+Ingen døde selskaper er koblet; OceanaGold har 0 fakta, Aura 1, og
+Hochschild, Fresnillo, Greatland og Bellevue mangler hos SEC.
+**Filer:** `regime_regnskap.py`.
+**Cowork må vite:** Kjør `regime_regnskap.py` på nytt i klonen av grenen
+`claude/confident-archimedes-ws4c1g` (git pull først), og commit og push
+`serier/regnskap_sec.csv` og `serier/regnskap_sec_cik.csv` dit. `hent_sec.py`
+finnes ikke i repoet eller i historikken; den hører til en annen samtale.
 
 ### 03.12.2026 12:52, Claude Code (skyøkten)
 **Hva:** Koblingen til SEC i `regime_regnskap.py` rettet etter Frodes
