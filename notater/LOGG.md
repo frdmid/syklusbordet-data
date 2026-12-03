@@ -15,9 +15,9 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 02.12.2026 09:48.
+Sist oppdatert 02.12.2026 10:05.
 
-- **Dashbord:** versjon 90, https://claude.ai/artifact/5fSPzKWdZhhV1vWB6DNZbF
+- **Dashbord:** versjon 91, https://claude.ai/artifact/5fSPzKWdZhhV1vWB6DNZbF
 - **Nattsignaler:** eget dashbord for korte handler, **versjon 17** fra
   02.12.2026, https://claude.ai/artifact/5k3ksWYG7HybsCUJR4qTzd . Kilden er
   `dashbord/dram.html`, tallene fylles av `dram_dashbord.py` til samlingen
@@ -62,8 +62,8 @@ Sist oppdatert 02.12.2026 09:48.
   sikksakk og en prikk i aksentfargen. Filnavnene står som de er
   (`dram.html`, `dram_dashbord.py`, dokumentet `dram`), for å endre dem
   ville brutt rutinene, databasen og lenken fra Syklusbordet uten å gi noe.
-  **Lenken fra Syklusbordet heter fortsatt «DRAM-bordet»** i
-  `dashbord/index.html`, som er Syklusbord-øktens fil. Den må endres der.
+  **Lenken fra Syklusbordet heter «Nattsignaler, korte handler»** i
+  `dashbord/index.html` (endret 02.12.2026, dashbord versjon 91).
 - **HVER FANE HAR NÅ BARE TRE ELEMENTER** (Frodes beslutning 01.12.2026):
   ordre med trendregime, kurs, renters rente, nattsignalkortet, grafen og
   simuleringen. «Premie og funding» og «Grunnlaget for regelen» er fjernet,
@@ -411,6 +411,24 @@ Sist oppdatert 02.12.2026 09:48.
 - **Eldre innslag:** `notater/logg/<år>-<mnd>.md`, en fil per måned.
 
 ---
+
+### 02.12.2026 10:05, Cowork
+
+Lenken fra Syklusbordet til det andre bordet byttet navn fra «DRAM-bordet,
+korte handler» til «Nattsignaler, korte handler» (Frodes bestilling), slik
+innslaget om navnebyttet 01.12.2026 ba om. Bare lenketeksten er endret, på
+linje 380 i `dashbord/index.html`: lenkeadressen, klassen `til-dram` og
+kommentaren i stilen er uendret, og alle andre linjer i filen er byte for byte
+like. Arbeidskopien var lik main før endringen, og `kontroller.py` gikk
+gjennom uten feil og uten advarsler. Dashbordet er publisert som versjon 91
+fra live-versjonen med en tekstendring (samme linje 380 og samme antall linjer
+som kilden før endringen), og toppen av siden er kontrollert: `<title>` står
+først, og omslaget er ikke doblet. Siden er ikke åpnet i en nettleser.
+**Filer:** `dashbord/index.html`, `notater/LOGG.md`; dashbordet v91.
+**Claude Code må vite:** Kilden i repoet og den publiserte siden er like etter
+Frodes push. Er det publisert noe annet til dashbordet før den pushen, må det
+leses inn i `dashbord/index.html` først. Filnavn og dokument for Nattsignaler
+(`dram.html`, `dram_dashbord.py`, dokumentet `dram`) er ikke rørt.
 
 ### 02.12.2026 09:48, Claude Code (DRAM-økten)
 
