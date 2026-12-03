@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 03.12.2026 12:52.
+Sist oppdatert 03.12.2026 13:00.
 
 - **SHANGHAI MANGLET PÅ BORDET 03.12.2026 08:45** fordi PR-en ikke var
   flettet inn: morgenrutinen kjører koden i main, som ikke har Shanghai.
@@ -622,9 +622,46 @@ Sist oppdatert 03.12.2026 12:52.
   hentes med `regime_regnskap.py`, som krever at Frode setter `SEC_UA`
   selv. Cowork har fått bestilling på tallene for hånd
   (`notater/bestilling_cowork_regime_fase2.md`).
+  **Cowork 03.12.2026 13:00:** pilot på Newmont, 2022 til 2025 ført i
+  `config/regime_manuell.csv`. 2018 til 2021 venter på 10-K fra SEC. Frode
+  valgte å fullføre Newmont før resten vurderes, og strenge definisjoner
+  (se innslaget 13:00).
 - **Eldre innslag:** `notater/logg/<år>-<mnd>.md`, en fil per måned.
 
 ---
+
+### 03.12.2026 13:00, Cowork
+**Hva:** Bestillingen for fase 2b startet med en pilot på Newmont. Fire rader
+(2022 til 2025) i `config/regime_manuell.csv`, lest fra 10-K og Newmonts
+reserveoppgjør. Kontroll: landfordelingen bygger på produksjon per gruve,
+og summen stemmer med oppgitt total alle fire år.
+**Frodes valg:** fullfør Newmont 2018 til 2025 og vurder innsatsen før
+resten startes (piloten brukte rundt 40 oppslag for ett selskap). Strenge
+definisjoner:
+- `gruver_i_drift`: driftede gruver og JV med minst 50 % eierandel, ved
+  årets slutt. NGM (38,5 %) og Pueblo Viejo (40 %) telles ikke.
+- `letekostnad_musd`: bare når både kostnadsført og aktivert leting er
+  oppgitt, ellers tomt. For Newmont er aktivert leting tatt som «drilling
+  and related costs capitalized» i gruveutvikling; i 10-K 2025 er den ikke
+  oppgitt, så 2025 står tomt.
+- `land_produksjon`: selskapets andel per gruve.
+**Andre valg:** `publisert` er datoen SEC registrerte 10-K (alltid lik eller
+senere enn reserveoppgjøret). AISC er co-product; Newmont byttet til
+by-product i 2025 (1 358 mot 1 609), og co-product er brukt for å holde
+serien lik. Produksjonen er Newmonts tilskrevne total, som tar med Pueblo
+Viejo og Fruta del Norte (via 32 % i Lundin Gold), mens gruvetellingen ikke
+gjør det.
+**Første SEC-henting (før rettelsen 12:52):** kjørt her, ikke committet. 43
+av 110 koblet; 10 selskaper (8 469 av 21 851 fakta) feilkoblet på navn, blant
+dem Regis (Regis Corp), Acacia Mining (Acacia Research), Genesis Minerals
+(Genesis Energy), Victoria Gold (Victoria's Secret), Vault Minerals (Energy
+Vault), Endeavour Mining (Endeavour Silver) og Lake Shore Gold (Lake Shore
+Bancorp). Nesten alle døde selskaper mangler fordi SECs tickerliste bare har
+dagens registranter; de trenger CIK for hånd.
+**Filer:** `config/regime_manuell.csv`.
+**Claude Code må vite:** Rader for Newmont 2018 til 2021 kommer når Frode
+har hentet 10-K-ene fra SEC. Fraser-fila er ikke startet. Si fra hvis
+definisjonene over ikke passer egenskapene i del 11.
 
 ### 03.12.2026 12:52, Claude Code (skyøkten)
 **Hva:** Koblingen til SEC i `regime_regnskap.py` rettet etter Frodes
