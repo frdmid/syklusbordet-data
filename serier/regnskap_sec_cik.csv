@@ -1,0 +1,111 @@
+selskap,status,cik,sec_navn,sic,sic_tekst,hvordan
+Newmont,levende,1164727,NEWMONT Corp /DE/,1040,Gold and Silver Ores,ticker NEM
+Barrick,levende,756894,BARRICK MINING CORP,1040,Gold and Silver Ores,ticker B
+Agnico Eagle,levende,2809,AGNICO EAGLE MINES LTD,1040,Gold and Silver Ores,ticker AEM
+Kinross,levende,701818,KINROSS GOLD CORP,1040,Gold and Silver Ores,ticker KGC
+AngloGold Ashanti,levende,1973832,AngloGold Ashanti PLC,1040,Gold and Silver Ores,ticker AU
+Gold Fields,levende,1172724,GOLD FIELDS LTD,1040,Gold and Silver Ores,ticker GFI
+Harmony,levende,1023514,HARMONY GOLD MINING CO LTD,1040,Gold and Silver Ores,ticker HMY
+DRDGOLD,levende,1023512,DRDGOLD LTD,1040,Gold and Silver Ores,ticker DRD
+Alamos,levende,1178819,ALAMOS GOLD INC,1040,Gold and Silver Ores,ticker AGI
+IAMGOLD,levende,1203464,IAMGOLD CORP,1040,Gold and Silver Ores,ticker IAG
+Eldorado,levende,918608,ELDORADO GOLD CORP /FI,1040,Gold and Silver Ores,ticker EGO
+Buenaventura,levende,1013131,BUENAVENTURA MINING CO INC,1000,Metal Mining,ticker BVN
+New Gold,doed,,,,,
+Equinox Gold,levende,1756607,Equinox Gold Corp.,1040,Gold and Silver Ores,ticker EQX
+B2Gold,levende,1429937,B2GOLD CORP,1040,Gold and Silver Ores,ticker BTG
+Coeur,levende,215466,"Coeur Mining, Inc.",1040,Gold and Silver Ores,ticker CDE
+SSR Mining,levende,921638,SSR MINING INC.,6795,Mineral Royalty Traders,ticker SSRM
+Hochschild,levende,,,,,
+Fresnillo,levende,,,,,
+Endeavour Mining,levende,,,,,
+Pan African Resources,levende,,,,,
+Caledonia,levende,766011,Caledonia Mining Corp Plc,1040,Gold and Silver Ores,ticker CMCL
+Greatland,levende,,,,,
+Lundin Gold,levende,,,,,
+Torex,levende,,,,,
+Wesdome,levende,,,,,
+OceanaGold,levende,1487326,OceanaGold Corp,1000,Metal Mining,navn
+Dundee Precious Metals,levende,,,,,
+Centerra,levende,1854640,Centerra Gold Inc.,1040,Gold and Silver Ores,manuell
+Orla Mining,levende,,,,,
+K92 Mining,levende,,,,,
+G Mining Ventures,levende,,,,,
+Aris Mining,levende,1964504,Aris Mining Corp,1040,Gold and Silver Ores,navn
+Allied Gold,levende,1993344,Allied Gold Corp,1040,Gold and Silver Ores,navn
+Aura Minerals,levende,1468642,Aura Minerals Inc.,1000,Metal Mining,ticker AUGO
+Orezone,levende,,,,,
+Fortuna,levende,1341335,FORTUNA MINING CORP.,1040,Gold and Silver Ores,ticker FSM
+McEwen,levende,314203,McEwen Inc.,1040,Gold and Silver Ores,ticker MUX
+Jaguar Mining,levende,,,,,
+Northern Star,levende,,,,,
+Evolution,levende,,,,,
+Regis,levende,,,7200,Services-Personal Services,"navn; AVVIST, bransjekode 7200 Services-Personal Services"
+Ramelius,levende,,,,,
+St Barbara,levende,,,,,
+Perseus,levende,,,,,
+Resolute,levende,,,,,
+Capricorn Metals,levende,,,,,
+West African Resources,levende,,,,,
+Emerald Resources,levende,,,,,
+Genesis Minerals,levende,,,,,
+Bellevue Gold,levende,,,,,
+Westgold,levende,,,,,
+Vault Minerals,levende,,,,,
+Pantoro,levende,,,,,
+Kingsgate,levende,,,,,
+Alkane,levende,,,,,
+Mandalay,doed,,,,,
+Seabridge,levende,1231346,SEABRIDGE GOLD INC,1040,Gold and Silver Ores,ticker SA
+NovaGold,levende,1173420,NovaGold Corp,1040,Gold and Silver Ores,ticker NG
+Skeena,levende,1713748,Skeena Resources Ltd,1040,Gold and Silver Ores,manuell
+Artemis Gold,levende,,,,,
+Gold Road,doed,,,,,
+De Grey,doed,,,,,
+Karora,doed,,,,,
+Osisko Mining,doed,,,,,
+Argonaut,doed,,,,,
+Calibre,doed,,,,,
+Victoria Gold,doed,,,,,
+Silver Lake,doed,,,,,
+Marathon Gold,doed,,,,,
+Sabina,doed,,,,,
+Goldcorp,doed,,,,,
+Yamana,doed,,,,,
+Kirkland Lake Gold,doed,,,,,
+Newcrest,doed,,,,,
+Randgold,doed,,,,,
+Centamin,doed,,,,,
+Detour Gold,doed,,,,,
+Acacia Mining,doed,,,,,
+Petropavlovsk,doed,,,,,
+Polymetal,doed,,,,,
+Highland Gold,doed,,,,,
+Semafo,doed,,,,,
+Teranga Gold,doed,,,,,
+Pretium,doed,,,,,
+Alacer Gold,doed,,,,,
+Saracen,doed,,,,,
+Golden Star,doed,,,,,
+Roxgold,doed,,,,,
+Leagold,doed,,,,,
+Lake Shore Gold,doed,,,,,
+Richmont Mines,doed,,,,,
+Primero Mining,doed,,,,,
+Banro,doed,,,,,
+Guyana Goldfields,doed,,,,,
+Premier Gold,doed,,,,,
+Aurizon,doed,,,,,
+Osisko Mining Corp (gamle),doed,,,,,
+Medusa Mining,doed,,,,,
+AuRico Gold,doed,,,,,
+Allied Nevada,doed,,,,,
+Brigus Gold,doed,,,,,
+San Gold,doed,,,,,
+Klondex,doed,,,,,
+Atlantic Gold,doed,,,,,
+Nord Gold,doed,,,,,
+Great Basin Gold,doed,,,,,
+Northgate Minerals,doed,,,,,
+Romarco,doed,,,,,
+Rio Alto,doed,,,,,

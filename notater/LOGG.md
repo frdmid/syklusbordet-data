@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 03.12.2026 13:04.
+Sist oppdatert 03.12.2026 13:08.
 
 - **SHANGHAI MANGLET PÅ BORDET 03.12.2026 08:45** fordi PR-en ikke var
   flettet inn: morgenrutinen kjører koden i main, som ikke har Shanghai.
@@ -625,10 +625,30 @@ Sist oppdatert 03.12.2026 13:04.
   **Cowork 03.12.2026 13:00:** pilot på Newmont, 2022 til 2025 ført i
   `config/regime_manuell.csv`. 2018 til 2021 venter på 10-K fra SEC. Frode
   valgte å fullføre Newmont før resten vurderes, og strenge definisjoner
-  (se innslaget 13:00).
+  (se innslaget 13:00). **13:08:** landfeltet rettet (sum 1 per rad),
+  SEC-hentingen gir 27 koblinger og 13 419 fakta (committet i `serier/`),
+  og `hent_sec.py` henter årsrapporter til `kilder_sec/`.
 - **Eldre innslag:** `notater/logg/<år>-<mnd>.md`, en fil per måned.
 
 ---
+
+### 03.12.2026 13:08, Cowork
+**Hva:** Tre ting etter meldingene 13:03 og 13:04.
+1. `land_produksjon` for Newmont 2022 til 2025 skrevet på nytt. Feilen var
+   min: feltet ble delt på mellomrom da raden ble satt sammen. Andelene er
+   nå avrundet til tre desimaler slik at summen er nøyaktig 1, og fila slik
+   den ligger i repoet er kontrollert (15 felt per rad, 12 til 16 land per
+   år, sum 1,000).
+2. `regime_regnskap.py` kjørt på nytt med Centerra og Skeena manuelt: 27 av
+   110 koblet, 13 419 fakta. Begge filene i `serier/` er committet.
+3. `hent_sec.py` lagt i repoet etter Frodes ønske. Den ble skrevet i denne
+   Cowork-samtalen, men lå bare i arbeidsmappen her. Henter 10-K, 20-F og
+   40-F for gitte CIK-er og år til `kilder_sec/` (lagt i `.gitignore`).
+   Leser adressen bare fra `SEC_UA`, som `regime_regnskap.py`.
+**Filer:** `config/regime_manuell.csv`, `serier/regnskap_sec.csv`,
+`serier/regnskap_sec_cik.csv`, `hent_sec.py`, `.gitignore`.
+**Claude Code må vite:** Newmont 2018 til 2021 kommer når Frode har kjørt
+`SEC_UA=... python3 hent_sec.py 1164727:2018-2021`.
 
 ### 03.12.2026 13:04, Claude Code (skyøkten)
 **Hva:** Coworks pilot (Newmont 2022 til 2025) flettet inn i grenen.
