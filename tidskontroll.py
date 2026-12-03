@@ -198,6 +198,23 @@ def proev_sina():
             (dt.date(2027, 6, 16), dt.datetime(2027, 6, 16, 8, 55, tzinfo=OSLO), 4.0, 4.0, False, False, 9),
             (dt.date(2027, 6, 16), dt.datetime(2027, 6, 16, 9, 5, tzinfo=OSLO), 2.0, 2.0, False, True, 9),
         ]
+        # Dagsbaren for D er ikke lagt ut ennå (målt 03.12.2026 kl. 08:48),
+        # men sanntiden sier at økten D er stengt: D skal tas fra sanntiden.
+        def lag_sen(dag):
+            f = D._forrige_handelsdag(dag)
+            kline = [{"d": f.isoformat(), "o": "100", "c": "101"}]
+            felt = ["AL", "150000", "100"] + ["0"] * 5 + ["99"] + ["0"] * 8 + [dag.isoformat()]
+
+            def falsk(url, koding="utf-8"):
+                if "getDailyKLine" in url:
+                    return "var _AL0=(" + json.dumps(kline) + ");"
+                return 'var hq_str_nf_AL0="' + ",".join(felt) + '";'
+            return falsk
+        D._hent_tekst = lag_sen(dt.date(2026, 12, 3))
+        per, saa, st, sl, ferdig = D.sina_natt("AL0", dt.datetime(2026, 12, 3, 8, 48, tzinfo=OSLO))
+        sjekk("B7 sina_natt 03.12.2026 08:48: dagsbaren mangler, sanntiden brukes",
+              abs(per.get("2026-12-03", -99) - (-1.0)) < 1e-9 and ferdig,
+              f"per[D] {per.get('2026-12-03')}, ferdig {ferdig}")
         for dag, naa, v_saa, v_d, neste_med, v_ferdig, v_slutt in tilfeller:
             D._hent_tekst = lag(dag)
             per, saa, st, sl, ferdig = D.sina_natt("AL0", naa)

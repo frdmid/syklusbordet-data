@@ -15,8 +15,14 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 02.12.2026 17:22.
+Sist oppdatert 03.12.2026 08:52.
 
+- **SHANGHAI MANGLET PÅ BORDET 03.12.2026 08:45** fordi PR-en ikke var
+  flettet inn: morgenrutinen kjører koden i main, som ikke har Shanghai.
+  Skyøkten skrev dagens tall med den nye koden kl. 08:49 (database versjon
+  21). **Til PR-en er flettet inn, skriver hver rutine bordet tilbake uten
+  Shanghai.** Samtidig funnet: Sina legger ut dagens dagsbar sent; samleren
+  bruker nå sanntidskursen når økten er stengt og dagsbaren mangler.
 - **SHANGHAI STÅR FØRST** på bordet, i varselet 07:30 og i rutinetekstene
   fra 02.12.2026 17:22 (Frodes beslutning: «Det er det mest interessante»). I samleren
   sorteres `SIGNALER` og `REGLER` etter `REKKEFOLGE_SIGNAL` og
@@ -599,6 +605,31 @@ Sist oppdatert 02.12.2026 17:22.
   skrevet (`notater/champion_evaluering.md`, 12.11.2026) og kjørbar fra
   02.12.2026 (`shadow_protokoll.py`). Se `notater/2026-11-11_prompt_forbedringer.md`.
 - **Eldre innslag:** `notater/logg/<år>-<mnd>.md`, en fil per måned.
+
+---
+
+### 03.12.2026 08:52, Claude Code (skyøkten, Nattsignaler)
+
+**SHANGHAI MANGLET PÅ BORDET** (Frode: «Shanghaisignalet mangler i
+dashbord»). Årsak: PR-en er ikke flettet inn, så kveldsrutinen 02.12 og
+morgenrutinen 08:45 kjørte koden i main, uten signalet `shfe` og fanen
+Hydro-Shanghai, og skrev over databasen. Siden viser det databasen har.
+
+Rettet for i dag: samleren fra grenen kjørt kl. 08:49 og skrevet til
+databasen med `merge` (versjon 20 til 21, historikken urørt). Vakthunden
+08:55 ser at tallene er fra i dag og lar dem stå. Kveldsrutinen 17:45 vil
+skrive dem tilbake hvis PR-en fortsatt ikke er flettet inn.
+
+**Ny feil funnet underveis:** Sinas dagsbarer hadde ikke dagens bar kl. 08:48
+(15:48 i Shanghai, nesten åtte timer etter at dagøkten stengte), så bordet
+viste gårsdagens signal (+0,92 %) og ingen ordre for Hydro-Shanghai.
+Sanntidskursen hadde baren: åpning 21 350, siste 21 175, klokkeslett 150000.
+`sina_natt()` bruker nå sanntidskursen for en ferdig bar når dagsbaren
+mangler (`sina_sanntid()` gir også klokkeslettet). Dagens signal: −0,82 %,
+under grensen, ingen handel. Ny prøve B7 i `tidskontroll.py` for akkurat
+dette; 29 av 29 lokale prøver består.
+
+Filer: `dram_dashbord.py`, `tidskontroll.py`.
 
 ---
 

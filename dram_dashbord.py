@@ -377,8 +377,10 @@ def sina_vindu(dag):
 
 
 def sina_sanntid(kode):
-    """Sanntidskursen for hovedkontrakten: (aapning, siste, dato) eller None.
-    Feltene i hq.sinajs.cn: [2] aapning, [8] siste, [17] dato."""
+    """Sanntidskursen for hovedkontrakten: (aapning, siste, dato, klokkeslett)
+    eller None. Feltene i hq.sinajs.cn: [1] klokkeslett (hhmmss, kinesisk
+    tid; 150000 betyr at dagoekten er stengt), [2] aapning, [8] siste,
+    [17] handelsdag."""
     t = _hent_tekst(f"https://hq.sinajs.cn/list=nf_{kode}", "gbk")
     a, b = t.find('"'), t.rfind('"')
     f = t[a + 1:b].split(",")
@@ -386,7 +388,8 @@ def sina_sanntid(kode):
         aapen, siste = float(f[2]), float(f[8])
     except (IndexError, ValueError):
         return None
-    return (aapen, siste, f[17] if len(f) > 17 else None) if aapen > 0 and siste > 0 else None
+    return ((aapen, siste, f[17] if len(f) > 17 else None, f[1])
+            if aapen > 0 and siste > 0 else None)
 
 
 def sina_natt(kode, naa, fra="2014-01-01"):
@@ -416,9 +419,25 @@ def sina_natt(kode, naa, fra="2014-01-01"):
         dag, gaar = bj.date(), True                      # etter nattoekten, foer dagoekten
     else:
         dag, gaar = None, False                          # mellom oektene
+    # RETTET 03.12.2026: Sina legger ut dagens dagsbar sent, lenge etter at
+    # dagoekten stengte 08:00 norsk tid (09:00 om sommeren). Kl. 08:48 manglet
+    # den, og bordet viste gaarsdagens signal og ingen ordre. Sanntidskursen
+    # har baren saa snart oekten er stengt: klokkeslett 150000 og dagens
+    # handelsdag. Den brukes da, men bare hvis dagsbaren mangler.
+    try:
+        rt_alle = sina_sanntid(kode)
+    except Exception:
+        rt_alle = None
+    if rt_alle and rt_alle[2] and rt_alle[3] == "150000":
+        try:
+            d_rt = dt.date.fromisoformat(rt_alle[2])
+            if sina_vindu(d_rt)[1] <= naa and d_rt.isoformat() >= fra:
+                per.setdefault(d_rt.isoformat(), 100 * (rt_alle[1] / rt_alle[0] - 1))
+        except ValueError:
+            pass
     saa_langt = None
     if gaar:
-        rt = sina_sanntid(kode)
+        rt = rt_alle
         if rt:
             saa_langt = 100 * (rt[1] / rt[0] - 1)
             if bj.time() >= dt.time(9) and bj.time() < dt.time(15):
