@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 03.12.2026 12:08.
+Sist oppdatert 03.12.2026 12:09.
 
 - **SHANGHAI MANGLET PÅ BORDET 03.12.2026 08:45** fordi PR-en ikke var
   flettet inn: morgenrutinen kjører koden i main, som ikke har Shanghai.
@@ -611,12 +611,22 @@ Sist oppdatert 03.12.2026 12:08.
   handel, 5 til 10 selskaper i porteføljen, universet alle som oppfyller
   kravene (minst 20, gjerne flere, uavhengig av megleren), porteføljen bare
   blant de kjøpbare, beta mot gull låst til universets, målt mot sektoren
-  uten sikring, regimet «giring» ute. Gjenstår: hvilke børser megleren gir
-  tilgang til, startår for håndarbeidet (2008 eller 2010), og om fase 1
-  skal startes.
+  uten sikring, regimet «giring» ute. Børser for porteføljen: New York,
+  Toronto, Frankfurt, London og Norden. Gjenstår: startår for håndarbeidet
+  (2008 eller 2010), og om fase 1 skal startes.
 - **Eldre innslag:** `notater/logg/<år>-<mnd>.md`, en fil per måned.
 
 ---
+
+### 03.12.2026 12:09, Claude Code (skyøkten)
+**Hva:** Børsene Frode kan handle på er avklart: New York, Toronto,
+Frankfurt, London og Norden. Ført inn i del 9.4: analyseuniverset er
+uendret (alle store gruvebørser), porteføljen velges blant papirer på disse
+børsene. Selskaper notert bare i Sydney regnes som kjøpbare bare hvis
+omsetningen i Frankfurt holder, med spreaden trukket fra; bare
+Johannesburg er ikke kjøpbart. Alt regnes i dollar.
+**Filer:** `notater/2026-12-03_verdsettelsesregimer_gruver.md`.
+**Cowork må vite:** Ingenting nytt å gjøre.
 
 ### 03.12.2026 12:08, Claude Code (skyøkten)
 **Hva:** Universet utvidet etter Frodes ønske («eller mer i universet hvis

@@ -440,9 +440,26 @@ derfor alle som oppfyller kravene under, uten tak, med 20 som minimum.
   (New York, Toronto, London, Sydney, Johannesburg). **Analyseuniverset
   avhenger ikke av megleren**: et selskap som bare er notert i Sydney, sier
   like mye om hva markedet betaler for. **Porteføljen velges bare blant dem
-  Frode kan kjøpe** (må avklares: New York, Toronto og London er trolig
-  greit; Sydney og Johannesburg er usikkert, men flere av de store derfra har
-  papirer i New York).
+  Frode kan kjøpe.** Avklart 12:09: børsene Frode kan handle på er New York,
+  Toronto, Frankfurt, London og Norden.
+- Hva det betyr for porteføljen:
+  - Nord-Amerika (New York og Toronto) har de fleste gullselskapene, så det
+    meste av universet er kjøpbart.
+  - Sørafrikanske selskaper er stort sett kjøpbare gjennom papirer i New
+    York. Selskaper notert bare i Johannesburg er ikke kjøpbare.
+  - Selskaper notert bare i Sydney kan ofte kjøpes i Frankfurt, men der
+    handles de mens Sydney er stengt. Kursen er da market makerens anslag,
+    og spreaden er ofte stor. Et slikt papir regnes som kjøpbart bare hvis
+    omsetningen i Frankfurt oppfyller likviditetskravet, og spreaden der
+    trekkes fra i backtesten.
+  - Norden har få rene gullselskaper (Lundin Gold er notert i Stockholm i
+    tillegg til Toronto). Det betyr lite for universet.
+  - Notert flere steder: signalet og egenskapene regnes på hovednoteringen.
+    Handelen gjøres der omsetningen er størst blant Frodes børser.
+- Valuta: alt regnes i dollar. Porteføljen og målestokken har samme
+  valutaeksponering mot kroner, så det relative resultatet påvirkes ikke av
+  dollarkursen. Valutavekslingen ved hver handel regnes inn i kostnaden.
+- Hvor stor andel av universet som er kjøpbar, måles i fase 1.
 - Likviditet: minst 2 mill. dollar omsetning per dag for store, minst 0,5
   mill. for små.
 - Markedsverdi over 0,3 mrd. dollar. Store er over 5 mrd., resten
@@ -552,7 +569,8 @@ verktøy og en målestokk tidlig.
 
 ### 9.8 Åpne valg for Frode
 
-Avgjort 03.12.2026: metallprisen (målt mot sektoren, ingen sikring), R2 (ute),
+Avgjort 03.12.2026: børsene for porteføljen er New York, Toronto, Frankfurt,
+London og Norden (Frode 12:09). Metallprisen (målt mot sektoren, ingen sikring), R2 (ute),
 handelshyppighet (kvartalsvis), motoren (C, endringen i prisen på egenskaper;
 Frode 12:04) og størrelsen: 5 til 10 selskaper i porteføljen, universet minst
 20 til 25 og gjerne flere (Frode 12:07 og 12:08). Dermed er spørsmålet om ett
@@ -561,8 +579,7 @@ regel, der porteføljen velges blant dem som kan kjøpes. B og D er fortsatt må
 trenger regnskap og reserver punkt i tid, finnes den første ekte utgaven av
 verktøyet først etter fase 2 og 3; fase 1 gir bare målestokkene. Gjenstår:
 
-1. Hvilke børser Frodes megler gir tilgang til. Det avgjør universet.
-2. Kvotene for størrelse og geografi i 9.4 er forslag; de settes endelig i
+1. Kvotene for størrelse og geografi i 9.4 er forslag; de settes endelig i
    fase 0.
-3. Startår for håndarbeidet i fase 2: 2008 eller 2010.
-4. Om fase 1 skal startes.
+2. Startår for håndarbeidet i fase 2: 2008 eller 2010.
+3. Om fase 1 skal startes.
