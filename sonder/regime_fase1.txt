@@ -1,0 +1,158 @@
+SONDE regime_fase1, kjørt 03.12.2026 12:32 norsk tid. Siste hele måned: 2026-11
+Kandidater: 110 (59 levende, 51 døde)
+
+   NAVNEAVVIK Dundee Precious Metals: DPM.TO er «DPM Metals Inc.» hos Yahoo; kontroller for hånd
+KURSER FUNNET (kontroller at Yahoos navn er riktig selskap):
+   Newmont                      NEM        2007-01-03 til 2026-12-02  kjøpbar  Yahoo: Newmont Corporation
+   Barrick                      B          2007-01-03 til 2026-12-02  kjøpbar  Yahoo: Barrick Mining Corporation
+   Agnico Eagle                 AEM        2007-01-03 til 2026-12-02  kjøpbar  Yahoo: Agnico Eagle Mines Limited
+   Kinross                      KGC        2007-01-03 til 2026-12-02  kjøpbar  Yahoo: Kinross Gold Corporation
+   AngloGold Ashanti            AU         2007-01-03 til 2026-12-02  kjøpbar  Yahoo: AngloGold Ashanti plc
+   Gold Fields                  GFI        2007-01-03 til 2026-12-02  kjøpbar  Yahoo: Gold Fields Limited
+   Harmony                      HMY        2007-01-03 til 2026-12-02  kjøpbar  Yahoo: Harmony Gold Mining Company Limited
+   DRDGOLD                      DRD        2007-01-03 til 2026-12-02  kjøpbar  Yahoo: DRDGOLD Limited
+   Alamos                       AGI        2007-01-03 til 2026-12-02  kjøpbar  Yahoo: Alamos Gold Inc.
+   IAMGOLD                      IAG        2007-01-03 til 2026-12-02  kjøpbar  Yahoo: IAMGOLD Corporation
+   Eldorado                     EGO        2007-01-03 til 2026-12-02  kjøpbar  Yahoo: Eldorado Gold Corporation
+   Buenaventura                 BVN        2007-01-03 til 2026-12-02  kjøpbar  Yahoo: Compañía de Minas Buenaventura S.A.A.
+   Equinox Gold                 EQX.TO     2014-07-02 til 2026-12-02  kjøpbar  Yahoo: Equinox Gold Corp.
+   B2Gold                       BTG        2008-06-24 til 2026-12-02  kjøpbar  Yahoo: B2Gold Corp.
+   Coeur                        CDE        2007-01-03 til 2026-12-02  kjøpbar  Yahoo: Coeur Mining, Inc.
+   SSR Mining                   SSRM       2007-01-03 til 2026-12-02  kjøpbar  Yahoo: SSR Mining Inc.
+   Hochschild                   HOC.L      2007-01-02 til 2026-12-03  kjøpbar  Yahoo: Hochschild Mining plc
+   Fresnillo                    FRES.L     2008-05-09 til 2026-12-03  kjøpbar  Yahoo: Fresnillo plc
+   Endeavour Mining             EDV.TO     2007-01-02 til 2026-12-02  kjøpbar  Yahoo: Endeavour Mining plc
+   Pan African Resources        PAF.L      2007-01-02 til 2026-12-03  kjøpbar  Yahoo: Pan African Resources PLC
+   Caledonia                    CMCL       2007-01-03 til 2026-12-02  kjøpbar  Yahoo: Caledonia Mining Corporation Plc
+   Greatland                    GGP.L      2007-01-02 til 2026-12-03  kjøpbar  Yahoo: Greatland Resources Limited
+   Lundin Gold                  LUG.TO     2007-01-02 til 2026-12-02  kjøpbar  Yahoo: Lundin Gold Inc.
+   Wesdome                      WDO.TO     2007-01-02 til 2026-12-02  kjøpbar  Yahoo: Wesdome Gold Mines Ltd.
+   OceanaGold                   OGC.TO     2007-10-25 til 2026-12-02  kjøpbar  Yahoo: OceanaGold Corporation
+   Dundee Precious Metals       DPM.TO     2007-01-02 til 2026-12-02  kjøpbar  Yahoo: DPM Metals Inc.
+   Centerra                     CG.TO      2007-01-02 til 2026-12-02  kjøpbar  Yahoo: Centerra Gold Inc.
+   K92 Mining                   KNT.TO     2011-01-10 til 2026-12-02  kjøpbar  Yahoo: K92 Mining Inc.
+   G Mining Ventures            GMIN.TO    2019-10-24 til 2026-12-02  kjøpbar  Yahoo: G Mining Ventures Corp.
+   Aris Mining                  ARIS.TO    2010-11-15 til 2026-12-02  kjøpbar  Yahoo: Aris Mining Corporation
+   Allied Gold                  AAUC.TO    2023-09-11 til 2026-12-02  kjøpbar  Yahoo: Allied Gold Corporation
+   Aura Minerals                AUGO       2025-07-16 til 2026-12-02  kjøpbar  Yahoo: Aura Minerals Inc.
+   Orezone                      ORE.TO     2018-07-10 til 2026-12-02  kjøpbar  Yahoo: Orezone Gold Corporation
+   Fortuna                      FSM        2007-01-08 til 2026-12-02  kjøpbar  Yahoo: Fortuna Mining Corp.
+   McEwen                       MUX        2007-01-03 til 2026-12-02  kjøpbar  Yahoo: McEwen Inc.
+   Jaguar Mining                JAG.TO     2007-01-02 til 2026-12-02  kjøpbar  Yahoo: Jaguar Mining Inc.
+   Northern Star                NST.AX     2007-01-02 til 2026-12-03  ikke kjøpbar  Yahoo: Northern Star Resources Limited
+   Evolution                    EVN.AX     2007-01-02 til 2026-12-03  ikke kjøpbar  Yahoo: Evolution Mining Limited
+   Regis                        RRL.AX     2007-01-02 til 2026-12-03  ikke kjøpbar  Yahoo: Regis Resources Limited
+   Ramelius                     RMS.AX     2007-01-02 til 2026-12-03  ikke kjøpbar  Yahoo: Ramelius Resources Limited
+   St Barbara                   SBM.AX     2007-01-02 til 2026-12-03  ikke kjøpbar  Yahoo: St Barbara Limited
+   Perseus                      PRU.AX     2007-01-02 til 2026-12-03  ikke kjøpbar  Yahoo: Perseus Mining Limited
+   Resolute                     RSG.AX     2007-01-02 til 2026-12-03  ikke kjøpbar  Yahoo: Resolute Mining Limited
+   Capricorn Metals             CMM.AX     2008-07-07 til 2026-12-03  ikke kjøpbar  Yahoo: Capricorn Metals Ltd
+   West African Resources       WAF.AX     2010-06-11 til 2026-12-03  ikke kjøpbar  Yahoo: West African Resources Limited
+   Emerald Resources            EMR.AX     2007-01-02 til 2026-12-03  ikke kjøpbar  Yahoo: Emerald Resources NL
+   Genesis Minerals             GMD.AX     2007-08-02 til 2026-12-03  ikke kjøpbar  Yahoo: Genesis Minerals Limited
+   Bellevue Gold                BGL.AX     2007-01-02 til 2026-12-03  ikke kjøpbar  Yahoo: Bellevue Gold Limited
+   Westgold                     WGX.AX     2016-12-06 til 2026-12-03  kjøpbar  Yahoo: Westgold Resources Limited
+   Vault Minerals               VAU.AX     2007-01-02 til 2026-12-01  ikke kjøpbar  Yahoo: Vault Minerals Limited
+   Pantoro                      PNR.AX     2007-01-02 til 2026-12-03  ikke kjøpbar  Yahoo: Pantoro Gold Limited
+   Kingsgate                    KCN.AX     2007-01-02 til 2026-12-03  ikke kjøpbar  Yahoo: Kingsgate Consolidated Limited
+   Alkane                       ALK.AX     2007-01-02 til 2026-12-03  ikke kjøpbar  Yahoo: Alkane Resources Ltd
+   Seabridge                    SA         2007-01-03 til 2026-12-02  kjøpbar  Yahoo: Seabridge Gold Inc.
+   NovaGold                     NG         2007-01-03 til 2026-12-02  kjøpbar  Yahoo: NovaGold Resources Inc.
+   Skeena                       SKE.TO     2007-01-02 til 2026-12-02  kjøpbar  Yahoo: Skeena Resources Limited
+   Artemis Gold                 ARTG.V     2019-10-02 til 2026-12-02  kjøpbar  Yahoo: Artemis Gold Inc.
+
+INGEN KURSER (53): New Gold, Torex, Orla Mining, Mandalay, Gold Road, De Grey, Karora, Osisko Mining, Argonaut, Calibre, Victoria Gold, Silver Lake, Marathon Gold, Sabina, Goldcorp, Yamana, Kirkland Lake Gold, Newcrest, Randgold, Centamin, Detour Gold, Acacia Mining, Petropavlovsk, Polymetal, Highland Gold, Semafo, Teranga Gold, Pretium, Alacer Gold, Saracen, Golden Star, Roxgold, Leagold, Lake Shore Gold, Richmont Mines, Primero Mining, Banro, Guyana Goldfields, Premier Gold, Aurizon, Osisko Mining Corp (gamle), Medusa Mining, AuRico Gold, Allied Nevada, Brigus Gold, San Gold, Klondex, Atlantic Gold, Nord Gold, Great Basin Gold, Northgate Minerals, Romarco, Rio Alto
+
+Regner egenskapene måned for måned ...
+
+DEKNING ÅR FOR ÅR (snitt per måned; døde uten kurs fra kandidatlistens omtrentlige år)
+   2009: univers  22.7, kjøpbare  20.3, døde uten kurs  0  | NA 10.8, LA 3.4, AF 3.6, AU 2.0, EA 2.8
+   2010: univers  30.4, kjøpbare  25.0, døde uten kurs 30  | NA 11.0, LA 4.9, AF 6.5, AU 4.3, EA 3.7
+   2011: univers  34.6, kjøpbare  25.7, døde uten kurs 34  | NA 11.0, LA 5.0, AF 6.7, AU 7.9, EA 4.0
+   2012: univers  34.3, kjøpbare  25.0, døde uten kurs 35  | NA 11.0, LA 4.5, AF 6.7, AU 8.2, EA 4.0
+   2013: univers  31.8, kjøpbare  24.8, døde uten kurs 36  | NA 11.0, LA 4.0, AF 6.8, AU 6.1, EA 4.0
+   2014: univers  30.5, kjøpbare  24.2, døde uten kurs 35  | NA 11.0, LA 4.0, AF 6.2, AU 5.3, EA 4.0
+   2015: univers  26.8, kjøpbare  22.0, døde uten kurs 33  | NA 11.0, LA 3.4, AF 4.8, AU 5.3, EA 2.3
+   2016: univers  32.9, kjøpbare  26.2, døde uten kurs 33  | NA 11.5, LA 4.4, AF 7.2, AU 7.3, EA 2.5
+   2017: univers  32.2, kjøpbare  25.6, døde uten kurs 35  | NA 11.8, LA 4.0, AF 7.2, AU 6.8, EA 2.3
+   2018: univers  30.3, kjøpbare  24.0, døde uten kurs 34  | NA 11.6, LA 4.0, AF 6.0, AU 6.8, EA 2.0
+   2019: univers  36.6, kjøpbare  28.6, døde uten kurs 33  | NA 12.7, LA 4.9, AF 6.7, AU 9.3, EA 3.0
+   2020: univers  44.9, kjøpbare  33.7, døde uten kurs 31  | NA 13.4, LA 6.3, AF 8.9, AU 13.2, EA 3.0
+   2021: univers  46.8, kjøpbare  35.4, døde uten kurs 24  | NA 14.2, LA 6.6, AF 9.7, AU 13.2, EA 3.2
+   2022: univers  46.1, kjøpbare  34.1, døde uten kurs 20  | NA 14.3, LA 5.7, AF 9.1, AU 13.5, EA 3.5
+   2023: univers  47.2, kjøpbare  34.0, døde uten kurs 16  | NA 14.3, LA 5.4, AF 9.2, AU 14.2, EA 4.0
+   2024: univers  49.9, kjøpbare  36.2, døde uten kurs 13  | NA 15.0, LA 6.7, AF 9.5, AU 14.2, EA 4.5
+   2025: univers  53.8, kjøpbare  38.6, døde uten kurs  5  | NA 15.0, LA 7.2, AF 11.1, AU 15.7, EA 4.8
+   2026: univers  56.0, kjøpbare  40.0, døde uten kurs  0  | NA 15.0, LA 8.0, AF 12.0, AU 16.0, EA 5.0
+
+PORT G1: skifter faktorpremiene mer enn tilfeldig, med gull regnet bort?
+   storrelse  71 kvartaler, snitt -4.5 %/kvartal, beta mot gull -0.22, autokorrelasjon -0.25, p 0.430, består ikke
+   momentum   71 kvartaler, snitt +0.1 %/kvartal, beta mot gull -0.18, autokorrelasjon +0.05, p 0.326, består ikke
+   saeregen   71 kvartaler, snitt +3.2 %/kvartal, beta mot gull +0.37, autokorrelasjon -0.18, p 0.447, består ikke
+   fall       71 kvartaler, snitt +2.3 %/kvartal, beta mot gull +0.57, autokorrelasjon +0.06, p 0.438, består ikke
+   AVGJØRELSE G1: ingen skift utover tilfeldighet
+
+FAKTORPREMIENE ÅR FOR ÅR (sum av månedene, prosentpoeng; øverste minus nederste tredjedel)
+   2009: storrelse  -59.2  momentum  -36.4  saeregen  +50.9  fall  +41.2  | gull  +18.2
+   2010: storrelse  -31.4  momentum  +30.1  saeregen  +39.1  fall  +16.0  | gull  +26.5
+   2011: storrelse  -21.3  momentum  +19.0  saeregen  +30.9  fall   -4.5  | gull  +12.4
+   2012: storrelse  -13.3  momentum  -12.6  saeregen  +16.2  fall  +17.3  | gull   +7.6
+   2013: storrelse   -6.7  momentum  +13.4  saeregen   -6.8  fall  -12.8  | gull  -31.3
+   2014: storrelse   -3.5  momentum   +5.7  saeregen   +6.7  fall  +13.9  | gull   -1.4
+   2015: storrelse  -57.7  momentum  +26.6  saeregen  +46.0  fall   -8.4  | gull  -10.1
+   2016: storrelse  -60.7  momentum  -68.7  saeregen   +0.8  fall +105.7  | gull   +9.6
+   2017: storrelse   -1.0  momentum   -0.9  saeregen   -4.7  fall  -10.8  | gull  +12.5
+   2018: storrelse   +0.4  momentum   +6.0  saeregen  -14.9  fall  -16.8  | gull   -1.6
+   2019: storrelse  -20.7  momentum   +1.1  saeregen  +37.5  fall  +32.6  | gull  +17.3
+   2020: storrelse  -30.9  momentum  +28.6  saeregen  +56.3  fall   -8.3  | gull  +23.6
+   2021: storrelse   -9.0  momentum   -3.1  saeregen   -6.8  fall   +2.0  | gull   -3.2
+   2022: storrelse  +10.6  momentum   +5.2  saeregen   -4.0  fall  +12.5  | gull   +0.0
+   2023: storrelse  -20.8  momentum  -24.8  saeregen  +27.3  fall  +26.3  | gull  +13.0
+   2024: storrelse  -18.7  momentum   -9.0  saeregen   +8.2  fall   +8.7  | gull  +24.5
+   2025: storrelse  -23.0  momentum   -2.8  saeregen  +10.6  fall  +16.0  | gull  +51.1
+   2026: storrelse   -6.2  momentum   -1.7  saeregen   +3.8  fall  +25.9  | gull  -14.0
+
+MOTORENE (kvartalsvis, 8 selskaper, alt i dollar)
+   B feb-mai-aug-nov                  2010-02 til 2026-11 (67): portefølje +5.4 %/år netto, univers +9.6, GDX/GDXJ +3.3 | mer enn univers -3.1 netto (-1.0 brutto), mer enn fond +4.3, IR -0.25, verste år -37.1, korr. gull +0.12, kostnad 2.2/år, ikke låst 27, regelbrudd 2
+   B mar-jun-sep-des                  2010-03 til 2026-09 (66): portefølje +7.1 %/år netto, univers +10.8, GDX/GDXJ +4.2 | mer enn univers -1.9 netto (+0.4 brutto), mer enn fond +5.5, IR -0.14, verste år -26.2, korr. gull +0.11, kostnad 2.3/år, ikke låst 25, regelbrudd 1
+   B jan-apr-jul-okt                  2010-04 til 2026-10 (66): portefølje +9.1 %/år netto, univers +9.3, GDX/GDXJ +2.4 | mer enn univers -0.1 netto (+2.1 brutto), mer enn fond +7.9, IR -0.01, verste år -40.8, korr. gull -0.03, kostnad 2.3/år, ikke låst 17, regelbrudd 2
+   D0 feb-mai-aug-nov                 2010-02 til 2026-11 (67): portefølje +6.2 %/år netto, univers +9.6, GDX/GDXJ +3.3 | mer enn univers -3.9 netto (-3.2 brutto), mer enn fond +3.5, IR -0.35, verste år -28.6, korr. gull -0.25, kostnad 0.7/år, ikke låst 34, regelbrudd 18
+   D0 mar-jun-sep-des                 2010-03 til 2026-09 (66): portefølje +8.2 %/år netto, univers +10.8, GDX/GDXJ +4.2 | mer enn univers -3.0 netto (-2.3 brutto), mer enn fond +4.4, IR -0.26, verste år -23.3, korr. gull -0.19, kostnad 0.7/år, ikke låst 32, regelbrudd 16
+   D0 jan-apr-jul-okt                 2010-01 til 2026-10 (67): portefølje +8.0 %/år netto, univers +10.5, GDX/GDXJ +3.8 | mer enn univers -2.7 netto (-2.0 brutto), mer enn fond +4.9, IR -0.24, verste år -29.7, korr. gull -0.23, kostnad 0.7/år, ikke låst 31, regelbrudd 19
+
+FØLSOMHET (motor B, hovedforskyvningen; avgjør ikke)
+   B 5 selskaper                      2010-02 til 2026-11 (67): portefølje +0.5 %/år netto, univers +9.6, GDX/GDXJ +3.3 | mer enn univers -8.8 netto (-6.1 brutto), mer enn fond -1.4, IR -0.50, verste år -50.8, korr. gull -0.19, kostnad 2.6/år, ikke låst 33, regelbrudd 1
+   B 10 selskaper                     2010-02 til 2026-11 (67): portefølje +11.2 %/år netto, univers +9.6, GDX/GDXJ +3.3 | mer enn univers +1.6 netto (+3.6 brutto), mer enn fond +9.0, IR +0.18, verste år -18.3, korr. gull +0.02, kostnad 1.9/år, ikke låst 21, regelbrudd 6
+   B månedlig handel                  2010-02 til 2026-11 (201): portefølje +5.4 %/år netto, univers +10.1, GDX/GDXJ +3.4 | mer enn univers -3.5 netto (+0.8 brutto), mer enn fond +3.7, IR -0.32, verste år -36.5, korr. gull +0.11, kostnad 4.3/år, ikke låst 76, regelbrudd 2
+
+TILFELDIGE PORTEFØLJER (1000, hovedforskyvningen, før kostnader, samme regler)
+   B: brutto mer enn univers -1.0 %/år, persentil 39 av tilfeldige (tilfeldige: median +0.1, 90-persentil +3.9)
+   D0: brutto mer enn univers -3.2 %/år, persentil 16 av tilfeldige (tilfeldige: median +0.1, 90-persentil +3.9)
+
+PORT G2: virker motor B som målestokk?
+   hoved netto -3.1, median tre forskyvninger -1.9, persentil 39: IKKE BEDRE ENN TILFELDIG
+   kontroll B: korrelasjon meravkastning mot gull +0.12 (låsingen virker)
+   kontroll D0: korrelasjon meravkastning mot gull -0.25 (LÅSINGEN VIRKER IKKE FULLT UT)
+
+I DAG (rebalansering 2026-11, bare til informasjon, ikke en anbefaling):
+   vekter motor B: storrelse -0.30, momentum -0.09, saeregen +0.09, fall +0.52
+   motor B (ikke låst):
+      Caledonia                     21.1 %  Afrika                    liten  beta gull 1.46
+      Pan African Resources         21.1 %  Afrika                    liten  beta gull 1.79
+      Gold Fields                   21.1 %  Australia og Stillehavet  stor  beta gull 1.52
+      Jaguar Mining                  7.4 %  Latin-Amerika             liten  beta gull 2.08
+      McEwen                         7.4 %  Nord-Amerika              liten  beta gull 1.99
+      NovaGold                       7.4 %  Nord-Amerika              liten  beta gull 1.88
+      Hochschild                     7.4 %  Latin-Amerika             liten  beta gull 1.89
+      Coeur                          7.4 %  Nord-Amerika              stor  beta gull 1.96
+   motor D0 (ikke låst):
+      AngloGold Ashanti             18.5 %  Afrika                    stor  beta gull 1.71
+      Endeavour Mining              18.5 %  Afrika                    liten  beta gull 1.61
+      Gold Fields                   18.5 %  Australia og Stillehavet  stor  beta gull 1.52
+      K92 Mining                    18.5 %  Australia og Stillehavet  liten  beta gull 1.52
+      Agnico Eagle                   6.7 %  Nord-Amerika              stor  beta gull 1.50
+      Newmont                        6.5 %  Nord-Amerika              stor  beta gull 1.44
+      Barrick                        6.5 %  Nord-Amerika              stor  beta gull 1.13
+      Centerra                       6.5 %  Europa, Asia og resten    liten  beta gull 1.40
+
+Lagret sonder/regime_fase1_premier.csv, _kvartal.csv, _univers.csv, _dekning.csv

@@ -11,7 +11,7 @@ Alamos;AGI|AGI.TO;NA;levende;;;produsent;
 IAMGOLD;IAG|IMG.TO;NA;levende;;;produsent;Afrika foer Cote
 Eldorado;EGO|ELD.TO;EA;levende;;;produsent;Tyrkia og Hellas
 Buenaventura;BVN;LA;levende;;;grense;ogsaa soelv og kobber
-New Gold;NGD|NGD.TO;NA;levende;;;produsent;
+New Gold;NGD|NGD.TO;NA;doed;2010;2025;produsent;avnotert, ingen kurser hos Yahoo 03.12.2026
 Equinox Gold;EQX|EQX.TO;NA;levende;;;produsent;
 B2Gold;BTG|BTO.TO;AF;levende;;;produsent;
 Coeur;CDE;NA;levende;;;grense;ogsaa soelv
@@ -23,17 +23,17 @@ Pan African Resources;PAF.L|PAF.JO;AF;levende;;;produsent;
 Caledonia;CMCL|CAL.L;AF;levende;;;produsent;
 Greatland;GGP.L;AU;levende;;;produsent;produsent fra 2024
 Lundin Gold;LUG.TO|LUG.ST;LA;levende;;;produsent;produsent fra 2019
-Torex;TXG.TO;LA;levende;;;produsent;
+Torex;TXG.TO|TORXF;LA;levende;;;produsent;Yahoo har bare de siste ukene (03.12.2026)
 Wesdome;WDO.TO;NA;levende;;;produsent;
 OceanaGold;OGC.TO;AU;levende;;;produsent;
 Dundee Precious Metals;DPM.TO;EA;levende;;;produsent;Bulgaria
 Centerra;CG.TO;EA;levende;;;produsent;
-Orla Mining;OLA.TO;LA;levende;;;produsent;produsent fra 2020
+Orla Mining;OLA.TO|ORLA;LA;levende;;;produsent;produsent fra 2020, Yahoo har bare en dag (03.12.2026)
 K92 Mining;KNT.TO;AU;levende;;;produsent;Papua Ny-Guinea
 G Mining Ventures;GMIN.TO;LA;levende;;;produsent;produsent fra 2024
 Aris Mining;ARIS.TO;LA;levende;;;produsent;
 Allied Gold;AAUC.TO;AF;levende;;;produsent;notert 2023
-Aura Minerals;ORA.TO;LA;levende;;;produsent;
+Aura Minerals;ORA.TO|AUGO;LA;levende;;;produsent;ORA.TO avnotert, AUGO i New York fra 2025
 Orezone;ORE.TO;AF;levende;;;produsent;produsent fra 2022
 Fortuna;FSM|FVI.TO;LA;levende;;;grense;ogsaa soelv
 McEwen;MUX;NA;levende;;;grense;
@@ -55,7 +55,7 @@ Vault Minerals;VAU.AX|RED.AX;AU;levende;;;produsent;tidligere Red 5
 Pantoro;PNR.AX;AU;levende;;;produsent;
 Kingsgate;KCN.AX;EA;levende;;;produsent;Thailand
 Alkane;ALK.AX;AU;levende;;;produsent;
-Mandalay;MND.TO;AU;levende;;;produsent;
+Mandalay;MND.TO;AU;doed;2010;2025;produsent;avnotert, ingen kurser hos Yahoo 03.12.2026
 Seabridge;SA|SEA.TO;NA;levende;;;utbygger;
 NovaGold;NG|NG.TO;NA;levende;;;utbygger;
 Skeena;SKE.TO;NA;levende;;;utbygger;
@@ -90,14 +90,14 @@ Golden Star;GSS|GSC.TO;AF;doed;2010;2022;produsent;kjoept av Chifeng
 Roxgold;ROXG.TO;AF;doed;2016;2021;produsent;kjoept av Fortuna
 Leagold;LMC.TO;LA;doed;2017;2020;produsent;slaatt sammen med Equinox
 Lake Shore Gold;LSG.TO;NA;doed;2010;2016;produsent;kjoept av Tahoe
-Richmont Mines;RIC.TO;NA;doed;2010;2017;produsent;kjoept av Alamos
+Richmont Mines;;NA;doed;2010;2017;produsent;kjoept av Alamos, tickeren RIC.TO gjenbrukt
 Primero Mining;PPP;LA;doed;2010;2018;produsent;kjoept av First Majestic
 Banro;BAA.TO;AF;doed;2012;2018;produsent;restrukturert
 Guyana Goldfields;GUY.TO;LA;doed;2016;2020;produsent;kjoept av Zijin
 Premier Gold;PG.TO;NA;doed;2010;2021;grense;delt opp
 Aurizon;ARZ.TO;NA;doed;2010;2013;produsent;kjoept av Hecla
 Osisko Mining Corp (gamle);;NA;doed;2011;2014;produsent;kjoept av Agnico og Yamana, tickeren gjenbrukt
-Medusa Mining;MML.AX;EA;doed;2010;2020;produsent;Filippinene
+Medusa Mining;;EA;doed;2010;2020;produsent;Filippinene, tickeren MML.AX gjenbrukt
 AuRico Gold;AUQ;LA;doed;2011;2015;produsent;tidligere Gammon Gold
 Allied Nevada;ANV;NA;doed;2010;2015;produsent;konkurs
 Brigus Gold;BRD;NA;doed;2010;2014;produsent;kjoept av Primero
@@ -106,6 +106,6 @@ Klondex;KDX;NA;doed;2014;2018;produsent;kjoept av Hecla
 Atlantic Gold;AGB.V;NA;doed;2017;2019;produsent;kjoept av St Barbara
 Nord Gold;NORD.L;EA;doed;2012;2017;produsent;tatt av boers
 Great Basin Gold;GBG;AF;doed;2010;2012;produsent;konkurs
-Northgate Minerals;NXG;NA;doed;2010;2011;produsent;kjoept av AuRico
+Northgate Minerals;;NA;doed;2010;2011;produsent;kjoept av AuRico, tickeren NXG gjenbrukt
 Romarco;R.TO;NA;doed;2010;2015;utbygger;kjoept av OceanaGold
-Rio Alto;RIO.TO;LA;doed;2013;2015;produsent;slaatt sammen med Tahoe
+Rio Alto;;LA;doed;2013;2015;produsent;slaatt sammen med Tahoe, tickeren RIO.TO gjenbrukt

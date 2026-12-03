@@ -56,6 +56,10 @@
 #   kurs høyst 7 dager før), minst 80 av 104 hele uker før, og omsetning minst
 #   0,5 mill. dollar per dag. Kjøpbar: minst én notering i New York, Toronto,
 #   London, Frankfurt eller Norden som har kurser.
+#   GJENBRUKTE TICKERE: etter oppkjøp kan en ticker gå til et annet selskap
+#   (03.12.2026: RIC.TO, MML.AX, NXG og RIO.TO). Sonden skriver NAVNEAVVIK
+#   når Yahoos navn ikke inneholder kandidatens navn, og slike tickere er
+#   fjernet fra kandidatlisten.
 #   OVERLEVELSE: Yahoo har ingen kurser for selskaper som er kjøpt opp eller
 #   avnotert (prøvd 03.12.2026: Goldcorp, Yamana, Newcrest, Randgold,
 #   Kirkland Lake, Centamin, Detour og flere). Universet er i praksis de som
@@ -232,7 +236,13 @@ def hopp(df, sym):
 
 
 # --------------------------------------------------------- kandidater og kurser
-kand = pd.read_csv("config/gullgruver_kandidater.csv", sep=";", dtype=str).fillna("")
+# keep_default_na=False: ellers leser pandas regionkoden «NA» (Nord-Amerika)
+# som en tom verdi (feilen ble funnet i kjøringen 03.12.2026 og rettet før
+# resultatene ble brukt)
+kand = pd.read_csv("config/gullgruver_kandidater.csv", sep=";", dtype=str, keep_default_na=False)
+ukjent = set(kand.region) - set(REGIONNAVN)
+if ukjent:
+    raise ValueError(f"ukjente regionkoder i kandidatlisten: {ukjent}")
 print(f"SONDE regime_fase1, kjørt {naa_oslo:%d.%m.%Y %H:%M} norsk tid. Siste hele måned: {SISTE_MND}")
 print(f"Kandidater: {len(kand)} ({(kand.status == 'levende').sum()} levende, {(kand.status == 'doed').sum()} døde)\n")
 
@@ -255,6 +265,9 @@ for _, k in kand.iterrows():
     # primær: tidligste start; den først oppførte vinner hvis den starter innen ett år etter
     tidligst = min(d["df"].index[0] for _, d in funnet)
     prim_t, prim_d = next((t, d) for t, d in funnet if d["df"].index[0] <= tidligst + pd.Timedelta(days=365))
+    # navnekontroll: tickere gjenbrukes av andre selskaper etter oppkjøp
+    if k.navn.split()[0].lower()[:4] not in prim_d["navn"].lower():
+        print(f"   NAVNEAVVIK {k.navn}: {prim_t} er «{prim_d['navn']}» hos Yahoo; kontroller for hånd")
     dfp = til_usd(prim_d)
     hopp(prim_d["df"], prim_t)
     oms = sum(til_usd(d)["oms_usd"].reindex(dfp.index).fillna(0) for _, d in funnet)
@@ -296,8 +309,12 @@ GLD_M = mndslutt(gld)["kurs"]
 FOND_M = pd.DataFrame({"GDX": mndslutt(gdx)["kurs"], "GDXJ": mndslutt(gdxj)["kurs"]})
 
 
+RG = np.log(GLD_U).diff().dropna()
+RS = np.log(GDX_U).diff().dropna()
+
+
 def dimson(y, x):
-    d = pd.concat([y, x, x.shift(1)], axis=1, keys=["y", "x0", "x1"]).dropna()
+    d = pd.concat([y, x, x.shift(1)], axis=1, keys=["y", "x0", "x1"], sort=True).dropna()
     if len(d) < 80:
         return np.nan, np.nan
     X = np.column_stack([np.ones(len(d)), d.x0, d.x1])
@@ -330,10 +347,8 @@ def egenskaper(m):
         u = UKE[n]
         u = u[u.index < dag].tail(105)
         ru = np.log(u).diff().dropna()
-        rg = np.log(GLD_U[GLD_U.index < dag]).diff()
-        rs = np.log(GDX_U[GDX_U.index < dag]).diff()
-        beta, _ = dimson(ru, rg.reindex(ru.index.union(rg.index)))
-        _, saer = dimson(ru, rs.reindex(ru.index.union(rs.index)))
+        beta, _ = dimson(ru, RG[RG.index < dag])
+        _, saer = dimson(ru, RS[RS.index < dag])
         if not np.isfinite(beta) or not np.isfinite(saer):
             continue
         p1 = mm["kurs"].get(m - 1, np.nan)
@@ -506,37 +521,50 @@ def skaar(motor, m):
     return s, w
 
 
-def velg(rekke, d, N, beholdt):
+META = {}
+
+
+def meta(m):
+    if m not in META:
+        d = EG[m]
+        META[m] = (d["region"].to_dict(), {k: bool(v) for k, v in d["stor"].items()},
+                   {k: bool(v) for k, v in d["kjoepbar"].items()}, krympet(d),
+                   list(d.index[d.kjoepbar.astype(bool)]))
+    return META[m]
+
+
+def velg(rekke, m, N, beholdt):
     """Velger N kjøpbare etter skår med reglene for størrelse, region og buffer."""
-    kand_ = [n for n in rekke if d.loc[n, "kjoepbar"]]
+    reg, stor, kj, _, _ = meta(m)
+    kand_ = [n for n in rekke if kj[n]]
     plass = {n: i for i, n in enumerate(kand_)}
     maxreg = int(np.floor(0.4 * N))
-    sel = []
+    sel, valgt, rc = [], set(), {}
+    nst = 0
 
-    def tell(s):
-        reg = pd.Series([d.loc[n, "region"] for n in s], dtype=object)
-        stor = sum(bool(d.loc[n, "stor"]) for n in s)
-        return reg.value_counts(), stor, len(s) - stor
+    def legg(n):
+        nonlocal nst
+        sel.append(n)
+        valgt.add(n)
+        rc[reg[n]] = rc.get(reg[n], 0) + 1
+        nst += stor[n]
 
     for n in sorted([b for b in beholdt if b in plass and plass[b] < int(1.5 * N)], key=plass.get):
-        rc, _, _ = tell(sel)
-        if rc.get(d.loc[n, "region"], 0) < maxreg and len(sel) < N:
-            sel.append(n)
+        if rc.get(reg[n], 0) < maxreg and len(sel) < N:
+            legg(n)
     for n in kand_:
         if len(sel) >= N:
             break
-        if n in sel:
+        if n in valgt or rc.get(reg[n], 0) >= maxreg:
             continue
-        rc, _, _ = tell(sel)
-        if rc.get(d.loc[n, "region"], 0) >= maxreg:
-            continue
-        rc2, st2, sm2 = tell(sel + [n])
+        st2 = nst + stor[n]
+        sm2 = len(sel) + 1 - st2
+        nreg2 = len(rc) + (0 if reg[n] in rc else 1)
         igjen = N - len(sel) - 1
-        if max(0, 2 - st2) + max(0, 2 - sm2) > igjen or max(0, 3 - len(rc2)) > igjen:
+        if max(0, 2 - st2) + max(0, 2 - sm2) > igjen or max(0, 3 - nreg2) > igjen:
             continue
-        sel.append(n)
-    rc, st, sm = tell(sel)
-    brudd = len(sel) < N or st < 2 or sm < 2 or len(rc) < 3
+        legg(n)
+    brudd = len(sel) < N or nst < 2 or len(sel) - nst < 2 or len(rc) < 3
     return sel, brudd
 
 
@@ -574,15 +602,14 @@ def kjor(motor, maaneder, N=8, tilfeldig=False, beholdning=True):
             if s is None:
                 continue
             rekke = list(s.sort_values(ascending=False).index)
-        sel, brudd = velg(rekke, d, N, list(forrige_w) if (beholdning and not tilfeldig) else [])
+        sel, brudd = velg(rekke, m, N, list(forrige_w) if (beholdning and not tilfeldig) else [])
         if len(sel) < 3:
             continue
-        kb = d[d.kjoepbar]
-        bk = krympet(d)
-        w, ok = laas(bk.loc[sel].values, bk.loc[kb.index].mean(), lo, hi)
+        _, stor_m, _, bk, kb = meta(m)
+        w, ok = laas(bk.loc[sel].values, bk.loc[kb].mean(), lo, hi)
         w = pd.Series(w, index=sel)
-        r = avk(list(set(sel) | set(kb.index)), m, m1)
-        r_u = r.reindex(kb.index).mean()
+        r = avk(kb, m, m1)
+        r_u = r.mean()
         r_sel = r.reindex(sel).fillna(r_u)
         brutto = float((w * r_sel).sum())
         # kostnad: fra drevne vekter forrige periode til nye vekter
@@ -591,8 +618,7 @@ def kjor(motor, maaneder, N=8, tilfeldig=False, beholdning=True):
         kost = 0.0
         for n in alle:
             dv = abs(w.get(n, 0.0) - gammel.get(n, 0.0))
-            stor = bool(d.loc[n, "stor"]) if n in d.index else False
-            kost += dv * ((KOST_STOR if stor else KOST_LITEN) + KOST_VALUTA)
+            kost += dv * ((KOST_STOR if stor_m.get(n, False) else KOST_LITEN) + KOST_VALUTA)
         drift = w * (1 + r_sel)
         forrige_slutt = drift / drift.sum()
         forrige_w = dict(w)
@@ -699,7 +725,7 @@ if SISTE_MND in EG:
         s, _ = skaar(motor, SISTE_MND)
         if s is None:
             continue
-        sel, brudd = velg(list(s.sort_values(ascending=False).index), d, 8, [])
+        sel, brudd = velg(list(s.sort_values(ascending=False).index), SISTE_MND, 8, [])
         bk = krympet(d)
         vv, ok = laas(bk.loc[sel].values, bk.loc[d[d.kjoepbar].index].mean(), *GRENSER[8])
         print(f"   motor {motor}{' (regelbrudd)' if brudd else ''}{'' if ok else ' (ikke låst)'}:")

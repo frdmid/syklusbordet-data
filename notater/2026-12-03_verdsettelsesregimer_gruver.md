@@ -583,3 +583,60 @@ verktøyet først etter fase 2 og 3; fase 1 gir bare målestokkene. Gjenstår:
    fase 0.
 2. Startår for håndarbeidet i fase 2: 2008 eller 2010.
 3. Om fase 1 skal startes.
+
+---
+
+## 10. Resultat av fase 1 (03.12.2026 12:37)
+
+Sonden `sonde_kjor_regime_fase1.py`, kriteriene committet før første
+kjøring (12:19). Utskrift i `sonder/regime_fase1.txt`, tallene i
+`sonder/regime_fase1_*.csv`. Bare kurser, ingen regnskap.
+
+**Feil funnet og rettet før resultatene ble brukt** (ingen kriterier endret):
+fire døde selskaper hadde fått tickeren gjenbrukt av andre selskaper
+(fjernet, og sonden har fått en navnekontroll), og regionkoden «NA» ble lest
+som tom verdi. Regionfeilen endret bare regiontellingen, ikke noe resultat.
+
+**Dekning.** Universet er 25 til 37 selskaper per måned i 2010 til 2019 og
+45 til 56 fra 2020. I 2010 til 2019 mangler 30 til 36 døde selskaper fra
+kandidatlisten kurser hos Yahoo, altså omtrent like mange som er med. Fra
+2020 krymper hullet, og i 2026 er det null. Torex og Orla mangler også,
+fordi Yahoo bare har de siste ukene. Selskaper notert bare i Sydney er med i
+analysen, men ikke kjøpbare.
+
+**Tegn på overlevelsesskjevhet:** universet likevektet ga +9,6 % i året mot
++3,3 % for GDX og GDXJ 50/50, som eide selskapene som døde. Små selskaper slo
+store nesten hvert år, med opptil 60 prosentpoeng (2015 og 2016). Det er det
+skjevheten gir: de små som overlevde, er de som gikk bra.
+
+**Port G1: ingen skift utover tilfeldighet.** Ingen av de fire egenskapene
+(størrelse, momentum, særegen svingning, fall fra topp) har premier som
+skifter mer enn tilfeldig når gull er regnet bort (p 0,33 til 0,45).
+Autokorrelasjonen fra kvartal til kvartal er nær null eller negativ (−0,25
+til +0,06), så det finnes ingen varighet å følge.
+
+**Port G2: motor B er ikke bedre enn tilfeldig.** Etter kostnader −3,1 %
+i året mot universet (hovedforskyvningen), −1,9 og −0,1 for de to andre.
+Før kostnader persentil 39 av 1000 tilfeldige porteføljer. Motor D0 (lav
+særegen svingning): −3,9 % netto, persentil 16. Den eneste positive
+varianten er B med 10 selskaper (+1,6 % netto), men med ni varianter er én
+positiv det tilfeldigheten gir.
+
+**Kontroll av gull-låsingen.** For B virker den (korrelasjon med gull
++0,12). For D0 ikke fullt ut (−0,25). Låsingen lyktes ikke i 25 til 50 % av
+kvartalene, og i 7 av 67 kvartaler ble en vekt litt over 20 % (høyst
+21,1 %) etter omregningen. Med 8 selskaper og grenser på 7 til 20 % er
+målet ofte uoppnåelig. Det må løses før motor C (bredere grenser, eller
+låsing gjennom valget og ikke bare vektene).
+
+**Hva fase 1 betyr:**
+
+- Den billige veien er stengt: egenskaper regnet fra kurser har ikke
+  varige premier, og faktormomentum virker ikke.
+- Hypotesen om regnskap og reserver (kontantstrøm, soliditet, reserver,
+  funn, geografi) er IKKE prøvd. Fase 1 kunne ikke måle dem.
+- Testen er svekket av skjevheten: selskapene som døde i nedturen 2013
+  til 2016, er de som ville vist hva markedet straffet. Et nei herfra er et
+  svakt nei.
+- Etter regelen satt før kjøring skal fase 2 nå stoppe eller snevres inn.
+  Det er Frodes valg.

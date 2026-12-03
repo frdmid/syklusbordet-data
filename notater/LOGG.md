@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 03.12.2026 12:19.
+Sist oppdatert 03.12.2026 12:37.
 
 - **SHANGHAI MANGLET PÅ BORDET 03.12.2026 08:45** fordi PR-en ikke var
   flettet inn: morgenrutinen kjører koden i main, som ikke har Shanghai.
@@ -612,11 +612,35 @@ Sist oppdatert 03.12.2026 12:19.
   kravene (minst 20, gjerne flere, uavhengig av megleren), porteføljen bare
   blant de kjøpbare, beta mot gull låst til universets, målt mot sektoren
   uten sikring, regimet «giring» ute. Børser for porteføljen: New York,
-  Toronto, Frankfurt, London og Norden. Gjenstår: startår for håndarbeidet
-  (2008 eller 2010), og om fase 1 skal startes.
+  Toronto, Frankfurt, London og Norden. Start i 2010.
+  **Fase 1 kjørt 03.12.2026 12:37:** port G1 består ikke (ingen skift i premiene for
+  egenskaper fra kurser), motor B er ikke bedre enn tilfeldig. Gratis kurser
+  mangler for omtrent halvparten av sektoren før 2020 (døde selskaper).
+  Regnskapshypotesen er ikke prøvd. Etter regelen stopper eller snevres
+  fase 2 inn; venter på Frode. Se del 10 i notatet.
 - **Eldre innslag:** `notater/logg/<år>-<mnd>.md`, en fil per måned.
 
 ---
+
+### 03.12.2026 12:37, Claude Code (skyøkten)
+**Hva:** Fase 1 i verdsettelsesregimer kjørt (`sonde_kjor_regime_fase1.py`).
+To datafeil rettet før resultatene ble brukt: fire gjenbrukte tickere hos
+døde selskaper (fjernet, navnekontroll lagt inn) og regionkoden «NA» lest
+som tom (endret bare regiontellingen). Kriteriene er ikke endret.
+**Resultat:** Univers 25 til 37 selskaper i 2010 til 2019 og 45 til 56 fra
+2020, men 30 til 36 døde selskaper mangler kurser før 2020. Universet
+likevektet +9,6 %/år mot +3,3 for GDX og GDXJ, et tegn på
+overlevelsesskjevhet. **G1 består ikke** (p 0,33 til 0,45 for alle fire
+egenskaper, autokorrelasjon −0,25 til +0,06). **G2: motor B ikke bedre
+enn tilfeldig** (−3,1 %/år netto mot universet, persentil 39), D0 svakere
+(persentil 16). Gull-låsingen lyktes ikke i 25 til 50 % av kvartalene.
+**Filer:** `sonde_kjor_regime_fase1.py`, `config/gullgruver_kandidater.csv`,
+`sonder/regime_fase1.txt`, `sonder/regime_fase1_dekning.csv`,
+`sonder/regime_fase1_premier.csv`, `sonder/regime_fase1_kvartal.csv`,
+`sonder/regime_fase1_univers.csv`, `sonder_ferdige.txt`, del 10 i
+`notater/2026-12-03_verdsettelsesregimer_gruver.md`.
+**Cowork må vite:** Ingen bestilling av håndarbeid ennå. Fase 2 venter på
+Frodes valg (stoppe, snevre inn eller kjøpe data uten overlevelsesskjevhet).
 
 ### 03.12.2026 12:19, Claude Code (skyøkten)
 **Hva:** Fase 1 i verdsettelsesregimer startet (Frodes bestilling: «Start i
