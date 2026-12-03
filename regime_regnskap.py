@@ -11,8 +11,13 @@
 # Hva som hentes:
 #   1. SECs liste over tickere og CIK (company_tickers.json). Et selskap
 #      kobles til en CIK med tickeren i kandidatlisten (uten børssuffiks),
-#      ellers med navnet (alle ord i kandidatens navn må stå i SECs navn).
-#      Koblingen skrives til serier/regnskap_sec_cik.csv og må kontrolleres.
+#      ellers bare hvis SECs navn er LIKT kandidatens navn når selskapsformer
+#      (Inc, Corp, Ltd, plc ...) er tatt bort. Rettet 03.12.2026 etter første
+#      henting: et løsere navnetreff koblet «Regis», «Resolute», «Evolution»
+#      og lignende til selskaper utenfor gruvedrift.
+#      KONTROLL: hver kobling godtas bare hvis SECs bransjekode (SIC, fra
+#      submissions) er gruvedrift: 1000, 1040, 1090 eller 6795. Andre koder
+#      avvises og skrives ut. Koblingen skrives til serier/regnskap_sec_cik.csv.
 #   2. companyfacts for hver CIK. Bare taggene i TAGGER under, bare fakta
 #      med periodeslutt fra 2015, og bare fra årsrapporter (10-K, 20-F, 40-F
 #      og endringer) og kvartalsrapporter (10-Q). Kvartalstall brukes ikke i
@@ -94,8 +99,17 @@ def hent(url):
     raise RuntimeError(f"{url}: {r.status_code}")
 
 
+SELSKAPSFORMER = {"inc", "corp", "corporation", "ltd", "limited", "plc", "co", "company", "nl",
+                  "sa", "saa", "s", "a", "the", "de", "del", "cia", "compania", "compa"}
+GRUVE_SIC = {"1000", "1040", "1090", "6795"}
+
+
 def ord_(s):
     return set(re.findall(r"[a-z0-9]+", s.lower()))
+
+
+def kjerne(s):
+    return ord_(s) - SELSKAPSFORMER
 
 
 kand = pd.read_csv("config/gullgruver_kandidater.csv", sep=";", dtype=str, keep_default_na=False)
@@ -111,15 +125,24 @@ for _, k in kand.iterrows():
             treff, hvordan = per_ticker[t], f"ticker {t}"
             break
     if treff is None:
-        ko = ord_(k.navn) - {"gold", "mining", "resources", "minerals", "the"} or ord_(k.navn)
-        kandidater = sec[[ko <= ord_(tt) for tt in sec.title]]
-        kandidater = kandidater.drop_duplicates("cik_str")
+        kandidater = sec[[kjerne(tt) == kjerne(k.navn) for tt in sec.title]].drop_duplicates("cik_str")
         if len(kandidater) == 1:
             treff, hvordan = (kandidater.cik_str.iloc[0], kandidater.title.iloc[0]), "navn"
         elif len(kandidater) > 1:
-            hvordan = "flere navnetreff: " + "; ".join(kandidater.title.head(4))
+            hvordan = "flere like navn, ikke koblet: " + "; ".join(kandidater.title.head(4))
+    sic, sic_tekst = "", ""
+    if treff is not None:
+        sub = hent(f"https://data.sec.gov/submissions/CIK{int(treff[0]):010d}.json")
+        if sub is not None:
+            sj = sub.json()
+            sic, sic_tekst = str(sj.get("sic", "")), sj.get("sicDescription", "")
+        if sic not in GRUVE_SIC:
+            hvordan += f"; AVVIST, bransjekode {sic} {sic_tekst}"
+            print(f"   AVVIST {k.navn}: {treff[1]} har bransjekode {sic} ({sic_tekst})")
+            treff = None
     kobling.append(dict(selskap=k.navn, status=k.status, cik=treff[0] if treff else "",
-                        sec_navn=treff[1] if treff else "", hvordan=hvordan))
+                        sec_navn=treff[1] if treff else "", sic=sic, sic_tekst=sic_tekst,
+                        hvordan=hvordan))
 kobling = pd.DataFrame(kobling)
 kobling.to_csv("serier/regnskap_sec_cik.csv", index=False)
 print("KOBLING TIL SEC (kontroller navnene):")

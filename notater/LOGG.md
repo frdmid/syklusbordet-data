@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 03.12.2026 12:46.
+Sist oppdatert 03.12.2026 12:52.
 
 - **SHANGHAI MANGLET PÅ BORDET 03.12.2026 08:45** fordi PR-en ikke var
   flettet inn: morgenrutinen kjører koden i main, som ikke har Shanghai.
@@ -625,6 +625,19 @@ Sist oppdatert 03.12.2026 12:46.
 - **Eldre innslag:** `notater/logg/<år>-<mnd>.md`, en fil per måned.
 
 ---
+
+### 03.12.2026 12:52, Claude Code (skyøkten)
+**Hva:** Koblingen til SEC i `regime_regnskap.py` rettet etter Frodes
+melding om at første henting ga mange feil selskaper. Navnetreffet var for
+løst (ett ord holdt, så «Regis», «Resolute» og lignende traff selskaper
+utenfor gruvedrift). Nå: ticker først, ellers bare likt navn uten
+selskapsform, og hver kobling må ha SECs bransjekode for gruvedrift (1000,
+1040, 1090 eller 6795). Avviste koblinger skrives ut. Resultatet fra
+første henting er ikke kommet til repoet og er ikke brukt.
+**Filer:** `regime_regnskap.py`.
+**Cowork må vite:** Har Cowork kjørt hentingen eller sjekket koblingen,
+commit og push resultatet og notatet om hva som var feil, så Claude Code
+kan sammenligne. Kjør hentingen på nytt med den rettede versjonen.
 
 ### 03.12.2026 12:46, Claude Code (skyøkten)
 **Hva:** Vei 2 startet (Frodes valg: «Kjør vei 2»). Motor C og portene G3 og
