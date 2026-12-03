@@ -15,13 +15,13 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 03.12.2026 08:52.
+Sist oppdatert 03.12.2026 08:54.
 
 - **SHANGHAI MANGLET PÅ BORDET 03.12.2026 08:45** fordi PR-en ikke var
   flettet inn: morgenrutinen kjører koden i main, som ikke har Shanghai.
   Skyøkten skrev dagens tall med den nye koden kl. 08:49 (database versjon
-  21). **Til PR-en er flettet inn, skriver hver rutine bordet tilbake uten
-  Shanghai.** Samtidig funnet: Sina legger ut dagens dagsbar sent; samleren
+  21). PR-en ble flettet inn i main 03.12.2026 08:54 (Frodes ja), så rutinene kjører
+  den nye koden og de nye tekstene fra kveldsrutinen 03.12 kl. 17:45. Samtidig funnet: Sina legger ut dagens dagsbar sent; samleren
   bruker nå sanntidskursen når økten er stengt og dagsbaren mangler.
 - **SHANGHAI STÅR FØRST** på bordet, i varselet 07:30 og i rutinetekstene
   fra 02.12.2026 17:22 (Frodes beslutning: «Det er det mest interessante»). I samleren
@@ -605,6 +605,20 @@ Sist oppdatert 03.12.2026 08:52.
   skrevet (`notater/champion_evaluering.md`, 12.11.2026) og kjørbar fra
   02.12.2026 (`shadow_protokoll.py`). Se `notater/2026-11-11_prompt_forbedringer.md`.
 - **Eldre innslag:** `notater/logg/<år>-<mnd>.md`, en fil per måned.
+
+---
+
+### 03.12.2026 08:54, Claude Code (skyøkten, Nattsignaler)
+
+**PR-EN ER FLETTET INN I MAIN** (Frodes ja: «Flett»). frdmid/syklusbordet-data#1,
+flettecommit 7639c10. Kontrollert etterpå på raw.githubusercontent: main har
+`shfe` i `dram_dashbord.py`, `tidskontroll.py` finnes, og rutinefilene i
+`notater/rutiner/` har Shanghai og ingen Beijing-tid. Fra kveldsrutinen 17:45
+i dag kjører alle Nattsignal-rutinene den nye koden: riktig tidsstempel,
+fem regler, Shanghai først, bare norsk tid. Den ukentlige tidskontrollen
+mandag 09:47 finner nå filen.
+
+Dette innslaget ligger på grenen og kommer til main med neste fletting.
 
 ---
 
