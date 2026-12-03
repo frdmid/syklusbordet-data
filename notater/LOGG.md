@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 03.12.2026 11:58.
+Sist oppdatert 03.12.2026 12:08.
 
 - **SHANGHAI MANGLET PÅ BORDET 03.12.2026 08:45** fordi PR-en ikke var
   flettet inn: morgenrutinen kjører koden i main, som ikke har Shanghai.
@@ -606,13 +606,27 @@ Sist oppdatert 03.12.2026 11:58.
   02.12.2026 (`shadow_protokoll.py`). Se `notater/2026-11-11_prompt_forbedringer.md`.
 - **VERDSETTELSESREGIMER FOR GRUVER, DESIGN 03.12.2026** (Frodes bestilling).
   `notater/2026-12-03_verdsettelsesregimer_gruver.md`. Bare design: ingenting
-  kjørt, ingenting på bordet endret. Del 9 (11:58) er verktøyet: en månedlig
-  portefølje som kjøper det markedet begynner å betale for, med metallprisen
-  ute av signalet og porteføljen målt mot sektoren. Seks åpne valg for Frode
-  står i notatet.
+  kjørt, ingenting på bordet endret. Del 9 er verktøyet. **Avgjort av Frode
+  03.12.2026:** motor C (endringen i prisen på egenskaper), kvartalsvis
+  handel, 20 til 25 selskaper store og små med kvoter for størrelse og
+  geografi, beta mot gull låst til sektorens, målt mot sektoren uten
+  sikring, regimet «giring» ute. Gjenstår: hvilke børser megleren gir
+  tilgang til, endelige kvoter, og om fase 1 skal startes.
 - **Eldre innslag:** `notater/logg/<år>-<mnd>.md`, en fil per måned.
 
 ---
+
+### 03.12.2026 12:08, Claude Code (skyøkten)
+**Hva:** Frodes beslutninger for porteføljeverktøyet ført inn i del 9.4 og
+9.8 i designnotatet: motor C, kvartalsvis handel etter rapportsesongen
+(siste handelsdag i februar, mai, august og november), 20 til 25 selskaper
+med kvoter for størrelse og geografi (etter hvor produksjonen er), beta mot
+gull låst til universets, målestokk GDX.L og GDXJ.L i samme forhold som
+kvotene, og universet likevektet som ren målestokk. R2 er ute. Backtesten
+skal kjøre alle tre månedsforskyvninger og månedlig handel til sammenligning.
+**Filer:** `notater/2026-12-03_verdsettelsesregimer_gruver.md`.
+**Cowork må vite:** Motor C krever regnskap og reserver for hånd (fase 2).
+Ingenting er bestilt ennå.
 
 ### 03.12.2026 11:58, Claude Code (skyøkten)
 **Hva:** Del 9 i designnotatet for verdsettelsesregimer: et verktøy for en

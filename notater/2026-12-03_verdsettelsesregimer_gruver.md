@@ -315,7 +315,7 @@ kjøring, resultatet i loggen, og ingen terskel flyttes etterpå.
 
 ---
 
-## 9. Verktøy: månedlig portefølje ved starten av et regime
+## 9. Verktøy: portefølje ved starten av et regime (kvartalsvis fra 03.12.2026 12:04)
 
 Tillegg 03.12.2026 11:58, etter Frodes bestilling: «Jeg ønsker å bruke denne
 kunnskapen til å lage et verktøy som setter opp en månedlig portefølje basert
@@ -402,25 +402,94 @@ B og D som målestokker verktøyet må slå. **Slår C ikke B, gjør
 regimeprosjektet ingen nytte i porteføljen**, og da er B verktøyet og
 regimene blir forklaring. Det er et ærlig og ganske sannsynlig utfall.
 
-### 9.4 Porteføljeregelen (forslag, settes endelig i fase 0)
+### 9.4 Porteføljeregelen (oppdatert 03.12.2026 12:04 etter Frodes beslutninger)
 
-- Univers: gullprodusenter og utbyggere fra regimeprosjektet, med
-  likviditetskrav (for eksempel minst 2 mill. dollar omsetning per dag) og
-  bare papirer en norsk privatkunde kan kjøpe (enkeltaksjer, ikke
-  amerikanske fond).
-- Skår per selskap: hver egenskap standardiseres i tverrsnittet, og veies med
-  motorens vekter. Bare tall kjent ved månedsslutt, regnet fra
-  publiseringsdato.
-- Utvalg: de 10 til 15 beste, likevektet eller vektet med invers
-  volatilitet. Høyst 30 % i ett land, høyst 10 % i ett selskap.
-- Beta mot gull låses til universets, ved å justere vektene.
-- Buffer mot handel: et selskap byttes bare ut når det faller under plass 20,
-  så porteføljen ikke snus helt hver måned.
-- Handelskostnader og valuta regnes inn: kurtasje, spread (høy i små
-  gruveaksjer) og valutaveksling.
-- Rebalansering siste handelsdag i måneden, med tidspunkt og tidssoner etter
-  `tid-og-tidssoner` (Toronto, New York, London, Sydney og Johannesburg har
-  ulik sommertid).
+Frodes beslutninger 03.12.2026: porteføljen skal ha samme følsomhet for gull
+som sektoren og måles mot sektoren, uten sikring. 20 til 25 selskaper, store
+og små, med geografisk spredning. Kvartalsvise handler i stedet for
+månedlige.
+
+**Følger av beslutningene:**
+
+- **Regimet «giring» (R2) er ute av verktøyet.** Med beta låst til
+  sektorens er det ingenting å kjøpe i det regimet. Det beholdes i
+  regimeprosjektet som forklaring.
+- **Størrelse og geografi blir struktur, ikke bare signal.** Kvotene under
+  bestemmer fordelingen; skåren velger innenfor hver kvote. Fraser-skåren
+  brukes fortsatt til å velge innenfor kvotene, men kan ikke gjøre
+  porteføljen ensidig.
+- **Universet må være minst 60 til 80 selskaper.** Velges 20 til 25 av
+  30, blir porteføljen nesten lik sektoren, og det er ingenting å vinne.
+  Gevinsten vil uansett være mindre og jevnere enn i en smal portefølje.
+
+**Univers:**
+
+- Gullprodusenter og utbyggere med regnskap, notert der Frodes megler gir
+  tilgang (må avklares: New York, Toronto og London er trolig greit;
+  Sydney og Johannesburg er usikkert, men flere av de store derfra har
+  papirer i New York).
+- Likviditet: minst 2 mill. dollar omsetning per dag for store, minst 0,5
+  mill. for små. Kravet måles med tall kjent da.
+- Bare enkeltaksjer, ikke amerikanske fond.
+
+**Kvoter (forslag, settes endelig i fase 0):**
+
+- Størrelse: 8 til 10 store (markedsverdi over 5 mrd. dollar), 12 til 15
+  mellomstore og små (0,3 til 5 mrd.).
+- Geografi, målt etter hvor produksjonen er, ikke hvor aksjen er notert:
+  minst tre av fem regioner (Nord-Amerika, Latin-Amerika, Afrika, Australia
+  og Stillehavet, Asia og resten), høyst 35 % av porteføljen i én region.
+
+**Vekter:**
+
+- Utgangspunkt likevekt, 4 til 5 % per selskap. Skåren vipper vektene innenfor
+  2 til 7 %.
+- Beta mot gull låses til universets: vektene justeres så lite som mulig fra
+  skårvektene til porteføljens beta er lik universets. Beta estimeres på 104
+  uker mot gull og trekkes mot sektorsnittet, fordi enkeltselskapers beta er
+  støyete.
+- **Kontrollen på at metallprisen er ute:** i backtesten skal
+  meravkastningen mot sektoren ha korrelasjon nær null med gullprisen. Er den
+  ikke det, virker låsingen ikke, og det rapporteres.
+
+**Kvartalsvis handel:**
+
+- Bytter fire ganger i året, etter rapportsesongen: siste handelsdag i
+  februar, mai, august og november. Da er kvartalstallene publisert
+  (40-F og 20-F kommer senere enn 10-K), og reservene for året før kommer i
+  februar og mars. Flere sørafrikanske og australske selskaper rapporterer
+  bare halvårlig; for dem brukes siste publiserte tall.
+- Buffer: et selskap byttes bare ut når det faller under 1,5 ganger kvoten
+  i sin gruppe (med 10 store: under plass 15 blant de store), så omsetningen
+  holdes nede.
+- Ingen unntaksregel mellom kvartalene i første versjon. Det holder reglene
+  enkle å forhåndsregistrere.
+- Tidspunkt og tidssoner etter `tid-og-tidssoner` (Toronto, New York,
+  London, Sydney og Johannesburg har ulik sommertid).
+
+**Målestokker:**
+
+- Hovedmålestokk: det Frode ellers ville kjøpt, en blanding av GDX.L og
+  GDXJ.L i samme forhold som kvotene for store og små.
+- Ren målestokk for utvalget: universet likevektet innenfor de samme
+  kvotene. Den viser om skåren velger bedre enn tilfeldig.
+
+**Hvorfor kvartalsvis, og hva det koster:**
+
+- For: egenskapene oppdateres uansett bare hvert kvartal eller år, regimer
+  varer år og ikke måneder, og handelskostnadene i små gruveaksjer er høye.
+  Med 20 til 25 papirer blir månedlig handel dyrt.
+- Mot: verktøyet reagerer i snitt 1,5 måneder senere ved starten av et
+  regime, og det er nettopp der gevinsten skal ligge.
+- Alternativer som ble vurdert: kvartalsvis med en unntaksregel når
+  regimesignalet skifter kraftig (raskere, men en ekstra regel å
+  forhåndsregistrere og en ny måte å overtilpasse på), og tre transjer der
+  en tredjedel byttes hver måned (fjerner flaksen i hvilke måneder som
+  velges, men tredobler antall handler).
+- Valgt: rent kvartalsvis. **I backtesten kjøres alle tre månedsforskyvninger**
+  (februar, mars og april som start), og spredningen mellom dem rapporteres.
+  Månedlig handel kjøres som sammenligning, så det er målt hva som tapes på
+  å vente.
 
 ### 9.5 Testing
 
@@ -457,8 +526,14 @@ verktøy og en målestokk tidlig.
 
 ### 9.8 Åpne valg for Frode
 
-4. Metallprisen: bare ute av signalet (portefølje målt mot sektoren), eller
-   også sikret bort i beholdningen?
-5. Regimet «giring» (R2): ta det ut av verktøyet, eller tillate
-   metalleksponering i det regimet?
-6. Antall selskaper og hvor mye handel som tåles per måned.
+Avgjort 03.12.2026: metallprisen (målt mot sektoren, ingen sikring), R2 (ute),
+antall selskaper (20 til 25), handelshyppighet (kvartalsvis) og motoren
+(C, endringen i prisen på egenskaper; Frode 12:04). B og D er fortsatt
+målestokkene C må slå. Siden C trenger regnskap og reserver punkt i tid,
+finnes den første ekte utgaven av verktøyet først etter fase 2 og 3; fase 1
+gir bare målestokkene. Gjenstår:
+
+1. Hvilke børser Frodes megler gir tilgang til. Det avgjør universet.
+2. Kvotene for størrelse og geografi i 9.4 er forslag; de settes endelig i
+   fase 0.
+3. Om fase 1 skal startes.
