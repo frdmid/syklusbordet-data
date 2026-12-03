@@ -434,8 +434,8 @@ regimene blir forklaring. Det er et ærlig og ganske sannsynlig utfall.
 3. **Skyggeportefølje fra registreringsdato**, på samme måte som
    Challengerne i `shadow_challenger.py`: regelen fryses med hash, hver måned
    logges uten mulighet til å endre bakover. Med så få regimeskift vil
-   backtesten domineres av én eller to overganger, så den framoverlogget
-   skyggen er den eneste rene testen. Ekte penger først når skyggen har gått
+   backtesten domineres av én eller to overganger, så skyggen, som logges
+   framover, er den eneste rene testen. Ekte penger først når skyggen har gått
    en avtalt periode.
 
 ### 9.6 Realistisk forventning
