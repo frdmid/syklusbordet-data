@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 03.12.2026 12:07.
+Sist oppdatert 03.12.2026 12:08.
 
 - **SHANGHAI MANGLET PÅ BORDET 03.12.2026 08:45** fordi PR-en ikke var
   flettet inn: morgenrutinen kjører koden i main, som ikke har Shanghai.
@@ -608,14 +608,27 @@ Sist oppdatert 03.12.2026 12:07.
   `notater/2026-12-03_verdsettelsesregimer_gruver.md`. Bare design: ingenting
   kjørt, ingenting på bordet endret. Del 9 er verktøyet. **Avgjort av Frode
   03.12.2026:** motor C (endringen i prisen på egenskaper), kvartalsvis
-  handel, 5 til 10 selskaper i porteføljen og 20 til 25 i universet (store
-  og små, kvoter for størrelse og region), beta mot gull låst til
-  universets, målt mot sektoren uten sikring, regimet «giring» ute.
-  Gjenstår: hvilke børser megleren gir tilgang til, endelige kvoter, ett
-  eller to nivåer for motor C, og om fase 1 skal startes.
+  handel, 5 til 10 selskaper i porteføljen, universet alle som oppfyller
+  kravene (minst 20, gjerne flere, uavhengig av megleren), porteføljen bare
+  blant de kjøpbare, beta mot gull låst til universets, målt mot sektoren
+  uten sikring, regimet «giring» ute. Gjenstår: hvilke børser megleren gir
+  tilgang til, startår for håndarbeidet (2008 eller 2010), og om fase 1
+  skal startes.
 - **Eldre innslag:** `notater/logg/<år>-<mnd>.md`, en fil per måned.
 
 ---
+
+### 03.12.2026 12:08, Claude Code (skyøkten)
+**Hva:** Universet utvidet etter Frodes ønske («eller mer i universet hvis
+det er mulig»): alle gullprodusenter og utbyggere over 0,3 mrd. dollar som
+oppfyller likviditetskravet, på alle store gruvebørser, uten tak og med 20
+som minimum. Analyseuniverset avhenger ikke av megleren; porteføljen (5 til
+10) velges bare blant de kjøpbare. Kvotene i universet er fjernet;
+grensene ligger i porteføljen. Spørsmålet om ett eller to nivåer for motor
+C er dermed besvart.
+**Filer:** `notater/2026-12-03_verdsettelsesregimer_gruver.md`.
+**Cowork må vite:** Håndarbeidet i fase 2 blir større: rundt 900
+selskapsår med 50 selskaper fra 2008, mindre fra 2010. Ingenting bestilt.
 
 ### 03.12.2026 12:07, Claude Code (skyøkten)
 **Hva:** Frodes korrigering ført inn i del 9.4 og 9.8: porteføljen har 5 til

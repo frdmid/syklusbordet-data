@@ -408,6 +408,8 @@ Frodes beslutninger 03.12.2026: porteføljen skal ha samme følsomhet for gull
 som sektoren og måles mot sektoren, uten sikring. Kvartalsvise handler.
 Motor C. **Korrigert 12:07: porteføljen skal ha 5 til 10 selskaper, og
 universet som analyseres 20 til 25**, store og små, med geografisk spredning.
+**Utvidet 12:08: gjerne flere i universet hvis det er mulig.** Universet er
+derfor alle som oppfyller kravene under, uten tak, med 20 som minimum.
 
 **Følger av beslutningene:**
 
@@ -420,30 +422,41 @@ universet som analyseres 20 til 25**, store og små, med geografisk spredning.
   et prosjekt som feiler) kan avgjøre et helt år.
 - **Spredningen må ligge i universet.** Universet bygges med kvoter for
   størrelse og region; porteføljen får enklere grenser (under).
-- **Motor C blir svakere med 20 til 25 selskaper.** Prisen på en egenskap
+- **Motor C blir svakere med få selskaper.** Med 40 til 60 halveres
+  omtrent problemet under, og regresjon med flere egenskaper samtidig blir
+  mulig. Prisen på en egenskap
   anslås fra hvordan multippelen henger sammen med egenskapen på tvers av
   selskapene. Med 22 selskaper har en rangkorrelasjon en usikkerhet på rundt
   ±0,2, så bare store skift kan skilles fra støy. Det betyr: høyst 4 til 6
   egenskaper, hver målt for seg (rangkorrelasjon, ikke en regresjon med alle
   samtidig), og snittet over de siste 4 kvartalene før endringen leses.
-  Alternativet er to nivåer (se 9.8).
 - **Universet bestemmes av en regel, ikke av en liste fra i dag.** Velges de
   20 til 25 selskapene som finnes nå, er alle overlevere, og backtesten blir
   for god. Hvert kvartal tas de som oppfylte kravene med tall kjent da.
 
-**Univers (20 til 25, regel som gjelder hvert kvartal):**
+**Univers (alle som oppfyller kravene, minst 20, regel som gjelder hvert kvartal):**
 
-- Gullprodusenter og utbyggere med regnskap, notert der Frodes megler gir
-  tilgang (må avklares: New York, Toronto og London er trolig greit;
-  Sydney og Johannesburg er usikkert, men flere av de store derfra har
+- Gullprodusenter og utbyggere med regnskap, på alle store gruvebørser
+  (New York, Toronto, London, Sydney, Johannesburg). **Analyseuniverset
+  avhenger ikke av megleren**: et selskap som bare er notert i Sydney, sier
+  like mye om hva markedet betaler for. **Porteføljen velges bare blant dem
+  Frode kan kjøpe** (må avklares: New York, Toronto og London er trolig
+  greit; Sydney og Johannesburg er usikkert, men flere av de store derfra har
   papirer i New York).
 - Likviditet: minst 2 mill. dollar omsetning per dag for store, minst 0,5
   mill. for små.
-- Kvoter: rundt 10 store (markedsverdi over 5 mrd. dollar) og 12 til 15
-  mellomstore og små (0,3 til 5 mrd.), de største som oppfyller kravene i hver
-  gruppe. Minst tre av fem regioner representert, målt etter hvor
-  produksjonen er (Nord-Amerika, Latin-Amerika, Afrika, Australia og
-  Stillehavet, Asia og resten).
+- Markedsverdi over 0,3 mrd. dollar. Store er over 5 mrd., resten
+  mellomstore og små. Ingen kvoter i universet, men fordelingen på størrelse
+  og region rapporteres hvert kvartal (regionen målt etter hvor produksjonen
+  er: Nord-Amerika, Latin-Amerika, Afrika, Australia og Stillehavet, Asia og
+  resten).
+- Hvor mange det blir, må måles i fase 1. Mitt grove anslag, ikke målt: 40 til
+  70 i dag, færre rundt 2005.
+- **Det som setter grensen er håndarbeidet**, ikke markedet. Reserver, AISC
+  og land må leses fra årsrapporter. 50 selskaper fra 2008 gir rundt 900
+  selskapsår. Det kan kuttes ved å starte i 2010 (dekker toppen i 2011,
+  nedturen og snuen i 2019), og ved å hente alt som finnes i SEC XBRL og ESEF
+  maskinelt først.
 - Bare enkeltaksjer, ikke amerikanske fond.
 
 **Portefølje (5 til 10):**
@@ -481,7 +494,7 @@ universet som analyseres 20 til 25**, store og små, med geografisk spredning.
 
 - Hovedmålestokk: det Frode ellers ville kjøpt, en blanding av GDX.L og
   GDXJ.L i samme forhold som store og små i universet.
-- Ren målestokk for utvalget: de 20 til 25 i universet, likevektet. Den viser
+- Ren målestokk for utvalget: de kjøpbare i universet, likevektet. Den viser
   om skåren velger bedre enn tilfeldig.
 - Tilfeldig utvalg: 1 000 tilfeldige porteføljer av samme størrelse med de
   samme grensene. Med så få selskaper er det den ærligste prøven på om
@@ -541,18 +554,15 @@ verktøy og en målestokk tidlig.
 
 Avgjort 03.12.2026: metallprisen (målt mot sektoren, ingen sikring), R2 (ute),
 handelshyppighet (kvartalsvis), motoren (C, endringen i prisen på egenskaper;
-Frode 12:04) og størrelsen: 5 til 10 selskaper i porteføljen, 20 til 25 i
-universet (Frode 12:07). B og D er fortsatt målestokkene C må slå. Siden C
+Frode 12:04) og størrelsen: 5 til 10 selskaper i porteføljen, universet minst
+20 til 25 og gjerne flere (Frode 12:07 og 12:08). Dermed er spørsmålet om ett
+eller to nivåer for motor C i praksis besvart: ett bredt univers styrt av en
+regel, der porteføljen velges blant dem som kan kjøpes. B og D er fortsatt målestokkene C må slå. Siden C
 trenger regnskap og reserver punkt i tid, finnes den første ekte utgaven av
 verktøyet først etter fase 2 og 3; fase 1 gir bare målestokkene. Gjenstår:
 
 1. Hvilke børser Frodes megler gir tilgang til. Det avgjør universet.
 2. Kvotene for størrelse og geografi i 9.4 er forslag; de settes endelig i
    fase 0.
-3. Ett eller to nivåer for motor C. Ett nivå: prisen på egenskapene anslås
-   på de samme 20 til 25 som handles; enklest og minst håndarbeid, men
-   støyete. To nivåer: prisen anslås på et bredere analyseunivers (60 til
-   80, bare for å lese hva markedet betaler for), og porteføljen velges
-   fortsatt fra de 20 til 25. Sikrere anslag, men rundt tre ganger så mye
-   håndarbeid i fase 2.
+3. Startår for håndarbeidet i fase 2: 2008 eller 2010.
 4. Om fase 1 skal startes.
