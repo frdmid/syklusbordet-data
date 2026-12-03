@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 03.12.2026 12:37.
+Sist oppdatert 03.12.2026 12:46.
 
 - **SHANGHAI MANGLET PÅ BORDET 03.12.2026 08:45** fordi PR-en ikke var
   flettet inn: morgenrutinen kjører koden i main, som ikke har Shanghai.
@@ -616,11 +616,30 @@ Sist oppdatert 03.12.2026 12:37.
   **Fase 1 kjørt 03.12.2026 12:37:** port G1 består ikke (ingen skift i premiene for
   egenskaper fra kurser), motor B er ikke bedre enn tilfeldig. Gratis kurser
   mangler for omtrent halvparten av sektoren før 2020 (døde selskaper).
-  Regnskapshypotesen er ikke prøvd. Etter regelen stopper eller snevres
-  fase 2 inn; venter på Frode. Se del 10 i notatet.
+  Regnskapshypotesen er ikke prøvd. Se del 10 i notatet.
+  **Vei 2 valgt av Frode 03.12.2026:** fase 2 snevret inn til 2019 til 2026.
+  Motor C og portene G3 og G4 er forhåndsregistrert (del 11). SEC-tallene
+  hentes med `regime_regnskap.py`, som krever at Frode setter `SEC_UA`
+  selv. Cowork har fått bestilling på tallene for hånd
+  (`notater/bestilling_cowork_regime_fase2.md`).
 - **Eldre innslag:** `notater/logg/<år>-<mnd>.md`, en fil per måned.
 
 ---
+
+### 03.12.2026 12:46, Claude Code (skyøkten)
+**Hva:** Vei 2 startet (Frodes valg: «Kjør vei 2»). Motor C og portene G3 og
+G4 er forhåndsregistrert i del 11 av designnotatet, før regnskapstallene er
+hentet. Nytt skript `regime_regnskap.py` henter XBRL-tall fra SEC; det
+leser kontaktadressen fra miljøvariabelen `SEC_UA` og har ingen adresse i
+koden (Frode setter den selv når han kjører det). Bestilling til Cowork med
+tomme maler for tallene som må leses for hånd.
+**Filer:** `regime_regnskap.py`, `notater/bestilling_cowork_regime_fase2.md`,
+`config/regime_manuell.csv`, `config/fraser_iai.csv`, del 11 i
+`notater/2026-12-03_verdsettelsesregimer_gruver.md`.
+**Cowork må vite:** Ny bestilling i `notater/bestilling_cowork_regime_fase2.md`:
+reserver, produksjon, AISC, land, antall gruver og mer for rundt 40 selskaper,
+regnskapsår 2018 til 2025, med publiseringsdato for hvert tall. Cowork eier
+`config/regime_manuell.csv` og `config/fraser_iai.csv`.
 
 ### 03.12.2026 12:37, Claude Code (skyøkten)
 **Hva:** Fase 1 i verdsettelsesregimer kjørt (`sonde_kjor_regime_fase1.py`).

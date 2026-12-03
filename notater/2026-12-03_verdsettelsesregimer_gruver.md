@@ -640,3 +640,98 @@ låsing gjennom valget og ikke bare vektene).
   svakt nei.
 - Etter regelen satt før kjøring skal fase 2 nå stoppe eller snevres inn.
   Det er Frodes valg.
+
+---
+
+## 11. Fase 2, vei 2: forhåndsregistrering (03.12.2026 12:46)
+
+Frodes valg 03.12.2026: «Kjør vei 2». Regnskapshypotesen prøves direkte med
+motor C, bare der dekningen er god (regnskapsår 2018 til 2025, rebalansering
+2020 til 2026). Alt i denne delen er satt FØR regnskapstallene er hentet.
+
+### Data
+
+- **Fase 2a:** regnskapstall fra SEC (XBRL) for selskapene som rapporterer
+  dit, hentet med `regime_regnskap.py` til `serier/regnskap_sec.csv`. Bare
+  årsrapporter (10-K, 20-F, 40-F). Kursene er de samme som i fase 1.
+- **Fase 2b:** i tillegg tallene Cowork leser for hånd
+  (`notater/bestilling_cowork_regime_fase2.md`): reserver, ressurser,
+  produksjon, AISC, gullandel, antall gruver, land, letekostnad og oppkjøp,
+  og Fraser-indeksen per land.
+- **Punkt i tid:** et tall brukes først dagen etter at rapporten ble levert
+  (SECs «filed», Coworks «publisert»). Brukes alltid den siste årsrapporten
+  som var levert før dagen før rebalanseringen.
+- **Valuta:** alt til dollar med valutakursen ved periodens slutt.
+
+### Prisingen (avhengig variabel)
+
+log(EV/EBITDA) ved hver månedsslutt, der EV er markedsverdi pluss gjeld
+minus kontanter, og EBITDA er driftsresultat pluss avskrivninger fra siste
+årsrapport. Bare EBITDA over null. Markedsverdi er aksjeantallet fra siste
+rapport ganger kursen, rettet for splitter etter rapporten og for
+ADR-forholdet. I 2b vises også EV per unse i reserve og ressurs, men den
+avgjør ikke.
+
+### Egenskapene (ingen av dem inneholder aksjekursen)
+
+| Navn | Mål | Fase |
+|---|---|---|
+| storrelse | log inntekt i dollar | 2a |
+| margin | EBITDA delt på inntekt | 2a |
+| kontantstrom | (driftskontantstrøm minus investeringer) delt på inntekt | 2a |
+| soliditet | (kontanter minus gjeld) delt på eiendeler | 2a |
+| vekst | endring i inntekt i dollar fra året før | 2a |
+| investering | investeringer delt på avskrivninger (selskapets egen B2) | 2a |
+| reservelevetid | reserver delt på produksjon | 2b |
+| kostnad | minus AISC (høy = lav kostnad) | 2b |
+| geografi | produksjonsvektet Fraser-indeks | 2b |
+| diversifisering | antall gruver i drift | 2b |
+| spesialisering | gullandel av inntekt | 2b |
+| funn | vekst i reserver og ressurser uten oppkjøp, delt på ressursene året før | 2b |
+
+P/E og EV/EBITDA er prisen selv, så de står på venstre side og ikke blant
+egenskapene.
+
+### Motor C
+
+- θ_k ved månedsslutt m: rangkorrelasjonen mellom prisingen og egenskap k på
+  tvers av selskapene, minst 12 selskaper.
+- Endringen: snittet av θ_k for de tre siste månedene (m−3 til m−1) minus
+  snittet for de tolv før (m−15 til m−4). Måned m brukes ikke; den har
+  rebalanseringsdagens kurs.
+- Vekt per egenskap = endringen delt på summen av absoluttverdiene. Skår =
+  sum av vekt ganger standardisert rang. Kjøp det markedet begynner å betale
+  mer for.
+- Porteføljeregelen fra del 9.4, 8 selskaper, kvartalsvis
+  (februar, mai, august, november, og de to andre forskyvningene), samme
+  kostnader.
+- **Endret låsing** (lærdommen fra fase 1, der låsingen ikke lyktes i 25 til
+  50 % av kvartalene): grenser 5 til 25 % per selskap. Går låsingen
+  fortsatt ikke, byttes inntil tre ganger det svakest skårede selskapet på
+  feil side av målet ut med det best skårede ikke-valgte på riktig side,
+  innenfor reglene for størrelse og region. Vektene klippes på nytt etter
+  omregning, så ingen vekt går over grensen.
+
+### Portene
+
+- **G3 (skifter prisene på egenskapene?):** kvartalssnittet av θ_k. Testtall:
+  variansen i det rullende snittet over 4 kvartaler (8 er for langt med rundt
+  30 kvartaler). Nullfordeling: 2000 sirkulære blokktrekk med blokker på 2
+  kvartaler. Benjamini-Hochberg 10 % over egenskapene. «Skift finnes» hvis
+  minst én består.
+- **G4 (virker motor C?):** meravkastning mot universet (kjøpbare med
+  regnskapstall, likevektet) etter kostnader over null for hovedforskyvningen
+  og for medianen av de tre, før kostnader over 90-persentilen av 1000
+  tilfeldige porteføljer med samme regler, OG bedre etter kostnader enn motor
+  B kjørt på samme univers og periode. Kontroll: korrelasjonen mellom
+  meravkastningen og gull under 0,2 i absoluttverdi.
+- **Fase 2a er foreløpig og kan ikke stoppe prosjektet alene.** Fase 2b
+  avgjør. Har 2a færre enn 15 selskaper med tall i snitt per måned, kjøres
+  bare G3, og G4 venter på 2b.
+
+### Hva vi kan forvente
+
+Rundt 25 kvartaler og 20 til 50 selskaper. Testen har lav styrke: den kan
+vise et tydelig ja eller et nei, men en svak effekt vil ikke kunne skilles
+fra tilfeldigheter. 2020 til 2026 er dessuten for det meste en opptur i gull,
+så regimet «overlevelse» er knapt med.
