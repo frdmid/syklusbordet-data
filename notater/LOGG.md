@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 03.12.2026 08:52.
+Sist oppdatert 03.12.2026 11:52.
 
 - **SHANGHAI MANGLET PÅ BORDET 03.12.2026 08:45** fordi PR-en ikke var
   flettet inn: morgenrutinen kjører koden i main, som ikke har Shanghai.
@@ -604,9 +604,28 @@ Sist oppdatert 03.12.2026 08:52.
   Avgjort 18.11: onsdagsrutinen er en kopi fra repoet og er eneste vei inn. Championens evalueringsprotokoll er
   skrevet (`notater/champion_evaluering.md`, 12.11.2026) og kjørbar fra
   02.12.2026 (`shadow_protokoll.py`). Se `notater/2026-11-11_prompt_forbedringer.md`.
+- **VERDSETTELSESREGIMER FOR GRUVER, DESIGN 03.12.2026** (Frodes bestilling).
+  `notater/2026-12-03_verdsettelsesregimer_gruver.md`. Bare design: ingenting
+  kjørt, ingenting på bordet endret. Tre åpne valg for Frode står nederst i
+  notatet.
 - **Eldre innslag:** `notater/logg/<år>-<mnd>.md`, en fil per måned.
 
 ---
+
+### 03.12.2026 11:52, Claude Code (skyøkten)
+**Hva:** Prosjektdesign for verdsettelsesregimer i gruveaksjer (Frodes
+bestilling: hva markedet betaler for i ulike deler av syklusen, og hvordan
+det skifter). Hypotesen er skrevet som en prisingsfunksjon med vekter som
+endrer seg over tid, med tre nullmodeller som må slås (konstant prising med
+metallprisen inne, jevn glidning, og gulltrenden alene). Anbefalt rekkefølge:
+faktoravkastning fra kurser først (billig nei), så regnskap og reserver der
+skiftene ligger, så hendelser og språk som forklaring. Fire regimer er satt
+som hypoteser før data (overlevelse, giring, vekst og funn, disiplin), koblet
+til A, B, C, D og uro. Gull først, kobber og diversifiserte i fase 5.
+**Filer:** `notater/2026-12-03_verdsettelsesregimer_gruver.md`.
+**Cowork må vite:** Fase 2 krever håndarbeid fra årsrapporter (reserver,
+AISC, land, antall gruver), trolig rundt 540 rader for 30 selskaper. Ingenting
+er bestilt ennå; det venter på Frodes valg.
 
 ### 03.12.2026 08:52, Claude Code (skyøkten, Nattsignaler)
 
