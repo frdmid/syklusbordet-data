@@ -15,11 +15,100 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 02.12.2026 14:03.
+Sist oppdatert 03.12.2026 08:52.
 
+- **SHANGHAI MANGLET PÅ BORDET 03.12.2026 08:45** fordi PR-en ikke var
+  flettet inn: morgenrutinen kjører koden i main, som ikke har Shanghai.
+  Skyøkten skrev dagens tall med den nye koden kl. 08:49 (database versjon
+  21). **Til PR-en er flettet inn, skriver hver rutine bordet tilbake uten
+  Shanghai.** Samtidig funnet: Sina legger ut dagens dagsbar sent; samleren
+  bruker nå sanntidskursen når økten er stengt og dagsbaren mangler.
+- **SHANGHAI STÅR FØRST** på bordet, i varselet 07:30 og i rutinetekstene
+  fra 02.12.2026 17:22 (Frodes beslutning: «Det er det mest interessante»). I samleren
+  sorteres `SIGNALER` og `REGLER` etter `REKKEFOLGE_SIGNAL` og
+  `REKKEFOLGE_REGEL`; siden sorterer også selv (`ordne()`), så rekkefølgen
+  gjelder uansett hvilken utgave av samleren som skrev tallene.
+- **BARE NORSK TID i prosjektet og på bordet fra 02.12.2026 14:09** (Frodes
+  beslutning: «Jeg bor i Norge og min klokke viser norsk tid»). Alt som vises
+  (bordet, varsler, rapporter, rutinetekster, loggen og svar) skal ha norsk
+  tid. Flytter et tidspunkt seg med sommertiden, skrives begge: Shanghai er
+  «14:00 til 08:00 norsk tid om vinteren og 15:00 til 09:00 om sommeren».
+  Beijing-tid, New York-tid og UTC hører bare hjemme inne i koden.
+- **TIDSKONTROLL FRA 02.12.2026 13:47** (Frodes krav: «vi kan ikke ha feil som
+  skyldes slurv med tid som faktor»). `python3 tidskontroll.py` prøver hvordan
+  hver kilde merker barene (på ekte data), vinduene på 42 dager rundt hver
+  overgang mellom sommer- og vintertid, kalenderen og kjente feilmønstre i
+  koden. Skal kjøres før endringer i tidslogikk, før publisering og før nye
+  sonder; første linje er OK, ADVARSEL eller FEIL. Skillen
+  `.claude/skills/tid-og-tidssoner/SKILL.md` har sjekklisten. Skyrutinen
+  «Nattsignaler: tidskontroll mandag» (`trig_015f1iGdPpixvFyNAycRrzWP`,
+  mandag 09:47) kjører den fra main. **Regel: medgått tid regnes bare i UTC**
+  (`timer_mellom()`, `legg_til_timer()`); i Python er `b - a` og
+  `t + timedelta` veggklokke når tidspunktene har samme tidssone.
+- **HYDRO-SHANGHAI ER REGISTRERT SOM FEMTE REGEL 02.12.2026 13:39** (Frodes
+  beslutning). Nytt signal `shfe` i `SIGNALER`: SHFE-aluminium (AL0 hos
+  Sina), dagsbarens åpning til lukk, 21:00 til 15:00 Beijing, grense 1,0 %.
+  Ny regel `hydro_shfe` i `REGLER`, startdato 02.12.2026, krav 30 nye handler,
+  egen fane «Hydro-Shanghai». Den gamle Hydro-fanen heter «NHY.OL» med
+  «CME-aluminium» under. `i_utvalget` er funnperioden 2018 til 2026 (474
+  handler, 63,3 %, +0,56 %); simuleringen og renters rente dekker samme
+  periode. Kilde: `sina_natt()`, `sina_sanntid()` og `sina_kvarter()` i
+  `dram_dashbord.py`. Dagens tall tas fra sanntidskursen bare mens dagøkten i
+  Shanghai går (09:00 til 15:00 Beijing); under nattøkten tilhører kursen
+  NESTE handelsdag. Varselet 07:30 tar med Shanghai. **Rutinetekstene må
+  byttes for hånd** av Frode, fra
+  `notater/rutinetekster_nattsignaler_2026-12-02.md`, helst før grenen
+  flettes inn. **De gamle tallene i
+  utvalget er fjernet fra bordet** (Frode: «de var feil uansett»); de står i
+  loggen og i `sonder/nattvindu_tid.json`.
+- **SAMLEREN BRUKER RIKTIG TIDSSTEMPEL fra 02.12.2026 13:27** (Frodes bestilling).
+  `candles()`, `yahoo_timer_lang()` og `yahoo_timer()` i `dram_dashbord.py`
+  merker nå hver timesbar med tidspunktet den SLUTTER, og baren som pågår med
+  «nå» (`_slutt()`). Alt som bygger på dem følger med: telleverket,
+  simuleringen, renters rente, grafen, ordren og varselet 07:30.
+  `natt_saa_langt()` tar startkursen med `_naermeste()`, som `natt_per_dato()`.
+  `i_utvalget` i `REGLER` er byttet til de rettede tallene, med
+  `foer_rettelse` ved siden av, og siden sier hvorfor. Simuleringen (lange,
+  10 000 euro) går for DRAM.DE fra +2 769 til −499 euro, NOD fra +298 til
+  −640, AQ til +1 003 og Hydro til +337. **Rutinene kjører koden fra main**,
+  så rettelsen virker først når grenen er flettet inn. Reglene, grensene og
+  startdatoene er ikke endret.
+- **SHANGHAI-ALUMINIUM MOT HYDRO: NIVÅ 1,00 PROSENT, BESTÅR ALT**
+  (02.12.2026 13:27, `sonde_kjor_shfe_alu_hydro.py`). Nivået ble valgt på 2018 til 2026
+  (høyest t, 474 handler, 63,3 % treff, +0,56 % netto) og prøvd uendret på
+  2014 til 2017, som aldri var sett: 200 handler, 60,5 % treff, +0,31 %
+  netto, t 2,62; bare lange 101 handler og +0,45 %. Vinterdagene, der
+  signalet er ferdig 08:00, er like gode som sommerdagene. DNB og Telenor gir
+  ingenting. **IKKE REGISTRERT**, venter på Frode.
+- **TIDSSTEMPELFEIL I NATTVINDUET, FUNNET 02.12.2026** (skyøkten,
+  `sonde_kjor_nattvindu_tid.py`). Hyperliquid og Yahoo merker timesbaren med
+  tidspunktet den ÅPNER. `natt_per_dato()` i `dram_dashbord.py` og sondene
+  som fant reglene tok derfor sluttkursen 10:00, ikke 09:00, og 23:00 i
+  stedet for 22:00 (18:00 i stedet for 17:00 for aluminium). Den siste
+  timen ligger inne i økten handelen gjør. Med riktig vindu, på samme dager:
+  **DRAM.DE** korrelasjon 0,284 til 0,158, netto +1,80 til +0,75 %, lange
+  handler +1,53 til −0,39 %. **NOD.OL** 0,256 til 0,156, treff 58,5 til
+  52,0 %. **AQ.ST holder**: 0,365 til 0,303, treff 81,1 til 74,0 %, t 3,05.
+  **NHY.OL** 0,248 til 0,179, netto +0,68 til +0,35 %. Etter sondens egne
+  kriterier var grunnlaget for DRAM.DE og NOD i hovedsak den ekstra timen.
+  Avlesningene 07:30, 08:45 og 08:55 er IKKE rammet (der er siste bar
+  uferdig), men **telleverket er det**: det bruker `natt_per_dato()` på de
+  nye handlene. Ingenting er endret i reglene, samleren eller bordet; det er
+  Frodes valg.
+- **BREDT NATTSØK FOR OSLO BØRS 02.12.2026** (`sonde_kjor_nattsok_oslo.py`
+  og `sonde_kjor_nattsok_kina_kontroll.py`). 91 Oslo-papirer over 5 mill.
+  kroner om dagen mot 54 Yahoo-futures, 76 Hyperliquid-perper og 63
+  kinesiske futures, med USA (ES=F) regnet bort. Alle tre familiene har mer
+  enn tilfeldigheten gir, men det meste er kjente ting: amerikansk teknologi
+  (Nasdaq ut over S&P mot Pexip og Autostore) og Brent sett gjennom
+  kinesiske oljekontrakter. **Ett funn er både nytt og overlever: aluminium
+  i Shanghai (SHFE AL) mot Hydro**, t 8,17 over 2018 til 2026, og t 2,60 de
+  siste to årene ETTER at CME-aluminium (t 0,31), kobber og ES er regnet
+  bort. Shanghai bærer altså det CME-kontrakten bordet bruker i dag ikke
+  har. Ingenting registrert.
 - **Dashbord:** versjon 90, https://claude.ai/artifact/5fSPzKWdZhhV1vWB6DNZbF
-- **Nattsignaler:** eget dashbord for korte handler, **versjon 17** fra
-  02.12.2026, https://claude.ai/artifact/5k3ksWYG7HybsCUJR4qTzd . Kilden er
+- **Nattsignaler:** eget dashbord for korte handler, **versjon 20** fra
+  02.12.2026 17:22, https://claude.ai/artifact/5k3ksWYG7HybsCUJR4qTzd . Kilden er
   `dashbord/dram.html`, tallene fylles av `dram_dashbord.py` til samlingen
   `data`, dokumentet `dram`. Lenket fra Syklusbordet. Siden henter ingenting
   selv; alderen på tallene vises stort og blir rød etter et døgn.
@@ -519,6 +608,185 @@ Sist oppdatert 02.12.2026 14:03.
 
 ---
 
+### 03.12.2026 08:52, Claude Code (skyøkten, Nattsignaler)
+
+**SHANGHAI MANGLET PÅ BORDET** (Frode: «Shanghaisignalet mangler i
+dashbord»). Årsak: PR-en er ikke flettet inn, så kveldsrutinen 02.12 og
+morgenrutinen 08:45 kjørte koden i main, uten signalet `shfe` og fanen
+Hydro-Shanghai, og skrev over databasen. Siden viser det databasen har.
+
+Rettet for i dag: samleren fra grenen kjørt kl. 08:49 og skrevet til
+databasen med `merge` (versjon 20 til 21, historikken urørt). Vakthunden
+08:55 ser at tallene er fra i dag og lar dem stå. Kveldsrutinen 17:45 vil
+skrive dem tilbake hvis PR-en fortsatt ikke er flettet inn.
+
+**Ny feil funnet underveis:** Sinas dagsbarer hadde ikke dagens bar kl. 08:48
+(15:48 i Shanghai, nesten åtte timer etter at dagøkten stengte), så bordet
+viste gårsdagens signal (+0,92 %) og ingen ordre for Hydro-Shanghai.
+Sanntidskursen hadde baren: åpning 21 350, siste 21 175, klokkeslett 150000.
+`sina_natt()` bruker nå sanntidskursen for en ferdig bar når dagsbaren
+mangler (`sina_sanntid()` gir også klokkeslettet). Dagens signal: −0,82 %,
+under grensen, ingen handel. Ny prøve B7 i `tidskontroll.py` for akkurat
+dette; 29 av 29 lokale prøver består.
+
+Filer: `dram_dashbord.py`, `tidskontroll.py`.
+
+---
+
+### 02.12.2026 17:22, Claude Code (skyøkten, Nattsignaler)
+
+**SHANGHAI FØRST** (Frodes bestilling: «Legg shanghaisignalet først/øverst i
+dashbord og varsling. Det er det mest interessante.» Skyøkten er enig: det er
+det eneste signalet som er prøvd utenfor perioden det ble funnet i, det gir
+flest handler, og det blir ferdig først).
+
+- `dram_dashbord.py`: `SIGNALER` sorteres shfe, perp, alu og `REGLER`
+  hydro_shfe, dram, nod, aq, hydro. Standardregelen i `kommando()` hentes nå
+  ved navn (dram) og ikke som første i listen.
+- `dashbord/dram.html`: `ordne()` sorterer signalkortene, fanene og telleren.
+  Testet i Chromium: fanene er Signaler, Hydro-Shanghai, DRAM.DE, NOD.OL,
+  AQ.ST, NHY.OL; ingen feil i konsollen. Publisert som versjon 20.
+- `tidlig_varsel.py`: Shanghai først, og «Styrer Hydro-Shanghai (NHY.OL)»
+  så de to Hydro-reglene kan skilles.
+- `notater/rutiner/nattsignaler_*.txt` (Syklusbord-øktens pekerfiler, som
+  rutinene henter fra main): bare norsk tid for Shanghai (Beijing-tiden var
+  med fra notatet før det ble rettet 14:09), Shanghai først i bakgrunnen, i
+  sjekkene og i svarene. Virker når grenen er flettet inn.
+- Main er flettet inn i grenen igjen (loggkonflikt løst ved å sortere
+  innslagene etter tid), så PR-en kan flettes.
+
+Arbeidet ble avbrutt av brukergrensen mellom 14:20 og 17:20.
+
+Filer: `dram_dashbord.py`, `dashbord/dram.html`, `tidlig_varsel.py`,
+`notater/rutiner/nattsignaler_0730.txt`, `_0845.txt`, `_0855.txt`, `_1745.txt`.
+
+**Den andre økten må vite:** de fire rutinefilene er endret på grenen
+`claude/charming-cannon-q6cuxh`; ikke rett dem i main før den er flettet.
+
+---
+
+### 02.12.2026 14:15, Claude Code (skyøkten, Nattsignaler)
+
+**SHANGHAI MOT HYDRO FØR NATTØKTEN, 2005 TIL 2013** (Frodes bestilling: «Test
+shanghai mot perioden før nattsignalet. Fra 2005»). Sonde
+`sonde_kjor_shfe_foer_natt.py`, kriteriene F1 til F4 skrevet før kjøring,
+nivået låst på 1,00. Før desember 2013 hadde Shanghai bare dagøkt, 02:00 til
+08:00 norsk tid om vinteren og 03:00 til 09:00 om sommeren, uten noe av
+Vestens ettermiddag. Sluttdato 29.11.2013 med sikkerhetsrom. Perioden er aldri
+sett før. Tidskontrollen ga OK (kjent advarsel) før kjøring.
+
+- F1 korrelasjon +0,093, t 4,28 over 2 106 dager. Ja.
+- F2 på 1,00: 306 handler, treff 54,6 % (krav 55), netto +0,31 %, t 1,92. NEI,
+  på treffraten.
+- F3 bare lange: 153 handler, +0,14 %. Ja.
+- F4 2005 til 09.2007 (Hydro med olje og gass): 101 handler, 48,5 %, −0,04 %.
+  NEI. 10.2007 til 2013 (etter fusjonen med Statoil): 205 handler, 57,6 %,
+  +0,48 %, korrelasjon +0,107 (t 4,11). Ja.
+- Kontroller: DNB −0,30 %, Telenor +0,04 %. Hydro høyere enn begge.
+- Vinter (ferdig 08:00) 138 handler, +0,54 %; sommer (ferdig 09:00) 168
+  handler, +0,11 %.
+- Kurven: 1,50 gir 167 handler og +0,59 %, 2,00 gir 81 og +0,78 %; 0,50 og
+  0,75 gir nær null.
+
+Sammenhengen fantes altså uten nattøkt, men svakere enn 2018 til 2026
+(korrelasjon 0,09 mot 0,17), og bare etter at Hydro ble et rent
+aluminiumsselskap. Ingenting endret.
+
+Filer: `sonde_kjor_shfe_foer_natt.py` (ny), `sonder/shfe_foer_natt.json`,
+`sonder/sonde_kjor_shfe_foer_natt.txt`, `sonder_ferdige.txt`.
+
+---
+
+### 02.12.2026 14:10, Claude Code (skyøkten, Nattsignaler)
+
+**BEGGE HYDRO-SIGNALENE SAMTIDIG** (Frodes spørsmål: hvor ofte slår begge ut,
+og hva gir de handlene mot dagene med bare ett signal?). Sonde
+`sonde_kjor_hydro_begge.py`, beskrivende, kriteriene for hva som rapporteres
+skrevet før kjøring. Det første signalet er CME-aluminium, ikke LME.
+Tidskontrollen ga OK (med den kjente advarselen) før kjøring.
+
+384 handelsdager, 16.07.2024 til 01.12.2026 (2,4 år; CME-timesbarene rekker
+ikke lenger). De to nattbevegelsene korrelerer +0,68.
+
+| Gruppe | Handler | Per år | Treff | Netto | t |
+|---|---|---|---|---|---|
+| Begge, samme retning | 19 | 8,0 | 73,7 % | +0,56 % | 1,08 |
+| Bare CME | 11 | 4,6 | 36,4 % | −0,30 % | −0,53 |
+| Bare Shanghai | 43 | 18,1 | 60,5 % | +0,52 % | 2,07 |
+| Begge, mot hverandre | 0 | | | | |
+| CME-regelen alene | 30 | 12,6 | 60,0 % | +0,24 % | 0,63 |
+| Shanghai-regelen alene | 62 | 26,1 | 64,5 % | +0,53 % | 2,29 |
+
+Når CME slår ut, slår Shanghai også ut i 63 % av dagene; motsatt 31 %. De har
+aldri pekt hver sin vei. Bare lange: begge 11 handler +0,50 %, bare CME 6
+handler −0,35 %, bare Shanghai 20 handler +0,24 %. Alle gruppene utenom
+«bare Shanghai» er under 15 handler, og ingenting er signifikant i seg selv.
+Den verste dagen med begge (10.04.2025, tollkaoset, Hydro −5,18 %) trekker
+snittet for «begge» mye ned.
+
+Filer: `sonde_kjor_hydro_begge.py` (ny), `sonder/hydro_begge.json`,
+`sonder/sonde_kjor_hydro_begge.txt`, `sonder_ferdige.txt`.
+
+---
+
+### 02.12.2026 14:09, Claude Code (skyøkten, Nattsignaler)
+
+**BARE NORSK TID** (Frodes beslutning: «Bruk bare norsk tid i prosjektet og
+dashbordet. Jeg bor i norge og min klokke viser norsk tid»).
+
+- Bordet: Shanghai-vinduet står nå som «14:00 til 08:00 norsk tid» (vintertid,
+  regnet ut per dag, så det blir 15:00 til 09:00 om sommeren), og teksten om
+  signalet og forklaringen under nattsignalet sier begge tidene i norsk tid.
+  Pausene i Shanghai står som 18:00 og 02:00 norsk tid (19:00 og 03:00 om
+  sommeren). «Ikke UTC» er tatt ut av teksten for de andre signalene, og en
+  gammel tekst som sa «før klokka 15:00 norsk tid» om perpen (feil vindu) sier
+  nå «før vinduet lukkes». Publisert som versjon 19, og signaltekstene er
+  skrevet til databasen (versjon 19, bare feltet `signaler`).
+- `tidskontroll.py`: kalenderen viser overgangene i norsk tid. New York
+  stiller klokka 14.03.2027 kl. 08:00 og 07.11.2027 kl. 07:00 norsk tid.
+- `notater/rutinetekster_nattsignaler_2026-12-02.md`: Shanghai-vinduet i
+  norsk tid i alle tre tekstene. Er de alt limt inn, står Beijing-tid
+  fortsatt i dem; ingenting annet i dem er endret.
+- Skillene (`tid-og-tidssoner` i repoet og den personlige `tid-i-finans`):
+  regelen er nå «bare norsk tid i alt som vises», og tabellen over
+  sommertid står i norsk tid. Minnenotatet om tid er oppdatert med samme regel.
+- Kodekommentarer som forklarer Beijing-tid er beholdt: koden må regne i
+  kinesisk tid og UTC for å bli riktig, og det vises ikke.
+
+Filer: `dram_dashbord.py`, `dashbord/dram.html`, `tidskontroll.py`,
+`notater/rutinetekster_nattsignaler_2026-12-02.md`,
+`.claude/skills/tid-og-tidssoner/SKILL.md`.
+
+**Den andre økten må vite:** regelen gjelder hele prosjektet, også
+Syklusbordet og loggen.
+
+---
+
+### 02.12.2026 14:03, Claude Code (skyøkten, Nattsignaler)
+
+**NATTSIGNALER PUBLISERT SOM VERSJON 18** (Frodes bestilling: «Oppdater
+artifact nå»). Siden fra `dashbord/dram.html` (riktig tidsstempel, fem
+faner med Hydro-Shanghai, de gamle tallene fjernet). `tidskontroll.py` ga OK
+før publisering, og main ble flettet inn først (loggkonflikt løst ved å
+sortere innslagene etter tid).
+
+Databasen (`data/dram`) er skrevet med `merge` fra en kjøring kl. 14:00 med
+den nye samleren, versjon 17 til 18. Kurshistorikken (`dager`) ble utelatt
+fra skrivingen og står derfor urørt i databasen som rutinenes hukommelse;
+dokumentet uten den er 35 kB. **Kveldsrutinen 17:45 kjører koden i main**,
+som ikke har rettelsen. Er grenen ikke flettet inn da, skriver den tallene
+med vinduet til 10:00 og fire faner tilbake, og siden viser dem til
+grenen er inne og neste rutine har kjørt.
+
+Den ukentlige tidskontrollen (`trig_015f1iGdPpixvFyNAycRrzWP`) er rettet:
+en rutine laget fra en skyøkt har tomt arbeidsområde (den andre øktens måling
+13:52), så den henter nå `dram_dashbord.py` og `tidskontroll.py` med curl fra
+raw.githubusercontent til `/tmp/tk`. Prøvd her med bare de to filene: OK.
+
+Filer: `notater/LOGG.md`.
+
+---
+
 ### 02.12.2026 13:58, Claude Code (Syklusbord-økten)
 
 **DE FIRE RUTINETEKSTENE LIGGER NÅ I REPOET, OG RUTINENE SKAL BARE PEKE PÅ
@@ -594,6 +862,53 @@ For Cowork: de fire Nattsignal-rutinene skal ikke flyttes til skyrutiner.
 
 ---
 
+### 02.12.2026 13:47, Claude Code (skyøkten, Nattsignaler)
+
+**TIDSKONTROLL, SKILL OG MINNE** (Frodes bestilling: «Kan du lage et minne
+eller en skill som sikrer at vi alltid tar hensyn til riktig tid i slike
+prosjekter. Og at vi rutinemessig kontrollerer at logikken rundt tidssoner er
+korrekt»).
+
+- `tidskontroll.py` (ny, bare standardbiblioteket). A: kildene på ekte data
+  (Hyperliquid t og T, Yahoo timesbar mot femminuttersbarer for CL=F og
+  ALI=F, Sina kvartersbar 15:00 mot dagsbaren). B: vinduene på kunstige
+  serier for fredag, søndag og mandag rundt hver overgang fra i fjor til om
+  to år, avlesningen før vinduet er ferdig, `_slutt()`, medgått tid,
+  grafens nattskygger, `sina_vindu()` over overgangene, `sina_natt()` med
+  falske svar fra Sina (dagøkt, mellom øktene, nattøkt, sommer 08:55 og
+  09:05), og `ferdige()`. C: kalender med neste overganger og ukene der USA
+  og Europa har ulik sommertid. D: kjente feilmønstre i koden. 35 prøver
+  består. Prøvd motsatt vei: med den gamle merkingen (barens start) slår A1
+  og begge A2 ut.
+- Gjennomgangen fant feil i GRAFEN: nattskyggene og dagsmerkene ble regnet
+  som veggklokke-forskjeller (`d - d_no` med samme tidssone), mens kursene
+  regnes i medgått tid. Natten klokka stilles, sto skyggen en time feil.
+  `graf_med_signal()` la til timer med veggklokke-aritmetikk. Begge er
+  rettet med `timer_mellom()`, `legg_til_timer()` og `nattvinduer()`.
+  `natt_per_dato()` bruker nå `nattvindu()` (veggklokke eksplisitt); den
+  gamle «slutt minus 11 timer» var riktig, men bare fordi Python regner
+  veggklokke for tidspunkter med tidssone. `yahoo()` leser datoen i norsk tid.
+- Kalenderen viser at «amerikansk stengning 22:00» ikke stemmer i ukene med
+  ulik sommertid (14.03 til 27.03.2027 og 31.10 til 06.11.2027): da stenger
+  New York 21:00 norsk tid. Perpvinduet er definert i norsk tid og er
+  uendret, men beskrivelsen gjelder ikke de ukene.
+- D-delen advarer om 42 mulige tidsfeil i eldre sonder. De sondene som målte
+  reglene på bordet, er alt målt på nytt med riktig vindu.
+- Skill: `.claude/skills/tid-og-tidssoner/SKILL.md`. Minne: notatet
+  «tid-og-tidssoner-krav» i Claude Code-minnet for repoet.
+- Skyrutine «Nattsignaler: tidskontroll mandag»
+  (`trig_015f1iGdPpixvFyNAycRrzWP`), mandag 09:47 norsk tid, ny økt hver
+  gang, svarer med utskriften. Laget av denne økten, så den kan endres
+  herfra.
+
+Filer: `tidskontroll.py` (ny), `.claude/skills/tid-og-tidssoner/SKILL.md`
+(ny), `dram_dashbord.py`.
+
+**Den andre økten må vite:** skillen gjelder hele repoet, også
+Syklusbordet. Kjør `tidskontroll.py` før endringer som berører tid.
+
+---
+
 ### 02.12.2026 13:45, Claude Code (Syklusbord-økten)
 
 **EN AGENT KAN IKKE ENDRE EN RUTINE SOM ER OPPRETTET VIA http_api. MÅLT.**
@@ -623,6 +938,206 @@ tekstene nekte å skrive når de ser fem blokker.
 
 Filer: `notater/LOGG.md`. Ingen rutine er endret, og grenen er ikke flettet.
 For Cowork: ingenting å gjøre. Nattsignal-øktens gren står urørt.
+
+---
+
+### 02.12.2026 13:39, Claude Code (skyøkten, Nattsignaler)
+
+**NYTT SIGNAL OG NY FANE: HYDRO-SHANGHAI** (Frodes bestilling: «Push. Fjern
+gamle tall fra dashbord. De var feil uansett. Legg til nytt signal for
+shanghai og ny fane for Hydro-Shanghai»).
+
+- `dram_dashbord.py`: signalet `shfe` og regelen `hydro_shfe` (grense 1,0,
+  start 02.12.2026, kost 0,073 %). Tre nye funksjoner mot Sina: dagsbarer
+  (`getDailyKLine`), sanntid (`hq.sinajs.cn`, feltene åpning [2], siste [8],
+  dato [17]) og kvartersbarer for grafen (`getFewMinLine`, merket med
+  slutten i Beijing-tid). En bar regnes bare når den er ferdig (15:00
+  Beijing), eller mens dagøkten pågår; under nattøkten (21:00 til 01:00)
+  hører kursen til neste handelsdag og holdes utenfor dagens tall. Serien
+  begynner 02.01.2018, samme periode som `i_utvalget`. Signalmerkene i
+  grafen hentes fra dagsbarene, ikke fra kvartersbarene. `simuler()` tar nå
+  natt-ordboken direkte, så alle signaltyper regnes likt. Fanene har feltene
+  `fane` og `fane_under`, så de to Hydro-fanene kan skilles.
+- `foer_rettelse` er fjernet fra `REGLER`, og siden viser ikke lenger de
+  gamle tallene. Avsnittet under telleren forteller om Hydro-Shanghai.
+- `dashbord/dram.html`: faner med eget navn, grafens forklaring og overskrift
+  følger signalet (før sto «Perp xyz:DRAM» også på Hydro-fanen), vinduet
+  forklares i Beijing-tid for Shanghai, «Kostnad mangler» i telleren er
+  rettet (eldre feil: telleren hadde ikke `kost_pst`), og de innbakte
+  reservedataene (`SEED`) er byttet fra 01.12 til en kjøring i dag. Testet
+  lokalt i Chromium: seks faner, tre signalkort, ingen feil i konsollen.
+- `tidlig_varsel.py`: Shanghai er med. Kjørt i dag 13:38: +0,92 %, nær
+  grensen.
+- Dagens tall: Shanghai +0,92 %, under grensen; ingen handel i dag. Første
+  mulige handel som teller er 03.12.
+
+**Rutinene er IKKE oppdatert.** Skyøkten fikk ikke endre dem: de er laget
+via API av en annen økt, og agenter kan bare endre rutiner de selv har
+laget. De nye tekstene for 08:45, 08:55, 17:45 og 07:30 ligger i
+`notater/rutinetekster_nattsignaler_2026-12-02.md`, med lenke til hver
+rutineside, til Frode. De har en overgangsregel (to signaler og fire blokker
+er også i orden), så de kan limes inn før grenen flettes inn, og bør være
+det: de gamle tekstene krever FIRE blokker og kan nekte å skrive når de ser
+fem.
+
+Filer: `dram_dashbord.py`, `dashbord/dram.html`, `tidlig_varsel.py`,
+`notater/rutinetekster_nattsignaler_2026-12-02.md` (ny).
+
+**Den andre økten må vite:** ingenting i dens filer er endret.
+
+---
+
+### 02.12.2026 13:27, Claude Code (skyøkten, Nattsignaler)
+
+**1. TIDSSTEMPELET ER RETTET I SAMLEREN** (Frodes bestilling: «Korriger
+beregninger i dashbord som endres med nytt tidspunkt for signal»).
+`dram_dashbord.py`: ny `_slutt()`, og `candles()`, `yahoo_timer_lang()` og
+`yahoo_timer()` merker barene med slutten. Baren som pågår, merkes med nå,
+fordi sluttkursen dens er kursen nå; ellers ville avlesningen 08:45 mistet
+siste tre kvarter. `natt_saa_langt()` henter startkursen med `_naermeste()`
+(siste sluttkurs på eller før 22:00 eller 17:00), samme regel som
+`natt_per_dato()`. Kontrollert: dagens natt blir lik i begge (perp −2,49,
+aluminium +0,47), og NOD får 50 handler, som i `sonde_kjor_nattvindu_tid.py`.
+
+`i_utvalget` i `REGLER` er byttet til de rettede tallene, med p som ensidig
+binomisk på treffraten, slik de gamle var regnet:
+
+| Regel | Handler | Treff | Netto | p | Korr |
+|---|---|---|---|---|---|
+| DRAM.DE | 44 til 39 | 70,5 til 64,1 % | 1,80 til 0,75 % | 0,005 til 0,054 | 0,283 til 0,158 |
+| NOD.OL | 54 til 50 | 59,3 til 52,0 % | 0,70 til 0,34 % | 0,110 til 0,444 | 0,261 til 0,156 |
+| AQ.ST | 54 til 50 | 81,5 til 74,0 % | 1,20 til 0,75 % | 0,0001 til 0,0005 | 0,367 til 0,303 |
+| NHY.OL | 38 til 31 | 68,4 til 61,3 % | 0,90 til 0,35 % | 0,017 til 0,141 | 0,251 til 0,179 |
+
+Hydro er målt på 403 dager mot 558 ved registreringen, fordi Yahoos
+timesbarer nå begynner 12.07.2024. Siden (`dashbord/dram.html`): telleren
+viser de gamle tallene i parentes, avsnittet om de nordiske reglene sier
+hva som er rettet og at AQ sin sammenligning med nullfordelingen ikke er
+kjørt på nytt, og grafens forklaring viser riktig vindu per signal (før
+sto det 22:00 til 09:00 også for Hydro). Ikke publisert ennå: rutinene
+kjører koden fra main, så siden og databasen må følge med når grenen er
+flettet inn.
+
+Simuleringen med riktig vindu (lange, 10 000 euro, bare ferdige økter):
+DRAM.DE 17 handler, 8 treff, −499 euro (var +2 769); NOD 22 handler,
+−640 (var +298); AQ 22 handler, 13 treff, +1 003 (var +2 310); Hydro 17
+handler, +337 (var +666).
+
+**2. SHANGHAI-ALUMINIUM MOT HYDRO, NIVÅET** (`sonde_kjor_shfe_alu_hydro.py`,
+kriteriene skrevet før kjøring). Signal: SHFE AL, hovedkontrakten, dagsbarens
+åpning til lukk (21:00 Beijing kvelden før til 15:00 Beijing). Handel: Hydro
+i signalets retning, kjøp 09:00, salg 16:25, kostnad 0,073 %. Nivået velges
+på funnperioden 2018 til 2026 og prøves uendret på 2014 til 2017, som verken
+nattsøket eller noen annen sonde har sett.
+
+| Grense | Handler 2018–26 | Per år | Treff | Netto | t | Lange netto |
+|---|---|---|---|---|---|---|
+| 0,50 | 1 019 | 114 | 58,3 % | +0,32 % | 5,24 | +0,35 % |
+| 0,75 | 687 | 77 | 61,0 % | +0,44 % | 5,72 | +0,49 % |
+| **1,00** | **474** | **53** | **63,3 %** | **+0,56 %** | **5,88** | **+0,57 %** |
+| 1,25 | 324 | 36 | 62,3 % | +0,60 % | 4,98 | +0,64 % |
+| 1,50 | 232 | 26 | 64,7 % | +0,69 % | 4,81 | +0,71 % |
+| 2,00 | 128 | 14 | 65,6 % | +0,62 % | 2,96 | +0,71 % |
+
+Kurven er flat over 0,75 til 1,75, så nivået henger ikke på én verdi.
+- H1 holdeperioden: korrelasjon +0,138, t 4,30 over 949 dager. Ja.
+- H2 på 1,00: 200 handler, 60,5 % treff, +0,31 % netto, t 2,62. Ja.
+- H3 bare lange: 101 handler, 62,4 % treff, +0,45 %. Ja.
+- V1 vinter (ferdig 08:00): 211 handler, 64,5 %, +0,59 %; sommer (ferdig
+  09:00): 263, 62,4 %, +0,53 %. Ja, effekten ligger ikke i siste minutt.
+- Kontroller: DNB −0,01 %, Telenor −0,27 %.
+- Mot dagens regel (CME 1,6, rettet) på 384 felles dager: CME 30 handler,
+  60,0 %, +0,24 %; SHFE 1,00 62 handler, 64,5 %, +0,53 %. AL og CME
+  korrelerer +0,68.
+
+Forbehold: kostnaden er kurtasje alene; spreaden i Hydro kommer i tillegg,
+men er liten. En levende avlesning av SHFE før 09:00 er ikke bygget eller
+testet; dagsbaren fra Sina er hentet etter stengning.
+
+Filer: `dram_dashbord.py`, `dashbord/dram.html`, `sonde_kjor_shfe_alu_hydro.py`
+(ny), `sonder/shfe_alu_hydro.json`, `sonder/sonde_kjor_shfe_alu_hydro.txt`,
+`sonder_ferdige.txt`.
+
+**Den andre økten må vite:** ingenting. Begge filene er Nattsignalers.
+
+---
+
+### 02.12.2026 13:20, Claude Code (skyøkten, Nattsignaler)
+
+Skyøkten har tatt over eierskapet til Nattsignaler fra den lokale
+DRAM-økten. Frode ba om et større søk: finnes det Oslo-papirer som
+korrelerer med obskure futures eller perper natten før, og der bevegelsen
+ikke er tatt ut i åpningskursen, men kommer gjennom dagen?
+
+**1. TIDSSTEMPELFEIL (funnet underveis, `sonde_kjor_nattvindu_tid.py`).**
+Begge kildene merker timesbaren med starttid. Kontrollert 02.12: Hyperliquid
+oppgir selv t og T i baren, og for CL=F er Yahoos timesbar merket 08:00 lik
+siste femminuttersbar før 09:00. `natt_per_dato()` velger baren merket
+09:00, altså sluttkurs 10:00. Samme feil ligger i sondene som fant reglene
+(`sonde_kjor_dram_natt.py` bruker `time_h.loc[t1]` med t1 = 09:00).
+Kriteriene R1 til R3 sto i sonden før kjøring.
+
+| Regel | Korr gammel | Korr riktig | Treff | Netto per handel | Lange netto |
+|---|---|---|---|---|---|
+| DRAM.DE | 0,284 | 0,158 | 70,5 til 64,1 % | +1,80 til +0,75 % | +1,53 til −0,39 % |
+| NOD.OL | 0,256 | 0,156 | 58,5 til 52,0 % | +0,68 til +0,34 % | +0,06 til −0,29 % |
+| AQ.ST | 0,365 | 0,303 | 81,1 til 74,0 % | +1,21 til +0,75 % | +1,00 til +0,46 % |
+| NHY.OL | 0,248 | 0,179 | 69,0 til 61,3 % | +0,68 til +0,35 % | +0,24 til +0,20 % |
+
+DRAM.DE og NOD treffer to av tre rettelseskriterier: grunnlaget var i
+hovedsak den ekstra timen. AQ og Hydro treffer ingen. Det forklarer også
+to gamle funn i ettertid: at forsinket inngang beholdt det meste av
+fordelen, og at limitordre på åpningskursen tapte nettopp dagene signalet
+traff. Den levende avlesningen er riktig, telleverket er det ikke.
+
+**2. DET BREDE SØKET (`sonde_kjor_nattsok_oslo.py`).** Kriteriene K0 til K4
+sto i sonden før kjøring, med riktig tidsstempel fra start. Universet: de
+91 papirene på Oslo-listen med median omsetning minst 5 mill. kroner.
+Signalets nattbevegelse mot papirets økt (åpning til lukk), med ES=F i
+samme vindu regnet bort fra begge, og ekstreme dager klippet. Nullfordeling:
+300 forskyvninger av alle signalene samtidig.
+
+| Familie | Dager | Par | Par med \|t\| ≥ 3 | Null 95 % | K1-grense | Kandidater |
+|---|---|---|---|---|---|---|
+| F1 Yahoo-futures, V17 og V22 | 494 | 6 910 | 118 | 39 | 4,44 | 2 |
+| F2 Hyperliquid-perper, V17 og V22 | 146 | 12 462 | 99 | 63 | 4,67 | 0 |
+| F3 kinesiske futures, dagsbar | 2 225 | 5 606 | 176 | 27 | 4,44 | 9 |
+
+- F1: Nasdaq ut over S&P (NQ=F) mot Pexip (t 5,43) og Autostore (4,58).
+  Det er lead-lag fra amerikansk teknologi, kjent fra 01.12, ikke obskurt.
+  Rett under grensen: aluminium mot Hydro (V22 4,25, V17 4,04) og palladium
+  mot Hydro (4,21).
+- F2: ingen par over grensen. **DRAM-perpen mot NOD gir t +0,16** med riktig
+  vindu og USA regnet bort. Telenor går MOT risikonetter (XYZ100 −5,37,
+  JP225 −4,83, og NQ=F −3,97 i F1): defensiv rotasjon, men K4 falt.
+- F3: alle ni kandidater ble kontrollert mot vestlige tvillinger i samme
+  vindu (`sonde_kjor_nattsok_kina_kontroll.py`, kriteriet C1 skrevet før
+  kjøring), fordi den kinesiske dagsbaren begynner 21:00 Beijing kvelden før
+  og spenner over hele den amerikanske økten. **Bare SHFE-aluminium mot
+  Hydro består**: t 2,60 etter IF, ES, ALI=F (0,31) og HG=F. LU mot BlueNord
+  og PP og PF mot TGS forsvinner når Brent tas med. TF, TS og jernmalm mot
+  Hydro og PF mot Subsea 7 har ingenting de siste to årene selv før
+  tvillingen tas med; der er C1-merket «vestlig» strengt tatt «svakt nå».
+- AL mot Hydro i hovedsøket: andel i økten 0,50, grense 1,5 sd = 1,64 %,
+  andre halvdel 78 handler med +0,42 % netto etter 0,30 %, lange 35 med
+  +0,47 %. Sommertid gjør at den kinesiske dagøkten slutter 09:00 norsk tid,
+  samme sekund som Oslo åpner: samme brist som for NOD.
+
+To kodefeil ble rettet under kjøringen, før noe resultat ble brukt: en
+tidsenhet (mikro- mot nanosekunder ga bare tomme serier) og at
+kontrollkolonnene ES=F og IF sto igjen i rutenettet. Toppen av sonden sa
+allerede at de skulle ut. Kriteriene ble ikke endret.
+
+Filer: `sonde_kjor_nattvindu_tid.py`, `sonde_kjor_nattsok_oslo.py`,
+`sonde_kjor_nattsok_kina_kontroll.py` (nye), `sonder/nattvindu_tid.json`,
+`sonder/nattsok_oslo.json`, `sonder/nattsok_oslo_par.csv.gz`,
+`sonder/nattsok_kina_kontroll.json` og utskriftene i `sonder/`,
+`sonder_ferdige.txt`.
+
+**Den andre økten må vite:** telleverket og in-sample-tallene på bordet
+bygger på vinduet til 10:00. Ingenting er rettet ennå. Hydro-regelen bruker
+CME-aluminium, og Shanghai-aluminium ser ut til å være det bedre signalet,
+men det er en ny regel og krever egen sonde.
 
 ---
 

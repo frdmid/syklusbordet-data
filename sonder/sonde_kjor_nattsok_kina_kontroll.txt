@@ -1,0 +1,17 @@
+================================================================================================
+KINESISKE KANDIDATER MOT VESTLIGE TVILLINGER I SAMME VINDU
+================================================================================================
+   494 boersdager fra 09.12.2024
+
+   signal aksje   t bare IF  t med alt    t ES               t tvilling  C1
+   AL     NHY         +2.63      +2.60   -0.71  ALI=F +0.31, HG=F -2.17  kinesisk
+   LU     BNOR        +2.52      +1.06   +0.58               BZ=F +1.12  vestlig sett gjennom Kina
+   PF     SUBC        +2.24      +1.86   -1.10               BZ=F -0.06  vestlig sett gjennom Kina
+   SC     ODL         +1.10      -0.49   -0.27               BZ=F +1.47  vestlig sett gjennom Kina
+   TF     NHY         -0.57      -0.56   +0.84               ZN=F -0.10  vestlig sett gjennom Kina
+   TS     NHY         -0.47      -0.45   +0.83               ZN=F -0.11  vestlig sett gjennom Kina
+   PF     TGS         +2.06      +0.71   +0.49               BZ=F +1.88  vestlig sett gjennom Kina
+   PP     TGS         +1.29      -0.29   +0.50               BZ=F +2.38  vestlig sett gjennom Kina
+   I      NHY         +0.33      +0.55   -0.71               HG=F -0.84  vestlig sett gjennom Kina
+
+Lagret sonder/nattsok_kina_kontroll.json

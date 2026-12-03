@@ -22,6 +22,9 @@
 #                 1,0 ville sagt «naer» for aluminium allerede ved 0,6 %,
 #                 og varselet ville ropt ulv de fleste morgener.
 #   LANGT UNNA    alt annet
+# Shanghai-aluminium kom til 02.12.2026 med grense 1,0, altsaa naer fra
+# 0,67 %. Kl. 07:30 er dagoekten i Shanghai i gang om vinteren (ferdig 08:00)
+# og om sommeren (ferdig 09:00).
 #
 # Bare standardbiblioteket, som samleren.
 # ---------------------------------------------------------------------------
@@ -42,6 +45,11 @@ def tall(x, d=2, fortegn=True):
 
 
 def les(s, naa):
+    if s["kilde_type"] == "sina":
+        # Shanghai (fra 02.12.2026): dagoekten gaar til 08:00 norsk vintertid
+        # og 09:00 sommertid. Kursen er sanntidskursen, saa "siste kurs" er naa.
+        _, n, start, slutt, ferdig = D.sina_natt(s["sina"], naa, s.get("fra", "2014-01-01"))
+        return n, start, slutt, (naa if n is not None and not ferdig else slutt)
     if s["kilde_type"] == "hl":
         kilde = D.candles("1h")
     else:
@@ -66,7 +74,8 @@ def main():
     naa = dt.datetime.now(D.OSLO)
     linjer, overskrift = [], []
     for s in D.SIGNALER:
-        papirer = ", ".join(r["papir"] for r in D.REGLER if r["signal"] == s["id"])
+        papirer = ", ".join(f"{r['fane']} ({r['papir']})" if r.get("fane") and r["fane"] != r["papir"]
+                            else r["papir"] for r in D.REGLER if r["signal"] == s["id"])
         try:
             n, start, slutt, sist = les(s, naa)
         except Exception as e:  # en kilde som svarer daarlig skal ikke stoppe den andre
@@ -100,13 +109,14 @@ def main():
             overskrift.append(f"{s['navn']} {k.lower()} ({tall(n)} %)")
 
     topp = ("Nattsignaler " + f"{naa:%H:%M}: " +
-            ("; ".join(overskrift) if overskrift else "begge langt unna grensen"))
+            ("; ".join(overskrift) if overskrift else "alle langt unna grensen"))
     print(topp)
     print()
     print("\n".join(linjer).rstrip())
     print()
-    print("Tallene er ikke endelige. Begge vinduene lukkes 09:00. Bordet får ferske "
-          "tall fra morgenrutinen 08:45, og vakthunden sjekker 08:55.")
+    print("Tallene er ikke endelige. Perpen og CME-aluminium lukkes 09:00, Shanghai "
+          "08:00 om vinteren og 09:00 om sommeren. Bordet får ferske tall fra "
+          "morgenrutinen 08:45, og vakthunden sjekker 08:55.")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,49 @@
+================================================================================================
+SHANGHAI-ALUMINIUM (SHFE AL) MOT NORSK HYDRO: NIVAA FOR SIGNALET
+================================================================================================
+   AL fra 02.01.2014, 3142 dager. Hydro 3493 dager.
+
+1. FUNNPERIODEN 2018-01-02 til 2026-12-01: korrelasjon +0.165, t +7.64, 2090 dager
+    grense  handler  per aar   treff    netto   median      t |  lange   treff    netto
+      0.50     1019    114.3   58.3 %  +0.321%  +0.320%  +5.24 |    528   59.1 %  +0.349%
+      0.75      687     77.1   61.0 %  +0.444%  +0.449%  +5.72 |    361   63.2 %  +0.485%
+      1.00      474     53.2   63.3 %  +0.559%  +0.563%  +5.88 |    250   63.6 %  +0.570%
+      1.25      324     36.4   62.3 %  +0.599%  +0.615%  +4.98 |    170   62.9 %  +0.636%
+      1.50      232     26.0   64.7 %  +0.686%  +0.711%  +4.81 |    118   64.4 %  +0.705%
+      1.75      164     18.4   64.6 %  +0.704%  +0.728%  +3.97 |     81   65.4 %  +0.852%
+      2.00      128     14.4   65.6 %  +0.619%  +0.728%  +2.96 |     65   64.6 %  +0.710%
+      2.50       65      7.3   64.6 %  +0.498%  +0.661%  +1.53 |     29   55.2 %  +0.191%
+
+   VALGT NIVAA: 1.00 prosent (hoeyest t blant grenser med minst 60 handler)
+
+2. TIDSPUNKTET paa 1.00: vinter (ferdig 08:00) 211 handler, 64.5 %, +0.591 %; sommer (ferdig 09:00) 263 handler, 62.4 %, +0.534 %  ->  V1 ja
+
+3. KONTROLLER paa 1.00, funnperioden
+   DNB   474 handler, 51.9 %, netto -0.014 %
+   TEL   474 handler, 41.4 %, netto -0.268 %
+   Hydro +0.559 % hoeyere enn begge: ja
+
+4. HOLDEPERIODEN 2014-01-02 til 2017-12-29, aldri sett foer
+   H1 korrelasjon +0.138, t +4.30, 949 dager  ->  ja
+   H2 paa 1.00: 200 handler, 60.5 % treff, netto +0.306 %, t +2.62  ->  ja
+   H3 bare lange: 101 handler, 62.4 % treff, netto +0.448 %  ->  ja
+   hele kurven i holdeperioden, til informasjon (valget er gjort):
+      0.50   454 handler   59.0 %  +0.237 %  t +3.04
+      0.75   315 handler   60.0 %  +0.246 %  t +2.76
+      1.00   200 handler   60.5 %  +0.306 %  t +2.62
+      1.25   143 handler   60.8 %  +0.287 %  t +2.20
+      1.50   101 handler   66.3 %  +0.440 %  t +2.93
+      1.75    72 handler   69.4 %  +0.464 %  t +2.68
+      2.00    50 handler   70.0 %  +0.583 %  t +2.93
+      2.50    24 handler   58.3 %  +0.330 %  t +1.17
+
+5. SAMMENLIGNING med dagens regel (CME-aluminium 17:00 til 09:00, grense 1,6), rettet tidsstempel
+   384 felles dager fra 16.07.2024. AL mot CME: +0.677
+   CME 1,6:   korr +0.159 (t +3.15), 30 handler, 60.0 %, netto +0.241 %
+   SHFE 1.00: korr +0.135 (t +2.65), 62 handler, 64.5 %, netto +0.530 %
+
+================================================================================================
+NIVAA 1.00 PROSENT: BESTAAR H1, H2, H3 OG V1. Forslag til ny regel; ingenting registrert.
+================================================================================================
+
+Lagret sonder/shfe_alu_hydro.json

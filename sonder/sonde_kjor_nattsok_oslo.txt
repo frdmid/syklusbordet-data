@@ -1,0 +1,120 @@
+====================================================================================================
+BREDT SOEK: NATTSIGNALER FOR OSLO BOERS
+====================================================================================================
+
+1. AKSJER: 291 papirer paa Euronext-listen for Oslo
+   91 papirer med median omsetning minst 5 mill. kroner
+
+2. FAMILIE 1: Yahoo timesbarer
+   54 signaler med data; uten: UX=F
+
+   494 boersdager fra 09.12.2024, 54 signaler, 91 aksjer, vinduer V17, V22
+   6910 par testet
+   K0 par med |t| >= 3.0: 118, tilfeldigheten gir 20.1 i snitt og 39 i 95. persentil  ->  BESTAATT
+   K1 grense for enkeltpar: |t| > 4.44 (hoeyeste i soeket: 5.43)
+
+   vindu signal       aksje         t     n   t_h1   t_h2   t_rm  andel h2 hdl  h2 netto  K1 K2 K3 K4
+   V17   NQ=F         PEXIP     +5.43   478  +3.71  +2.55  +5.70   0.94     12   +1.011%  ja ja ja ja
+   V17   NQ=F         AUTO      +4.58   478  +2.78  +2.86  +4.69   0.91     12   +0.700%  ja ja ja ja
+   V22   ALI=F        NHY       +4.25   395  +2.24  +3.52  +3.61   0.49     41   +0.648%  -  ja ja ja
+   V17   PA=F         NHY       +4.21   477  +2.15  +3.59  +4.16   0.50     66   +0.092%  -  ja ja ja
+   V17   USDCNH=X     PRS       +4.20   476  +3.68  +2.03  +3.62   1.78     15   +0.880%  -  ja ja ja
+   V22   NQ=F         PEXIP     +4.18   476  +4.06  +1.75  +4.27   1.15     26   +0.310%  -  ja ja ja
+   V17   RTY=F        NEL       +4.11   478  +4.42  -0.04  +3.89   0.75      7   +0.252%  -  -  ja - 
+   V17   NQ=F         TRMED     +4.09   478  +3.20  +0.73  +4.54   1.15     12   +3.531%  -  -  ja ja
+   V17   RTY=F        TOM       +4.01   478  +3.93  +0.52  +3.61   0.64      7   -0.520%  -  -  ja - 
+   V17   NQ=F         TEL       -3.97   478  -2.08  -4.37  -3.49   0.57     12   +0.058%  -  ja ja ja
+   V17   RTY=F        NOD       +3.96   478  +4.52  +0.16  +3.53   0.58      7   -0.618%  -  -  ja - 
+   V17   YM=F         STB       +3.91   478  +4.73  +0.61  +3.52   0.79      5   -0.059%  -  -  ja - 
+   V17   SI=F         ELK       +3.90   477  +1.75  +2.20  +3.95   0.92     97   +0.134%  -  ja ja ja
+   V17   NIY=F        KIT       +3.88   477  +1.96  +2.45  +4.09   0.69     30   +1.072%  -  ja ja ja
+   V17   NQ=F         NEL       +3.88   478  +3.34  +1.26  +4.02   1.17     12   +1.213%  -  -  ja ja
+   V22   USDCNH=X     PRS       +3.84   474  +3.68  +1.08  +3.23   1.92     14   +1.433%  -  -  ja ja
+   V17   AUDUSD=X     STB       +3.82   478  +3.39  +1.88  +4.03   0.68     18   +0.043%  -  ja ja ja
+   V22   XRP-USD      LINK      +3.77   475  +3.50  +1.70  +3.45   0.99      7   +0.275%  -  ja ja - 
+   V17   ZT=F         DOFG      -3.76   477  -2.69  -3.23  -2.51   0.60     28   +0.491%  -  ja ja ja
+   V17   NQ=F         NOD       +3.74   478  +3.69  +0.76  +3.93   0.56     12   -0.061%  -  -  ja - 
+   V17   SI=F         AKER      +3.73   477  +2.32  +2.52  +4.23   1.52     97   +0.041%  -  ja ja ja
+   V22   NQ=F         TRMED     +3.73   476  +3.44  +1.11  +3.96   1.43     26   +0.700%  -  -  ja ja
+   V17   NQ=F         ELK       +3.72   478  +2.53  +0.68  +3.82   0.90     12   +1.225%  -  -  ja ja
+   V22   USDJPY=X     TGS       +3.69   476  +3.71  +1.45  +3.00   0.89      9   +0.334%  -  -  ja - 
+   KJENT PAR ALI=F mot NHY (V17): t +4.04, rang 9 av 6910, t_h1 +1.66, t_h2 +3.75, andel i oekten 0.44
+   KJENT PAR ALI=F mot NHY (V17): t +4.04, rang 9 av 6910, t_h1 +1.66, t_h2 +3.75, andel i oekten 0.44
+   KANDIDATER: 2
+   ES=F uten kontroll (V17): median t +0.10, andel aksjer med t > 2: 8%
+   ES=F uten kontroll (V22): median t +0.52, andel aksjer med t > 2: 9%
+
+3. FAMILIE 2: Hyperliquid-perper
+   84 markeder over 1 mill. dollar, 76 med minst 90 dager timesbarer
+
+   146 boersdager fra 08.05.2026, 76 signaler, 91 aksjer, vinduer V17, V22
+   12462 par testet
+   K0 par med |t| >= 3.0: 99, tilfeldigheten gir 39.7 i snitt og 63 i 95. persentil  ->  BESTAATT
+   K1 grense for enkeltpar: |t| > 4.67 (hoeyeste i soeket: 5.37)
+
+   vindu signal       aksje         t     n   t_h1   t_h2   t_rm  andel h2 hdl  h2 netto  K1 K2 K3 K4
+   V17   xyz:XYZ100   TEL       -5.37   140  -2.03  -5.18  -4.31   1.04     11   -0.058%  ja ja ja - 
+   V17   xyz:JP225    TEL       -4.83   140  -2.61  -4.32  -4.38   1.34      7   +0.581%  ja ja ja - 
+   V17   xyz:SOFTBANK SNI       +3.98   108  +2.50  +3.04  +3.60   1.51     19   +0.580%  -  ja ja ja
+   V17   xyz:AAPL     TRMED     -3.97   140  -2.98  -2.89  -4.06   0.94      3   -1.353%  -  ja ja - 
+   V17   xyz:CL       ENVIP     -3.96   140  -2.08  -3.11  -3.76   1.33      1   -0.426%  -  ja ja - 
+   V17   xyz:GOLD     PROT      +3.94   140  +1.97  +3.81  +4.00   1.00     10   +1.103%  -  ja ja ja
+   V22   xyz:SP500    2020      -3.93   135  +0.31  -3.31  -3.72   0.95      8   +8.610%  -  -  ja - 
+   V17   xyz:BRENTOIL ENVIP     -3.89   140  -2.00  -3.03  -3.72   1.33      2   +1.033%  -  ja ja - 
+   V17   xyz:BE       TEL       -3.86   111  -2.68  -2.64  -3.75   0.95     12   +0.102%  -  ja ja ja
+   V17   xyz:COST     TEL       +3.81   140  +2.67  +2.91  +3.65   0.85     13   +0.302%  -  ja ja ja
+   V17   xyz:AVGO     PUBLI     -3.79   124  -3.94  -1.62  -3.72   0.91      6   +0.037%  -  ja ja - 
+   V17   xyz:SOFTBANK KID       -3.77   108  -2.22  -3.03  -3.77   1.46     19   +0.569%  -  ja ja ja
+   V22   xyz:AAPL     TRMED     -3.75   140  -3.22  -2.33  -3.61   1.05      1   +4.269%  -  ja ja - 
+   V22   xyz:QCOM     SBNOR     -3.75   112  -2.74  -2.67  -3.66   0.86      1   +0.855%  -  ja ja - 
+   V22   xyz:SOFTBANK SNI       +3.70   108  +3.54  +1.54  +2.91   0.95     14   +0.553%  -  ja ja ja
+   V22   xyz:LLY      BORR      -3.69   140  -1.16  -3.37  -3.49   0.86      4   +3.461%  -  -  ja - 
+   V17   xyz:AVGO     TEL       -3.68   124  -1.82  -3.10  -2.96   0.98      6   -0.449%  -  ja ja - 
+   V17   xyz:KIOXIA   KIT       +3.63   109  +2.85  +2.27  +3.67   0.73      3   +0.804%  -  ja ja - 
+   V17   xyz:COPPER   NORBT     +3.63   140  +1.95  +3.64  +3.42   0.98      6   +1.722%  -  ja ja - 
+   V17   xyz:EWY      KID       -3.60   140  -2.11  -3.29  -3.60   1.11      4   +0.715%  -  ja ja - 
+   V17   xyz:TSM      TEL       -3.59   140  -2.13  -2.72  -3.31   1.08     14   +0.034%  -  ja ja ja
+   V22   xyz:DELL     NOD       +3.55   126  +1.57  +2.85  +3.43   0.89     16   +1.361%  -  ja ja ja
+   V17   xyz:GOLD     GJF       +3.54   140  +2.20  +2.90  +3.62   1.00     10   +0.703%  -  ja ja ja
+   V22   xyz:SHAZ     NONG      -3.54   103  -2.42  -2.53  -3.47   0.94     15   -0.210%  -  ja ja - 
+   V22   xyz:JPY      VEND      -3.53   140  -1.78  -3.41  -3.59   1.07      8   +0.633%  -  ja ja - 
+   KJENT PAR xyz:DRAM mot NOD (V22): t +0.16, rang 10987 av 12462, t_h1 -0.13, t_h2 +0.73, andel i oekten 0.33
+   KANDIDATER: 0
+
+4. FAMILIE 3: kinesiske futures (Sina), dagsbarens aapning til lukk
+   63 kontrakter med data
+
+   2225 boersdager fra 02.01.2018, 63 signaler, 91 aksjer, vinduer KINA
+   5606 par testet
+   K0 par med |t| >= 3.0: 176, tilfeldigheten gir 15.9 i snitt og 27 i 95. persentil  ->  BESTAATT
+   K1 grense for enkeltpar: |t| > 4.44 (hoeyeste i soeket: 8.17)
+
+   vindu signal       aksje         t     n   t_h1   t_h2   t_rm  andel h2 hdl  h2 netto  K1 K2 K3 K4
+   KINA  AL           NHY       +8.17  2081  +5.25  +6.56  +5.53   0.50     78   +0.418%  ja ja ja ja
+   KINA  LU           BNOR      +6.78  1506  +4.08  +5.33  +3.66   0.52     92   +0.016%  ja ja ja ja
+   KINA  SC           TGS       +6.10  2027  +4.86  +3.64  +1.52   0.44    110   +0.233%  ja ja -  ja
+   KINA  SC           AKER      +5.93  2027  +4.69  +3.53  -0.14   0.45    110   -0.084%  ja ja -  - 
+   KINA  FU           TGS       +5.73  2068  +3.38  +4.70  +1.70   0.45    131   +0.333%  ja ja -  ja
+   KINA  PF           SUBC      +5.66  1434  +4.30  +3.73  +2.99   0.55     63   +0.334%  ja ja ja ja
+   KINA  SC           ODL       +5.59  2027  +3.97  +3.97  +2.02   0.53    110   +0.243%  ja ja ja ja
+   KINA  FU           AKER      +5.56  2068  +4.32  +3.44  -0.22   0.47    131   -0.089%  ja ja -  - 
+   KINA  FU           AKSO      +5.25  2068  +3.84  +3.72  +0.49   0.49    131   +0.292%  ja ja -  ja
+   KINA  SC           DNO       +5.21  2027  +3.80  +3.45  +0.46   0.29    110   +0.158%  ja ja -  ja
+   KINA  TF           NHY       -5.19  2081  -3.55  -3.83  -5.05   1.14     37   +0.686%  ja ja ja ja
+   KINA  SC           SUBC      +5.17  2027  +4.71  +2.45  +0.52   0.38    110   -0.249%  ja ja -  - 
+   KINA  TS           NHY       -5.15  1934  -4.11  -2.87  -5.06   1.11     30   +0.475%  ja ja ja ja
+   KINA  FU           DNO       +5.14  2068  +3.26  +4.11  +0.83   0.30    131   +0.369%  ja ja -  ja
+   KINA  LU           OKEA      +5.05  1506  +2.29  +4.62  +1.85   0.38     92   +0.069%  ja ja -  ja
+   KINA  TA           TGS       +4.87  2080  +3.43  +3.48  +1.55   0.46    128   +0.248%  ja ja -  ja
+   KINA  FU           BWE       +4.87  1585  +1.75  +5.02  +0.93   0.48    131   +0.688%  ja ja -  ja
+   KINA  LU           TGS       +4.85  1506  +2.78  +3.94  +1.12   0.43     92   +0.089%  ja ja -  ja
+   KINA  RB           NHY       +4.81  2081  +3.80  +3.04  +3.44   0.44     60   -0.030%  ja ja ja - 
+   KINA  PF           TGS       +4.79  1434  +2.67  +3.92  +2.01   0.52     63   +0.676%  ja ja ja ja
+   KINA  BU           DNO       +4.78  2081  +3.60  +2.89  +1.45   0.33     69   +0.423%  ja ja -  ja
+   KINA  SC           AKSO      +4.74  2027  +4.32  +2.15  -0.35   0.41    110   -0.076%  ja ja -  - 
+   KINA  PP           TGS       +4.74  2081  +3.64  +2.96  +2.18   0.57     91   +0.146%  ja ja ja ja
+   KINA  I            NHY       +4.66  2081  +3.91  +2.52  +2.73   0.44     45   +0.212%  ja ja ja ja
+   KINA  TA           ODL       +4.65  2080  +3.57  +3.06  +2.06   0.54    128   -0.048%  ja ja ja - 
+   KANDIDATER: 9
+
+Lagret sonder/nattsok_oslo.json og sonder/nattsok_oslo_par.csv.gz (952 par med |t| >= 2,5). 527 sekunder.
