@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 03.12.2026 11:52.
+Sist oppdatert 03.12.2026 11:58.
 
 - **SHANGHAI MANGLET PÅ BORDET 03.12.2026 08:45** fordi PR-en ikke var
   flettet inn: morgenrutinen kjører koden i main, som ikke har Shanghai.
@@ -606,11 +606,26 @@ Sist oppdatert 03.12.2026 11:52.
   02.12.2026 (`shadow_protokoll.py`). Se `notater/2026-11-11_prompt_forbedringer.md`.
 - **VERDSETTELSESREGIMER FOR GRUVER, DESIGN 03.12.2026** (Frodes bestilling).
   `notater/2026-12-03_verdsettelsesregimer_gruver.md`. Bare design: ingenting
-  kjørt, ingenting på bordet endret. Tre åpne valg for Frode står nederst i
-  notatet.
+  kjørt, ingenting på bordet endret. Del 9 (11:58) er verktøyet: en månedlig
+  portefølje som kjøper det markedet begynner å betale for, med metallprisen
+  ute av signalet og porteføljen målt mot sektoren. Seks åpne valg for Frode
+  står i notatet.
 - **Eldre innslag:** `notater/logg/<år>-<mnd>.md`, en fil per måned.
 
 ---
+
+### 03.12.2026 11:58, Claude Code (skyøkten)
+**Hva:** Del 9 i designnotatet for verdsettelsesregimer: et verktøy for en
+månedlig portefølje av gruveaksjer som scorer høyt på det markedet begynner
+å betale for ved starten av et regime (Frodes bestilling). Metallprisen er
+ute av signalet, og porteføljen låses til sektorens beta mot gull og måles
+mot sektoren. Anbefalt motor: endringen i prisen på egenskaper (C), med
+regimeordet som forklaring, og faktormomentum (B) og en fast
+kvalitetsportefølje (D) som målestokker den må slå. Backtest med rullende
+vindu, deretter skyggeportefølje som Challengerne. Fase 1 bygger nå B og D
+fra kurser.
+**Filer:** `notater/2026-12-03_verdsettelsesregimer_gruver.md`.
+**Cowork må vite:** Ingenting nytt å gjøre ennå. Ingen regel er registrert.
 
 ### 03.12.2026 11:52, Claude Code (skyøkten)
 **Hva:** Prosjektdesign for verdsettelsesregimer i gruveaksjer (Frodes

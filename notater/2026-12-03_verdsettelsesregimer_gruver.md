@@ -312,3 +312,153 @@ kjøring, resultatet i loggen, og ingen terskel flyttes etterpå.
    spesialisering betyr mest, men dataene er tyngre)?
 2. Håndarbeid via Cowork, eller vurdere en betalt database for fase 2?
 3. Skal fase 1 kjøres nå, før det tas stilling til resten?
+
+---
+
+## 9. Verktøy: månedlig portefølje ved starten av et regime
+
+Tillegg 03.12.2026 11:58, etter Frodes bestilling: «Jeg ønsker å bruke denne
+kunnskapen til å lage et verktøy som setter opp en månedlig portefølje basert
+på selskaper som scorer høyt på det som verdsettes ved inngangen eller
+starten på et nytt regime. Jeg ønsker å holde metallprisen utenfor fordi den
+ser alle aktører og er en kjent korrelasjon.»
+
+### 9.1 Hvor pengene faktisk ligger
+
+Et selskap som scorer høyt på det markedet betaler for nå, er allerede priset
+for det. Det er definisjonen av et regime. Avkastningen kommer bare fra
+**endringen** i prisen på egenskapen, mens markedet går fra gammelt til nytt
+regime. Verktøyet tjener derfor bare penger hvis tre ting holder:
+
+1. Omprisingen tar tid (måneder til år), og skjer ikke i ett hopp.
+2. Skiftet kan oppdages mens det meste av omprisingen gjenstår.
+3. Det kan oppdages uten å se inn i framtiden.
+
+Punkt 3 er en felle i selve regimemetoden: en Markov-modell som estimeres på
+hele historikken, daterer skiftene med kunnskap om hva som kom etterpå
+(glattede sannsynligheter). Verktøyet kan bare bruke det som var kjent ved
+hver månedsslutt (filtrerte sannsynligheter, eller bruddpunkt funnet bare på
+data fram til da). Forsinkelsen fra skiftet skjedde til verktøyet ser det,
+er det tallet som avgjør om verktøyet er verdt noe, og det må måles i
+backtesten. Er forsinkelsen halve regimets lengde, er det ingenting igjen.
+
+### 9.2 Metallprisen: ute av signalet, men ikke ute av avkastningen
+
+To ting som lett blandes:
+
+- **Ute av signalet.** Metallprisen brukes ikke til å velge selskaper eller
+  til å finne regimer. Det er gjennomførbart. Regimene må da finnes fra
+  tverrsnittet selv (vektene θ_t, faktoravkastningen, spredningen mellom
+  selskapene) og fra tilstander som ikke er metallprisen: kapitalsyklusen
+  (B), overlevelse (C), kreditt, uro, emisjonsvolum og strømmer inn i GDXJ.
+- **Ute av avkastningen.** En portefølje av gullgruver har beta rundt 1,8 mot
+  gull uansett hvordan den er valgt. Uten noe mer vil avkastningen i
+  hovedsak være gullprisen, og effekten av regimene drukner.
+
+Løsningen som anbefales: **porteføljen velges og måles mot sektoren, ikke i
+absolutte tall.** Den skal ha samme beta mot gull som universet (likevektet),
+og resultatet er avkastningen over universet. Da er metallprisen ute av det
+som måles, uten at noe må sikres. Om Frode i tillegg vil sikre bort gullet i
+selve beholdningen (for eksempel kort GDX.L), er et eget valg.
+
+**En konflikt som må tas på alvor:** i regimet «giring» (R2) er det markedet
+betaler for nettopp eksponering mot metallprisen: høy kostnad, høy beta. Med
+porteføljen låst til sektorens beta blir R2 tomt. Enten tas R2 ut av
+verktøyet, eller så aksepteres metalleksponering i det regimet. Det første
+er renest og passer Frodes ønske.
+
+### 9.3 Fire måter å bygge motoren på
+
+**A. Regimebryter (Frodes idé).** Verktøyet anslår hvilket regime vi er i,
+og bruker regimets vekter på egenskapene.
+For: tolkbart, og knytter verktøyet direkte til regimeprosjektet.
+Mot: få regimer (fire til åtte overganger i gull siden 2002), sen
+oppdagelse, og fare for å hoppe fram og tilbake rundt overgangene.
+
+**B. Faktormomentum.** Ingen regimer: hver egenskap vektes etter hvor godt den
+har betalt seg de siste 6 til 12 månedene. Starten på et nytt regime fanges
+automatisk, med forsinkelse.
+For: enkelt, få valg, og best belagt i litteraturen (faktorpremier har vist
+seg å fortsette i aksjemarkeder generelt).
+Mot: kommer sent, og taper ved snuene.
+
+**C. Endring i prisen på egenskaper.** Kjøp det markedet begynner å betale mer
+for: egenskapene der vekten θ i tverrsnittet har steget mest siste 3 til 6
+måneder, mot sin egen historikk. Det er det nærmeste man kommer «inngangen
+til et nytt regime» uten å sette navn på regimet.
+For: treffer Frodes idé direkte, og raskere enn B fordi den leser prisene og
+ikke venter på avkastningen.
+Mot: krever regnskap og reserver punkt i tid, og θ er støyete med 30 til 60
+selskaper.
+
+**D. Fast kvalitetsportefølje.** Ingen regimer: alltid fri kontantstrøm, lav
+gjeld og lav kostnad.
+For: robust, lite handel.
+Mot: fanger ingen skift. Den er med som målestokk, ikke som kandidat.
+
+**Anbefaling:** C som motor, med regimeordet fra A som forklaring og filter
+(for eksempel ingen ny posisjon før to måneder på rad peker samme vei), og
+B og D som målestokker verktøyet må slå. **Slår C ikke B, gjør
+regimeprosjektet ingen nytte i porteføljen**, og da er B verktøyet og
+regimene blir forklaring. Det er et ærlig og ganske sannsynlig utfall.
+
+### 9.4 Porteføljeregelen (forslag, settes endelig i fase 0)
+
+- Univers: gullprodusenter og utbyggere fra regimeprosjektet, med
+  likviditetskrav (for eksempel minst 2 mill. dollar omsetning per dag) og
+  bare papirer en norsk privatkunde kan kjøpe (enkeltaksjer, ikke
+  amerikanske fond).
+- Skår per selskap: hver egenskap standardiseres i tverrsnittet, og veies med
+  motorens vekter. Bare tall kjent ved månedsslutt, regnet fra
+  publiseringsdato.
+- Utvalg: de 10 til 15 beste, likevektet eller vektet med invers
+  volatilitet. Høyst 30 % i ett land, høyst 10 % i ett selskap.
+- Beta mot gull låses til universets, ved å justere vektene.
+- Buffer mot handel: et selskap byttes bare ut når det faller under plass 20,
+  så porteføljen ikke snus helt hver måned.
+- Handelskostnader og valuta regnes inn: kurtasje, spread (høy i små
+  gruveaksjer) og valutaveksling.
+- Rebalansering siste handelsdag i måneden, med tidspunkt og tidssoner etter
+  `tid-og-tidssoner` (Toronto, New York, London, Sydney og Johannesburg har
+  ulik sommertid).
+
+### 9.5 Testing
+
+1. **Backtest med rullende vindu** 2005 til 2026: alle vekter, regimer og
+   grenser estimeres bare på data fram til hver måned. Metallprisen er ute av
+   signalet. Rapporteres mot universet, med kostnader, og med selskapene som
+   døde.
+2. **Fasit settes før kjøring:** avkastning over universet etter kostnader, mot
+   B og D, informasjonsrate, verste periode, og forsinkelsen i oppdagelsen av
+   hvert regimeskifte.
+3. **Skyggeportefølje fra registreringsdato**, på samme måte som
+   Challengerne i `shadow_challenger.py`: regelen fryses med hash, hver måned
+   logges uten mulighet til å endre bakover. Med så få regimeskift vil
+   backtesten domineres av én eller to overganger, så den framoverlogget
+   skyggen er den eneste rene testen. Ekte penger først når skyggen har gått
+   en avtalt periode.
+
+### 9.6 Realistisk forventning
+
+Backtesten vil ha svært lite statistisk kraft: fire til åtte overganger, der
+én eller to avgjør resultatet. Den kan vise at ideen ikke virker, men den kan
+neppe bevise at den virker. Det mest sannsynlige er at faktormomentum (B)
+gjør det omtrent like godt som regimemotoren, og at gevinsten mot universet
+er liten etter kostnader i små gruveaksjer. Det som taler for å prøve likevel:
+B kan bygges fra kurser alene i fase 1, uten håndarbeid, og gir et første
+verktøy og en målestokk tidlig.
+
+### 9.7 Endret rekkefølge i fasene
+
+- Fase 1 bygger nå også motor B og målestokk D (fra kurser og det SEC XBRL
+  gir), og første backtest av dem. Det er første versjon av verktøyet.
+- Fase 3 bygger motor C og regimeordet A når regnskap og reserver finnes.
+- Ny fase 7: skyggeporteføljen registreres og logges månedlig.
+
+### 9.8 Åpne valg for Frode
+
+4. Metallprisen: bare ute av signalet (portefølje målt mot sektoren), eller
+   også sikret bort i beholdningen?
+5. Regimet «giring» (R2): ta det ut av verktøyet, eller tillate
+   metalleksponering i det regimet?
+6. Antall selskaper og hvor mye handel som tåles per måned.
