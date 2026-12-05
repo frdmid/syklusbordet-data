@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 05.12.2026 15:30.
+Sist oppdatert 05.12.2026 15:31.
 
 - **SHANGHAI MANGLET PÅ BORDET 03.12.2026 08:45** fordi PR-en ikke var
   flettet inn: morgenrutinen kjører koden i main, som ikke har Shanghai.
@@ -653,6 +653,18 @@ Sist oppdatert 05.12.2026 15:30.
 - **Eldre innslag:** `notater/logg/<år>-<mnd>.md`, en fil per måned.
 
 ---
+
+### 05.12.2026 15:31, Cowork
+**Hva:** Gold Fields 2018 til 2025 lagt til. Nå 10 selskaper. Fra midten av
+2022 har alle ti en publisert rad.
+**Gold Fields:** AISC alle år (US$ per unse). Produksjon er tilskrevne
+gullekvivalenter (GEO, Cerro Corona har kobber); 2018 og 2022 tomme fordi
+bare avrundede tall er oppgitt. Reserver og ressurser 2022 til 2025 (gull,
+ressurser eksklusive), reserver 2018; 2019 til 2021 tomme fordi bare
+gullekvivalenter er oppgitt. Gruver, land, gullandel og oppkjøp tomme.
+**Filer:** `config/regime_manuell.csv`.
+**Claude Code må vite:** Spørsmålet om GEO-produksjon (innslaget 15:28)
+gjelder nå både Kinross og Gold Fields.
 
 ### 05.12.2026 15:30, Cowork
 **Hva:** Centerra 2021 til 2025 lagt til (Centerra har årsrapport hos SEC fra
