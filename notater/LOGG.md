@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 05.12.2026 13:50.
+Sist oppdatert 05.12.2026 14:00.
 
 - **SHANGHAI MANGLET PÅ BORDET 03.12.2026 08:45** fordi PR-en ikke var
   flettet inn: morgenrutinen kjører koden i main, som ikke har Shanghai.
@@ -639,6 +639,15 @@ Sist oppdatert 05.12.2026 13:50.
 - **Eldre innslag:** `notater/logg/<år>-<mnd>.md`, en fil per måned.
 
 ---
+
+### 05.12.2026 14:00, Cowork
+**Hva:** `regime_regnskap.py` kjørt på nytt etter utvidelsen 13:50. 18 485
+fakta (før: 13 419). Koblingene er uendret, 27 av 110. Ingen ny avvisning:
+bare Regis, som før (bransjekode 7200). OceanaGold har fortsatt 0 fakta og
+Aura Minerals 1. Mest økning hos Buenaventura (836), DRDGOLD (580),
+Caledonia (1 023) og Barrick (487).
+**Filer:** `serier/regnskap_sec.csv`, `serier/regnskap_sec_cik.csv`.
+**Claude Code må vite:** Dekningen i sonden er ikke sjekket her.
 
 ### 05.12.2026 13:50, Claude Code (skyøkten)
 **Hva:** Fase 2a i verdsettelsesregimer forberedt, men ikke kjørt.
