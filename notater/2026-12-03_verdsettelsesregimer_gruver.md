@@ -735,3 +735,57 @@ Rundt 25 kvartaler og 20 til 50 selskaper. Testen har lav styrke: den kan
 vise et tydelig ja eller et nei, men en svak effekt vil ikke kunne skilles
 fra tilfeldigheter. 2020 til 2026 er dessuten for det meste en opptur i gull,
 så regimet «overlevelse» er knapt med.
+
+### Tillegg 05.12.2026, satt før noen resultater er sett
+
+**Hvorfor:** Med taggene `regime_regnskap.py` hentet 03.12.2026, får bare 9
+til 12 av de 27 selskapene EBITDA. Etter kravene til universet (kurs,
+omsetning, inntekt over null) har bare 5 til 9 i måneden EBITDA over null.
+θ krever 12, så fase 2a kan ikke kjøres slik den står. Årsaken er merkingen,
+ikke regnskapene. Newmont, Barrick, AngloGold og Gold Fields viser ikke
+driftsresultat i resultatregnskapet. Alamos, Aris, Caledonia, DRDGOLD og
+IAMGOLD merker avskrivningene med tagger som ikke var med. B2Gold merker
+inntekten med en tagg som ikke var med. Dette ble sett i en ren
+dekningskjøring (`REGIME_BARE_DEKNING=1`), der verken θ eller portene
+regnes ut.
+
+**Endringer (gjelder fra nå, før første kjøring med θ):**
+
+1. `regime_regnskap.py` henter i tillegg alle tagger i us-gaap og
+   ifrs-full som passer et fast navnemønster (inntekt, driftsresultat,
+   resultat før skatt, finanskostnader og -inntekter, avskrivninger,
+   driftskontantstrøm, investeringer, kontanter, gjeld), bare fra
+   årsrapportene. Frode eller Cowork må kjøre hentingen på nytt med `SEC_UA`.
+2. **EBITDA, reserve:** der driftsresultat ikke rapporteres, er EBITDA lik
+   resultat før skatt pluss finanskostnad minus finansinntekt pluss
+   avskrivninger. Mangler finanspostene, regnes de som null. Hovedregelen
+   (driftsresultat pluss avskrivninger) gjelder uendret der den kan brukes.
+   Kilden telles og vises.
+3. Presiseringer som del 11 ikke sa noe om:
+   - Taggene for hvert begrep er listet i hodet på
+     `sonde_kjor_regime_fase2a.py`. Inntekt og investering er den største
+     av taggene; de andre bruker første tagg i en fast rekkefølge.
+   - Rapporterer et selskap ingen gjeldstagg, regnes gjelden som null. Det
+     telles.
+   - Markedsverdien beregnes med kursen i Johannesburg der den finnes (de
+     ordinære aksjene, slik SEC teller dem), ellers med kursen i New York.
+     Kontrollen gir forholdet 10 for DRDGOLD og 1 for Gold Fields og
+     Harmony, som det skal.
+   - Universet krever inntekt over null, så utbyggere uten inntekt er ute.
+     «Store» er de 10 med størst markedsverdi.
+   - Δθ krever minst 2 av de 3 nye og minst 9 av de 12 gamle månedene.
+     Ellers får egenskapen vekt 0.
+   - Motor B i G4 er faktormomentum med fase 1-egenskapene, regnet på samme
+     univers og kjørt på nøyaktig de samme rebalanseringene som motor C.
+     Faktormomentum på de seks regnskapsegenskapene vises også, men avgjør
+     ikke.
+   - G4 kjøres hvis universet har minst 15 kjøpbare selskaper i snitt per
+     måned fra januar 2020.
+4. **Tilleggskontroll for G3, avgjør ikke:** samme test med blokker på 4
+   kvartaler. Regnskapstallene byttes én gang i året, så θ henger mekanisk
+   sammen innen et år. Med blokker på 2 kan G3 derfor bestå av den grunn
+   alene. Består G3 bare med blokker på 2, sies det.
+
+**Kjent hull etter dekningskjøringen:** Gold Fields og Buenaventura har ingen
+årsrapport for 2025 i SEC-filen. De faller derfor ut fra juli 2026,
+når 2024-rapporten blir eldre enn 550 dager. Centerra har ingen etter 2023.

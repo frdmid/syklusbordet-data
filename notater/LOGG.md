@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 03.12.2026 13:08.
+Sist oppdatert 05.12.2026 13:50.
 
 - **SHANGHAI MANGLET PÅ BORDET 03.12.2026 08:45** fordi PR-en ikke var
   flettet inn: morgenrutinen kjører koden i main, som ikke har Shanghai.
@@ -628,9 +628,45 @@ Sist oppdatert 03.12.2026 13:08.
   (se innslaget 13:00). **13:08:** landfeltet rettet (sum 1 per rad),
   SEC-hentingen gir 27 koblinger og 13 419 fakta (committet i `serier/`),
   og `hent_sec.py` henter årsrapporter til `kilder_sec/`.
+  **05.12.2026 13:50: fase 2a kan ikke kjøres med SEC-filen slik den er.**
+  Bare 5 til 9 selskaper i måneden får EBITDA, og θ krever 12. Årsaken er at
+  taggene ikke var med, ikke at regnskapene mangler. `regime_regnskap.py` er
+  utvidet, og et tillegg i del 11 er satt før noen resultater er sett
+  (reserve for EBITDA: resultat før skatt + finanskostnad + avskrivning).
+  `sonde_kjor_regime_fase2a.py` er klar. **Venter på at Frode eller Cowork
+  kjører `SEC_UA=... python3 regime_regnskap.py` på nytt og committer
+  `serier/`.**
 - **Eldre innslag:** `notater/logg/<år>-<mnd>.md`, en fil per måned.
 
 ---
+
+### 05.12.2026 13:50, Claude Code (skyøkten)
+**Hva:** Fase 2a i verdsettelsesregimer forberedt, men ikke kjørt.
+Dekningskjøringen (bare antall, ingen θ og ingen porter) viser at bare 5 til
+9 selskaper i måneden får EBITDA over null med SEC-filen fra 03.12.2026. θ
+krever 12. Newmont, Barrick, AngloGold og Gold Fields viser ikke
+driftsresultat. Alamos, Aris, Caledonia, DRDGOLD og IAMGOLD merker
+avskrivningene med andre tagger. B2Gold merker inntekten med en annen tagg.
+Derfor:
+1. `regime_regnskap.py` henter nå også alle us-gaap- og ifrs-tagger som
+   passer et navnemønster (resultat før skatt, finanskostnader, flere navn
+   på inntekt, avskrivninger, investeringer og gjeld), bare fra
+   årsrapportene.
+2. Tillegg i del 11 i notatet, satt før resultater: reserve for EBITDA
+   (resultat før skatt + finanskostnad − finansinntekt + avskrivning der
+   driftsresultat mangler), presiseringer av universet, motor B og Δθ, og en
+   tilleggskontroll for G3 med blokker på 4 kvartaler, som ikke avgjør.
+3. `sonde_kjor_regime_fase2a.py` skrevet. Markedsverdien er kontrollert:
+   kursen fra Johannesburg der den finnes, og forholdet mot New York er 10
+   for DRDGOLD og 1 for Gold Fields og Harmony.
+Kjent hull: Gold Fields og Buenaventura har ingen årsrapport for 2025 i
+filen, og Centerra har ingen etter 2023.
+**Filer:** `regime_regnskap.py`, `sonde_kjor_regime_fase2a.py`,
+`notater/2026-12-03_verdsettelsesregimer_gruver.md`.
+**Cowork må vite:** Kjør `SEC_UA="..." python3 regime_regnskap.py` på nytt
+og commit `serier/regnskap_sec.csv` og `serier/regnskap_sec_cik.csv`. Filen
+blir større enn før. Koblingene endres ikke. Si fra hvor mange fakta den ga,
+og om noe ble avvist.
 
 ### 03.12.2026 13:08, Cowork
 **Hva:** Tre ting etter meldingene 13:03 og 13:04.

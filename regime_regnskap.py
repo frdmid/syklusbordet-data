@@ -28,6 +28,15 @@
 #      med periodeslutt fra 2015, og bare fra årsrapporter (10-K, 20-F, 40-F
 #      og endringer) og kvartalsrapporter (10-Q). Kvartalstall brukes ikke i
 #      første omgang, men tas vare på.
+#   3. UTVIDET 05.12.2026 (før noen resultater i fase 2a var sett): i tillegg
+#      til TAGGER tas ALLE tagger i us-gaap og ifrs-full som passer MONSTER
+#      under, men bare fra årsrapporter. Grunnen: med listen alene fikk bare
+#      9 til 12 selskaper EBITDA. Newmont, Barrick, AngloGold og Gold Fields
+#      viser ikke driftsresultat; Alamos, Aris, Caledonia, DRDGOLD og IAMGOLD
+#      merker avskrivningene med andre tagger; B2Gold merker inntekten med en
+#      annen tagg. Mønsteret tar med resultat før skatt, finanskostnader og
+#      flere navn på inntekt, avskrivninger, investeringer og gjeld.
+#      Hvilken tagg som brukes til hva, avgjøres i sonden, ikke her.
 #   Utdata: serier/regnskap_sec.csv i langt format, én rad per faktum:
 #   selskap, cik, tagg, verdi, enhet, start, slutt, aar, del, skjema,
 #   innlevert, ramme.
@@ -55,6 +64,18 @@ if "@" not in UA:
     sys.exit("Sett SEC_UA til navn og e-postadresse, f.eks. SEC_UA=\"Navn adresse\" python3 regime_regnskap.py")
 HODE = {"User-Agent": UA}
 FRA = "2015-01-01"
+AARLIG = ("10-K", "10-K/A", "20-F", "20-F/A", "40-F", "40-F/A")
+MONSTER = re.compile(
+    r"^(Revenue|SalesRevenue|OperatingIncome|ProfitLossFromOperating|OperatingProfit|GrossProfit"
+    r"|Depreciation|Depletion|Amorti[sz]ation|AdjustmentsForDepreciation|AdjustmentsForAmorti|CostDepreciation"
+    r"|IncomeLossFromContinuingOperationsBeforeIncomeTaxes|ProfitLossBeforeTax"
+    r"|InterestExpense|FinanceCosts|FinanceIncome|InvestmentIncomeInterest|InterestIncome"
+    r"|NetCashProvidedByUsedInOperating|CashFlowsFromUsedInOperating"
+    r"|PaymentsToAcquire|PaymentsToDevelop|PaymentsForMin|PurchaseOfPropertyPlant|PurchaseOfMin|PurchaseOfExploration"
+    r"|CashAndCashEquivalents|CashCashEquivalents"
+    r"|LongTermDebt|DebtCurrent|DebtLongterm|DebtInstrumentCarrying|ShortTermBorrowings|Borrowings"
+    r"|NoncurrentBorrowings|CurrentBorrowings|LongtermBorrowings|ShorttermBorrowings|CurrentPortionOfNoncurrentBorrowings"
+    r"|NoncurrentPortionOfNoncurrentBorrowings|SeniorNotes|ConvertibleNotesPayable|LongTermNotesPayable)")
 SKJEMA = ("10-K", "10-K/A", "20-F", "20-F/A", "40-F", "40-F/A", "10-Q", "10-Q/A")
 
 TAGGER = {
@@ -172,14 +193,16 @@ for _, r in kobling[kobling.cik != ""].iterrows():
         continue
     j = res.json()
     n0 = len(rader)
-    for ns, tagger in TAGGER.items():
+    for ns in ("us-gaap", "ifrs-full", "dei"):
         fakta = j.get("facts", {}).get(ns, {})
-        for tagg in tagger:
-            if tagg not in fakta:
+        for tagg in sorted(fakta):
+            fast = tagg in TAGGER.get(ns, [])
+            if not fast and not (ns != "dei" and MONSTER.match(tagg)):
                 continue
+            tillatt = SKJEMA if fast else AARLIG
             for enhet, liste in fakta[tagg].get("units", {}).items():
                 for f in liste:
-                    if f.get("form") not in SKJEMA or f.get("end", "") < FRA:
+                    if f.get("form") not in tillatt or f.get("end", "") < FRA:
                         continue
                     rader.append(dict(selskap=r.selskap, cik=cik, tagg=f"{ns}:{tagg}", verdi=f.get("val"),
                                       enhet=enhet, start=f.get("start", ""), slutt=f.get("end"),
