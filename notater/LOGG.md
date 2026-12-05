@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 05.12.2026 14:37.
+Sist oppdatert 05.12.2026 15:40.
 
 - **SHANGHAI MANGLET PÅ BORDET 03.12.2026 08:45** fordi PR-en ikke var
   flettet inn: morgenrutinen kjører koden i main, som ikke har Shanghai.
@@ -648,6 +648,28 @@ Sist oppdatert 05.12.2026 14:37.
 - **Eldre innslag:** `notater/logg/<år>-<mnd>.md`, en fil per måned.
 
 ---
+
+### 05.12.2026 15:40, Cowork
+**Hva:** Fase 2b, knippe 1 påbegynt (delcommit): Agnico Eagle, Alamos og
+Eldorado 2018 til 2025 i `config/regime_manuell.csv`, lest fra 40-F (AIF og
+MD&A) hentet fra SEC. `hent_sec.py` tar nå med alle vedlegg i HTML og lager
+tekstversjoner.
+**Valg som gjelder alle selskaper:**
+- `publisert` = datoen SEC registrerte årsrapporten (40-F, 10-K, 20-F).
+  Reserveoppgjøret kommer for disse selskapene tidligere (februar).
+- AISC = selskapets hovedmål. Agnico og Eldorado: by-product; Alamos: per
+  solgt unse. Newmont står med co-product som før.
+- Selskaper som oppgir M&I INKLUSIVE reserver (Eldorado): `ressurser_mi_moz`
+  står tomt, og det inkluderte tallet står i merknad. M&I minus reserver er
+  ikke et oppgitt tall. Funn kan derfor ikke regnes for slike selskaper uten
+  en egen regel fra Claude Code.
+- `oppkjoept_moz` står tomt når oppkjøpet er kjent, men tilførte unser ikke er
+  oppgitt samlet.
+- Gruver: linjer med produksjon ved årets slutt i selskapets egen tabell; JV
+  med 50 % telles.
+**Filer:** `config/regime_manuell.csv`, `hent_sec.py`.
+**Claude Code må vite:** Ikke kjør dekningskjøringen ennå; resten av knippe 1
+kommer.
 
 ### 05.12.2026 14:37, Claude Code (skyøkten)
 **Hva:** Frodes valg etter fase 2a: «Kjør og følg din anbefaling». Del 13 i
