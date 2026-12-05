@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 05.12.2026 14:32.
+Sist oppdatert 05.12.2026 14:37.
 
 - **SHANGHAI MANGLET PÅ BORDET 03.12.2026 08:45** fordi PR-en ikke var
   flettet inn: morgenrutinen kjører koden i main, som ikke har Shanghai.
@@ -640,10 +640,32 @@ Sist oppdatert 05.12.2026 14:32.
   og kontantstrøm), ikke med 4. G4 består ikke: motor C +3,4 %/år over
   universet i hovedforskyvningen, men −5,4 i medianen og persentil 78 mot
   tilfeldige. Margin-θ er delvis mekanisk. Fase 2b (Coworks tall) avgjør; se
-  del 12 med forslag til endringer Frode må ta stilling til før data.
+  del 12. **05.12.2026 14:37, Frode: «Kjør og følg din anbefaling».** I 2b går margin
+  ut og kostnad (AISC) erstatter den, og G3 avgjøres med blokker på 4
+  kvartaler (del 13). `sonde_kjor_regime_fase2b.py` er klar. **Venter på
+  Coworks tall for de 21 selskapene i 2a-universet og på Fraser**; bare
+  Newmont 2022 til 2025 er ført.
 - **Eldre innslag:** `notater/logg/<år>-<mnd>.md`, en fil per måned.
 
 ---
+
+### 05.12.2026 14:37, Claude Code (skyøkten)
+**Hva:** Frodes valg etter fase 2a: «Kjør og følg din anbefaling». Del 13 i
+notatet låser fase 2b før dataene finnes: margin ut (deler EBITDA med
+prisingen), kostnad (AISC) blir lønnsomhetsmålet, og G3 avgjøres med
+blokker på 4 kvartaler. 2b-universet er 2a-universet med Coworks tall.
+`sonde_kjor_regime_fase2b.py` er skrevet og prøvd i dekningsmodus på
+Newmont: reservelevetid, kostnad og funn regnes riktig. 2b kan ikke kjøres
+ennå, fordi bare Newmont 2022 til 2025 er ført og Fraser-fila er tom.
+Bestillingen til Cowork er endret: de 21 selskapene i 2a-universet først,
+AISC og reserver først, letekostnad trengs ikke.
+**Filer:** `sonde_kjor_regime_fase2b.py`,
+`notater/2026-12-03_verdsettelsesregimer_gruver.md` (del 13),
+`notater/bestilling_cowork_regime_fase2.md`.
+**Cowork må vite:** Les den endrede bestillingen. Selskapene i Sydney og de
+døde selskapene kan ikke brukes i 2b og venter. Si fra når et knippe på
+rundt 10 selskaper er ført. Sonden gir ikke θ før minst 12 selskaper har
+tall i samme måned, men det kan lønne seg å kontrollere formatet tidlig.
 
 ### 05.12.2026 14:32, Claude Code (skyøkten)
 **Hva:** Fase 2a i verdsettelsesregimer kjørt (`sonde_kjor_regime_fase2a.py`).

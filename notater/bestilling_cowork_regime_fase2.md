@@ -29,6 +29,19 @@ desimaltegn. Overskriften står i fila.
 | kilde | Dokumentets navn og lenke |
 | merknad | Alt som er usikkert, omregnet eller avvikende |
 
+**ENDRET 05.12.2026 14:37 (etter fase 2a, Frodes valg «Kjør og følg din anbefaling»):**
+Bare selskaper med SEC-tall kan brukes i fase 2b. Ta derfor DISSE 21 først,
+i denne rekkefølgen, regnskapsår 2018 til 2025: Agnico Eagle, Alamos,
+Eldorado, Coeur, Barrick, SSR Mining, McEwen, Harmony, Newmont (2018 til
+2021 mangler), Kinross, IAMGOLD, Fortuna, Equinox Gold, Gold Fields,
+Buenaventura, DRDGOLD, Caledonia, Centerra, Aris Mining, AngloGold Ashanti
+og Allied Gold. Feltene i viktighetsrekkefølge: publisert, aisc_usd_oz,
+reserver_moz, produksjon_koz, ressurser (begge), oppkjoept_moz,
+gullandel_inntekt, gruver_i_drift, land_produksjon. **letekostnad_musd
+trengs ikke** (la feltet stå tomt). Fraser-fila trengs for landene i
+land_produksjon for disse selskapene, undersøkelsene 2017 til 2025. Trinnene
+2 og 3 under venter til det er gjort.
+
 **Rekkefølge** (stopp gjerne etter hvert steg og si fra):
 
 1. De kjøpbare selskapene som har kurser i fase 1 (New York, Toronto,
@@ -61,5 +74,5 @@ provinsen der gruvene ligger, og skriv den som `Canada/Quebec` i begge filer.
 ## Når filene er ferdige
 
 Commit og push, og skriv et innslag i `notater/LOGG.md`. Claude Code kjører
-fase 2b (`sonde_kjor_regime_fase2b.py`, ikke skrevet ennå) med kriteriene som
-står i del 11 i notatet. De er satt før tallene finnes.
+fase 2b (`sonde_kjor_regime_fase2b.py`, skrevet 05.12.2026 14:37) med kriteriene i
+del 11, 12 og 13 i notatet. De er satt før tallene finnes.

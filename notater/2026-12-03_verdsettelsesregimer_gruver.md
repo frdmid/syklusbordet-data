@@ -871,3 +871,49 @@ ikke 2b et tydeligere resultat enn 2a, bør motor C legges bort.
 egenskap som ikke deler EBITDA med prisingen, for eksempel kostnad (AISC),
 som allerede står i 2b. Behold G3 med blokker på 4 som hovedtest, siden
 blokker på 2 er for løse når tallene byttes årlig.
+
+## 13. Fase 2b: Frodes valg og forhåndsregistrering (05.12.2026 14:37)
+
+Frode 05.12.2026: «Kjør og følg din anbefaling». Begge forslagene fra del 12
+gjelder. De er satt før Coworks tall for 2b finnes; bare Newmont 2022 til
+2025 er ført, og Fraser-fila er tom.
+
+1. **Margin ut.** Den deler EBITDA med prisingen og gir derfor en mekanisk
+   negativ θ. Kostnad (minus AISC) står allerede blant egenskapene og tar
+   plassen som mål på lønnsomhet. Egenskapene i 2b er storrelse,
+   kontantstrom, soliditet, vekst og investering fra SEC, og
+   reservelevetid, kostnad, geografi, diversifisering, spesialisering og
+   funn fra Coworks tall. Det er 11 i alt.
+2. **G3 avgjøres med blokker på 4 kvartaler**, og Benjamini-Hochberg på
+   10 % brukes over de 11. Blokker på 2 vises, men avgjør ikke.
+
+**Presiseringer, satt nå:**
+- Universet er 2a-universet pluss kravet om en rad i
+  `config/regime_manuell.csv` som var publisert. Selskaper uten Coworks tall
+  er ute av 2b, så 2b-universet blir aldri større enn 2a-universet: rundt
+  20 selskaper.
+- Punkt i tid: en rad brukes fra dagen etter «publisert», og bare hvis den
+  er publisert senest to dager før rebalanseringen. Raden er høyst 450
+  dager gammel. Fraser-tallene følger samme regel.
+- Geografi krever en indeks for minst 80 % av produksjonen. Finnes ikke
+  delstaten i Fraser-fila, brukes landet foran skråstreken.
+- Funn = (R&R i år − R&R i fjor − oppkjøpt) / R&R i fjor, der R&R er
+  reserver pluss målte og indikerte pluss antatte. For 2018 mangler
+  fjoråret, så funn starter med regnskapsåret 2019.
+- G4, motor B og dekningskravet er som i 2a: minst 15 kjøpbare i snitt fra
+  januar 2020, og minst 12 selskaper per θ.
+- Til informasjon, avgjør ikke: EV per unse i reserve og i R&R.
+
+**Hva som trengs:** 2b kan bare gi svar hvis Cowork fører tallene for
+selskapene i 2a-universet. De 21 er, etter hvor lenge de var med: Agnico
+Eagle, Alamos, Eldorado, Coeur, Barrick, SSR Mining, McEwen, Harmony,
+Newmont, Kinross, IAMGOLD, Fortuna, Equinox Gold, Gold Fields,
+Buenaventura, DRDGOLD, Caledonia, Centerra, Aris Mining, AngloGold Ashanti
+og Allied Gold. De skal føres for 2018 til 2025, og i tillegg trengs Fraser
+for landene deres. Selskapene i Sydney og de døde selskapene i bestillingen
+kan ikke brukes i 2b, fordi de mangler SEC-tall. Feltet `letekostnad_musd`
+brukes ikke og kan stå tomt.
+
+Prøvekjøring på Newmont (bare dekningsmodus): reservelevetid 16,1 til 24,5
+år, kostnad −1 211 til −1 609, funn −0,14 i 2023 (Newcrest regnet bort som
+oppkjøp). Sonden: `sonde_kjor_regime_fase2b.py`.
