@@ -1,0 +1,75 @@
+navn;segment;undersegment;tickere;status;aktiv_fra;aktiv_til;esef_navn;cik;merknad
+Frontline;tank;raaolje;FRO|FRO.OL;levende;;;FRONTLINE PLC;;
+DHT Holdings;tank;raaolje;DHT;levende;;;;;
+CMB.Tech (Euronav);tank;raaolje;CMBT|CMBT.BR;levende;;;CMB.TECH;;Euronav til 2024 (ticker EURN), fra 2024 CMB.Tech med tank, bulk, container og hydrogen, segmentet bør settes til diversifisert fra 2024
+International Seaways;tank;raaolje;INSW;levende;;;;;
+Teekay Tankers;tank;raaolje;TNK;levende;;;;;
+Nordic American Tankers;tank;raaolje;NAT;levende;;;;;
+Tsakos Energy Navigation;tank;raaolje;TEN;usikker;;;;;status 2025 ikke kontrollert
+Okeanis Eco Tankers;tank;raaolje;ECO|OET.OL;levende;;;OKEANIS ECO TANKERS CORP.;;Oslo fra 2018, New York fra 2023
+Diamond S Shipping;tank;raaolje;DSSI;avnotert;2019-03;2021-07;;;fusjonert inn i International Seaways
+Navios Maritime Acquisition;tank;raaolje;NNA;avnotert;;2021-08;;;fusjonert inn i Navios Maritime Partners
+Performance Shipping;tank;raaolje;PSHG;levende;;;;;lite, mange omvendte splitter
+Hunter Group;tank;raaolje;HUNT.OL;usikker;2019;;;;VLCC 2019 til 2022, solgte flåten
+Scorpio Tankers;tank;produkt;STNG;levende;;;;;
+Ardmore Shipping;tank;produkt;ASC;levende;;;;;
+TORM;tank;produkt;TRMD|TRMD-A.CO;levende;;;;;
+Hafnia;tank;produkt;HAFN|HAFNI.OL;levende;2019-01;;Hafnia Limited;;Oslo fra 2019, New York fra 2024
+d'Amico International Shipping;tank;produkt;DIS.MI;levende;;;D'AMICO INTERNATIONAL SHIPPING S.A.;;Milano
+Pyxis Tankers;tank;produkt;PXS;levende;;;;;lite
+Imperial Petroleum;tank;produkt;IMPP;levende;2021-12;;;;lite, skilt ut fra StealthGas
+Top Ships;tank;produkt;TOPS;usikker;;;;;svært lite, mange omvendte splitter
+KNOT Offshore Partners;tank;skytteltank;KNOP;levende;;;;;lange kontrakter
+Odfjell;kjemikalie;kjemikalie;ODF.OL;levende;;;ODFJELL SE;;
+Stolt-Nielsen;kjemikalie;kjemikalie;SNI.OL;levende;;;STOLT-NIELSEN LIMITED;;også terminaler og tankcontainere
+Star Bulk Carriers;toerrbulk;toerrbulk;SBLK;levende;;;;;kjøpte Eagle Bulk 2024
+Golden Ocean;toerrbulk;toerrbulk;GOGL|GOGL.OL;avnotert;;2025-08;;;fusjonert inn i CMB.Tech
+Genco Shipping;toerrbulk;toerrbulk;GNK;levende;;;;;
+Eagle Bulk Shipping;toerrbulk;toerrbulk;EGLE;avnotert;;2024-04;;;fusjonert inn i Star Bulk
+Safe Bulkers;toerrbulk;toerrbulk;SB;levende;;;;;
+Diana Shipping;toerrbulk;toerrbulk;DSX;levende;;;;;
+Navios Maritime Holdings;toerrbulk;toerrbulk;NM;usikker;;;;;holdingselskap, mulig avnotert 2023
+Seanergy Maritime;toerrbulk;toerrbulk;SHIP;levende;;;;;lite
+Pangaea Logistics;toerrbulk;toerrbulk;PANL;levende;;;;;
+EuroDry;toerrbulk;toerrbulk;EDRY;levende;2018-05;;;;lite
+Globus Maritime;toerrbulk;toerrbulk;GLBS;levende;;;;;lite
+Castor Maritime;toerrbulk;toerrbulk;CTRM;levende;;;;;lite, mange omvendte splitter
+2020 Bulkers;toerrbulk;toerrbulk;2020.OL;usikker;2019;;;;
+Belships;toerrbulk;toerrbulk;BELCO.OL;levende;;;BELSHIPS ASA;;
+Himalaya Shipping;toerrbulk;toerrbulk;HSHP|HSHP.OL;levende;2022-04;;;;
+Jinhui Shipping;toerrbulk;toerrbulk;JIN.OL;levende;;;JINHUI SHIPPING AND TRANSPORTATION LIMITED;;
+Grindrod Shipping;toerrbulk;toerrbulk;GRIN;avnotert;2018-06;2023-08;;;kjøpt av Taylor Maritime
+Scorpio Bulkers;toerrbulk;toerrbulk;SALT;avnotert;;2021-01;;;ble Eneti (vindinstallasjon) 2021, bare til og med 2020
+Norden;toerrbulk;operatoer;DNORD.CO;levende;;;DAMPSKIBSSELSKABET NORDEN A/S;;operatør i bulk og produkttank
+Costamare Bulkers;toerrbulk;toerrbulk;CMDB;levende;2025-05;;;;skilt ut fra Costamare 2025
+Danaos;container;tonnasje;DAC;levende;;;;;
+Global Ship Lease;container;tonnasje;GSL;levende;;;;;
+Costamare;container;tonnasje;CMRE;levende;;;;;også tørrbulk til 2025
+Euroseas;container;tonnasje;ESEA;levende;;;;;lite
+MPC Container Ships;container;tonnasje;MPCC.OL;levende;;;MPC CONTAINER SHIPS ASA;;
+Atlas Corp (Seaspan);container;tonnasje;ATCO;avnotert;;2023-03;;;tatt privat
+Navios Maritime Containers;container;tonnasje;NMCI;avnotert;2018-12;2021-03;;;fusjonert inn i Navios Maritime Partners
+Capital Product Partners;container;tonnasje;CPLP|CCEC;levende;;;;;fra 2024 Capital Clean Energy Carriers med LNG, segmentet bør settes til gass fra 2024
+ZIM;container;linje;ZIM;levende;2021-01;;;;
+A.P. Moller-Maersk;container;linje;MAERSK-B.CO;levende;;;A.P. MØLLER - MÆRSK A/S;;
+Hapag-Lloyd;container;linje;HLAG.DE;levende;;;;;
+Wallenius Wilhelmsen;bil;bil;WAWI.OL;levende;;;WALLENIUS WILHELMSEN ASA;;
+Hoegh Autoliners;bil;bil;HAUTO.OL;levende;2022-10;;HÖEGH AUTOLINERS ASA;;
+Flex LNG;gass;LNG;FLNG|FLNG.OL;levende;;;;;
+Cool Company;gass;LNG;CLCO|CLCO.OL;usikker;2022-03;;;;mulig tatt privat 2025
+GasLog;gass;LNG;GLOG;avnotert;;2021-06;;;tatt privat
+GasLog Partners;gass;LNG;GLOP;avnotert;;2023-07;;;tatt privat
+Dynagas LNG Partners;gass;LNG;DLNG;levende;;;;;
+Hoegh LNG Partners;gass;LNG;HMLP;avnotert;;2022-09;;;FSRU, tatt privat
+Teekay LNG Partners (Seapeak);gass;LNG;TGP;avnotert;;2022-01;;;tatt privat
+Golar LNG;gass;LNG;GLNG;levende;;;;;mest flytende LNG-anlegg etter 2021, vurder å utelate
+Awilco LNG;gass;LNG;ALNG.OL;usikker;;;AWILCO LNG ASA;;solgte flåten 2023
+Dorian LPG;gass;LPG;LPG;levende;;;;;
+BW LPG;gass;LPG;BWLPG.OL|BWLP;levende;;;BW LPG LIMITED;;New York fra 2023
+Avance Gas;gass;LPG;AGAS.OL;levende;;;AVANCE GAS HOLDING LTD;;solgte det meste av flåten 2024
+StealthGas;gass;LPG;GASS;levende;;;;;
+Navigator Holdings;gass;LPG;NVGS;levende;;;;;
+Exmar;gass;LPG;EXM.BR;levende;;;EXMAR;;Brussel, også FSRU
+SFL Corporation;diversifisert;utleie;SFL;levende;;;;;
+Navios Maritime Partners;diversifisert;diversifisert;NMM;levende;;;;;
+Ocean Yield;diversifisert;utleie;OCY.OL;avnotert;;2022-06;OCEAN YIELD AS;;tatt privat

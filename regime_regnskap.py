@@ -48,6 +48,16 @@
 #
 # Valuta: enheten står per faktum (USD, ZAR, CAD ...). Omregning gjøres i
 # sonden, med valutakursen ved periodens slutt.
+#
+# SHIPPING (lagt til 05.12.2026): med REGNSKAP_SETT=shipping hentes samme
+# tagger for selskapene i config/shipping_univers.csv, og utdata skrives til
+# serier/regnskap_sec_shipping.csv og serier/regnskap_sec_shipping_cik.csv.
+# Bransjekontrollen godtar da sjøtransport (SIC 4400 til 4499) og
+# fraktformidling (4731). Et CIK i kolonnen «cik» i universlisten brukes
+# direkte (bransjekoden skrives ut, men avviser ikke). Selskaper som ikke
+# lenger står i SECs tickerliste (avnoterte), søkes opp med SECs navnesøk;
+# bare et LIKT navn godtas. De som ikke finnes, skrives ut, og CIK kan føres
+# for hånd i universlisten. Uten REGNSKAP_SETT er alt som før (gull).
 # ---------------------------------------------------------------------------
 
 import json
@@ -128,9 +138,20 @@ def hent(url):
 
 SELSKAPSFORMER = {"inc", "corp", "corporation", "ltd", "limited", "plc", "co", "company", "nl",
                   "sa", "saa", "s", "a", "the", "de", "del", "cia", "compania", "compa"}
-GRUVE_SIC = {"1000", "1040", "1090", "6795"}
-MANUELL_CIK = {"Centerra": 1854640, "Skeena": 1713748}
-EKSTRA_TICKER = {"Aris Mining": ["ARMN"]}
+SETT = os.environ.get("REGNSKAP_SETT", "gull")
+if SETT == "shipping":
+    KANDIDATER = "config/shipping_univers.csv"
+    UT, UT_CIK = "serier/regnskap_sec_shipping.csv", "serier/regnskap_sec_shipping_cik.csv"
+    GRUVE_SIC = {str(k) for k in range(4400, 4500)} | {"4731"}
+    MANUELL_CIK, EKSTRA_TICKER = {}, {}
+elif SETT == "gull":
+    KANDIDATER = "config/gullgruver_kandidater.csv"
+    UT, UT_CIK = "serier/regnskap_sec.csv", "serier/regnskap_sec_cik.csv"
+    GRUVE_SIC = {"1000", "1040", "1090", "6795"}
+    MANUELL_CIK = {"Centerra": 1854640, "Skeena": 1713748}
+    EKSTRA_TICKER = {"Aris Mining": ["ARMN"]}
+else:
+    sys.exit(f"ukjent REGNSKAP_SETT: {SETT}")
 
 
 def ord_(s):
@@ -141,7 +162,24 @@ def kjerne(s):
     return ord_(s) - SELSKAPSFORMER
 
 
-kand = pd.read_csv("config/gullgruver_kandidater.csv", sep=";", dtype=str, keep_default_na=False)
+kand = pd.read_csv(KANDIDATER, sep=";", dtype=str, keep_default_na=False)
+if "cik" in kand.columns:
+    MANUELL_CIK.update({r.navn: int(r.cik) for r in kand.itertuples() if r.cik.strip()})
+
+
+def navnesok(navn):
+    """SECs navnesøk (samme som søkefeltet på sec.gov). Gir (cik, navn) bare
+    ved ETT treff med likt kjernenavn, ellers None."""
+    try:
+        r = hent("https://efts.sec.gov/LATEST/search-index?keysTyped=" + requests.utils.quote(navn))
+        treff = [] if r is None else r.json().get("hits", {}).get("hits", [])
+    except Exception as e:
+        print(f"   navnesøk feilet for {navn}: {type(e).__name__}")
+        return None
+    like = {(int(h["_id"]), h["_source"].get("entity", "")) for h in treff
+            if kjerne(h["_source"].get("entity", "")) == kjerne(navn)}
+    return like.pop() if len(like) == 1 else None
+
 tick = hent("https://www.sec.gov/files/company_tickers.json").json()
 sec = pd.DataFrame(tick.values())
 per_ticker = dict(zip(sec.ticker, zip(sec.cik_str, sec.title)))
@@ -163,13 +201,19 @@ for _, k in kand.iterrows():
             treff, hvordan = (kandidater.cik_str.iloc[0], kandidater.title.iloc[0]), "navn"
         elif len(kandidater) > 1:
             hvordan = "flere like navn, ikke koblet: " + "; ".join(kandidater.title.head(4))
+    if treff is None and SETT == "shipping" and not hvordan:
+        ns = navnesok(k.navn)
+        if ns:
+            treff, hvordan = ns, "navnesøk"
     sic, sic_tekst = "", ""
     if treff is not None:
         sub = hent(f"https://data.sec.gov/submissions/CIK{int(treff[0]):010d}.json")
         if sub is not None:
             sj = sub.json()
             sic, sic_tekst = str(sj.get("sic", "")), sj.get("sicDescription", "")
-        if sic not in GRUVE_SIC:
+        if sic not in GRUVE_SIC and hvordan == "manuell":
+            hvordan += f"; bransjekode {sic} {sic_tekst} (godtatt, ført for hånd)"
+        elif sic not in GRUVE_SIC:
             hvordan += f"; AVVIST, bransjekode {sic} {sic_tekst}"
             print(f"   AVVIST {k.navn}: {treff[1]} har bransjekode {sic} ({sic_tekst})")
             treff = None
@@ -177,7 +221,7 @@ for _, k in kand.iterrows():
                         sec_navn=treff[1] if treff else "", sic=sic, sic_tekst=sic_tekst,
                         hvordan=hvordan))
 kobling = pd.DataFrame(kobling)
-kobling.to_csv("serier/regnskap_sec_cik.csv", index=False)
+kobling.to_csv(UT_CIK, index=False)
 print("KOBLING TIL SEC (kontroller navnene):")
 for _, r in kobling.iterrows():
     if r.cik != "" or r.hvordan:
@@ -212,5 +256,5 @@ for _, r in kobling[kobling.cik != ""].iterrows():
     print(f"   {r.selskap:28} {len(rader) - n0:6d} fakta  {', '.join(skjema)}")
 
 ut = pd.DataFrame(rader).rename(columns={"del_": "del"})
-ut.to_csv("serier/regnskap_sec.csv", index=False)
-print(f"\nLagret serier/regnskap_sec.csv ({len(ut)} fakta) og serier/regnskap_sec_cik.csv")
+ut.to_csv(UT, index=False)
+print(f"\nLagret {UT} ({len(ut)} fakta) og {UT_CIK}")

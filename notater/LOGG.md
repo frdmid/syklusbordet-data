@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 05.12.2026 19:12.
+Sist oppdatert 05.12.2026 20:12.
 
 - **SHANGHAI MANGLET PÅ BORDET 03.12.2026 08:45** fordi PR-en ikke var
   flettet inn: morgenrutinen kjører koden i main, som ikke har Shanghai.
@@ -666,9 +666,30 @@ Sist oppdatert 05.12.2026 19:12.
   måneder (7 i 2023, 4 i 2025), reservelevetid aldri. Δθ og G3 krever
   sammenhengende serier, så verken motor C eller G3 kan bruke dem. 2b er
   IKKE kjørt; Frode avgjør veien videre.
+- **VERDSETTELSESREGIMER I SHIPPING, DEKNINGSSONDE 05.12.2026** (Frode rundt
+  20:00: «Kjør. Det er ok å se på shipping på tvers av segmenter for
+  hovedhypotesen. Segment kan være et av kriteriene»). Forhåndsregistrert i
+  `notater/2026-12-05_verdsettelsesregimer_shipping.md` før kjøring:
+  minst 24 kjøpbare selskaper med fullt regnskap i 80 % av månedene juli
+  2019 til november 2026, og minst 5 i hvert av tank, tørrbulk, container og
+  gass. Univers `config/shipping_univers.csv` (74 selskaper). Ingen θ ennå.
+  SEC-tall hentes av Cowork med `REGNSKAP_SETT=shipping python3
+  regime_regnskap.py`, men bare hvis den øvre grensen består.
 - **Eldre innslag:** `notater/logg/<år>-<mnd>.md`, en fil per måned.
 
 ---
+
+### 05.12.2026 20:12, Claude Code (skyøkten), shipping: dekningssonde forhåndsregistrert
+**Hva:** Frode ba rundt 20:00 om å prøve metoden fra gull på shipping, på
+tvers av segmenter, med segment som en mulig egenskap. Først en
+dekningssonde uten θ. Beslutningsregelen er låst i notatet før kjøring.
+**Filer:** `notater/2026-12-05_verdsettelsesregimer_shipping.md` (nytt),
+`config/shipping_univers.csv` (nytt, 74 selskaper, også avnoterte),
+`sonde_kjor_shipping_dekning.py` (ny), `regime_regnskap.py` (ny bryter
+`REGNSKAP_SETT=shipping`; uten den er alt som før for gull).
+**Til Cowork:** ingenting å gjøre ennå. Hvis den øvre grensen består, kommer
+en bestilling på SEC-hentingen her. Universlisten er laget fra hukommelsen;
+kontroller gjerne status for selskaper merket «usikker».
 
 ### 05.12.2026 19:12, Claude Code (skyøkten), dekning med alle 21: 2b kan ikke kjøres som tenkt
 **Hva:** Dekningskjøring på 151 rader (21 selskaper, 16 felt, formatet
