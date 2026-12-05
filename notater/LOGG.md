@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 05.12.2026 15:40.
+Sist oppdatert 05.12.2026 16:30.
 
 - **SHANGHAI MANGLET PÅ BORDET 03.12.2026 08:45** fordi PR-en ikke var
   flettet inn: morgenrutinen kjører koden i main, som ikke har Shanghai.
@@ -648,6 +648,25 @@ Sist oppdatert 05.12.2026 15:40.
 - **Eldre innslag:** `notater/logg/<år>-<mnd>.md`, en fil per måned.
 
 ---
+
+### 05.12.2026 16:30, Cowork
+**Hva:** Coeur og Barrick 2018 til 2025 lagt til (delcommit 2). Status: 6 av
+21 selskaper ført (Newmont bare 2022 til 2025).
+**Hull som Claude Code bør kjenne til:**
+- Coeur: AISC tom alle år (Coeur oppgir ikke AISC per gullunse samlet, bare
+  per gruve og i gullekvivalenter). Ressurser 2018 til 2020 tomme (10-K etter
+  Industry Guide 7 hadde ikke ressurser).
+- Barrick: M&I tom (oppgis inklusive reserver). Gullandel, gruver og
+  landfordeling tomme ennå. Fra 2019 oppgir Barrick reserver og ressurser i
+  hele millioner unser, og det er ført slik.
+- Satt til side foreløpig: SSR Mining (gullekvivalenter, Çöpler 80 % og M&I
+  inklusive reserver), Aris Mining (bare 40-F fra 2023, ingen samlet AISC,
+  ressurser inklusive), Allied Gold (bare 40-F for 2025).
+**Filer:** `config/regime_manuell.csv`.
+**Claude Code må vite:** Flere selskaper rapporterer M&I inklusive reserver
+(Eldorado, Barrick, SSR, Aris). Funn etter del 13 trenger M&I eksklusive.
+Trengs en regel for disse (for eksempel funn regnet på reserver pluss antatte
+alene), må den settes før tallene brukes.
 
 ### 05.12.2026 15:40, Cowork
 **Hva:** Fase 2b, knippe 1 påbegynt (delcommit): Agnico Eagle, Alamos og
