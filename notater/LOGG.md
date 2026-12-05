@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 05.12.2026 21:15.
+Sist oppdatert 05.12.2026 21:16.
 
 - **SHANGHAI MANGLET PÅ BORDET 03.12.2026 08:45** fordi PR-en ikke var
   flettet inn: morgenrutinen kjører koden i main, som ikke har Shanghai.
@@ -682,10 +682,21 @@ Sist oppdatert 05.12.2026 21:15.
 - **VIX- OG VVIX-REGIMER MOT FAKTORER, forhåndsregistrert 05.12.2026 21:15**
   (Frode rundt 21:10). `notater/2026-12-05_vvix_faktorer.md`,
   `sonde_kjor_vvix_faktorer.py`. Fama og French daglig pluss momentum,
-  grensene fra regimepanelet (VIX 20, VVIX 105), 12 tester. Ikke kjørt ennå.
+  grensene fra regimepanelet (VIX 20, VVIX 105), 12 tester. **Kjørt 21:15:
+  ingen av 12 holder.** Momentum og markedet i «begge høye mot spent» er
+  nærmest, men stryker på BH, og momentum skyldes nesten bare 2009.
 - **Eldre innslag:** `notater/logg/<år>-<mnd>.md`, en fil per måned.
 
 ---
+
+### 05.12.2026 21:16, Claude Code (skyøkten), VVIX mot faktorer: ingenting holder
+**Hva:** `sonde_kjor_vvix_faktorer.py` kjørt 21:15. 0 av 12 tester holder.
+Nærmest: momentum (+33,7 per år, p 0,009) og markedet (+25,8, p 0,047) i
+«begge høye mot spent», begge strøket på Benjamini-Hochberg. Momentum er
+drevet av 2007 til 2016, i praksis momentumkrakket i 2009.
+**Filer:** `sonder/vvix_faktorer.txt`, `sonder/vvix_faktorer.csv`, resultatet
+i `notater/2026-12-05_vvix_faktorer.md`.
+**Til Cowork:** ingenting.
 
 ### 05.12.2026 21:15, Claude Code (skyøkten), VVIX mot faktorer forhåndsregistrert
 **Hva:** Frode ba om en sjekk av om regimer i VIX og VVIX påvirker kjente

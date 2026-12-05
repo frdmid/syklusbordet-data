@@ -1,0 +1,37 @@
+VVIX- OG VIX-REGIMER MOT FAKTORER, kjørt 05.12.2026 21:15 norsk tid
+Dager: 4957, 04.01.2007 til 30.09.2026. Faktordager uten VIX-dag forrige handelsdag er utelatt.
+Faktordager som falt ut: 9
+
+1. SNITT PER ÅR (prosentpoeng), regime ved sluttkurs dagen før
+   celle     dager  Mkt-RF     SMB     HML     RMW     CMA     Mom
+   rolig      2880     7.3    -4.3    -1.8     2.1    -2.4     4.7
+   urolig      313    -4.1   -13.8    13.3    12.7     4.8     9.8
+   spent      1039    10.0     6.1     1.7     3.4     1.4   -16.7
+   begge       725    35.9    10.4    -7.7    -0.7     4.8    17.0
+
+   Episoder per halvdel (kriterium d):
+   2007-2016: rolig 11 (1470 dager), urolig 14 (57 dager), spent 11 (797 dager), begge 19 (192 dager)
+   2017-2026: rolig 11 (1410 dager), urolig 22 (256 dager), spent 13 (242 dager), begge 20 (533 dager)
+
+2. TESTER (12, forhåndsregistrert)
+   kontrast         faktor  diff/år      p   07-16   17-26  a b c d e  HOLDER
+   K1 urolig-rolig  Mkt-RF    -11.4  0.483    53.7   -28.2  x . . x .  nei
+   K1 urolig-rolig  SMB        -9.6  0.285   -13.5    -3.5  x . x x .  nei
+   K1 urolig-rolig  HML        15.1  0.227     5.8    18.5  x . x x .  nei
+   K1 urolig-rolig  RMW        10.7  0.144    -6.4    13.7  x . . x .  nei
+   K1 urolig-rolig  CMA         7.2  0.267    11.2     7.8  x . x x .  nei
+   K1 urolig-rolig  Mom         5.1  0.756     1.7     7.1  x . x x .  nei
+   K2 begge-spent   Mkt-RF     25.8  0.047    17.9    24.8  x x x x .  nei
+   K2 begge-spent   SMB         4.3  0.500   -13.0     5.1  . . . x .  nei
+   K2 begge-spent   HML        -9.4  0.288   -33.0    10.0  x . . x .  nei
+   K2 begge-spent   RMW        -4.1  0.494    11.6    -4.4  . . . x .  nei
+   K2 begge-spent   CMA         3.4  0.493    -5.3    12.1  . . . x .  nei
+   K2 begge-spent   Mom        33.7  0.009    65.7     5.8  x x x x .  nei
+
+   Holder: 0 av 12.
+
+3. BESKRIVENDE: VVIX/VIX i tredjedeler mot det som var kjent (snitt per år)
+   lav     875 dager Mkt-RF   17.8 SMB    4.0 HML   -8.9 RMW    0.9 CMA   -3.1 Mom  -13.6
+   midt   1379 dager Mkt-RF   16.4 SMB    0.3 HML    5.2 RMW    4.7 CMA    7.2 Mom   -1.3
+   høy    2451 dager Mkt-RF    7.2 SMB   -1.8 HML    0.1 RMW    1.9 CMA   -2.2 Mom    7.5
+   (høyt forhold betyr at VVIX er høy i forhold til VIX: rolig nivå, men frykt for hopp)
