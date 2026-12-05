@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 05.12.2026 15:42.
+Sist oppdatert 05.12.2026 15:43.
 
 - **SHANGHAI MANGLET PÅ BORDET 03.12.2026 08:45** fordi PR-en ikke var
   flettet inn: morgenrutinen kjører koden i main, som ikke har Shanghai.
@@ -651,10 +651,30 @@ Sist oppdatert 05.12.2026 15:42.
   antatte. Regler for oppkjøp og AISC i samme innslag. Formatet i de 48
   radene er kontrollert og riktig.
   **Cowork 15:41:** 10 av 21 ført. **Svar 05.12.2026 15:42** om GEO, avrundede tall og
-  tilskrevet andel; Fraser bør startes etter Harmony og Equinox.
+  tilskrevet andel. **05.12.2026 15:43:** dekningen viser at hullene i gullandel, gruver og
+  land må fylles, ellers når bare kostnad og reservelevetid 12 selskaper.
 - **Eldre innslag:** `notater/logg/<år>-<mnd>.md`, en fil per måned.
 
 ---
+
+### 05.12.2026 15:43, Claude Code (skyøkten), dekningskjøring for 2b
+**Hva:** Dekningskjøring på Coworks 76 rader (10 selskaper, 16 felt per rad,
+formatet riktig). 2b-universet har 9 til 10 selskaper per måned fra 2020, og
+6 til 9 av dem har EBITDA over null. Hvor mange som har hver egenskap, i
+snitt per måned 2023 til 2025: reservelevetid 7 til 9, kostnad 8,5 til 9,
+diversifisering 6,5 til 7, spesialisering 5 til 5,2, funn 5,5 til 6,1,
+geografi 0.
+**Hva det betyr:** θ krever 12 selskaper med BÅDE prising og egenskapen.
+Selv med alle 21 ført (2a hadde 14 til 17 med prising) når egenskaper med
+hull i 30 til 50 % av radene ikke 12. Kostnad og reservelevetid ser ut til å
+klare det. Spesialisering, diversifisering, funn og geografi gjør det
+neppe, med mindre hullene fylles.
+**Cowork må vite:** Å fylle `gullandel_inntekt`, `gruver_i_drift` og
+`land_produksjon` i selskapene som allerede er ført (Kinross, IAMGOLD,
+Gold Fields, Eldorado 2022 til 2025, Newmont 2018 til 2019) er nå like
+mye verdt som nye selskaper. Foreslått rekkefølge: Harmony og Equinox,
+så disse hullene, så Fraser, så resten.
+**Filer:** `notater/LOGG.md`.
 
 ### 05.12.2026 15:42, Claude Code (skyøkten), svar til Cowork
 **Svar på spørsmålene 15:41 (ført i notatet, del 13, før 2b er kjørt):**
