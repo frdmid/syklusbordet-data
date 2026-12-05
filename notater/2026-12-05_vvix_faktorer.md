@@ -40,10 +40,13 @@ Nærmest kommer to tester i K2 (begge høye mot spent):
 
 - Momentum: +33,7 prosentpoeng per år, p 0,009, samme fortegn i begge
   halvdeler, men stryker på Benjamini-Hochberg (grensen for den beste av 12
-  er 0,0083). Nesten alt ligger i 2007 til 2016 (+65,7 mot +5,8), og det
-  passer med momentumkrakket i 2009, da VIX var høy og VVIX lav. Det er et
-  kjent fenomen (momentum taper når markedet snur opp etter et fall) og
-  ikke en ny VVIX-effekt.
+  er 0,0083). Det meste ligger i 2007 til 2016 (+65,7 mot +5,8).
+  Kontrollert 21:16: tapet i «spent» (−16,7 per år) skyldes helt 2009, da
+  momentum krakket mens VIX var høy og VVIX lav (uten 2009: −0,9). Uten
+  2009 er forskjellen i K2 likevel rundt +18 per år, fordi «begge» har
+  +17,0. 2009 forklarer altså omtrent halvparten. Momentumkrakket etter et
+  fall er et kjent fenomen; resten er for svakt i 2017 til 2026 (+5,8) til
+  å kalles en VVIX-effekt.
 - Markedet: +25,8 per år, p 0,047, samme fortegn, stryker på BH.
 
 K1 (lav VIX, høy VVIX mot rolig) gir ingenting: alle p over 0,14, og
