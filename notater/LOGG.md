@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 05.12.2026 16:30.
+Sist oppdatert 05.12.2026 17:15.
 
 - **SHANGHAI MANGLET PÅ BORDET 03.12.2026 08:45** fordi PR-en ikke var
   flettet inn: morgenrutinen kjører koden i main, som ikke har Shanghai.
@@ -648,6 +648,25 @@ Sist oppdatert 05.12.2026 16:30.
 - **Eldre innslag:** `notater/logg/<år>-<mnd>.md`, en fil per måned.
 
 ---
+
+### 05.12.2026 17:15, Cowork
+**Hva:** Newmont 2018 til 2021 lagt til, så Newmont er komplett 2018 til
+2025. Ferdige selskaper: Newmont, Agnico Eagle, Alamos, Eldorado, Coeur og
+Barrick (6 av 21, alle 2018 til 2025). Første knippe er ikke fullt; arbeidet
+fortsetter i neste økt.
+**Neste:** Kinross, Harmony, SSR Mining og McEwen (resten av knippe 1), så
+knippe 2. Årsrapportene for de fleste er hentet til `kilder_sec/` (ikke i git).
+**Kjente problemer som avgjør hvor mye som kan føres:**
+- Kinross og McEwen oppgir produksjon og AISC i gullekvivalenter; bare-gull
+  må leses fra tabeller per gruve.
+- Harmony oppgir AISC i rand per kilo; dollar per unse må regnes om med
+  kursen Harmony selv oppgir i 20-F (blir merket som omregnet).
+- Harmonys regnskapsår slutter 30. juni; `regnskapsaar` blir året det slutter.
+- M&I inklusive reserver: Eldorado, Barrick, SSR, Aris (se 16:30).
+**Filer:** `config/regime_manuell.csv`.
+**Claude Code må vite:** Dekningskjøringen kan gjøres på de 6 selskapene for
+å sjekke formatet, men 2b får ikke 12 selskaper i samme måned før flere er
+ført.
 
 ### 05.12.2026 16:30, Cowork
 **Hva:** Coeur og Barrick 2018 til 2025 lagt til (delcommit 2). Status: 6 av
