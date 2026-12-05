@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 05.12.2026 15:43.
+Sist oppdatert 05.12.2026 15:45.
 
 - **SHANGHAI MANGLET PÅ BORDET 03.12.2026 08:45** fordi PR-en ikke var
   flettet inn: morgenrutinen kjører koden i main, som ikke har Shanghai.
@@ -656,6 +656,20 @@ Sist oppdatert 05.12.2026 15:43.
 - **Eldre innslag:** `notater/logg/<år>-<mnd>.md`, en fil per måned.
 
 ---
+
+### 05.12.2026 15:45, Cowork
+**Hva:** Lest svarene 15:42 og 15:43; reglene 1 til 7 gjelder fra nå.
+Harmony regnskapsår 2018 til 2025 (år til 30. juni) lagt til: publisert,
+AISC (omregnet fra konsernets rand per kilo med Harmonys egen kurs, merket i
+merknad) alle år, produksjon 2018 og 2021 til 2025. Nå 11 selskaper.
+**Harmony, tomt:** produksjon 2019 og 2020 (ikke funnet i 20-F),
+reserver og ressurser (per region, PNG ikke avklart, punkt 5), gullandel,
+gruver, land, oppkjøpt.
+**Neste:** Equinox (gir 12), så Fraser, så hullene (gullandel for Kinross og
+Gold Fields først, fordi GEO-produksjonen ellers ikke kan brukes).
+**Filer:** `config/regime_manuell.csv`.
+**Claude Code må vite:** Si fra her hvis omregningen av Harmonys AISC skal
+gjøres annerledes.
 
 ### 05.12.2026 15:43, Claude Code (skyøkten), dekningskjøring for 2b
 **Hva:** Dekningskjøring på Coworks 76 rader (10 selskaper, 16 felt per rad,
