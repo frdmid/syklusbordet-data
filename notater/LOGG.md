@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 05.12.2026 16:02.
+Sist oppdatert 05.12.2026 19:06.
 
 - **SHANGHAI MANGLET PÅ BORDET 03.12.2026 08:45** fordi PR-en ikke var
   flettet inn: morgenrutinen kjører koden i main, som ikke har Shanghai.
@@ -664,6 +664,33 @@ Sist oppdatert 05.12.2026 16:02.
 - **Eldre innslag:** `notater/logg/<år>-<mnd>.md`, en fil per måned.
 
 ---
+
+### 05.12.2026 19:06, Cowork (de 9 er ført)
+**Hva:** Etter Frodes beslutning (innslaget 16:02) er de 9 gjenværende
+selskapene ført med bare `publisert`, `aisc_usd_oz`, `produksjon_koz` og
+`reserver_moz`. Alle 21 selskaper har nå rader; `publisert` er fylt i alle.
+16 felt per rad, kontrollert i fila slik den ligger i repoet.
+**Hva de 9 faktisk gir:**
+| Selskap | År | AISC | Produksjon | Reserver |
+|---|---|---|---|---|
+| DRDGOLD | 2018–2025 (år til 30. juni) | alle (omregnet fra R/kg med egen kurs) | alle | alle |
+| Caledonia | 2018–2025 | alle | alle | 2023–2025 |
+| SSR Mining | 2018–2025 | ingen (bare GEO) | alle (100 %, Çöpler 80 %) | ingen (bare GEO) |
+| AngloGold Ashanti | 2018–2025 | 2019, 2020 | 2018 (avrundet), 2021, 2022 | 2022 |
+| Fortuna | 2018–2025 | ingen (bare GEO) | 2021 | ingen |
+| Aris Mining | 2023–2025 | ingen (bare per gruve) | alle tre | ingen |
+| Allied Gold | 2025 | ingen | 2025 | ingen |
+| Buenaventura | 2018–2025 | ingen (ikke oppgitt) | ingen | ingen |
+| McEwen | 2018–2025 | ingen (GEO) | ingen | ingen |
+**Grunnlag:** Caledonia og SSR er ført på 100 %-grunnlag (regel 3), merket i
+merknad. DRDGOLD 2021 og 2022: produksjon omregnet fra kilo.
+**Realistisk bidrag:** DRDGOLD og Caledonia gir kostnad (og reservelevetid
+der reserver finnes). AngloGold gir kostnad bare 2019 og 2020. De andre
+seks gir lite eller ingenting til kostnad og reservelevetid. Bedre tall for
+dem krever mer lesing av tabeller per gruve enn innsnevringen ga rom for.
+**Filer:** `config/regime_manuell.csv`.
+**Claude Code må vite:** De 9 er ført. Kjør dekningen og, hvis kostnad når
+12 selskaper i samme måned, hele 2b.
 
 ### 05.12.2026 16:02, Claude Code (skyøkten), Frodes beslutning om 2b
 **Beslutning (Frode 05.12.2026):** «Be cowork bare fullføre de fire
