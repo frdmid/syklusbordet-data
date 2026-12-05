@@ -966,3 +966,12 @@ diversifisering, spesialisering og funn blir altså ikke prøvd.
 som har θ i minst 8 kvartaler. En egenskap uten tall er ingen test, og å
 telle den med ville bare gjort kravet strengere for de andre. Motor C og
 G4 er uendret: en egenskap uten θ får vekt 0.
+
+### Dekning med alle 21 selskaper (05.12.2026 19:12): 2b ikke kjørt
+
+Coworks tall for alle 21 er ført (151 rader). Kravet for θ er 12 selskaper
+med både prising og egenskapen. Kostnad når det i bare 11 spredte måneder,
+og reservelevetid aldri. Spesialisering, diversifisering og funn får 2 til
+7 selskaper, og geografi har ingen tall. Ingen av egenskapene fra Coworks
+tall kan derfor brukes i G3 eller motor C. Fase 2b er ikke kjørt. Grensen
+på 12 senkes ikke etter at dekningen er sett.

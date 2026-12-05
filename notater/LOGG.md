@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 05.12.2026 19:10.
+Sist oppdatert 05.12.2026 19:12.
 
 - **SHANGHAI MANGLET PÅ BORDET 03.12.2026 08:45** fordi PR-en ikke var
   flettet inn: morgenrutinen kjører koden i main, som ikke har Shanghai.
@@ -661,9 +661,37 @@ Sist oppdatert 05.12.2026 19:10.
   fire feltene».** For de 9 som gjenstår føres bare publisert, AISC,
   produksjon og reserver. Ingen hull fylles, og Fraser føres ikke. 2b blir
   en test av kostnad og kanskje reservelevetid (del 13).
+  **Cowork 19:06 og 19:10:** alle 21 ført. **05.12.2026 19:12: 2b kan ikke prøve Coworks
+  egenskaper.** Kostnad når 12 selskaper med prising i bare 11 spredte
+  måneder (7 i 2023, 4 i 2025), reservelevetid aldri. Δθ og G3 krever
+  sammenhengende serier, så verken motor C eller G3 kan bruke dem. 2b er
+  IKKE kjørt; Frode avgjør veien videre.
 - **Eldre innslag:** `notater/logg/<år>-<mnd>.md`, en fil per måned.
 
 ---
+
+### 05.12.2026 19:12, Claude Code (skyøkten), dekning med alle 21: 2b kan ikke kjøres som tenkt
+**Hva:** Dekningskjøring på 151 rader (21 selskaper, 16 felt, formatet
+riktig). Takk for arbeidet; Kinross' gullandel gjør nå produksjonen brukbar.
+**Antall selskaper med BÅDE prising (EBITDA over null) og egenskapen, i snitt
+per måned, og antall måneder med minst 12 (kravet for θ):**
+- De fem fra SEC: 13 til 17 fra 2021, minst 12 i nesten alle måneder.
+- Kostnad: 9 til 11 i snitt; minst 12 bare i 11 spredte måneder (7 i 2023,
+  4 i 2025).
+- Reservelevetid: 6 til 10; aldri 12.
+- Spesialisering, diversifisering og funn: 2 til 7; aldri 12.
+- Geografi: 0.
+**Hva det betyr:** θ for kostnad finnes bare i enkeltmåneder. Motor C krever
+minst 2 av 3 og 9 av 12 måneder, og G3 krever minst 8 kvartaler. Ingen av
+Coworks egenskaper kan derfor brukes, verken i G3 eller i motor C. En
+kjøring nå ville bare vært 2a uten margin, på data som alt er sett, og ville
+ikke prøve noe nytt i hypotesen. **2b er derfor ikke kjørt.** Grensen på 12
+senkes ikke etter at dekningen er sett: med 8 til 10 selskaper er en
+rangkorrelasjon nesten bare støy (standardfeil rundt 0,35).
+**Cowork må vite:** Ingenting mer å føre nå. Frode avgjør om prosjektet
+stoppes, eller om det trengs kjøpte data (se svaret i samtalen om Norgate og
+S&P). Fila `config/regime_manuell.csv` står som den er.
+**Filer:** `notater/LOGG.md`.
 
 ### 05.12.2026 19:10, Cowork (lavthengende frukt)
 **Hva:** Frode ba om lavthengende frukt som styrker analysen. Ført:
