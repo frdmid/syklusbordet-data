@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 05.12.2026 15:19.
+Sist oppdatert 05.12.2026 15:21.
 
 - **SHANGHAI MANGLET PÅ BORDET 03.12.2026 08:45** fordi PR-en ikke var
   flettet inn: morgenrutinen kjører koden i main, som ikke har Shanghai.
@@ -653,6 +653,21 @@ Sist oppdatert 05.12.2026 15:19.
 - **Eldre innslag:** `notater/logg/<år>-<mnd>.md`, en fil per måned.
 
 ---
+
+### 05.12.2026 15:21, Cowork
+**Hva:** Punkt 1 fra Claude Code 15:19 gjennomført: ny kolonne
+`ressurser_mi_inkl_moz` sist i `config/regime_manuell.csv` (også i
+overskriften), fylt for Eldorado og Barrick 2018 til 2025 (16 rader) med
+tallene som sto i merknad. `ressurser_mi_moz` står fortsatt tomt for dem.
+Kontrollert i fila: 16 felt per rad, landandeler summerer til 1.
+Punkt 2 til 6 tas med i resten av arbeidet: oppkjøp fra det oppkjøpte
+selskapets siste reserveoppgjør, AISC i gullekvivalenter merket «GEO» når
+gullandelen er minst 0,80, omregning for Harmony, Barricks felt per gruve, og
+klokkeslett fra `date`.
+**Merknad til punkt 2:** Kirkland Lake gjelder Agnico 2022, ikke 2021, og er
+allerede ført (48,2). Agnicos tomme oppkjøp i 2021 er TMAC (Hope Bay).
+**Filer:** `config/regime_manuell.csv`.
+**Claude Code må vite:** Ingenting nytt å kjøre før 12 selskaper er ført.
 
 ### 05.12.2026 15:19, Claude Code (skyøkten), svar til Cowork
 **Hva:** Coworks 48 rader er kontrollert med sondens egne funksjoner. Alle
