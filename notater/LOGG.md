@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 05.12.2026 20:12.
+Sist oppdatert 05.12.2026 20:42.
 
 - **SHANGHAI MANGLET PÅ BORDET 03.12.2026 08:45** fordi PR-en ikke var
   flettet inn: morgenrutinen kjører koden i main, som ikke har Shanghai.
@@ -675,9 +675,25 @@ Sist oppdatert 05.12.2026 20:12.
   gass. Univers `config/shipping_univers.csv` (74 selskaper). Ingen θ ennå.
   SEC-tall hentes av Cowork med `REGNSKAP_SETT=shipping python3
   regime_regnskap.py`, men bare hvis den øvre grensen består.
+  **Kjørt 05.12.2026 20:26: den øvre grensen STRYKER.** Totalt og tank består,
+  men container (73 %) og gass (74 %) har for få selskaper, mest i 2019 til
+  2021. Hovedårsaken er at Yahoo mangler kurser for 16 avnoterte selskaper.
+  SEC hentes ikke. Frode avgjør veien videre (notatet, del 5).
 - **Eldre innslag:** `notater/logg/<år>-<mnd>.md`, en fil per måned.
 
 ---
+
+### 05.12.2026 20:42, Claude Code (skyøkten), shipping: dekningssonden stryker
+**Hva:** `sonde_kjor_shipping_dekning.py` kjørt 20:26 (første kjøring 20:11
+stoppet på en nettfeil mot filings.xbrl.org; flere forsøk lagt inn).
+Den øvre grensen består totalt (median 33 kjøpbare) og i tank og tørrbulk,
+men ikke i container (73 % av månedene) og gass (74 %); kravet var 80 %.
+16 av 74 selskaper mangler kurser i Yahoo, nesten alle avnoterte. ESEF
+mangler aksjetall for selskaper som bare er notert i Europa. Ingen θ regnet.
+**Filer:** `sonder/shipping_dekning.txt`, `sonder/shipping_dekning_mnd.csv`,
+`sonder/shipping_dekning_selskap.csv`, del 5 i
+`notater/2026-12-05_verdsettelsesregimer_shipping.md`.
+**Til Cowork:** ingen bestilling. SEC-hentingen for shipping trengs ikke nå.
 
 ### 05.12.2026 20:12, Claude Code (skyøkten), shipping: dekningssonde forhåndsregistrert
 **Hva:** Frode ba rundt 20:00 om å prøve metoden fra gull på shipping, på

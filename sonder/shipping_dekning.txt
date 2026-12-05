@@ -1,0 +1,153 @@
+DEKNINGSSONDE SHIPPING, kjørt 05.12.2026 20:26 norsk tid
+Univers: 74 selskaper. Segmenter: {'tank': 21, 'toerrbulk': 20, 'gass': 15, 'container': 11, 'diversifisert': 3, 'kjemikalie': 2, 'bil': 2}
+
+1. KURSER FRA YAHOO (kontroller at Yahoos navn er riktig selskap)
+   Frontline                        tank         notert 107 mnd, kjøpbar 107   FRO: 2017-01-03 til 2026-12-04 USD «Frontline plc» | FRO.OL: 2017-01-02 til 2026-12-04 NOK «Frontline plc»
+   DHT Holdings                     tank         notert 107 mnd, kjøpbar 107   DHT: 2017-01-03 til 2026-12-04 USD «DHT Holdings, Inc.»
+   CMB.Tech (Euronav)               tank         notert 107 mnd, kjøpbar 107   CMBT: 2017-01-03 til 2026-12-04 USD «Cmb.Tech NV» | CMBT.BR: 2017-01-02 til 2026-12-04 EUR «Cmb.Tech NV»
+   International Seaways            tank         notert 107 mnd, kjøpbar 107   INSW: 2017-01-03 til 2026-12-04 USD «International Seaways, Inc.»
+   Teekay Tankers                   tank         notert 107 mnd, kjøpbar 107   TNK: 2017-01-03 til 2026-12-04 USD «Teekay Tankers Ltd.»
+   Nordic American Tankers          tank         notert 107 mnd, kjøpbar 107   NAT: 2017-01-03 til 2026-12-04 USD «Nordic American Tankers Limited»
+   Tsakos Energy Navigation         tank         notert 107 mnd, kjøpbar  95   TEN: 2017-01-03 til 2026-12-04 USD «Tsakos Energy Navigation Limited»
+   Okeanis Eco Tankers              tank         notert 101 mnd, kjøpbar  56   ECO: 2023-08-14 til 2026-12-04 USD «Okeanis Eco Tankers Corp.» | OET.OL: 2018-07-04 til 2026-12-04 NOK «Okeanis Eco Tankers Corp.»
+   Diamond S Shipping               tank         notert   0 mnd, kjøpbar   0   DSSI: ingen data
+   Navios Maritime Acquisition      tank         notert   0 mnd, kjøpbar   0   NNA: ingen data
+   Performance Shipping             tank         notert 107 mnd, kjøpbar  18   PSHG: 2017-01-03 til 2026-12-04 USD «Performance Shipping Inc.»
+   Hunter Group                     tank         notert  95 mnd, kjøpbar  33   HUNT.OL: 2017-01-02 til 2026-12-04 NOK «Hunter Group ASA»
+   Scorpio Tankers                  tank         notert 107 mnd, kjøpbar 107   STNG: 2017-01-03 til 2026-12-04 USD «Scorpio Tankers Inc.»
+   Ardmore Shipping                 tank         notert 107 mnd, kjøpbar 105   ASC: 2017-01-03 til 2026-12-04 USD «Ardmore Shipping Corporation»
+   TORM                             tank         notert 107 mnd, kjøpbar  93   TRMD: 2018-02-23 til 2026-12-04 USD «TORM plc» | TRMD-A.CO: 2017-01-02 til 2026-12-04 DKK «TORM plc»
+   Hafnia                           tank         notert  85 mnd, kjøpbar  59   HAFN: 2024-04-10 til 2026-12-04 USD «Hafnia Limited» | HAFNI.OL: 2019-11-08 til 2026-12-04 NOK «Hafnia Limited»
+   d'Amico International Shipping   tank         notert 107 mnd, kjøpbar  54   DIS.MI: 2017-01-02 til 2026-12-04 EUR «d'Amico International Shipping S.A»
+   Pyxis Tankers                    tank         notert 107 mnd, kjøpbar  10   PXS: 2017-01-03 til 2026-12-04 USD «Pyxis Tankers Inc.»
+   Imperial Petroleum               tank         notert  60 mnd, kjøpbar  51   IMPP: 2021-12-06 til 2026-12-04 USD «Imperial Petroleum Inc.»
+   Top Ships                        tank         notert 107 mnd, kjøpbar  45   TOPS: 2017-01-03 til 2026-12-04 USD «Top Ships Inc.»
+   KNOT Offshore Partners           tank         notert 107 mnd, kjøpbar  84   KNOP: 2017-01-03 til 2026-12-04 USD «KNOT Offshore Partners LP»
+   Odfjell                          kjemikalie   notert 107 mnd, kjøpbar  20   ODF.OL: 2017-01-02 til 2026-12-04 NOK «Odfjell SE»
+   Stolt-Nielsen                    kjemikalie   notert 107 mnd, kjøpbar  64   SNI.OL: 2017-01-02 til 2026-12-04 NOK «Stolt-Nielsen Limited»
+   Star Bulk Carriers               toerrbulk    notert 107 mnd, kjøpbar 107   SBLK: 2017-01-03 til 2026-12-04 USD «Star Bulk Carriers Corp.»
+   Golden Ocean                     toerrbulk    notert   0 mnd, kjøpbar   0   GOGL: 2026-06-26 til 2026-12-04 USD «Corgi GOOGL 2x Daily ETF»  NAVNET LIKNER IKKE | GOGL.OL: ingen data
+   Genco Shipping                   toerrbulk    notert 107 mnd, kjøpbar 107   GNK: 2017-01-03 til 2026-12-04 USD «Genco Shipping & Trading Limited»
+   Eagle Bulk Shipping              toerrbulk    notert   0 mnd, kjøpbar   0   EGLE: 2025-04-16 til 2026-12-04 USD «Global X S&P 500 U.S. Revenue Lead»  NAVNET LIKNER IKKE
+   Safe Bulkers                     toerrbulk    notert 107 mnd, kjøpbar  86   SB: 2017-01-03 til 2026-12-04 USD «Safe Bulkers, Inc.»
+   Diana Shipping                   toerrbulk    notert 107 mnd, kjøpbar  91   DSX: 2017-01-03 til 2026-12-04 USD «Diana Shipping Inc.»
+   Navios Maritime Holdings         toerrbulk    notert   0 mnd, kjøpbar   0   NM: ingen data
+   Seanergy Maritime                toerrbulk    notert 107 mnd, kjøpbar  75   SHIP: 2017-01-03 til 2026-12-04 USD «Seanergy Maritime Holdings Corp»
+   Pangaea Logistics                toerrbulk    notert 107 mnd, kjøpbar  67   PANL: 2017-01-03 til 2026-12-04 USD «Pangaea Logistics Solutions Ltd.»
+   EuroDry                          toerrbulk    notert 102 mnd, kjøpbar  24   EDRY: 2018-06-01 til 2026-12-04 USD «EuroDry Ltd.»
+   Globus Maritime                  toerrbulk    notert 107 mnd, kjøpbar  24   GLBS: 2017-01-03 til 2026-12-04 USD «Globus Maritime Limited»
+   Castor Maritime                  toerrbulk    notert  94 mnd, kjøpbar  34   CTRM: 2019-02-11 til 2026-12-04 USD «Castor Maritime Inc.»
+   2020 Bulkers                     toerrbulk    notert  89 mnd, kjøpbar  63   2020.OL: 2019-07-12 til 2026-12-04 NOK «2020 Bulkers Ltd.»
+   Belships                         toerrbulk    notert   0 mnd, kjøpbar   0   BELCO.OL: ingen data
+   Himalaya Shipping                toerrbulk    notert  56 mnd, kjøpbar  41   HSHP: 2023-03-31 til 2026-12-04 USD «Himalaya Shipping Ltd.» | HSHP.OL: 2022-03-04 til 2026-12-04 NOK «Himalaya Shipping Ltd.»
+   Jinhui Shipping                  toerrbulk    notert 107 mnd, kjøpbar   4   JIN.OL: 2017-01-02 til 2026-12-04 NOK «Jinhui Shipping and Transportation»
+   Grindrod Shipping                toerrbulk    notert   0 mnd, kjøpbar   0   GRIN: 2025-06-26 til 2026-12-04 USD «VictoryShares International Free C»  NAVNET LIKNER IKKE
+   Scorpio Bulkers                  toerrbulk    notert   0 mnd, kjøpbar   0   SALT: ingen data
+   Norden                           toerrbulk    notert 107 mnd, kjøpbar 107   DNORD.CO: 2017-01-02 til 2026-12-04 DKK «Dampskibsselskabet Norden A/S»
+   Costamare Bulkers                toerrbulk    notert  19 mnd, kjøpbar  19   CMDB: 2025-05-01 til 2026-12-04 USD «Costamare Bulkers Holdings Limited»
+   Danaos                           container    notert 107 mnd, kjøpbar  80   DAC: 2017-01-03 til 2026-12-04 USD «Danaos Corporation»
+   Global Ship Lease                container    notert 107 mnd, kjøpbar  72   GSL: 2017-01-03 til 2026-12-04 USD «Global Ship Lease, Inc.»
+   Costamare                        container    notert 107 mnd, kjøpbar 107   CMRE: 2017-01-03 til 2026-12-04 USD «Costamare Inc.»
+   Euroseas                         container    notert 107 mnd, kjøpbar  63   ESEA: 2017-01-03 til 2026-12-04 USD «Euroseas Ltd.»
+   MPC Container Ships              container    notert 107 mnd, kjøpbar  72   MPCC.OL: 2017-05-31 til 2026-12-04 NOK «MPC Container Ships ASA»
+   Atlas Corp (Seaspan)             container    notert   0 mnd, kjøpbar   0   ATCO: ingen data
+   Navios Maritime Containers       container    notert   0 mnd, kjøpbar   0   NMCI: ingen data
+   Capital Product Partners         container    notert 107 mnd, kjøpbar  67   CPLP: ingen data | CCEC: 2017-01-03 til 2026-12-04 USD «Capital Clean Energy Carriers Corp»
+   ZIM                              container    notert  71 mnd, kjøpbar  70   ZIM: 2021-01-28 til 2026-12-04 USD «ZIM Integrated Shipping Services L»
+   A.P. Moller-Maersk               container    notert 107 mnd, kjøpbar 107   MAERSK-B.CO: 2017-01-02 til 2026-12-04 DKK «A.P. Møller - Mærsk A/S»
+   Hapag-Lloyd                      container    notert 107 mnd, kjøpbar 107   HLAG.DE: 2017-01-02 til 2026-12-04 EUR «Hapag-Lloyd Aktiengesellschaft»
+   Wallenius Wilhelmsen             bil          notert 107 mnd, kjøpbar  93   WAWI.OL: 2017-01-02 til 2026-12-04 NOK «Wallenius Wilhelmsen ASA»
+   Hoegh Autoliners                 bil          notert  50 mnd, kjøpbar  50   HAUTO.OL: 2021-11-29 til 2026-12-04 NOK «Höegh Autoliners ASA»
+   Flex LNG                         gass         notert  90 mnd, kjøpbar  67   FLNG: 2019-06-17 til 2026-12-04 USD «FLEX LNG Ltd.» | FLNG.OL: ingen data
+   Cool Company                     gass         notert   0 mnd, kjøpbar   0   CLCO: ingen data | CLCO.OL: ingen data
+   GasLog                           gass         notert   0 mnd, kjøpbar   0   GLOG: ingen data
+   GasLog Partners                  gass         notert   0 mnd, kjøpbar   0   GLOP: ingen data
+   Dynagas LNG Partners             gass         notert 107 mnd, kjøpbar  15   DLNG: 2017-01-03 til 2026-12-04 USD «Dynagas LNG Partners LP»
+   Hoegh LNG Partners               gass         notert   0 mnd, kjøpbar   0   HMLP: ingen data
+   Teekay LNG Partners (Seapeak)    gass         notert   0 mnd, kjøpbar   0   TGP: ingen data
+   Golar LNG                        gass         notert 107 mnd, kjøpbar 107   GLNG: 2017-01-03 til 2026-12-04 USD «Golar LNG Limited»
+   Awilco LNG                       gass         notert   0 mnd, kjøpbar   0   ALNG.OL: 2017-01-02 til 2026-12-04 NOK «ALNG ASA»  NAVNET LIKNER IKKE
+   Dorian LPG                       gass         notert 107 mnd, kjøpbar 107   LPG: 2017-01-03 til 2026-12-04 USD «Dorian LPG Ltd.»
+   BW LPG                           gass         notert 107 mnd, kjøpbar 107   BWLPG.OL: 2017-01-02 til 2026-12-04 NOK «BW LPG Limited» | BWLP: 2017-01-03 til 2026-12-04 USD «BW LPG Limited»
+   Avance Gas                       gass         notert   0 mnd, kjøpbar   0   AGAS.OL: ingen data
+   StealthGas                       gass         notert 107 mnd, kjøpbar  43   GASS: 2017-01-03 til 2026-12-04 USD «StealthGas Inc.»
+   Navigator Holdings               gass         notert 107 mnd, kjøpbar 102   NVGS: 2017-01-03 til 2026-12-04 USD «Navigator Holdings Ltd.»
+   Exmar                            gass         notert 107 mnd, kjøpbar  12   EXM.BR: 2017-01-02 til 2026-12-04 EUR «Exmar NV»
+   SFL Corporation                  diversifisert notert 107 mnd, kjøpbar 107   SFL: 2017-01-03 til 2026-12-04 USD «SFL Corporation Ltd.»
+   Navios Maritime Partners         diversifisert notert 107 mnd, kjøpbar 103   NMM: 2017-01-03 til 2026-12-04 USD «Navios Maritime Partners L.P.»
+   Ocean Yield                      diversifisert notert   0 mnd, kjøpbar   0   OCY.OL: ingen data
+
+2. ESEF (filings.xbrl.org): årsrapporter og hvilke tall som er merket
+   Frontline                        4 rapporter  2022:EKGAS.  2023:EKGAS.  2024:EKGAS.  2025:EKGAS.
+   CMB.Tech (Euronav)               8 rapporter  2020:EKGAS.  2021:EKGAS.  2022:EKGAS.  2023:EKGAS.  2024:EKGAS.
+   Okeanis Eco Tankers              5 rapporter  2021:EKGAS.  2022:EKGAS.  2023:EKGAS.  2025:EKGAS.  2026:EKGAS.
+   Hafnia                           5 rapporter  2021:EKG.SD  2022:EKG.SD  2023:EKG.S.  2024:EKGAS.  2025:EKGAS.
+   d'Amico International Shipping   9 rapporter  2021:EKG.S.  2022:EKG.S.  2023:EKG.S.  2024:EKG.S.
+   Odfjell                          5 rapporter  2021:EKG.S.  2022:EKG.S.  2023:EKG.S.  2024:EKG.S.  2025:EKG.S.
+   Stolt-Nielsen                    4 rapporter  2022:EKG.SD  2023:EKG.SD  2024:EKG.SD  2025:EKG.SD
+   Belships                         3 rapporter  2021:EKG.S.  2022:EKG.S.  2023:EKG.S.
+   Jinhui Shipping                  5 rapporter  2021:EKG.SD  2022:EKG.SD  2023:EKG.SD  2024:EKG.SD  2025:EKG.SD
+   Norden                           20 rapporter  2021:EKG.SD  2022:EKG.SD  2023:EKG.SD  2024:EKG.SD  2025:EKG.S.  2025:EKG.SD  2026:EKG.SD
+   MPC Container Ships              6 rapporter  2021:EKG.S.  2022:EKG.S.  2023:EKG.S.  2024:EKG.S.  2025:EKG.S.
+   A.P. Moller-Maersk               28 rapporter  2020:EKG.SD  2021:EKG.SD  2022:EKG.SD  2023:EKG.SD  2024:EKG.SD  2025:EKG.SD  2026:EKG.SD
+   Wallenius Wilhelmsen             5 rapporter  2021:EKG.SD  2022:EKG.SD  2023:EKG.SD  2024:EKG.SD  2025:EKG.SD
+   Hoegh Autoliners                 4 rapporter  2022:EKG.S.  2023:EKG.S.  2024:EKG.S.  2025:EKG.S.
+   Awilco LNG                       5 rapporter  2021:EKG.S.  2022:EKG.S.  2023:EKG.S.  2024:EKG.S.  2025:EKG.S.
+   BW LPG                           4 rapporter  2022:EKG.SD  2023:EKG.SD  2024:EKG.S.  2025:EKG.S.
+   Avance Gas                       4 rapporter  2021:EKG.SD  2022:EKG.SD  2023:EKG.SD  2024:EKG.SD
+   Exmar                            6 rapporter  2021:EKG.SD  2022:EKG.SD  2023:EKG.SD
+   Ocean Yield                      3 rapporter  2021:EKG.SD  2022:EKG.SD  2023:EKG.SD
+   (E egenkapital, K kontanter, G gjeld, A aksjetall, S driftskontantstrøm, D varige driftsmidler; punktum = mangler)
+
+3. SEC (10-K, 20-F, 40-F)
+   serier/regnskap_sec_shipping.csv finnes ikke ennå. Cowork henter med REGNSKAP_SETT=shipping.
+   Til da regnes alle selskaper med amerikansk ticker som MULIG fullt regnskap (øvre grense).
+
+4. MÅNED FOR MÅNED (kjøpbare selskaper)
+   mnd      notert kjøpbar  ESEF   SEC fullt mulig     bil conta diver  gass kjemi  tank toerr
+   2018-01      44      32     0     -     -    27       0     2     2     5     0    13     5
+   2018-04      44      31     0     -     -    26       0     2     2     5     0    13     4
+   2018-07      46      30     0     -     -    25       0     2     2     5     0    12     4
+   2018-10      46      26     0     -     -    22       0     2     2     5     0     9     4
+   2019-01      47      29     0     -     -    25       0     2     2     5     0    12     4
+   2019-04      48      24     0     -     -    21       0     2     2     4     0     9     4
+   2019-07      50      23     0     -     -    20       0     2     2     4     0    10     2
+   2019-10      50      26     0     -     -    22       0     2     2     4     0    11     3
+   2020-01      51      28     0     -     -    24       0     3     2     4     0    12     3
+   2020-04      51      30     0     -     -    25       0     3     2     4     0    13     3
+   2020-07      51      30     0     -     -    26       0     2     2     4     0    12     6
+   2020-10      51      27     0     -     -    24       0     3     1     3     0    12     5
+   2021-01      52      34     0     -     -    28       0     4     2     4     0    12     6
+   2021-04      52      38     0     -     -    32       0     6     2     4     0    13     7
+   2021-07      52      42     1     -     -    35       0     6     2     5     0    13     9
+   2021-10      52      40     1     -     -    33       0     6     2     4     0    12     9
+   2022-01      53      39     1     -     -    33       0     6     2     5     0    11     9
+   2022-04      54      43     1     -     -    35       0     6     2     5     0    14     8
+   2022-07      54      45     1     -     -    36       0     6     2     6     0    14     8
+   2022-10      55      46     2     -     -    36       0     6     2     5     0    16     7
+   2023-01      55      45     2     -     -    35       0     6     2     5     0    15     7
+   2023-04      55      42     2     -     -    32       0     4     2     5     0    15     6
+   2023-07      55      43     3     -     -    33       0     4     2     6     0    14     7
+   2023-10      55      43     3     -     -    34       0     5     2     6     0    15     6
+   2024-01      55      43     3     -     -    34       0     6     2     6     0    13     7
+   2024-04      55      43     3     -     -    34       0     6     2     6     0    13     7
+   2024-07      55      44     3     -     -    34       0     5     2     6     0    14     7
+   2024-10      55      43     3     -     -    33       0     5     2     6     0    13     7
+   2025-01      55      43     3     -     -    33       0     5     2     6     0    13     7
+   2025-04      55      40     3     -     -    30       0     5     2     5     0    12     6
+   2025-07      56      41     3     -     -    32       0     5     2     6     0    12     7
+   2025-10      56      44     4     -     -    34       0     5     2     6     0    14     7
+   2026-01      56      44     4     -     -    35       0     5     2     6     0    14     8
+   2026-04      56      46     4     -     -    35       0     5     2     6     0    14     8
+   2026-07      56      45     3     -     -    36       0     5     2     6     0    14     9
+   2026-10      56      46     3     -     -    36       0     5     2     6     0    14     9
+   (segmentkolonnene teller «fullt» når SEC er hentet, ellers «mulig»)
+
+5. BESLUTNINGSREGEL (forhåndsregistrert)
+   Måneder 2019-07 til 2026-11: 89. Grunnlag: «mulig».
+   Minst 24 selskaper: 94% av månedene (krav 80%). Median 33, minste 20.
+   tank       minst 5 selskaper: 100% av månedene. Median 13.
+   toerrbulk  minst 5 selskaper: 88% av månedene. Median 7.
+   container  minst 5 selskaper: 73% av månedene. Median 5.
+   gass       minst 5 selskaper: 74% av månedene. Median 5.
+   FORELØPIG (øvre grense, SEC ikke hentet): STRYKER ALLEREDE, SEC-henting er unødvendig

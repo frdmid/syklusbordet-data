@@ -58,3 +58,41 @@ pris mot bokført egenkapital, EV mot bokførte skip og NAV fra flåtelister og
 Fearnleys-priser tas i preregistreringen, hvis sonden består. Gearing målt
 mot vår egen NAV er mekanisk koblet til P/NAV, slik margin var koblet til
 EV/EBITDA i gull; det må håndteres da.
+
+## 5. Resultat (kjørt 05.12.2026 20:26, ført 20:42)
+
+**Den øvre grensen stryker. Etter regelen i del 3 stoppes shipping, og
+SEC-tallene hentes ikke.** Utdata: `sonder/shipping_dekning.txt`,
+`sonder/shipping_dekning_mnd.csv` og `sonder/shipping_dekning_selskap.csv`.
+
+| Krav (juli 2019 til november 2026, 89 måneder) | Resultat | Krav |
+|---|---|---|
+| Minst 24 selskaper totalt | 94 % av månedene, median 33 | 80 % |
+| Tank minst 5 | 100 %, median 13 | 80 % |
+| Tørrbulk minst 5 | 88 %, median 7 | 80 % |
+| Container minst 5 | 73 %, median 5 | 80 % |
+| Gass minst 5 | 74 %, median 5 | 80 % |
+
+Container mangler i 24 måneder (juli 2019 til august 2023, mest før 2021),
+gass i 23 (juli 2019 til oktober 2021). Dette er en ØVRE grense: alle med
+amerikansk ticker er regnet som om SEC-tallene er fullstendige.
+
+Tre funn:
+
+1. **Kurser for avnoterte selskaper mangler.** 16 av 74 har ingen brukbare
+   kurser i Yahoo, nesten alle avnoterte eller fusjonerte: Diamond S, Navios
+   Acquisition, Golden Ocean, Eagle Bulk, Navios Holdings, Grindrod, Scorpio
+   Bulkers, Atlas, Navios Containers, Cool Company, GasLog, GasLog Partners,
+   Höegh LNG Partners, Teekay LNG, Avance Gas og Ocean Yield. Tickerne GOGL,
+   EGLE og GRIN er gjenbrukt av fond. Hullene ligger nettopp i container og
+   gass i 2019 til 2021. Universet er altså skjevt mot de som overlevde, og
+   det er hovedårsaken til at regelen stryker.
+2. **ESEF gir ikke aksjetall** for selskaper som bare er notert i Europa
+   (Odfjell, Stolt, Norden, Mærsk, MPCC, Wallenius, Höegh Autoliners,
+   Belships, BW LPG før 2024, Exmar og flere). Bare Frontline, CMB.Tech,
+   Okeanis og Hafnia fra 2024 har alle fire felt. ESEF starter dessuten
+   først med regnskapsåret 2020 eller 2021, så det hjelper ikke 2019 og 2020.
+   Hapag-Lloyd finnes ikke i registeret.
+3. **Tank og tørrbulk alene holder.** Tank har median 13 kjøpbare selskaper.
+
+Ingen θ er regnet, og ingen avkastning er sett.
