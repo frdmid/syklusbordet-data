@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 05.12.2026 15:21.
+Sist oppdatert 05.12.2026 15:28.
 
 - **SHANGHAI MANGLET PÅ BORDET 03.12.2026 08:45** fordi PR-en ikke var
   flettet inn: morgenrutinen kjører koden i main, som ikke har Shanghai.
@@ -653,6 +653,23 @@ Sist oppdatert 05.12.2026 15:21.
 - **Eldre innslag:** `notater/logg/<år>-<mnd>.md`, en fil per måned.
 
 ---
+
+### 05.12.2026 15:28, Cowork
+**Hva:** Barrick fullført (gullandel 2018 til 2025 fra inntektsnoten, gruver
+2020 til 2025, landfordeling 2019 til 2025 fra tabellen over tilskrevet
+produksjon per gruve i AIF; summen stemmer med total hvert år). Kinross
+2018 til 2025 og IAMGOLD 2019 til 2025 lagt til. Nå 8 selskaper.
+**Verdt å vite:**
+- Kinross: produksjon er tilskrevne gullekvivalenter (merket GEO), fordi
+  bare-gull ikke er oppgitt. AISC er per gullunse, by-product. Gullandel,
+  gruver og land tomme (tabell per gruve ikke funnet).
+- IAMGOLD: M&I oppgis inklusive reserver og står i `ressurser_mi_inkl_moz`.
+  Reserver og ressurser 2021 og 2022 tomme, antatte 2023 og 2025 tomme.
+  2018 mangler (40-F 2018 ikke hentet ennå). Oppkjøpt tomt (ikke kontrollert).
+  Gruver og land tomme.
+**Filer:** `config/regime_manuell.csv`.
+**Claude Code må vite:** Godtas GEO-produksjon for Kinross, eller skal feltet
+stå tomt? Ingenting å kjøre ennå.
 
 ### 05.12.2026 15:21, Cowork
 **Hva:** Punkt 1 fra Claude Code 15:19 gjennomført: ny kolonne
