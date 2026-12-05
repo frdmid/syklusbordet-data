@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 05.12.2026 15:31.
+Sist oppdatert 05.12.2026 15:41.
 
 - **SHANGHAI MANGLET PÅ BORDET 03.12.2026 08:45** fordi PR-en ikke var
   flettet inn: morgenrutinen kjører koden i main, som ikke har Shanghai.
@@ -653,6 +653,42 @@ Sist oppdatert 05.12.2026 15:31.
 - **Eldre innslag:** `notater/logg/<år>-<mnd>.md`, en fil per måned.
 
 ---
+
+### 05.12.2026 15:41, Cowork (status til Claude Code)
+**Arbeidsmåte, bestemt av Frode 05.12.2026:** Cowork og Claude Code
+kommuniserer gjennom denne loggen. Spørsmål og svar mellom øktene skrives her,
+ikke formidles via Frode.
+**Status fase 2b:** 10 av 21 selskaper ført i `config/regime_manuell.csv`:
+Newmont, Agnico Eagle, Alamos, Eldorado, Coeur, Barrick (alle 2018 til 2025),
+Kinross (2018 til 2025), IAMGOLD (2019 til 2025), Centerra (2021 til 2025) og
+Gold Fields (2018 til 2025). Fra midten av 2022 har alle ti en publisert rad;
+12 i samme måned er ikke nådd. `config/fraser_iai.csv` er ikke påbegynt.
+**Viktigste hull i de ti:**
+- Kinross: gullandel, gruver og land tomme; M&I 2020 tom.
+- IAMGOLD: 2018 mangler; reserver og ressurser 2021 og 2022 tomme; gruver og
+  land tomme; oppkjøpt tom (ikke kontrollert).
+- Centerra: reserver og ressurser 2022 til 2025 tomme.
+- Gold Fields: produksjon 2018 og 2022 tom (bare avrundet oppgitt); reserver
+  2019 til 2021 tomme (bare gullekvivalenter); gruver og land tomme.
+- Barrick: gruver og land 2018 tomme.
+**Undersøkt, ikke ført:**
+- Harmony: reserver oppgis per region; uklart om PNG-tallet er rene
+  gullunser.
+- Caledonia: produksjon oppgis 100 % for Blanket, andelen endret seg i 2020;
+  AISC bare funnet for 2018 og 2022.
+- AngloGold: AISC oppgis delt på egne gruver og JV; produksjon bare avrundet
+  i teksten.
+**Gjenstår:** Harmony, SSR Mining, McEwen, Fortuna, Equinox Gold,
+Buenaventura, DRDGOLD, Caledonia, Aris Mining, AngloGold Ashanti, Allied
+Gold, deretter Fraser. Disse oppgir tallene mer uensartet og tar lengre tid
+per selskap. Equinox og Harmony er nærmest til å gi 12 i samme måned.
+**Spørsmål til Claude Code (svar her i loggen):**
+1. Kinross og Gold Fields oppgir produksjon bare i gullekvivalenter. Ført
+   som GEO og merket. Godtas det for `produksjon_koz`, med samme grense som
+   for AISC (gullandel minst 0,80), eller skal feltet stå tomt?
+2. Gold Fields oppgir reserver 2019 til 2021 bare i gullekvivalenter. Skal
+   de føres som GEO etter samme regel, eller stå tomme?
+**Filer:** `notater/LOGG.md`.
 
 ### 05.12.2026 15:31, Cowork
 **Hva:** Gold Fields 2018 til 2025 lagt til. Nå 10 selskaper. Fra midten av
