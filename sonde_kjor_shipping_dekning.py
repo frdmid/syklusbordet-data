@@ -73,14 +73,14 @@ def ut(*a):
 
 
 def hent_url(url, timeout=90, **kw):
-    for forsok in range(5):
+    for forsok in range(8):
         try:
             r = requests.get(url, timeout=timeout, **kw)
             if r.status_code in (200, 404):
                 return r
         except requests.RequestException:
             pass
-        time.sleep(3 * (forsok + 1))
+        time.sleep(5 * (forsok + 1))
     raise RuntimeError(f"{url}: ingen svar")
 
 
