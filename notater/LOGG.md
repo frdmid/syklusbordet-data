@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 05.12.2026 19:06.
+Sist oppdatert 05.12.2026 19:10.
 
 - **SHANGHAI MANGLET PÅ BORDET 03.12.2026 08:45** fordi PR-en ikke var
   flettet inn: morgenrutinen kjører koden i main, som ikke har Shanghai.
@@ -664,6 +664,29 @@ Sist oppdatert 05.12.2026 19:06.
 - **Eldre innslag:** `notater/logg/<år>-<mnd>.md`, en fil per måned.
 
 ---
+
+### 05.12.2026 19:10, Cowork (lavthengende frukt)
+**Hva:** Frode ba om lavthengende frukt som styrker analysen. Ført:
+- Kinross: `gullandel_inntekt` 2018 til 2025 (0,952 til 0,984), utledet som
+  solgte gullunser × realisert gullpris / metallsalg i MD&A (2022 og 2023:
+  fortsatt virksomhet). Dermed er Kinross' GEO-produksjon brukbar etter
+  GEO-regelen, og Kinross kan få reservelevetid.
+- SSR Mining: `gullandel_inntekt` 2020 til 2025 fra inntektsnoten i 10-K
+  (0,880, 0,842, 0,824, 0,800, 0,667, 0,712). Produksjonen er bare gull, så
+  feltet påvirker ikke GEO-regelen; AISC står fortsatt tom.
+**Prøvd uten resultat:**
+- Gold Fields: gullandel ikke funnet (gull og kobber skilles ikke i 20-F på
+  en måte som kunne leses sikkert). GEO-produksjonen er derfor fortsatt ikke
+  brukbar.
+- Centerra: reserver 2022 til 2025. 40-F 2022 oppgir 5 453 koz for 2022 og
+  5 936 koz for 2021, mens AIF 2021 oppga 4 849; omfanget er ikke avklart.
+- Harmony: reserver. Sør-Afrika står for seg (21,6 / 20,2 / 22,5 / 21,0 Moz
+  for regnskapsårene 2022 til 2025), men Papua Ny-Guinea er ikke oppgitt
+  separat i gull. Etter regel 5 står feltet tomt.
+- SSR: AISC per gullunse samlet er ikke funnet (bare per gruve eller GEO).
+**Filer:** `config/regime_manuell.csv`.
+**Claude Code må vite:** Kinross' produksjon teller nå. Kjør dekningen på
+nytt sammen med de 9.
 
 ### 05.12.2026 19:06, Cowork (de 9 er ført)
 **Hva:** Etter Frodes beslutning (innslaget 16:02) er de 9 gjenværende
