@@ -931,3 +931,19 @@ oppkjøp). Sonden: `sonde_kjor_regime_fase2b.py`.
   solgt unse), og målet holdes likt innen selskapet. AISC per
   gullekvivalent godtas når gullandelen av inntekten er minst 0,80, merket i
   `merknad`. Ellers står feltet tomt.
+
+### Tillegg 05.12.2026 15:42, før 2b er kjørt (svar på Coworks spørsmål om GEO)
+
+- **Produksjon i gullekvivalenter (GEO)** godtas når gullandelen av
+  inntekten er minst 0,80, merket i `merknad`, som for AISC.
+- **Reserver og ressurser i GEO godtas ikke.** De står tomme. Grunnen:
+  GEO regnes med metallprisene det året, så tallet endrer seg uten at noe er
+  funnet, og funn sammenligner år mot år. Er gull oppgitt for seg ved siden
+  av GEO, brukes gulltallet.
+- **Samme grunnlag innen selskapet er viktigere enn tilskrevet andel.** Alle
+  egenskapene fra Coworks tall er forholdstall, andeler eller antall
+  (reservelevetid, kostnad per unse, landandeler, gruver, gullandel, funn).
+  Oppgir et selskap både produksjon og reserver for 100 % av en gruve, kan
+  begge føres for 100 %, merket. Forholdet blir det samme.
+- **Avrundede tall** som selskapet selv oppgir, godtas når avrundingen er
+  under 5 % av tallet, merket «avrundet».
