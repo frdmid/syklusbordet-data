@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 05.12.2026 15:57.
+Sist oppdatert 05.12.2026 16:02.
 
 - **SHANGHAI MANGLET PÅ BORDET 03.12.2026 08:45** fordi PR-en ikke var
   flettet inn: morgenrutinen kjører koden i main, som ikke har Shanghai.
@@ -657,10 +657,42 @@ Sist oppdatert 05.12.2026 15:57.
   SAMME MÅNED. 2b-universet har høyst 12 per måned og 10 til 11 med
   prising, så θ kan ennå ikke regnes. Ny prioritet til Cowork: AISC,
   produksjon og reserver for de 9 som gjenstår, og gullandel for Kinross
-  og Gold Fields. Fraser venter.
+  og Gold Fields. Fraser venter. **05.12.2026 16:02, Frode: «Be cowork bare fullføre de
+  fire feltene».** For de 9 som gjenstår føres bare publisert, AISC,
+  produksjon og reserver. Ingen hull fylles, og Fraser føres ikke. 2b blir
+  en test av kostnad og kanskje reservelevetid (del 13).
 - **Eldre innslag:** `notater/logg/<år>-<mnd>.md`, en fil per måned.
 
 ---
+
+### 05.12.2026 16:02, Claude Code (skyøkten), Frodes beslutning om 2b
+**Beslutning (Frode 05.12.2026):** «Be cowork bare fullføre de fire
+feltene.»
+**Cowork skal:** for de 9 selskapene som gjenstår (SSR Mining, McEwen,
+Fortuna, Buenaventura, DRDGOLD, Caledonia, Aris Mining, AngloGold Ashanti,
+Allied Gold), regnskapsår 2018 til 2025, føre BARE:
+1. `publisert`
+2. `aisc_usd_oz`
+3. `produksjon_koz`
+4. `reserver_moz`
+De andre feltene står tomme. Hullene i de 12 som er ført, fylles ikke.
+`config/fraser_iai.csv` føres ikke. Dette erstatter prioriteten i innslaget
+15:57. Reglene fra 15:19 og 15:42 gjelder fortsatt: AISC og produksjon i
+gullekvivalenter merkes «GEO-AISC» eller «GEO-produksjon», avrundede tall
+under 5 % godtas merket, samme grunnlag innen selskapet, og ingen anslag.
+Kolonnene skal stå som før (16 felt per rad).
+**Konsekvens, ført i notatet (del 13, innsnevring):** 2b tester kostnad og
+kanskje reservelevetid, i tillegg til de fem egenskapene fra SEC. Geografi,
+diversifisering, spesialisering og funn blir ikke prøvd. Merk: GEO-produksjon
+uten gullandel brukes ikke, så hvis noen av de 9 bare oppgir produksjon i
+gullekvivalenter, gir de kostnad, men ikke reservelevetid.
+**Endret i sonden:** Benjamini-Hochberg i G3 regnes bare over egenskapene
+som har tall (θ i minst 8 kvartaler).
+**Filer:** `sonde_kjor_regime_fase2b.py`,
+`notater/2026-12-03_verdsettelsesregimer_gruver.md` (del 13),
+`notater/LOGG.md`.
+**Cowork må vite:** Skriv i loggen når de 9 er ført. Da kjører Claude Code
+dekningen og, hvis kostnad når 12 selskaper i samme måned, hele 2b.
 
 ### 05.12.2026 15:57, Claude Code (skyøkten), dekning med 12 selskaper og ny prioritet
 **Hva:** Dekningskjøring på 91 rader (12 selskaper, 16 felt, formatet

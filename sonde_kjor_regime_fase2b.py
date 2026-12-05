@@ -25,7 +25,8 @@
 #      Margin regnes fortsatt og lagres, men brukes verken i θ, G3 eller
 #      motor C.
 #   2. G3 avgjøres med blokker på 4 kvartaler. Blokker på 2 vises, avgjør
-#      ikke. Benjamini-Hochberg 10 % over de 11 egenskapene.
+#      ikke. Benjamini-Hochberg 10 % over egenskapene som har θ i minst 8
+#      kvartaler (endret 05.12.2026 etter Frodes innsnevring av 2b, se del 13).
 #   3. Universet: 2a-universet OG en rad i config/regime_manuell.csv som var
 #      kjent. Selskaper uten Coworks tall er ute av 2b.
 #
@@ -718,7 +719,12 @@ def g3(blokk):
         rader.append(dict(egenskap=e, kvartaler=T, p=p, ak1=pd.Series(q).autocorr(1), snitt=q.mean(),
                           fra=q.min(), til=q.max()))
     df = pd.DataFrame(rader)
-    df["bestaar"] = bh(df.p.fillna(1).values)
+    # Benjamini-Hochberg bare over egenskapene som har θ i minst 8 kvartaler
+    # (del 13, Frodes innsnevring 05.12.2026): en egenskap uten tall er ingen test.
+    df["bestaar"] = False
+    ok = df.p.notna()
+    if ok.any():
+        df.loc[ok, "bestaar"] = bh(df.loc[ok, "p"].values)
     return df
 
 

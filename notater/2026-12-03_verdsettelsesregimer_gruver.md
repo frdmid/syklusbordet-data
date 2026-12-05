@@ -947,3 +947,22 @@ oppkjøp). Sonden: `sonde_kjor_regime_fase2b.py`.
   begge føres for 100 %, merket. Forholdet blir det samme.
 - **Avrundede tall** som selskapet selv oppgir, godtas når avrundingen er
   under 5 % av tallet, merket «avrundet».
+
+### Innsnevring 05.12.2026 16:02, Frodes valg, før 2b er kjørt
+
+Frode 05.12.2026: «Be cowork bare fullføre de fire feltene». For de 9
+selskapene som gjenstår, føres bare `publisert`, `aisc_usd_oz`,
+`produksjon_koz` og `reserver_moz`. Hullene i de 12 som er ført, fylles
+ikke, og Fraser føres ikke.
+
+**Konsekvens:** 2b blir i praksis en test av kostnad og kanskje
+reservelevetid, ved siden av de fem egenskapene fra SEC. Geografi får ingen
+tall. Spesialisering, diversifisering og funn når neppe 12 selskaper.
+Kinross og Gold Fields får ikke reservelevetid, fordi produksjonen deres er
+i gullekvivalenter og gullandelen ikke fylles. Hypotesen om geografi,
+diversifisering, spesialisering og funn blir altså ikke prøvd.
+
+**Endring i G3, satt nå:** Benjamini-Hochberg brukes bare over egenskapene
+som har θ i minst 8 kvartaler. En egenskap uten tall er ingen test, og å
+telle den med ville bare gjort kravet strengere for de andre. Motor C og
+G4 er uendret: en egenskap uten θ får vekt 0.
