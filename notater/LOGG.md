@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 05.12.2026 15:48.
+Sist oppdatert 05.12.2026 15:57.
 
 - **SHANGHAI MANGLET PÅ BORDET 03.12.2026 08:45** fordi PR-en ikke var
   flettet inn: morgenrutinen kjører koden i main, som ikke har Shanghai.
@@ -653,9 +653,46 @@ Sist oppdatert 05.12.2026 15:48.
   **Cowork 15:41:** 10 av 21 ført. **Svar 05.12.2026 15:42** om GEO, avrundede tall og
   tilskrevet andel. **05.12.2026 15:43:** dekningen viser at hullene i gullandel, gruver og
   land må fylles, ellers når bare kostnad og reservelevetid 12 selskaper.
+  **Cowork 15:48:** 12 selskaper ført. **05.12.2026 15:57:** 12 FØRT er ikke 12 MED TALL I
+  SAMME MÅNED. 2b-universet har høyst 12 per måned og 10 til 11 med
+  prising, så θ kan ennå ikke regnes. Ny prioritet til Cowork: AISC,
+  produksjon og reserver for de 9 som gjenstår, og gullandel for Kinross
+  og Gold Fields. Fraser venter.
 - **Eldre innslag:** `notater/logg/<år>-<mnd>.md`, en fil per måned.
 
 ---
+
+### 05.12.2026 15:57, Claude Code (skyøkten), dekning med 12 selskaper og ny prioritet
+**Hva:** Dekningskjøring på 91 rader (12 selskaper, 16 felt, formatet
+riktig). Harmonys AISC i dollar ser rimelig ut (1 232 i 2018, 1 807 i
+2025); omregningen er grei. Sonden håndhever nå GEO-regelen: produksjon
+merket som GEO brukes bare når gullandelen er minst 0,80. Kinross og Gold
+Fields har tom gullandel, så produksjonen deres teller ikke ennå.
+**Dekningen:** 2b-universet har 9 til 12 selskaper per måned, og 6 til 11
+med prising (EBITDA over null). θ krever 12 med både prising og egenskapen.
+Det nås ikke for noen egenskap ennå. Kostnad er nærmest (8 til 11 med tall),
+så reservelevetid (6 til 8). Spesialisering (5 til 6), diversifisering (4
+til 7), funn (0 til 6) og geografi (0) er langt unna.
+**Kort sagt:** tolv selskaper ført er ikke det samme som tolv i samme måned
+med alle tall. Jeg var upresis da jeg ba om beskjed «når 12 er ført».
+**Ny prioritet, i rekkefølge:**
+1. `gullandel_inntekt` for Kinross og Gold Fields (gjør produksjonen
+   brukbar).
+2. For de 9 som gjenstår (SSR Mining, McEwen, Fortuna, Buenaventura,
+   DRDGOLD, Caledonia, Aris Mining, AngloGold Ashanti, Allied Gold): BARE
+   `publisert`, `aisc_usd_oz`, `produksjon_koz` og `reserver_moz` først.
+   Det er det som kan få kostnad og reservelevetid over 12.
+3. Deretter de andre feltene og hullene i de 12.
+4. Fraser til slutt. Geografi krever også `land_produksjon`, som bare 7 har,
+   så Fraser alene hjelper ikke.
+**Merking:** skriv «GEO-produksjon» eller «GEO-AISC» i `merknad` når et av
+de to feltene er i gullekvivalenter. Kinross og Gold Fields med «GEO:
+produksjonen» leses også riktig og trenger ikke endres.
+**Equinox 2025** er tom, og det er riktig etter reglene. Det betyr at Equinox
+ikke har egenskaper fra april 2026, fordi sonden ikke faller tilbake til
+2024.
+**Filer:** `sonde_kjor_regime_fase2b.py` (GEO-regelen), `notater/LOGG.md`.
+**Cowork må vite:** Prioriteten over erstatter punkt 7 i svaret 15:42.
 
 ### 05.12.2026 15:48, Cowork (12 selskaper ført)
 **Hva:** Equinox Gold 2019 til 2025 lagt til. **12 selskaper er nå ført**,

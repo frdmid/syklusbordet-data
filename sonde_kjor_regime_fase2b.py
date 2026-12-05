@@ -54,6 +54,7 @@
 import datetime as dt
 import json
 import os
+import re
 import sys
 import time
 from zoneinfo import ZoneInfo
@@ -502,6 +503,17 @@ def manuell(s, grense):
     if (grense - r.publisert).days > MAKS_ALDER_MAN:
         return None
     f = g[g.regnskapsaar == r.regnskapsaar - 1]
+    # GEO-regelen (del 13, tillegg 05.12.2026 15:42): produksjon eller AISC i
+    # gullekvivalenter brukes bare når gullandelen av inntekten er minst 0,80
+    # (ukjent gullandel = ikke brukt). Merket i merknad som «GEO-produksjon» /
+    # «GEO-AISC» (Coworks tidligere form «GEO: produksjonen» godtas også).
+    gull_ok = np.isfinite(r.gullandel_inntekt) and r.gullandel_inntekt >= 0.80
+    prod = r.produksjon_koz
+    aisc = r.aisc_usd_oz
+    if re.search(r"GEO-produksjon|GEO: produksjonen", r.merknad) and not gull_ok:
+        prod = np.nan
+    if re.search(r"GEO-AISC", r.merknad) and not gull_ok:
+        aisc = np.nan
     rr = rr_total(r)
     funn = np.nan
     if len(f):
@@ -510,8 +522,8 @@ def manuell(s, grense):
         if rr_f > 0:
             funn = (rr - rr_f - r.oppkjoept_moz) / rr_f
     return dict(aar=int(r.regnskapsaar),
-                reservelevetid=r.reserver_moz * 1000 / r.produksjon_koz if r.produksjon_koz > 0 else np.nan,
-                kostnad=-r.aisc_usd_oz, geografi=geografi(r.land_produksjon, grense),
+                reservelevetid=r.reserver_moz * 1000 / prod if prod > 0 else np.nan,
+                kostnad=-aisc, geografi=geografi(r.land_produksjon, grense),
                 diversifisering=r.gruver_i_drift, spesialisering=r.gullandel_inntekt, funn=funn,
                 reserver_moz=r.reserver_moz, rr_moz=rr)
 
