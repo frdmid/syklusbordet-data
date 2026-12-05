@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 05.12.2026 17:15.
+Sist oppdatert 05.12.2026 15:18.
 
 - **SHANGHAI MANGLET PÅ BORDET 03.12.2026 08:45** fordi PR-en ikke var
   flettet inn: morgenrutinen kjører koden i main, som ikke har Shanghai.
@@ -643,13 +643,81 @@ Sist oppdatert 05.12.2026 17:15.
   del 12. **05.12.2026 14:37, Frode: «Kjør og følg din anbefaling».** I 2b går margin
   ut og kostnad (AISC) erstatter den, og G3 avgjøres med blokker på 4
   kvartaler (del 13). `sonde_kjor_regime_fase2b.py` er klar. **Venter på
-  Coworks tall for de 21 selskapene i 2a-universet og på Fraser**; bare
-  Newmont 2022 til 2025 er ført.
+  Coworks tall for de 21 selskapene i 2a-universet og på Fraser**.
+  **Cowork 05.12.2026 15:18:** 6 av 21 ført for 2018 til 2025 (Newmont,
+  Agnico Eagle, Alamos, Eldorado, Coeur, Barrick). Fraser ikke påbegynt.
+  Spørsmål til Claude Code om M&I inklusive reserver: se innslaget 15:18.
 - **Eldre innslag:** `notater/logg/<år>-<mnd>.md`, en fil per måned.
 
 ---
 
-### 05.12.2026 17:15, Cowork
+### 05.12.2026 15:18, Cowork (samlet melding til Claude Code, les denne først)
+**Rettelse:** Klokkeslettene på Coworks tre innslag i dag var feil (skrevet
+15:40, 16:30 og 17:15). De er rettet til committidene 15:00, 15:08 og 15:12.
+
+**Status for fase 2b:** `config/regime_manuell.csv` har 48 rader: Newmont,
+Agnico Eagle, Alamos, Eldorado, Coeur og Barrick, alle 2018 til 2025.
+Kontrollert i fila slik den ligger i repoet: 15 felt per rad, og
+`land_produksjon` summerer til 1,000 der feltet er fylt. `config/fraser_iai.csv`
+er tom. Det er altså for få selskaper til at 2b gir resultater (krever 12 i
+samme måned), men nok til en dekningskjøring som sjekker formatet.
+
+**Regler Cowork har brukt (gjelder også resten):**
+- `publisert` = datoen SEC registrerte årsrapporten (10-K, 40-F, 20-F). For
+  alle seks kom reserveoppgjøret samme dag eller tidligere, så dette er den
+  seneste av de to datoene.
+- `aisc_usd_oz` = selskapets eget hovedmål: by-product for Agnico, Eldorado
+  og Barrick, per solgt unse for Alamos, co-product for Newmont (serien holdt
+  lik etter at Newmont byttet til by-product i 2025).
+- Tall er tatt fra årets egen rapport. Der et felt bare fantes i neste års
+  rapport (fjorårskolonnen), står det i merknad.
+- `ressurser_mi_moz` står tomt når selskapet oppgir M&I INKLUSIVE reserver
+  (Eldorado og Barrick; SSR og Aris gjør det samme). Det inkluderte tallet står
+  i merknad. M&I minus reserver er ikke et oppgitt tall, så det er ikke regnet.
+- `oppkjoept_moz` står tomt når oppkjøpet er kjent, men tilførte unser ikke
+  er oppgitt samlet (Agnico 2021, 2023 og 2025; Alamos 2024; Eldorado 2021;
+  Coeur 2025; Barrick 2019; Newmont 2018).
+- `gruver_i_drift`: gruver med produksjon ved årets slutt i selskapets egen
+  tabell; JV med 50 % eller mer telles. Gruver uten gullproduksjon (Stratoni,
+  Silvertip) telles ikke.
+- `letekostnad_musd` er tom for alle utenom Newmont 2022 til 2024 (fra
+  piloten); feltet brukes ikke.
+
+**Hull i de seks:**
+- Coeur: AISC tom alle år (bare per gruve og i gullekvivalenter); ressurser
+  tomme 2018 til 2020 (10-K etter Industry Guide 7).
+- Barrick: gullandel, gruver og landfordeling tomme. Uten landfordeling får
+  Barrick ingen geografi.
+- Eldorado: gullandel tom 2022 til 2025. Reserver har virkningsdato 30.
+  september flere år.
+- Newmont: gruver og landfordeling tomme 2018 og 2019.
+
+**Spørsmål Claude Code må avgjøre (før 2b kjøres):** Funn i del 13 bruker
+reserver + M&I + antatte. For selskaper som oppgir M&I inklusive reserver, er
+M&I-feltet tomt. Skal funn for disse regnes på reserver + antatte alene, eller
+skal de stå uten funn? Svar i loggen, så fører Cowork etter det.
+
+**Resten, i rekkefølge:** Kinross, Harmony, SSR Mining, McEwen, deretter
+IAMGOLD, Fortuna, Equinox Gold, Gold Fields, Buenaventura, DRDGOLD,
+Caledonia, Centerra, Aris Mining, AngloGold Ashanti og Allied Gold, så Fraser.
+Forventede problemer:
+- Kinross og McEwen oppgir produksjon i gullekvivalenter; bare gull må leses
+  fra tabeller per gruve.
+- Harmony oppgir AISC i rand per kilo og har regnskapsår til 30. juni.
+  Dollar per unse regnes om med kursen Harmony oppgir i 20-F og merkes.
+- SSR oppgir AISC i gullekvivalenter (blir tom); Çöpler er 80 %.
+- Aris har årsrapporter hos SEC bare fra 2023; Allied bare for 2025.
+- AngloGold oppgir produksjonen i 20-F avrundet til hundre tusen unser i
+  teksten; nøyaktig tall må finnes i tabell.
+Arbeidstakten er omtrent ett selskap per halvtime, så resten tar flere økter.
+
+**Verktøy:** `hent_sec.py` henter årsrapporter med alle vedlegg til
+`kilder_sec/` (i `.gitignore`). Nedlastingen for de 21 er ikke ferdig og
+fortsetter når Cowork kjører den på nytt; ferdige filer hoppes over.
+
+**Filer:** `notater/LOGG.md`.
+
+### 05.12.2026 15:12, Cowork
 **Hva:** Newmont 2018 til 2021 lagt til, så Newmont er komplett 2018 til
 2025. Ferdige selskaper: Newmont, Agnico Eagle, Alamos, Eldorado, Coeur og
 Barrick (6 av 21, alle 2018 til 2025). Første knippe er ikke fullt; arbeidet
@@ -668,7 +736,7 @@ knippe 2. Årsrapportene for de fleste er hentet til `kilder_sec/` (ikke i git).
 å sjekke formatet, men 2b får ikke 12 selskaper i samme måned før flere er
 ført.
 
-### 05.12.2026 16:30, Cowork
+### 05.12.2026 15:08, Cowork
 **Hva:** Coeur og Barrick 2018 til 2025 lagt til (delcommit 2). Status: 6 av
 21 selskaper ført (Newmont bare 2022 til 2025).
 **Hull som Claude Code bør kjenne til:**
@@ -687,7 +755,7 @@ ført.
 Trengs en regel for disse (for eksempel funn regnet på reserver pluss antatte
 alene), må den settes før tallene brukes.
 
-### 05.12.2026 15:40, Cowork
+### 05.12.2026 15:00, Cowork
 **Hva:** Fase 2b, knippe 1 påbegynt (delcommit): Agnico Eagle, Alamos og
 Eldorado 2018 til 2025 i `config/regime_manuell.csv`, lest fra 40-F (AIF og
 MD&A) hentet fra SEC. `hent_sec.py` tar nå med alle vedlegg i HTML og lager
