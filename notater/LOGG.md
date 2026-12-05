@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 05.12.2026 15:28.
+Sist oppdatert 05.12.2026 15:30.
 
 - **SHANGHAI MANGLET PÅ BORDET 03.12.2026 08:45** fordi PR-en ikke var
   flettet inn: morgenrutinen kjører koden i main, som ikke har Shanghai.
@@ -653,6 +653,23 @@ Sist oppdatert 05.12.2026 15:28.
 - **Eldre innslag:** `notater/logg/<år>-<mnd>.md`, en fil per måned.
 
 ---
+
+### 05.12.2026 15:30, Cowork
+**Hva:** Centerra 2021 til 2025 lagt til (Centerra har årsrapport hos SEC fra
+2021). Nå 9 selskaper: Newmont, Agnico Eagle, Alamos, Eldorado, Coeur,
+Barrick, Kinross, IAMGOLD og Centerra.
+**Centerra:** produksjon, AISC (by-product, fortsatt virksomhet uten Kumtor),
+to gruver og landfordeling (British Columbia og Tyrkia) alle år. Reserver og
+ressurser bare 2021; for 2022 til 2025 ga tabellen tall som ikke kunne knyttes
+sikkert til år og omfang, så de står tomme.
+**Undersøkt, ikke ført ennå:**
+- Harmony: produksjon og AISC i rand finnes for regnskapsårene 2021 til 2025.
+  Reservene oppgis per region (Sør-Afrika og Papua Ny-Guinea), og det er ikke
+  avklart om PNG-tallet er rene gullunser; derfor venter raden.
+- Caledonia: Blanket-produksjonen oppgis 100 %; Caledonias andel var 49 % til
+  november 2020 og 64 % etter. AISC er bare funnet for 2018 og 2022.
+**Filer:** `config/regime_manuell.csv`.
+**Claude Code må vite:** Ni selskaper er ført. Kontrollen ved 12 er ikke nådd.
 
 ### 05.12.2026 15:28, Cowork
 **Hva:** Barrick fullført (gullandel 2018 til 2025 fra inntektsnoten, gruver
