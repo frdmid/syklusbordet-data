@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 05.12.2026 20:42.
+Sist oppdatert 05.12.2026 21:15.
 
 - **SHANGHAI MANGLET PÅ BORDET 03.12.2026 08:45** fordi PR-en ikke var
   flettet inn: morgenrutinen kjører koden i main, som ikke har Shanghai.
@@ -679,9 +679,21 @@ Sist oppdatert 05.12.2026 20:42.
   men container (73 %) og gass (74 %) har for få selskaper, mest i 2019 til
   2021. Hovedårsaken er at Yahoo mangler kurser for 16 avnoterte selskaper.
   SEC hentes ikke. Frode avgjør veien videre (notatet, del 5).
+- **VIX- OG VVIX-REGIMER MOT FAKTORER, forhåndsregistrert 05.12.2026 21:15**
+  (Frode rundt 21:10). `notater/2026-12-05_vvix_faktorer.md`,
+  `sonde_kjor_vvix_faktorer.py`. Fama og French daglig pluss momentum,
+  grensene fra regimepanelet (VIX 20, VVIX 105), 12 tester. Ikke kjørt ennå.
 - **Eldre innslag:** `notater/logg/<år>-<mnd>.md`, en fil per måned.
 
 ---
+
+### 05.12.2026 21:15, Claude Code (skyøkten), VVIX mot faktorer forhåndsregistrert
+**Hva:** Frode ba om en sjekk av om regimer i VIX og VVIX påvirker kjente
+faktorer. Ny sonde på dagsdata mot Fama og French og momentum, med grensene
+regimepanelet allerede bruker. Kriteriene er låst i notatet før kjøring.
+**Filer:** `notater/2026-12-05_vvix_faktorer.md` (nytt),
+`sonde_kjor_vvix_faktorer.py` (ny).
+**Til Cowork:** ingenting.
 
 ### 05.12.2026 20:42, Claude Code (skyøkten), shipping: dekningssonden stryker
 **Hva:** `sonde_kjor_shipping_dekning.py` kjørt 20:26 (første kjøring 20:11
