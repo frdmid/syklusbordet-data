@@ -810,3 +810,64 @@ inntekt, EBITDA, avskrivning og investering kontrollert per selskap og år.
   dette uten å treffe andre, så det står som en kjent feil. Barricks margin
   for 2019 (0,90) skyldes engangsgevinster i resultatet før skatt. Det er
   svakheten ved reserveregelen som er nevnt over.
+
+## 12. Resultat av fase 2a (05.12.2026 14:32)
+
+Kjørt med `sonde_kjor_regime_fase2a.py` etter del 11, tillegget og
+rettelsene. Utskriften står i `sonder/regime_fase2a.txt`. Fase 2a er
+foreløpig og stopper ikke prosjektet alene.
+
+**Dekning.** 14 til 19 selskaper i universet per måned fra 2019, og 17,6
+kjøpbare i snitt fra 2020. Det holder til G4. Men bare 10 til 17 har EBITDA
+over null, og θ krever 12. θ finnes derfor stort sett først fra høsten
+2020, og motor C kan handle først i juni til august 2021: 21 kvartaler per
+forskyvning, ikke 25. Universet er de som overlevde og rapporterer til SEC.
+Det steg 25 %/år mot 19 % for GDX/GDXJ, så det er ikke sektoren.
+
+**θ (hva markedet betaler for), snitt over perioden:** høyere margin gir
+lavere EV/EBITDA hvert eneste år, mellom −0,34 og −0,87. Det er i stor
+grad mekanisk: EBITDA står både i marginen og under brøkstreken i prisingen,
+så selskaper med høy margin får lav multippel uten at markedet «betaler»
+noe for det. Kontantstrøm (−0,22), soliditet (−0,24) og vekst (−0,25) er
+også negative i snitt. Størrelse svinger rundt null (fra −0,37 til +0,48
+per kvartal).
+
+**Port G3: består etter reglene, men er svak.** Margin (p 0,013) og
+kontantstrøm (p 0,032) består med blokker på 2 kvartaler etter
+Benjamini-Hochberg. Med blokker på 4, som tar hensyn til at
+regnskapstallene byttes én gang i året, består ingen (margin p 0,054, de
+andre 0,12 til 0,29). Det var dette tillegget varslet om: skiftet som
+finnes, kan være det mekaniske årsmønsteret og ikke regimer.
+
+**Port G4: består ikke.**
+
+| Motor, 8 selskaper | Netto over universet, hovedforskyvning | Median av tre | Persentil mot tilfeldige |
+|---|---|---|---|
+| C | +3,4 %/år | −5,4 | 78 |
+| B (fase 1-egenskaper) | −8,0 | −5,1 | 3 |
+| B på regnskapsegenskapene | −4,6 | −4,6 | 15 |
+
+Motor C slår motor B og er over null i hovedforskyvningen. Men i de to
+andre forskyvningene ligger den 5 til 9 prosentpoeng under universet, og
+før kostnader når den bare 78-persentilen av tilfeldige porteføljer (kravet
+er 90). Resultatet i hovedforskyvningen er dermed ikke til å skille fra
+flaks. Korrelasjonen med gull er +0,21, så låsingen holder heller ikke
+helt. Låsingen lyktes ellers i alle kvartaler (motor C trengte 5 bytter i alt), så
+grensene fra del 11 løste fase 1-problemet.
+
+**Hva det betyr.** Med SEC-tallene alene finnes det ingen gevinst av å
+følge endringen i hva markedet betaler for. Det er ikke det samme som at
+hypotesen er feil:
+- Utvalget er lite (17 selskaper og 21 kvartaler).
+- Margin-θ er delvis mekanisk.
+- Egenskapene hypotesen egentlig handler om (reserver, kostnad, geografi,
+  funn, spesialisering og diversifisering) er ikke med ennå. De kommer i
+  fase 2b.
+
+Det ærlige utgangspunktet for 2b er likevel en skeptisk forventning. Får
+ikke 2b et tydeligere resultat enn 2a, bør motor C legges bort.
+
+**Forslag til fase 2b (avgjøres av Frode før data):** bytt margin ut med en
+egenskap som ikke deler EBITDA med prisingen, for eksempel kostnad (AISC),
+som allerede står i 2b. Behold G3 med blokker på 4 som hovedtest, siden
+blokker på 2 er for løse når tallene byttes årlig.

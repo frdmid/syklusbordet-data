@@ -109,3 +109,4 @@ sonde_kjor_shfe_alu_hydro
 sonde_kjor_hydro_begge
 sonde_kjor_shfe_foer_natt
 sonde_kjor_regime_fase1
+sonde_kjor_regime_fase2a

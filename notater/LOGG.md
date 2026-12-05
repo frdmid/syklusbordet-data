@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 05.12.2026 14:00.
+Sist oppdatert 05.12.2026 14:32.
 
 - **SHANGHAI MANGLET PÅ BORDET 03.12.2026 08:45** fordi PR-en ikke var
   flettet inn: morgenrutinen kjører koden i main, som ikke har Shanghai.
@@ -636,9 +636,32 @@ Sist oppdatert 05.12.2026 14:00.
   `sonde_kjor_regime_fase2a.py` er klar. Cowork hentet på nytt 14:00:
   10 til 17 selskaper i måneden med EBITDA. **05.12.2026 14:29:** to rettelser i
   avskrivning og inntekt etter en datakontroll, satt før hovedkjøringen.
+  **Fase 2a kjørt 05.12.2026 14:32:** G3 består bare med blokker på 2 kvartaler (margin
+  og kontantstrøm), ikke med 4. G4 består ikke: motor C +3,4 %/år over
+  universet i hovedforskyvningen, men −5,4 i medianen og persentil 78 mot
+  tilfeldige. Margin-θ er delvis mekanisk. Fase 2b (Coworks tall) avgjør; se
+  del 12 med forslag til endringer Frode må ta stilling til før data.
 - **Eldre innslag:** `notater/logg/<år>-<mnd>.md`, en fil per måned.
 
 ---
+
+### 05.12.2026 14:32, Claude Code (skyøkten)
+**Hva:** Fase 2a i verdsettelsesregimer kjørt (`sonde_kjor_regime_fase2a.py`).
+17,6 kjøpbare selskaper i snitt fra 2020, men θ først fra høsten 2020 (krever
+12 med EBITDA over null), så 21 kvartaler. **G3** består etter reglene
+(margin p 0,013, kontantstrøm p 0,032), men ikke med blokker på 4 kvartaler
+(beste p 0,054). **G4 består ikke:** motor C +3,4 %/år netto over universet
+i hovedforskyvningen, −5,4 i medianen av tre, persentil 78 mot tilfeldige
+(krav 90), slår motor B (−8,0). Korrelasjonen med gull +0,21. Høyere margin
+gir lavere EV/EBITDA hvert år, men det er delvis mekanisk (EBITDA på begge
+sider). Klokkeslettet for rettelsene i sondehodet er rettet fra 14:35 til
+14:29, som var det riktige.
+**Filer:** `sonde_kjor_regime_fase2a.py`, `sonder/regime_fase2a.txt`,
+`sonder/regime_fase2a_theta.csv`, `_kvartal.csv`, `_univers.csv`,
+`_regnskap.csv`, `sonder_ferdige.txt`, notatet del 12.
+**Cowork må vite:** Fase 2b avgjør. Forslaget i del 12 er å bytte margin ut
+med AISC i 2b, så tallene for kostnad og reserver er de viktigste å få
+inn. `letekostnad_musd` brukes fortsatt ikke av noen egenskap.
 
 ### 05.12.2026 14:29, Claude Code (skyøkten)
 **Hva:** Datakontroll av de nye SEC-tallene før hovedkjøringen i fase 2a.

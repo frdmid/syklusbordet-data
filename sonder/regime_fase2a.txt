@@ -1,0 +1,133 @@
+SONDE regime_fase2a, kjørt 05.12.2026 14:29 norsk tid. Siste hele måned: 2026-11
+Selskaper koblet til SEC: 27
+
+KURSER (primær for avkastning, notering for markedsverdi):
+   Newmont                NEM       mkap NEM       fra 2007-01-03  kjøpbar  Yahoo: Newmont Corporation
+   Barrick                B         mkap B         fra 2007-01-03  kjøpbar  Yahoo: Barrick Mining Corporation
+   Agnico Eagle           AEM       mkap AEM       fra 2007-01-03  kjøpbar  Yahoo: Agnico Eagle Mines Limited
+   Kinross                KGC       mkap KGC       fra 2007-01-03  kjøpbar  Yahoo: Kinross Gold Corporation
+   AngloGold Ashanti      AU        mkap AU        fra 2007-01-03  kjøpbar  Yahoo: AngloGold Ashanti plc
+   Gold Fields            GFI       mkap GFI.JO    fra 2007-01-03  kjøpbar  Yahoo: Gold Fields Limited
+   Harmony                HMY       mkap HAR.JO    fra 2007-01-03  kjøpbar  Yahoo: Harmony Gold Mining Company Limited
+   DRDGOLD                DRD       mkap DRD.JO    fra 2007-01-03  kjøpbar  Yahoo: DRDGOLD Limited
+   Alamos                 AGI       mkap AGI       fra 2007-01-03  kjøpbar  Yahoo: Alamos Gold Inc.
+   IAMGOLD                IAG       mkap IAG       fra 2007-01-03  kjøpbar  Yahoo: IAMGOLD Corporation
+   Eldorado               EGO       mkap EGO       fra 2007-01-03  kjøpbar  Yahoo: Eldorado Gold Corporation
+   Buenaventura           BVN       mkap BVN       fra 2007-01-03  kjøpbar  Yahoo: Compañía de Minas Buenaventura S.A.A
+   Equinox Gold           EQX.TO    mkap EQX       fra 2014-07-02  kjøpbar  Yahoo: Equinox Gold Corp.
+   B2Gold                 BTG       mkap BTG       fra 2008-06-24  kjøpbar  Yahoo: B2Gold Corp.
+   Coeur                  CDE       mkap CDE       fra 2007-01-03  kjøpbar  Yahoo: Coeur Mining, Inc.
+   SSR Mining             SSRM      mkap SSRM      fra 2007-01-03  kjøpbar  Yahoo: SSR Mining Inc.
+   Caledonia              CMCL      mkap CMCL      fra 2007-01-03  kjøpbar  Yahoo: Caledonia Mining Corporation Plc
+   OceanaGold             OGC.TO    mkap OGC.TO    fra 2007-10-25  kjøpbar  Yahoo: OceanaGold Corporation
+   Centerra               CG.TO     mkap CG.TO     fra 2007-01-02  kjøpbar  Yahoo: Centerra Gold Inc.
+   Aris Mining            ARIS.TO   mkap ARIS.TO   fra 2010-11-15  kjøpbar  Yahoo: Aris Mining Corporation
+   Allied Gold            AAUC.TO   mkap AAUC.TO   fra 2023-09-11  kjøpbar  Yahoo: Allied Gold Corporation
+   Aura Minerals          AUGO      mkap AUGO      fra 2025-07-16  kjøpbar  Yahoo: Aura Minerals Inc.
+   Fortuna                FSM       mkap FSM       fra 2007-01-08  kjøpbar  Yahoo: Fortuna Mining Corp.
+   McEwen                 MUX       mkap MUX       fra 2007-01-03  kjøpbar  Yahoo: McEwen Inc.
+   Seabridge              SA        mkap SA        fra 2007-01-03  kjøpbar  Yahoo: Seabridge Gold Inc.
+   NovaGold               NG        mkap NG        fra 2007-01-03  kjøpbar  Yahoo: NovaGold Resources Inc.
+   Skeena                 SKE.TO    mkap SKE.TO    fra 2007-01-02  kjøpbar  Yahoo: Skeena Resources Limited
+   ingen kurser: ingen
+
+Regner universet og egenskapene måned for måned ...
+
+DEKNING (snitt per måned)
+   2018: ingen måneder med minst 9 selskaper
+   2019: univers  13.9, kjøpbare  13.9, med prising (EBITDA > 0)  10.3
+   2020: univers  15.4, kjøpbare  15.4, med prising (EBITDA > 0)  11.3
+   2021: univers  16.7, kjøpbare  16.7, med prising (EBITDA > 0)  14.5
+   2022: univers  16.9, kjøpbare  16.9, med prising (EBITDA > 0)  14.0
+   2023: univers  17.6, kjøpbare  17.6, med prising (EBITDA > 0)  14.8
+   2024: univers  19.1, kjøpbare  19.1, med prising (EBITDA > 0)  15.2
+   2025: univers  19.4, kjøpbare  19.4, med prising (EBITDA > 0)  16.4
+   2026: univers  18.4, kjøpbare  18.4, med prising (EBITDA > 0)  17.1
+
+EBITDA-kilde siste måned (2026-11): driftsresultat 11, foer_skatt 5, mangler 1
+Gjeld-kilde siste måned: total 10, deler 4, ingen_tagg 3
+
+KONTROLL SISTE MÅNED (2026-11): markedsverdi og EV i mrd. dollar
+   Newmont                P 2025-12-31  mkap  114.84  EV  112.30  EV/EBITDA    8.2  (foer_skatt, gjeld total)
+   Agnico Eagle           P 2025-12-31  mkap   84.98  EV   82.31  EV/EBITDA    9.8  (foer_skatt, gjeld deler)
+   Barrick                P 2025-12-31  mkap   59.83  EV   57.82  EV/EBITDA    5.3  (foer_skatt, gjeld deler)
+   AngloGold Ashanti      P 2025-12-31  mkap   40.09  EV   39.23  EV/EBITDA    7.1  (foer_skatt, gjeld total)
+   Kinross                P 2025-12-31  mkap   23.34  EV   22.33  EV/EBITDA    5.1  (driftsresultat, gjeld total)
+   Alamos                 P 2025-12-31  mkap   11.78  EV   11.36  EV/EBITDA    nan  (mangler, gjeld total)
+   IAMGOLD                P 2025-12-31  mkap   10.13  EV   10.36  EV/EBITDA    6.8  (driftsresultat, gjeld deler)
+   Harmony                P 2025-06-30  mkap    9.01  EV    8.38  EV/EBITDA    5.9  (driftsresultat, gjeld total)
+   Coeur                  P 2025-12-31  mkap    8.24  EV    7.70  EV/EBITDA    8.0  (driftsresultat, gjeld deler)
+   Equinox Gold           P 2025-12-31  mkap    7.57  EV    8.70  EV/EBITDA    9.2  (driftsresultat, gjeld total)
+   Eldorado               P 2025-12-31  mkap    5.92  EV    6.33  EV/EBITDA    6.4  (driftsresultat, gjeld total)
+   SSR Mining             P 2025-12-31  mkap    4.98  EV    4.45  EV/EBITDA    7.7  (driftsresultat, gjeld ingen_tagg)
+   Aris Mining            P 2025-12-31  mkap    2.81  EV    2.94  EV/EBITDA    7.1  (driftsresultat, gjeld total)
+   Allied Gold            P 2025-12-31  mkap    2.57  EV    2.25  EV/EBITDA    6.7  (foer_skatt, gjeld total)
+   Fortuna                P 2025-12-31  mkap    2.55  EV    2.00  EV/EBITDA    3.3  (driftsresultat, gjeld ingen_tagg)
+   DRDGOLD                P 2025-06-30  mkap    1.85  EV    1.78  EV/EBITDA    9.4  (driftsresultat, gjeld ingen_tagg)
+   McEwen                 P 2025-12-31  mkap    0.58  EV    0.65  EV/EBITDA   21.4  (driftsresultat, gjeld total)
+
+KONTROLL ADR (markedsverdi med New York-kursen delt på med Johannesburg; 1,0 = ADR 1:1):
+   Gold Fields            GFI    median   0.99  (fra 0.92 til 1.03, 14 måneder)
+   Harmony                HMY    median   1.00  (fra 0.98 til 1.04, 16 måneder)
+   DRDGOLD                DRD    median   9.97  (fra 9.42 til 10.42, 13 måneder)
+
+θ (rangkorrelasjon mellom log(EV/EBITDA) og egenskapen), snitt per år; minst 12 selskaper
+   2019: storrelse +0.14  margin -0.50  kontantstrom +nan  soliditet -0.63  vekst -0.35  investering +nan   (minste n 9)
+   2020: storrelse -0.15  margin -0.87  kontantstrom -0.08  soliditet -0.02  vekst -0.06  investering -0.43   (minste n 10)
+   2021: storrelse -0.24  margin -0.55  kontantstrom -0.07  soliditet -0.01  vekst -0.44  investering -0.44   (minste n 14)
+   2022: storrelse +0.28  margin -0.39  kontantstrom -0.47  soliditet -0.43  vekst -0.35  investering -0.19   (minste n 13)
+   2023: storrelse +0.00  margin -0.78  kontantstrom -0.26  soliditet -0.34  vekst -0.23  investering -0.12   (minste n 14)
+   2024: storrelse +0.03  margin -0.46  kontantstrom -0.37  soliditet -0.21  vekst -0.30  investering +0.16   (minste n 14)
+   2025: storrelse +0.08  margin -0.35  kontantstrom -0.01  soliditet -0.15  vekst -0.22  investering -0.19   (minste n 15)
+   2026: storrelse -0.17  margin -0.34  kontantstrom -0.15  soliditet -0.30  vekst -0.03  investering -0.02   (minste n 16)
+
+PORT G3: skifter prisene på egenskapene (θ) mer enn tilfeldig?
+   storrelse     27 kvartaler, snitt θ -0.01 (fra -0.37 til +0.48), autokorrelasjon +0.66, p 0.095, består ikke
+   margin        27 kvartaler, snitt θ -0.52 (fra -0.89 til -0.22), autokorrelasjon +0.76, p 0.013, BESTÅR
+   kontantstrom  24 kvartaler, snitt θ -0.22 (fra -0.53 til +0.08), autokorrelasjon +0.74, p 0.032, BESTÅR
+   soliditet     27 kvartaler, snitt θ -0.24 (fra -0.66 til +0.15), autokorrelasjon +0.48, p 0.073, består ikke
+   vekst         27 kvartaler, snitt θ -0.25 (fra -0.58 til +0.09), autokorrelasjon +0.59, p 0.164, består ikke
+   investering   24 kvartaler, snitt θ -0.14 (fra -0.57 til +0.32), autokorrelasjon +0.76, p 0.086, består ikke
+   AVGJØRELSE G3: skift finnes
+   Tilleggskontroll, blokker på 4 kvartaler (avgjør ikke): storrelse p 0.189, margin p 0.054, kontantstrom p 0.117, soliditet p 0.165, vekst p 0.285, investering p 0.188
+
+DEKNINGSKRAV FOR G4: 17.6 kjøpbare selskaper i snitt per måned fra januar 2020 (minst 15, G4 kjøres)
+
+MOTORENE (kvartalsvis, 8 selskaper, alt i dollar, samme rebalanseringer for alle motorer)
+   C feb-mai-aug-nov            2021-08 til 2026-11 (21): portefølje +26.3 %/år netto, univers +25.3, GDX/GDXJ +18.7 | mer enn univers +3.4 netto (+5.0 brutto), IR +0.26, korr. gull +0.21, kostnad 1.6/år, ikke låst 0, bytter 0, regelbrudd 0
+   B feb-mai-aug-nov            2021-08 til 2026-11 (21): portefølje +17.0 %/år netto, univers +25.3, GDX/GDXJ +18.7 | mer enn univers -8.0 netto (-6.5 brutto), IR -0.79, korr. gull -0.16, kostnad 1.4/år, ikke låst 0, bytter 0, regelbrudd 0
+   B_regnskap feb-mai-aug-nov   2021-08 til 2026-11 (21): portefølje +20.1 %/år netto, univers +25.3, GDX/GDXJ +18.7 | mer enn univers -4.6 netto (-3.0 brutto), IR -0.33, korr. gull -0.08, kostnad 1.6/år, ikke låst 0, bytter 0, regelbrudd 0
+   C mar-jun-sep-des            2021-06 til 2026-09 (21): portefølje +18.0 %/år netto, univers +27.4, GDX/GDXJ +20.9 | mer enn univers -9.0 netto (-7.4 brutto), IR -0.71, korr. gull -0.27, kostnad 1.6/år, ikke låst 0, bytter 3, regelbrudd 0
+   B mar-jun-sep-des            2021-06 til 2026-09 (21): portefølje +20.6 %/år netto, univers +27.4, GDX/GDXJ +20.9 | mer enn univers -5.1 netto (-3.6 brutto), IR -0.49, korr. gull -0.04, kostnad 1.5/år, ikke låst 0, bytter 1, regelbrudd 0
+   B_regnskap mar-jun-sep-des   2021-06 til 2026-09 (21): portefølje +21.7 %/år netto, univers +27.4, GDX/GDXJ +20.9 | mer enn univers -4.5 netto (-3.2 brutto), IR -0.42, korr. gull -0.18, kostnad 1.3/år, ikke låst 0, bytter 0, regelbrudd 0
+   C jan-apr-jul-okt            2021-07 til 2026-10 (21): portefølje +18.7 %/år netto, univers +24.0, GDX/GDXJ +17.3 | mer enn univers -5.4 netto (-3.7 brutto), IR -0.45, korr. gull -0.31, kostnad 1.7/år, ikke låst 0, bytter 2, regelbrudd 0
+   B jan-apr-jul-okt            2021-07 til 2026-10 (21): portefølje +17.9 %/år netto, univers +24.0, GDX/GDXJ +17.3 | mer enn univers -4.5 netto (-3.1 brutto), IR -0.48, korr. gull +0.11, kostnad 1.4/år, ikke låst 0, bytter 0, regelbrudd 0
+   B_regnskap jan-apr-jul-okt   2021-07 til 2026-10 (21): portefølje +14.3 %/år netto, univers +24.0, GDX/GDXJ +17.3 | mer enn univers -8.5 netto (-6.9 brutto), IR -0.74, korr. gull -0.02, kostnad 1.6/år, ikke låst 0, bytter 0, regelbrudd 0
+
+TILFELDIGE PORTEFØLJER (1000, hovedforskyvningen, før kostnader, samme regler)
+   C         : brutto mer enn univers +5.0 %/år, persentil 78 (tilfeldige: median +1.5, 90-persentil +6.8)
+   B         : brutto mer enn univers -6.5 %/år, persentil 3 (tilfeldige: median +1.5, 90-persentil +6.8)
+   B_regnskap: brutto mer enn univers -3.0 %/år, persentil 15 (tilfeldige: median +1.5, 90-persentil +6.8)
+
+PORT G4: virker motor C?
+   netto over null (hoved)                ja
+   median tre forskyvninger over null     NEI
+   over 90-persentilen av tilfeldige      NEI
+   bedre enn motor B etter kostnader      ja
+   (hoved +3.4, median -5.4, persentil 78, motor B -8.0, B_regnskap -4.6)
+   AVGJØRELSE G4 (foreløpig, fase 2a): motor C virker ikke
+   kontroll C: korrelasjon meravkastning mot gull +0.21 (LÅSINGEN VIRKER IKKE FULLT UT)
+   kontroll B: korrelasjon meravkastning mot gull -0.16 (låsingen virker)
+
+I DAG (rebalansering 2026-11, bare til informasjon, ikke en anbefaling):
+   vekter motor C: storrelse -0.42, margin -0.10, kontantstrom -0.10, soliditet -0.03, vekst +0.15, investering +0.20
+      Allied Gold             19.2 %  Afrika                    liten  beta gull 1.37
+      DRDGOLD                 16.0 %  Afrika                    liten  beta gull 1.51
+      Eldorado                15.8 %  Europa, Asia og resten    liten  beta gull 1.52
+      SSR Mining              13.0 %  Nord-Amerika              liten  beta gull 1.65
+      Harmony                 12.1 %  Afrika                    stor  beta gull 1.68
+      Aris Mining             10.8 %  Latin-Amerika             liten  beta gull 1.74
+      Equinox Gold             7.8 %  Nord-Amerika              stor  beta gull 1.88
+      McEwen                   5.4 %  Nord-Amerika              liten  beta gull 1.99
+
+Lagret sonder/regime_fase2a_theta.csv, _kvartal.csv, _univers.csv, _regnskap.csv

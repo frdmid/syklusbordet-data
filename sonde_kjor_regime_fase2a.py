@@ -33,7 +33,7 @@
 #   inntekt      største av inntektstaggene (INNTEKT)
 #   driftsres.   OperatingIncomeLoss / ProfitLossFromOperatingActivities
 #   avskrivning  største av AVSKR (absoluttverdi), uten nedskrivninger
-#                (endret fra «første» 05.12.2026 14:35, se under)
+#                (endret fra «første» 05.12.2026 14:29, se under)
 #   EBITDA       driftsresultat + avskrivning. RESERVE (tillegget 05.12.2026)
 #                der driftsresultat ikke rapporteres: resultat før skatt +
 #                finanskostnad − finansinntekt + avskrivning (mangler
@@ -61,9 +61,9 @@
 # UNIVERSET HVER MÅNED: fase 1-reglene (kurs ved månedsslutt, 300 dager
 #   historikk, omsetning minst 0,5 mill. dollar, beta målbar) OG et
 #   regnskapspanel med inntekt minst 50 mill. dollar (endret fra «over null»
-#   05.12.2026 14:35). Utbyggere uten salg av metall er ute.
+#   05.12.2026 14:29). Utbyggere uten salg av metall er ute.
 #
-# RETTELSER 05.12.2026 14:35, ETTER EN KONTROLL AV TALLENE OG FØR θ OG PORTENE
+# RETTELSER 05.12.2026 14:29, ETTER EN KONTROLL AV TALLENE OG FØR θ OG PORTENE
 #   VAR REGNET (kontrollen så bare på inntekt, EBITDA, avskrivning og
 #   investering per selskap og år):
 #   - SSR 2018 og 2019 fikk avskrivning 0,5 mill. dollar (en delpost) i
