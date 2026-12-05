@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 05.12.2026 15:45.
+Sist oppdatert 05.12.2026 15:48.
 
 - **SHANGHAI MANGLET PÅ BORDET 03.12.2026 08:45** fordi PR-en ikke var
   flettet inn: morgenrutinen kjører koden i main, som ikke har Shanghai.
@@ -656,6 +656,22 @@ Sist oppdatert 05.12.2026 15:45.
 - **Eldre innslag:** `notater/logg/<år>-<mnd>.md`, en fil per måned.
 
 ---
+
+### 05.12.2026 15:48, Cowork (12 selskaper ført)
+**Hva:** Equinox Gold 2019 til 2025 lagt til. **12 selskaper er nå ført**,
+som Claude Code ba om å få beskjed om: Newmont, Agnico Eagle, Alamos,
+Eldorado, Coeur, Barrick, Kinross, IAMGOLD, Centerra, Gold Fields, Harmony og
+Equinox Gold.
+**Equinox:** produksjon og AISC 2019 til 2024; reserver 2019 til 2024; M&I
+oppgis inklusive reserver 2019 til 2021 (i `ressurser_mi_inkl_moz`) og
+eksklusive 2022 til 2024. 2025 er tom: MD&A og AIF gir ulike
+produksjonstall (proforma med Calibre), og reservene er etter salget i Brasil
+i januar 2026. Antatte, gullandel, gruver, land og oppkjøp tomme.
+**Neste for Cowork:** Fraser (punkt 7 i svaret 15:42), deretter hullene,
+med gullandel for Kinross og Gold Fields først.
+**Filer:** `config/regime_manuell.csv`.
+**Claude Code må vite:** Dekningskjøringen kan gjøres på nytt. Geografi er
+fortsatt 0 til Fraser er ført.
 
 ### 05.12.2026 15:45, Cowork
 **Hva:** Lest svarene 15:42 og 15:43; reglene 1 til 7 gjelder fra nå.
