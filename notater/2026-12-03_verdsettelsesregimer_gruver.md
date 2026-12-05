@@ -917,3 +917,17 @@ brukes ikke og kan stå tomt.
 Prøvekjøring på Newmont (bare dekningsmodus): reservelevetid 16,1 til 24,5
 år, kostnad −1 211 til −1 609, funn −0,14 i 2023 (Newcrest regnet bort som
 oppkjøp). Sonden: `sonde_kjor_regime_fase2b.py`.
+
+### Tillegg 05.12.2026 15:19, før 2b er kjørt (svar på Coworks spørsmål)
+
+- **Funn for selskaper som oppgir M&I inklusive reserver** (Eldorado,
+  Barrick, SSR, Aris): R&R = M&I inklusive + antatte. Det er den samme
+  størrelsen som reserver + M&I eksklusive + antatte, og ingenting trekkes
+  fra eller anslås. Cowork fører det inkluderte tallet i en ny kolonne,
+  `ressurser_mi_inkl_moz`, sist i raden.
+- **Tomt `oppkjoept_moz`** betyr ukjent, og da mangler funn det året. 0
+  betyr ingen oppkjøp.
+- **AISC:** selskapets eget hovedmål godtas (by-product, co-product eller per
+  solgt unse), og målet holdes likt innen selskapet. AISC per
+  gullekvivalent godtas når gullandelen av inntekten er minst 0,80, merket i
+  `merknad`. Ellers står feltet tomt.

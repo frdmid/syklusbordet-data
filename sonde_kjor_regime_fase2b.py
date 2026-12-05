@@ -17,7 +17,11 @@
 #        diversifisering  antall gruver i drift
 #        spesialisering   gullandel av inntekt
 #        funn             (R&R i år − R&R i fjor − oppkjøpt) / R&R i fjor, der
-#                         R&R = reserver + målte og indikerte + antatte
+#                         R&R = reserver + målte og indikerte + antatte, eller
+#                         M&I inklusive reserver + antatte der selskapet
+#                         oppgir M&I inklusive (kolonnen ressurser_mi_inkl_moz).
+#                         Tomt oppkjoept_moz = ukjent: funn mangler det året.
+#                         0 = ingen oppkjøp.
 #      Margin regnes fortsatt og lagres, men brukes verken i θ, G3 eller
 #      motor C.
 #   2. G3 avgjøres med blokker på 4 kvartaler. Blokker på 2 vises, avgjør
@@ -439,7 +443,10 @@ MAANEDER = pd.period_range("2018-01", SISTE_MND, freq="M")
 
 
 MAN = pd.read_csv("config/regime_manuell.csv", sep=";", dtype=str, keep_default_na=False)
+if "ressurser_mi_inkl_moz" not in MAN.columns:
+    MAN["ressurser_mi_inkl_moz"] = ""
 for c in ["regnskapsaar", "produksjon_koz", "reserver_moz", "ressurser_mi_moz", "ressurser_inf_moz",
+          "ressurser_mi_inkl_moz",
           "aisc_usd_oz", "gullandel_inntekt", "gruver_i_drift", "oppkjoept_moz"]:
     MAN[c] = pd.to_numeric(MAN[c].str.replace(",", "."), errors="coerce")
 MAN["publisert"] = pd.to_datetime(MAN.publisert, errors="coerce")
@@ -478,6 +485,15 @@ def geografi(tekst, grense):
     return sum(a * v for a, v in dekket) / sum(a for a, _ in dekket)
 
 
+def rr_total(r):
+    """Reserver + M&I + antatte. Oppgir selskapet M&I INKLUSIVE reserver
+    (ressurser_mi_inkl_moz), er summen M&I inkl. + antatte: samme størrelse,
+    uten å trekke fra noe (del 13, tillegg 05.12.2026 15:18)."""
+    if np.isfinite(r.ressurser_mi_moz):
+        return r.reserver_moz + r.ressurser_mi_moz + r.ressurser_inf_moz
+    return r.ressurser_mi_inkl_moz + r.ressurser_inf_moz
+
+
 def manuell(s, grense):
     g = MAN[(MAN.selskap == s) & (MAN.publisert <= grense) & (MAN.regnskapsaar >= 2018)]
     if g.empty:
@@ -486,11 +502,11 @@ def manuell(s, grense):
     if (grense - r.publisert).days > MAKS_ALDER_MAN:
         return None
     f = g[g.regnskapsaar == r.regnskapsaar - 1]
-    rr = r.reserver_moz + r.ressurser_mi_moz + r.ressurser_inf_moz
+    rr = rr_total(r)
     funn = np.nan
     if len(f):
         f = f.sort_values("publisert").iloc[-1]
-        rr_f = f.reserver_moz + f.ressurser_mi_moz + f.ressurser_inf_moz
+        rr_f = rr_total(f)
         if rr_f > 0:
             funn = (rr - rr_f - r.oppkjoept_moz) / rr_f
     return dict(aar=int(r.regnskapsaar),
