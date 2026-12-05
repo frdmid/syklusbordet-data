@@ -673,15 +673,15 @@ selskapene ført med bare `publisert`, `aisc_usd_oz`, `produksjon_koz` og
 **Hva de 9 faktisk gir:**
 | Selskap | År | AISC | Produksjon | Reserver |
 |---|---|---|---|---|
-| DRDGOLD | 2018–2025 (år til 30. juni) | alle (omregnet fra R/kg med egen kurs) | alle | alle |
-| Caledonia | 2018–2025 | alle | alle | 2023–2025 |
-| SSR Mining | 2018–2025 | ingen (bare GEO) | alle (100 %, Çöpler 80 %) | ingen (bare GEO) |
-| AngloGold Ashanti | 2018–2025 | 2019, 2020 | 2018 (avrundet), 2021, 2022 | 2022 |
-| Fortuna | 2018–2025 | ingen (bare GEO) | 2021 | ingen |
-| Aris Mining | 2023–2025 | ingen (bare per gruve) | alle tre | ingen |
+| DRDGOLD | 2018 til 2025 (år til 30. juni) | alle (omregnet fra R/kg med egen kurs) | alle | alle |
+| Caledonia | 2018 til 2025 | alle | alle | 2023 til 2025 |
+| SSR Mining | 2018 til 2025 | ingen (bare GEO) | alle (100 %, Çöpler 80 %) | ingen (bare GEO) |
+| AngloGold Ashanti | 2018 til 2025 | 2019, 2020 | 2018 (avrundet), 2021, 2022 | 2022 |
+| Fortuna | 2018 til 2025 | ingen (bare GEO) | 2021 | ingen |
+| Aris Mining | 2023 til 2025 | ingen (bare per gruve) | alle tre | ingen |
 | Allied Gold | 2025 | ingen | 2025 | ingen |
-| Buenaventura | 2018–2025 | ingen (ikke oppgitt) | ingen | ingen |
-| McEwen | 2018–2025 | ingen (GEO) | ingen | ingen |
+| Buenaventura | 2018 til 2025 | ingen (ikke oppgitt) | ingen | ingen |
+| McEwen | 2018 til 2025 | ingen (GEO) | ingen | ingen |
 **Grunnlag:** Caledonia og SSR er ført på 100 %-grunnlag (regel 3), merket i
 merknad. DRDGOLD 2021 og 2022: produksjon omregnet fra kilo.
 **Realistisk bidrag:** DRDGOLD og Caledonia gir kostnad (og reservelevetid
