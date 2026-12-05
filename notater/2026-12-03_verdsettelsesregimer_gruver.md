@@ -789,3 +789,24 @@ regnes ut.
 **Kjent hull etter dekningskjøringen:** Gold Fields og Buenaventura har ingen
 årsrapport for 2025 i SEC-filen. De faller derfor ut fra juli 2026,
 når 2024-rapporten blir eldre enn 550 dager. Centerra har ingen etter 2023.
+
+### Rettelser 05.12.2026 14:29, etter en kontroll av tallene og før θ og portene
+
+Cowork hentet SEC-tallene på nytt 05.12.2026 14:00 (18 485 fakta). Nå har
+10 til 17 selskaper i måneden EBITDA over null. Før hovedkjøringen ble
+inntekt, EBITDA, avskrivning og investering kontrollert per selskap og år.
+θ og portene var ikke regnet.
+
+- **Avskrivning:** SSR 2018 og 2019 fikk 0,5 mill. dollar (en delpost) i
+  stedet for 108 mill. dollar, og Caledonia 1,2 mill. i stedet for 4,6.
+  Regel: den største av avskrivningstaggene, og
+  AdjustmentsForDepreciationExpense er lagt til.
+- **Inntekt:** Seabridge, som er en utbygger, kom inn med 72 000 kanadiske
+  dollar i renteinntekt ført som inntekt. Regel: universet krever minst
+  50 mill. dollar i inntekt.
+- **Ikke rettet:** Agnico Eagle fører et beløp nær inntekt minus
+  produksjonskostnad som driftsresultat (ProfitLossFromOperatingActivities).
+  Marginen blir derfor for høy (0,81 i 2019). Ingen generell regel fanger
+  dette uten å treffe andre, så det står som en kjent feil. Barricks margin
+  for 2019 (0,90) skyldes engangsgevinster i resultatet før skatt. Det er
+  svakheten ved reserveregelen som er nevnt over.

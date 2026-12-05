@@ -32,7 +32,8 @@
 #   vinner).
 #   inntekt      største av inntektstaggene (INNTEKT)
 #   driftsres.   OperatingIncomeLoss / ProfitLossFromOperatingActivities
-#   avskrivning  første av AVSKR (absoluttverdi), uten nedskrivninger
+#   avskrivning  største av AVSKR (absoluttverdi), uten nedskrivninger
+#                (endret fra «første» 05.12.2026 14:35, se under)
 #   EBITDA       driftsresultat + avskrivning. RESERVE (tillegget 05.12.2026)
 #                der driftsresultat ikke rapporteres: resultat før skatt +
 #                finanskostnad − finansinntekt + avskrivning (mangler
@@ -59,7 +60,22 @@
 #
 # UNIVERSET HVER MÅNED: fase 1-reglene (kurs ved månedsslutt, 300 dager
 #   historikk, omsetning minst 0,5 mill. dollar, beta målbar) OG et
-#   regnskapspanel med inntekt over null. Utbyggere uten inntekt er ute.
+#   regnskapspanel med inntekt minst 50 mill. dollar (endret fra «over null»
+#   05.12.2026 14:35). Utbyggere uten salg av metall er ute.
+#
+# RETTELSER 05.12.2026 14:35, ETTER EN KONTROLL AV TALLENE OG FØR θ OG PORTENE
+#   VAR REGNET (kontrollen så bare på inntekt, EBITDA, avskrivning og
+#   investering per selskap og år):
+#   - SSR 2018 og 2019 fikk avskrivning 0,5 mill. dollar (en delpost) i
+#     stedet for 108 mill. dollar (kontantstrømmen). Caledonia fikk 1,2 mill.
+#     i stedet for 4,6. Regel: den STØRSTE av avskrivningstaggene, og
+#     AdjustmentsForDepreciationExpense lagt til.
+#   - Seabridge kom inn med 72 000 kanadiske dollar i «inntekt» (renter).
+#     Regel: inntekt minst 50 mill. dollar.
+#   - IKKE rettet: Agnico Eagle merker et beløp nær inntekt minus
+#     produksjonskostnad som ProfitLossFromOperatingActivities, så marginen
+#     blir for høy (2019: 0,81). Ingen generell regel fanger det uten å
+#     treffe andre; det står som kjent feil.
 #   «Store» er de 10 med størst markedsverdi (kursen dagen før
 #   rebalanseringen). Kjøpbare som i fase 1.
 #
@@ -134,6 +150,7 @@ KJOEPBARE_SUFFIKS = ("", ".TO", ".V", ".L", ".DE", ".F", ".ST", ".HE", ".CO", ".
 EG_B = ["storrelse_oms", "momentum", "saeregen", "fall"]
 EG_R = ["storrelse", "margin", "kontantstrom", "soliditet", "vekst", "investering"]
 MIN_OMS = 0.5e6
+MIN_INNTEKT = 50e6
 N_STORE = 10
 MIN_THETA = 12
 FRA_P = pd.Timestamp("2018-01-01")
@@ -163,7 +180,8 @@ FINANSINNT = ["InvestmentIncomeInterest", "FinanceIncome"]
 AVSKR = ["DepreciationDepletionAndAmortization", "DepreciationAndAmortization",
          "DepreciationAmortizationAndAccretionNet", "CostDepreciationAmortizationAndDepletion",
          "DepreciationAndAmortisationExpense", "AdjustmentsForDepreciationAndAmortisationExpense",
-         "Depreciation", "DepreciationExpense", "DepreciationPropertyPlantAndEquipment"]
+         "Depreciation", "DepreciationExpense", "DepreciationPropertyPlantAndEquipment",
+         "AdjustmentsForDepreciationExpense"]
 OKF = ["NetCashProvidedByUsedInOperatingActivities", "NetCashProvidedByUsedInOperatingActivitiesContinuingOperations",
        "CashFlowsFromUsedInOperatingActivities", "CashFlowsFromUsedInOperatingActivitiesContinuingOperations"]
 CAPEX = ["PaymentsToAcquirePropertyPlantAndEquipment", "PaymentsToAcquireProductiveAssets",
@@ -409,7 +427,7 @@ def panel(s, grense):
                 and 340 <= (P - p).days <= 380]
         inn_f = tall(s, INNTEKT, max(fjor), g, True, "stoerst")[0] if fjor else np.nan
         drift, _ = tall(s, DRIFT, P, g, True)
-        avskr, avskr_t = tall(s, AVSKR, P, g, True)
+        avskr, avskr_t = tall(s, AVSKR, P, g, True, "stoerst")
         avskr = abs(avskr)
         if np.isfinite(drift) and np.isfinite(avskr):
             ebitda, kilde = drift + avskr, "driftsresultat"
@@ -516,7 +534,7 @@ def egenskaper(m):
         if len(foer) < 300:
             continue
         pan = panel(n, dag - pd.Timedelta(days=2))
-        if pan is None or (dag - pan["P"]).days > MAKS_ALDER or not (pan["inntekt"] > 0):
+        if pan is None or (dag - pan["P"]).days > MAKS_ALDER or not (pan["inntekt"] >= MIN_INNTEKT):
             continue
         o = OMS[n][OMS[n].index < dag].tail(63)
         if len(o) < 40:

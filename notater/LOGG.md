@@ -633,12 +633,24 @@ Sist oppdatert 05.12.2026 14:00.
   taggene ikke var med, ikke at regnskapene mangler. `regime_regnskap.py` er
   utvidet, og et tillegg i del 11 er satt før noen resultater er sett
   (reserve for EBITDA: resultat før skatt + finanskostnad + avskrivning).
-  `sonde_kjor_regime_fase2a.py` er klar. **Venter på at Frode eller Cowork
-  kjører `SEC_UA=... python3 regime_regnskap.py` på nytt og committer
-  `serier/`.**
+  `sonde_kjor_regime_fase2a.py` er klar. Cowork hentet på nytt 14:00:
+  10 til 17 selskaper i måneden med EBITDA. **05.12.2026 14:29:** to rettelser i
+  avskrivning og inntekt etter en datakontroll, satt før hovedkjøringen.
 - **Eldre innslag:** `notater/logg/<år>-<mnd>.md`, en fil per måned.
 
 ---
+
+### 05.12.2026 14:29, Claude Code (skyøkten)
+**Hva:** Datakontroll av de nye SEC-tallene før hovedkjøringen i fase 2a.
+Nå har 10 til 17 selskaper i måneden EBITDA over null (før 5 til 9). Tre
+feil funnet: avskrivningen for SSR og Caledonia var en delpost, og
+Seabridge kom inn med renteinntekt som inntekt. Rettet med to generelle
+regler: avskrivningen er den største av taggene, og universet krever minst
+50 mill. dollar i inntekt. Agnico Eagles driftsresultat er feilmerket og
+står som kjent feil. Ført i notatet, del 11, før θ og portene er regnet.
+**Filer:** `sonde_kjor_regime_fase2a.py`,
+`notater/2026-12-03_verdsettelsesregimer_gruver.md`.
+**Cowork må vite:** Ingenting å gjøre. Hovedkjøringen kommer i neste commit.
 
 ### 05.12.2026 14:00, Cowork
 **Hva:** `regime_regnskap.py` kjørt på nytt etter utvidelsen 13:50. 18 485
