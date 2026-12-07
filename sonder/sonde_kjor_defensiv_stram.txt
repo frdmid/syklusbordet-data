@@ -1,0 +1,50 @@
+==========================================================================================================
+DEN DEFENSIVE KURVEN UTEN LAKS. TREDJE OG SISTE FORM AV HYPOTESEN
+==========================================================================================================
+
+BETAEN TIL HVERT PAPIR, 20 dagers blokker, mot OSEBX
+   Orkla         beta +0.14  (167 blokker)
+   Europris      beta +0.68  (139 blokker)
+   Kid           beta +0.73  (135 blokker)
+   Gjensidige    beta +0.46  (167 blokker)
+   Protector     beta +0.87  (167 blokker)   ute av den raske proeven
+   Storebrand    beta +1.09  (167 blokker)
+   Telenor       beta +0.37  (167 blokker)
+   Bouvet        beta +0.52  (167 blokker)   ute av den raske proeven
+
+==========================================================================================================
+DEN LANGSOMME PROVEN, 20 DAGERS IKKE-OVERLAPPENDE BLOKKER
+==========================================================================================================
+   STRAM KURV (aatte): 8 papirer, 135 blokker fra 2015-12
+      K1 minus OSEBX mot Nasdaq:  b +0.010  t +0.17     beta mot OSEBX +0.50
+      K2 RESTEN etter beta:       b +0.178  t +3.46     (kravet er t under -2.5)
+      K3 forrige blokks Nasdaq:   b -0.017  t -0.26
+   STRAM KURV uten Kid (syv): 7 papirer, 139 blokker fra 2015-07
+      K1 minus OSEBX mot Nasdaq:  b +0.011  t +0.20     beta mot OSEBX +0.68
+      K2 RESTEN etter beta:       b +0.146  t +3.12     (kravet er t under -2.5)
+      K3 forrige blokks Nasdaq:   b +0.012  t +0.23
+   SYKLISK KONTROLLKURV: 6 papirer, 86 blokker fra 2019-11
+      K1 minus OSEBX mot Nasdaq:  b +0.111  t +1.35     beta mot OSEBX +1.41
+      K2 RESTEN etter beta:       b -0.042  t -0.55     (kravet er t under -2.5)
+      K3 forrige blokks Nasdaq:   b -0.101  t -1.21
+
+==========================================================================================================
+K5  DEN RASKE PROVEN
+==========================================================================================================
+   defensive i porten: Orkla, Europris, Kid, Gjensidige, Storebrand, Telenor
+   grensen er fall under -0.99 %. 762 dager.
+   defensiv minus syklisk: snitt -0.079 %, median -0.046 %, treff 46.6 %, p 0.9726
+
+==========================================================================================================
+MOT KRITERIENE
+==========================================================================================================
+   K2: NEI
+   K3: NEI
+   K4: ja
+   K5: NEI
+
+   -> IKKE BESTAATT
+
+   Per K6 proeves ingen fjerde kurv og ingen annen variant.
+
+Lagret C:\Users\FrodeMidjo\kode\syklusbordet-data\sonder\defensiv_stram.json

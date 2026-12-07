@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 07.12.2026 14:20.
+Sist oppdatert 07.12.2026 14:30.
 
 - **`OSEBX.OL` HOS YAHOO HAR INGEN EKTE ÅPNINGSKURS.** Median |gap| er 0,004
   prosent: åpningen er forrige lukk, så indeksens «økt» (lukk delt på åpning)
@@ -24,6 +24,24 @@ Sist oppdatert 07.12.2026 14:20.
   involverer åpningskursen**, verken som markedsmål eller kontroll; bruk et
   likevektet snitt av øktene til ekte aksjer. Lukkekurser er i orden. Målt
   07.12.2026, og den feilen ga først et «funn» på t -10 som ikke fins.
+- **ROTASJONSHYPOTESEN ER AVGJORT, OG DATAENE PEKER MOTSATT VEI.** Tredje og
+  siste form, `sonde_kjor_defensiv_stram.py` 07.12.2026: åtte defensive uten
+  laks (Orkla, Europris, Kid, Gjensidige, Protector, Storebrand, Telenor,
+  Bouvet). Etter at kurvens beta mot OSEBX (0,50) er regnet bort, er resten
+  mot Nasdaq **+0,178 med t +3,46**, altså signifikant POSITIV. Samme med syv
+  papirer uten Kid: +0,146 med t +3,12. Og over natten, på 762 dager der
+  forrige SPY-økt falt mer enn ett standardavvik: defensiv minus syklisk
+  -0,079 prosent med 46,6 prosent treff. **Norske «defensive» er ikke et
+  tilfluktssted mot OSEBX når Nasdaq faller; ut over betaen faller de MER.**
+  Den nærliggende forklaringen er at OSEBX domineres av olje, som drives av
+  oljeprisen og ikke av global aksjerisiko, mens forbruk, forsikring og
+  telekom prises mot internasjonal stemning og renter.
+  **ORKLA ER UNNTAKET, og det er hele forklaringen på morgenens tall:** betaen
+  mot OSEBX på 20-dagersblokker er Orkla 0,14, Telenor 0,37, Gjensidige 0,46,
+  Bouvet 0,52, Europris 0,68, Kid 0,73, Protector 0,87, Storebrand 1,09.
+  «Defensive på Oslo» er altså ikke en lavbetagruppe; Orkla er et særtilfelle.
+  Per K6 prøves ingen fjerde kurv. Den omvendte sammenhengen er in-sample her
+  og ville krevd sin egen forhåndsvalgte test på ferske data.
 - **EN KURV AV DEFENSIVE OSLO-AKSJER GIR INGEN ROTASJON** (Frodes hypotese,
   `sonde_kjor_defensiv_kurv.py`, 07.12.2026). Tolv papirer, likevektet, 135
   blokker på 20 dager fra 2015: kurven minus OSEBX mot Nasdaq i samme blokk
@@ -686,6 +704,32 @@ Sist oppdatert 07.12.2026 14:20.
 - **Eldre innslag:** `notater/logg/<år>-<mnd>.md`, en fil per måned.
 
 ---
+
+### 07.12.2026 14:30, Claude Code
+
+**DEN STRAMME DEFENSIVE KURVEN: HYPOTESEN ER AVGJORT, OG DEN PEKER MOTSATT
+VEI.** Frodes valg «Ja, uten laks». `sonde_kjor_defensiv_stram.py`. Fordi
+dette var TREDJE form av samme påstand i dag (Orkla alene, tolv papirer, åtte
+uten laks), ble kravet på den avgjørende testen hevet fra t -2 til -2,5, og
+K6 slo fast at ingen fjerde kurv prøves uansett utfall. Målemetoden er
+identisk med forrige sonde ved at funksjonene IMPORTERES derfra, så ingen
+forskjell i tallene kan skyldes at jeg regnet annerledes.
+
+Tallene står i «Status nå». Det korte er: betaen til den stramme kurven er
+0,50, ikke lav, og den betajusterte resten mot Nasdaq er +0,178 med t +3,46,
+altså signifikant i motsatt retning av hypotesen. Kontrollkurven er ikke
+spuriøst negativ (K4 bestod), så målet virker.
+
+**Det mest opplysende er betaene enkeltvis:** Orkla 0,14 mot Storebrand 1,09.
+Orkla er det eneste papiret i kurven som faktisk er lavbeta, og det forklarer
+hele morgenens tall på -0,400: det var Orklas beta og ingenting annet. Hele
+spørsmålet har altså hatt samme svar fra første måling, det tok bare tre
+former å se det.
+
+**Filer:** `sonde_kjor_defensiv_stram.py` (ny), `sonder/defensiv_stram.json`,
+`sonder/sonde_kjor_defensiv_stram.txt`, `notater/LOGG.md`.
+**Den andre økten må vite:** seks sonder i dag, seks nei, ingenting
+registrert. Rotasjonshypotesen er lukket per K6.
 
 ### 07.12.2026 14:20, Claude Code
 
