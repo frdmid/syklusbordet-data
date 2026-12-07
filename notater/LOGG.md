@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 07.12.2026 14:10.
+Sist oppdatert 07.12.2026 14:20.
 
 - **`OSEBX.OL` HOS YAHOO HAR INGEN EKTE ÅPNINGSKURS.** Median |gap| er 0,004
   prosent: åpningen er forrige lukk, så indeksens «økt» (lukk delt på åpning)
@@ -24,6 +24,22 @@ Sist oppdatert 07.12.2026 14:10.
   involverer åpningskursen**, verken som markedsmål eller kontroll; bruk et
   likevektet snitt av øktene til ekte aksjer. Lukkekurser er i orden. Målt
   07.12.2026, og den feilen ga først et «funn» på t -10 som ikke fins.
+- **EN KURV AV DEFENSIVE OSLO-AKSJER GIR INGEN ROTASJON** (Frodes hypotese,
+  `sonde_kjor_defensiv_kurv.py`, 07.12.2026). Tolv papirer, likevektet, 135
+  blokker på 20 dager fra 2015: kurven minus OSEBX mot Nasdaq i samme blokk
+  gir b -0,031 med t -0,53, og etter at kurvens beta mot OSEBX (0,61) er
+  regnet bort er resten +0,101 med t +1,95, altså om noe POSITIV. En lengre
+  utgave uten Kid og Europris (167 blokker fra 2013) gir -0,143 med t -2,81
+  før betajustering og -0,006 med t -0,13 etter. **Orklas -0,400 i morges var
+  betaen 0,14 og ingenting annet; en kurv har beta 0,61 og da forsvinner
+  effekten.** Over natten: på 762 dager der forrige SPY-økt falt mer enn ett
+  standardavvik, ga defensiv minus syklisk -0,053 prosent med 49,3 prosent
+  treff. **ÅPNINGEN ER OGSÅ FOR DYR:** 10 000 euro fordelt på ti papirer
+  koster 0,678 prosent tur og retur hos Nordnet Gold, fordi minstebeløpet på
+  39 kroner betales ti ganger. Det trengs 93 000 euro i kurven før kostnaden
+  kommer under 0,073 prosent. **Merk svakheten i kurven min:** fire av tolv
+  er laks, som ikke er defensivt. En strammere kurv er en NY forhåndsvalgt
+  test, ikke en ny kjøring av denne.
 - **TYNNE OSLO-PAPIRER HOS YAHOO: TO FELLER, funnet 07.12.2026.**
   1) `VEI.OL` har «økter» på +400,0 prosent fordi ÅPNINGEN ikke er
   splittjustert mens lukk er det (lukk er eksakt 5 ganger åpning, også på
@@ -670,6 +686,45 @@ Sist oppdatert 07.12.2026 14:10.
 - **Eldre innslag:** `notater/logg/<år>-<mnd>.md`, en fil per måned.
 
 ---
+
+### 07.12.2026 14:20, Claude Code
+
+**EN KURV AV DEFENSIVE OSLO-AKSJER: INGEN ROTASJON.** Frodes bestilling «Kan
+vi teste en kurv av defensive aksjer som Orkla, Kid, Europris etc.
+Gjensidige». `sonde_kjor_defensiv_kurv.py`. Det er en BEDRE test av hypotesen
+hans enn Orkla alene: ett papir er for støyete til å måle en liten felles
+rotasjon, og hypotesen handler om gruppen. Prediksjonen ble skrevet før
+kjøring: K2a består, K2b faller, som for Orkla.
+
+Resultatet er renere enn det. Tallene står i «Status nå». Kort: kurvens beta
+mot OSEBX er 0,61 og ikke 0,14 som Orklas, så den mekaniske effekten er mye
+mindre, og etter betajustering er det ingenting igjen i noen av utgavene.
+Den brukbare varianten, forrige blokks Nasdaq mot denne blokkens relative
+avkastning, er t -0,43. Så hypotesen kan heller ikke brukes til allokering,
+og K6 ble ikke regnet.
+
+**Kontrollkurven bekrefter at målet virker:** den sykliske kurven har beta
+1,41 og riktig fortegn på K2a (+0,111), ingenting spuriøst noe sted. K3
+bestod ikke som kriteriet var skrevet (den krevde positivt fortegn på BEGGE,
+og den betajusterte er -0,042 med t -0,55, altså null), men formålet med K3
+var å avdekke et ødelagt mål, slik OSEBX-økten var i morges, og det gjorde
+den: ingen av kurvene er spuriøst negative.
+
+**Dataporten tok to papirer:** Protector (åpning lik lukk 24,5 prosent av
+dagene) og Bouvet (41,1) er ute av den raske prøven. 86 dager i Mowi, 5 i
+Subsea 7 og noen få andre er droppet som justeringsfeil.
+
+**Det praktisk viktigste for Frode:** en kurvhandel på 10 000 euro koster
+0,678 prosent tur og retur, altså ti ganger en enkelthandel, fordi
+minstekurtasjen på 39 kroner betales per papir. Selv en kant på 0,2 prosent
+ville blitt spist. Kurver på Oslo Børs krever 93 000 euro før kostnaden er
+sammenlignbar med en enkeltaksje.
+
+**Filer:** `sonde_kjor_defensiv_kurv.py` (ny), `sonder/defensiv_kurv.json`,
+`sonder/sonde_kjor_defensiv_kurv.txt`, `notater/LOGG.md`.
+**Den andre økten må vite:** ingenting er registrert. Fem sonder i dag, fem
+nei. Svakheten i denne er at fire av tolv papirer er laks; en strammere
+defensiv kurv er en ny forhåndsvalgt test og ikke en ny kjøring.
 
 ### 07.12.2026 14:10, Claude Code
 

@@ -1,0 +1,102 @@
+{
+ "laget": "2026-12-07 14:09",
+ "porten": {
+  "ORK.OL": true,
+  "KID.OL": true,
+  "EPR.OL": true,
+  "GJF.OL": true,
+  "TEL.OL": true,
+  "MOWI.OL": true,
+  "LSG.OL": true,
+  "SALM.OL": true,
+  "AUSS.OL": true,
+  "STB.OL": true,
+  "PROT.OL": false,
+  "BOUV.OL": false,
+  "NHY.OL": true,
+  "ELK.OL": true,
+  "EQNR.OL": true,
+  "AKRBP.OL": true,
+  "SUBC.OL": true,
+  "NSKOG.OL": true
+ },
+ "droppede_dager": {
+  "ORK.OL": 2,
+  "KID.OL": 0,
+  "EPR.OL": 0,
+  "GJF.OL": 0,
+  "TEL.OL": 0,
+  "MOWI.OL": 86,
+  "LSG.OL": 0,
+  "SALM.OL": 1,
+  "AUSS.OL": 0,
+  "STB.OL": 1,
+  "PROT.OL": 0,
+  "BOUV.OL": 3,
+  "NHY.OL": 1,
+  "ELK.OL": 0,
+  "EQNR.OL": 0,
+  "AKRBP.OL": 0,
+  "SUBC.OL": 5,
+  "NSKOG.OL": 0
+ },
+ "k2": {
+  "papirer": 12,
+  "blokker": 135,
+  "fra": "2015-12",
+  "a_b": -0.031,
+  "a_t": -0.53,
+  "beta": 0.607,
+  "b_b": 0.101,
+  "b_t": 1.95,
+  "c_b": -0.026,
+  "c_t": -0.43
+ },
+ "k2_lang": {
+  "papirer": 10,
+  "blokker": 167,
+  "fra": "2013-04",
+  "a_b": -0.143,
+  "a_t": -2.81,
+  "beta": 0.638,
+  "b_b": -0.006,
+  "b_t": -0.13,
+  "c_b": -0.001,
+  "c_t": -0.03
+ },
+ "k3": {
+  "papirer": 6,
+  "blokker": 86,
+  "fra": "2019-11",
+  "a_b": 0.111,
+  "a_t": 1.35,
+  "beta": 1.408,
+  "b_b": -0.042,
+  "b_t": -0.55,
+  "c_b": -0.101,
+  "c_t": -1.21
+ },
+ "k4": {
+  "dager": 762,
+  "snitt": -0.053,
+  "median": 0.0,
+  "treffrate": 49.3,
+  "p": 0.6549,
+  "andre_dager_snitt": -0.007,
+  "grense_pst": -0.989,
+  "papirer": 10
+ },
+ "k5": {
+  "papirer": 10,
+  "kapital_for_0073_eur": 92912,
+  "kost_10000_eur_pst": 0.678
+ },
+ "dom": {
+  "K2a": false,
+  "K2b": false,
+  "K2c": false,
+  "K3": false,
+  "K4": false,
+  "K5": false
+ }
+}

@@ -1,0 +1,76 @@
+==========================================================================================================
+DEFENSIV KURV MOT RISIKOAPPETITT. FRODES HYPOTESE, MAALT PAA EN GRUPPE
+==========================================================================================================
+   Orkla         ORK.OL      6826 dager fra 2000-01-03, aapning=lukk  6.3 %,   2 dager droppet
+   Kid           KID.OL      2787 dager fra 2015-11-02, aapning=lukk  9.0 %,   0 dager droppet
+   Europris      EPR.OL      2883 dager fra 2015-06-19, aapning=lukk  5.4 %,   0 dager droppet
+   Gjensidige    GJF.OL      4014 dager fra 2010-12-10, aapning=lukk  3.4 %,   0 dager droppet
+   Telenor       TEL.OL      6587 dager fra 2000-12-05, aapning=lukk  5.2 %,   0 dager droppet
+   Mowi          MOWI.OL     6742 dager fra 2000-01-03, aapning=lukk  7.5 %,  86 dager droppet
+   Lerøy         LSG.OL      6113 dager fra 2002-09-30, aapning=lukk  9.9 %,   0 dager droppet
+   SalMar        SALM.OL     4918 dager fra 2007-05-08, aapning=lukk 10.7 %,   1 dager droppet
+   Austevoll     AUSS.OL     5061 dager fra 2006-10-11, aapning=lukk  6.6 %,   0 dager droppet
+   Storebrand    STB.OL      6827 dager fra 2000-01-03, aapning=lukk  5.7 %,   1 dager droppet
+   Protector     PROT.OL     4907 dager fra 2007-05-25, aapning=lukk 24.5 %,   0 dager droppet   UTE AV DEN RASKE PROVEN
+   Bouvet        BOUV.OL     4911 dager fra 2007-05-15, aapning=lukk 41.1 %,   3 dager droppet   UTE AV DEN RASKE PROVEN
+   Norsk Hydro   NHY.OL      6827 dager fra 2000-01-03, aapning=lukk  3.7 %,   1 dager droppet
+   Elkem         ELK.OL      2184 dager fra 2018-03-22, aapning=lukk  1.7 %,   0 dager droppet
+   Equinor       EQNR.OL     6828 dager fra 2000-01-03, aapning=lukk  6.0 %,   0 dager droppet
+   Aker BP       AKRBP.OL    4498 dager fra 2009-01-09, aapning=lukk  2.8 %,   0 dager droppet
+   Subsea 7      SUBC.OL     6823 dager fra 2000-01-03, aapning=lukk  7.6 %,   5 dager droppet
+   Norske Skog   NSKOG.OL    1792 dager fra 2019-10-18, aapning=lukk  2.5 %,   0 dager droppet
+
+==========================================================================================================
+K2  DEN LANGSOMME PROVEN: 20 DAGERS IKKE-OVERLAPPENDE BLOKKER, BARE LUKKEKURSER
+==========================================================================================================
+   DEFENSIV KURV (alle tolv)
+      12 papirer, 135 blokker fra 2015-12
+      a) minus OSEBX mot Nasdaq samme blokk:  b -0.031  t -0.53
+      b) beta mot OSEBX +0.61, RESTEN mot Nasdaq: b +0.101  t +1.95
+      c) FORRIGE blokks Nasdaq mot denne:     b -0.026  t -0.43  (134 blokker)
+   DEFENSIV KURV uten Kid og Europris (lengre periode)
+      10 papirer, 167 blokker fra 2013-04
+      a) minus OSEBX mot Nasdaq samme blokk:  b -0.143  t -2.81
+      b) beta mot OSEBX +0.64, RESTEN mot Nasdaq: b -0.006  t -0.13
+      c) FORRIGE blokks Nasdaq mot denne:     b -0.001  t -0.03  (166 blokker)
+   SYKLISK KONTROLLKURV
+      6 papirer, 86 blokker fra 2019-11
+      a) minus OSEBX mot Nasdaq samme blokk:  b +0.111  t +1.35
+      b) beta mot OSEBX +1.41, RESTEN mot Nasdaq: b -0.042  t -0.55
+      c) FORRIGE blokks Nasdaq mot denne:     b -0.101  t -1.21  (85 blokker)
+
+==========================================================================================================
+K4  DEN RASKE PROVEN: DAGER DER FORRIGE SPY-OEKT FALT MER ENN ETT STANDARDAVVIK
+==========================================================================================================
+   defensive i porten: Orkla, Kid, Europris, Gjensidige, Telenor, Mowi, Lerøy, SalMar, Austevoll, Storebrand
+   sykliske i porten:  Norsk Hydro, Elkem, Equinor, Aker BP, Subsea 7, Norske Skog
+   SPYs standardavvik i treningen: 0.989 %, grensen er fall under -0.99 %
+   762 dager, defensiv minus syklisk: snitt -0.053 %, median +0.000 %, treff 49.3 %, p 0.6549
+   til sammenligning, alle andre dager: snitt -0.007 %
+
+==========================================================================================================
+K5  HVA KOSTER DET AA HANDLE EN KURV?
+==========================================================================================================
+    10,000 euro fordelt paa 10 papirer =  1,000 euro hver:    39 kr per side, altsaa 0.678 % tur og retur
+    30,000 euro fordelt paa 10 papirer =  3,000 euro hver:    39 kr per side, altsaa 0.226 % tur og retur
+   100,000 euro fordelt paa 10 papirer = 10,000 euro hver:    40 kr per side, altsaa 0.070 % tur og retur
+   300,000 euro fordelt paa 10 papirer = 30,000 euro hver:   121 kr per side, altsaa 0.070 % tur og retur
+   For at kostnaden skal komme under 0.073 % tur og retur, trengs
+   92,912 euro i kurven, altsaa 9,291 euro per papir.
+
+==========================================================================================================
+MOT KRITERIENE
+==========================================================================================================
+   K2a: NEI
+   K2b: NEI
+   K2c: NEI
+   K3: NEI
+   K4: NEI
+   K5: NEI
+
+   PREDIKSJONEN FOER KJOERING var at K2a bestaar og K2b faller, som for
+   Orkla alene. Stemmer det, er hypotesen avgjort: lav beta, ikke flows.
+
+K6 regnes ikke: K2c bestod ikke, saa det finnes ingen brukbar regel.
+
+Lagret C:\Users\FrodeMidjo\kode\syklusbordet-data\sonder\defensiv_kurv.json
