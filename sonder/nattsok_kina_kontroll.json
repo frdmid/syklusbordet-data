@@ -1,0 +1,124 @@
+{
+ "laget": "2026-12-02 13:17",
+ "dager": 494,
+ "kandidater": [
+  {
+   "signal": "AL",
+   "aksje": "NHY",
+   "dager": 384,
+   "t_hele_perioden": 8.17,
+   "t_bare_if": 2.63,
+   "t_med_alt": 2.6,
+   "t_es": -0.71,
+   "t_tvilling": {
+    "ALI=F": 0.31,
+    "HG=F": -2.17
+   },
+   "c1": true
+  },
+  {
+   "signal": "LU",
+   "aksje": "BNOR",
+   "dager": 444,
+   "t_hele_perioden": 6.78,
+   "t_bare_if": 2.52,
+   "t_med_alt": 1.06,
+   "t_es": 0.58,
+   "t_tvilling": {
+    "BZ=F": 1.12
+   },
+   "c1": false
+  },
+  {
+   "signal": "PF",
+   "aksje": "SUBC",
+   "dager": 444,
+   "t_hele_perioden": 5.66,
+   "t_bare_if": 2.24,
+   "t_med_alt": 1.86,
+   "t_es": -1.1,
+   "t_tvilling": {
+    "BZ=F": -0.06
+   },
+   "c1": false
+  },
+  {
+   "signal": "SC",
+   "aksje": "ODL",
+   "dager": 444,
+   "t_hele_perioden": 5.59,
+   "t_bare_if": 1.1,
+   "t_med_alt": -0.49,
+   "t_es": -0.27,
+   "t_tvilling": {
+    "BZ=F": 1.47
+   },
+   "c1": false
+  },
+  {
+   "signal": "TF",
+   "aksje": "NHY",
+   "dager": 434,
+   "t_hele_perioden": -5.19,
+   "t_bare_if": -0.57,
+   "t_med_alt": -0.56,
+   "t_es": 0.84,
+   "t_tvilling": {
+    "ZN=F": -0.1
+   },
+   "c1": false
+  },
+  {
+   "signal": "TS",
+   "aksje": "NHY",
+   "dager": 434,
+   "t_hele_perioden": -5.15,
+   "t_bare_if": -0.47,
+   "t_med_alt": -0.45,
+   "t_es": 0.83,
+   "t_tvilling": {
+    "ZN=F": -0.11
+   },
+   "c1": false
+  },
+  {
+   "signal": "PF",
+   "aksje": "TGS",
+   "dager": 444,
+   "t_hele_perioden": 4.79,
+   "t_bare_if": 2.06,
+   "t_med_alt": 0.71,
+   "t_es": 0.49,
+   "t_tvilling": {
+    "BZ=F": 1.88
+   },
+   "c1": false
+  },
+  {
+   "signal": "PP",
+   "aksje": "TGS",
+   "dager": 444,
+   "t_hele_perioden": 4.74,
+   "t_bare_if": 1.29,
+   "t_med_alt": -0.29,
+   "t_es": 0.5,
+   "t_tvilling": {
+    "BZ=F": 2.38
+   },
+   "c1": false
+  },
+  {
+   "signal": "I",
+   "aksje": "NHY",
+   "dager": 445,
+   "t_hele_perioden": 4.66,
+   "t_bare_if": 0.33,
+   "t_med_alt": 0.55,
+   "t_es": -0.71,
+   "t_tvilling": {
+    "HG=F": -0.84
+   },
+   "c1": false
+  }
+ ]
+}

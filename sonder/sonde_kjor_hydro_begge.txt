@@ -1,0 +1,51 @@
+====================================================================================================
+HYDRO: CME-ALUMINIUM OG SHANGHAI-ALUMINIUM, HVER FOR SEG OG SAMMEN
+====================================================================================================
+   384 handelsdager med begge signalene og en ferdig Hydro-økt, 2024-07-16 til 2026-12-01 (2.4 år)
+   Korrelasjon mellom de to nattbevegelsene: +0.677
+
+1. HVOR OFTE
+   CME utløst 30 dager (12.6/år), Shanghai utløst 62 dager (26.1/år)
+   Begge samme dag: 19, av dem 19 i samme retning og 0 mot hverandre
+   Når CME slår ut, slår Shanghai også ut i 63 % av dagene
+   Når Shanghai slår ut, slår CME også ut i 31 % av dagene
+
+2. HVA HANDLENE GA (Hydro 09:00 til 16:25, netto etter 0.073 %)
+   Begge retninger:
+   Begge, samme retning                 19 ( 8.0/år)  treff  73.7 %  netto +0.555 %  median +0.538 %  t +1.08
+   Bare CME                             11 ( 4.6/år)  treff  36.4 %  netto -0.300 %  median -0.700 %  t -0.53  (for få til å si noe)
+   Bare Shanghai                        43 (18.1/år)  treff  60.5 %  netto +0.520 %  median +0.556 %  t +2.07
+   Begge, mot hverandre, fulgt Shanghai ingen handler
+   Begge, mot hverandre, fulgt CME    ingen handler
+   Bare lange handler:
+   Begge, samme retning                 11 ( 4.6/år)  treff  72.7 %  netto +0.500 %  median +0.617 %  t +0.63  (for få til å si noe)
+   Bare CME                              6 ( 2.5/år)  treff  33.3 %  netto -0.354 %  median -0.700 %  t -0.47  (for få til å si noe)
+   Bare Shanghai                        20 ( 8.4/år)  treff  50.0 %  netto +0.238 %  median -0.047 %  t +0.58
+   Begge, mot hverandre, fulgt Shanghai ingen handler
+   Begge, mot hverandre, fulgt CME    ingen handler
+   Til sammenligning, hver regel alene slik den står på bordet:
+   CME-regelen (alle dens dager)        30 (12.6/år)  treff  60.0 %  netto +0.241 %  median +0.204 %  t +0.63   | lange: 17 hdl, +0.198 %
+   Shanghai-regelen (alle dens dager)   62 (26.1/år)  treff  64.5 %  netto +0.530 %  median +0.556 %  t +2.29   | lange: 31 hdl, +0.331 %
+
+   Dagene der begge slo ut i samme retning:
+   2024-07-31  CME +1.62 %  Shanghai +1.59 %  Hydro +1.10 %  netto +1.03 %
+   2024-11-07  CME +2.09 %  Shanghai +2.80 %  Hydro +3.16 %  netto +3.09 %
+   2024-11-12  CME -2.28 %  Shanghai -1.72 %  Hydro -2.51 %  netto +2.43 %
+   2024-11-19  CME +2.33 %  Shanghai +1.15 %  Hydro +0.06 %  netto -0.02 %
+   2024-11-20  CME +2.21 %  Shanghai +1.27 %  Hydro +0.48 %  netto +0.40 %
+   2025-01-24  CME +1.66 %  Shanghai +1.19 %  Hydro -1.80 %  netto -1.87 %
+   2025-04-09  CME -2.40 %  Shanghai -2.08 %  Hydro +2.45 %  netto -2.52 %
+   2025-04-10  CME +3.62 %  Shanghai +2.62 %  Hydro -5.18 %  netto -5.25 %
+   2025-05-07  CME -1.73 %  Shanghai -1.54 %  Hydro +0.25 %  netto -0.33 %
+   2025-06-11  CME +1.89 %  Shanghai +1.22 %  Hydro +0.92 %  netto +0.85 %
+   2026-01-09  CME +1.68 %  Shanghai +2.03 %  Hydro +0.69 %  netto +0.62 %
+   2026-01-28  CME +3.65 %  Shanghai +5.49 %  Hydro -0.05 %  netto -0.12 %
+   2026-01-30  CME -1.97 %  Shanghai -4.47 %  Hydro -0.28 %  netto +0.20 %
+   2026-02-05  CME -1.88 %  Shanghai -1.74 %  Hydro -0.44 %  netto +0.36 %
+   2026-03-04  CME +2.73 %  Shanghai +2.42 %  Hydro +5.27 %  netto +5.20 %
+   2026-03-19  CME -1.78 %  Shanghai -2.50 %  Hydro -2.88 %  netto +2.81 %
+   2026-03-31  CME +1.75 %  Shanghai +1.18 %  Hydro +1.64 %  netto +1.56 %
+   2026-05-15  CME -1.82 %  Shanghai -1.50 %  Hydro -0.61 %  netto +0.54 %
+   2026-06-23  CME -3.30 %  Shanghai -2.53 %  Hydro -1.61 %  netto +1.54 %
+
+Lagret sonder/hydro_begge.json

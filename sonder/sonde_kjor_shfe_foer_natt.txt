@@ -1,0 +1,32 @@
+================================================================================================
+SHANGHAI-ALUMINIUM MOT HYDRO FØR NATTØKTEN, 2005 TIL 2013
+================================================================================================
+   2106 felles dager. Dagøkten 02:00 til 08:00 norsk tid om vinteren, 03:00 til 09:00 om sommeren.
+
+   F1 korrelasjon +0.093, t +4.28  ->  ja
+   F2 på 1.00: 306 handler (34.4/år), treff 54.6 %, netto +0.306 %, median +0.282 %, t +1.92  ->  NEI
+   F3 bare lange: 153 handler, treff 52.9 %, netto +0.144 %  ->  ja
+   F4 Hydro med olje og gass   2005-01-04 til 2007-09-30: korr +0.041 (t +1.05), 101 handler, treff 48.5 %, netto -0.036 %  ->  NEI
+   F4 Hydro etter fusjonen     2007-10-01 til 2013-11-29: korr +0.107 (t +4.11), 205 handler, treff 57.6 %, netto +0.475 %  ->  ja
+
+   KONTROLL på 1.00:
+   DNB   306 handler, treff 43.8 %, netto -0.302 %
+   TEL   306 handler, treff 45.1 %, netto +0.036 %
+   Hydro høyere enn begge: ja
+
+   TIL INFORMASJON, hele kurven:
+    0.50   753 handler  treff  53.5 %  netto +0.106 %  t +1.19 | lange  357  -0.079 %
+    0.75   454 handler  treff  51.8 %  netto +0.080 %  t +0.64 | lange  227  -0.110 %
+    1.00   306 handler  treff  54.6 %  netto +0.306 %  t +1.92 | lange  153  +0.144 %
+    1.25   229 handler  treff  53.3 %  netto +0.273 %  t +1.40 | lange  116  +0.078 %
+    1.50   167 handler  treff  56.9 %  netto +0.588 %  t +2.41 | lange   84  +0.436 %
+    2.00    81 handler  treff  63.0 %  netto +0.781 %  t +2.53 | lange   41  +1.163 %
+   Vinter (ferdig 08:00): 138 handler, treff 57.2 %, netto +0.544 %; sommer (ferdig 09:00): 168 handler, treff 52.4 %, netto +0.111 %
+   Grense 1,0 sd av året før: 425 handler, treff 54.1 %, netto +0.129 %
+   Standardavvik per år: 2005 0.54, 2006 1.07, 2007 0.68, 2008 1.32, 2009 1.04, 2010 0.88, 2011 0.67, 2012 0.37, 2013 0.32
+
+================================================================================================
+BESTÅR IKKE ALT. Se over.
+================================================================================================
+
+Lagret sonder/shfe_foer_natt.json

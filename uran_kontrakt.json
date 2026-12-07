@@ -1,21 +1,16 @@
 {
  "id": "uran_kontrakt",
- "laget": "2026-11-25",
- "mnd": "2026-10",
- "spot": 91.55,
- "kontrakt": 98.0,
- "spread_pst": -6.6,
- "spread_pctl": 65.0,
+ "laget": "2026-12-02",
+ "mnd": "2026-11",
+ "spot": 89.78,
+ "kontrakt": 98.5,
+ "spread_pst": -8.9,
+ "spread_pctl": 57.0,
  "spread_median": -11.2,
- "kontrakt_12m_pst": 15.3,
+ "kontrakt_12m_pst": 14.5,
  "fra": "1996-03",
  "kilde": "Cameco (UxC og TradeTech), månedsslutt; spot og langsiktig kontraktspris, USD/lb U3O8",
  "serie": [
-  {
-   "t": "2021-11",
-   "spot": 45.75,
-   "kontrakt": 43.0
-  },
   {
    "t": "2021-12",
    "spot": 42.05,
@@ -310,6 +305,11 @@
    "t": "2026-10",
    "spot": 91.55,
    "kontrakt": 98.0
+  },
+  {
+   "t": "2026-11",
+   "spot": 89.78,
+   "kontrakt": 98.5
   }
  ]
 }

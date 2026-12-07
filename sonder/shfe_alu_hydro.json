@@ -1,0 +1,495 @@
+{
+ "laget": "2026-12-02 13:26",
+ "funnperiode": [
+  "2018-01-02",
+  "2026-12-01"
+ ],
+ "holdeperiode": [
+  "2014-01-02",
+  "2017-12-29"
+ ],
+ "kost_pst": 0.073,
+ "funn_korr": {
+  "r": 0.165,
+  "t": 7.64,
+  "n": 2090
+ },
+ "kurve_funn": [
+  {
+   "grense": 0.5,
+   "alle": {
+    "handler": 1019,
+    "treff": 58.3,
+    "netto": 0.321,
+    "median": 0.32,
+    "sum": 326.8,
+    "t": 5.24,
+    "p_binom": 0.0,
+    "per_aar": 114.3
+   },
+   "lange": {
+    "handler": 528,
+    "treff": 59.1,
+    "netto": 0.349,
+    "median": 0.387,
+    "sum": 184.5,
+    "t": 4.11,
+    "p_binom": 0.0,
+    "per_aar": 59.2
+   }
+  },
+  {
+   "grense": 0.75,
+   "alle": {
+    "handler": 687,
+    "treff": 61.0,
+    "netto": 0.444,
+    "median": 0.449,
+    "sum": 304.9,
+    "t": 5.72,
+    "p_binom": 0.0,
+    "per_aar": 77.1
+   },
+   "lange": {
+    "handler": 361,
+    "treff": 63.2,
+    "netto": 0.485,
+    "median": 0.503,
+    "sum": 175.1,
+    "t": 4.54,
+    "p_binom": 0.0,
+    "per_aar": 40.5
+   }
+  },
+  {
+   "grense": 1.0,
+   "alle": {
+    "handler": 474,
+    "treff": 63.3,
+    "netto": 0.559,
+    "median": 0.563,
+    "sum": 265.1,
+    "t": 5.88,
+    "p_binom": 0.0,
+    "per_aar": 53.2
+   },
+   "lange": {
+    "handler": 250,
+    "treff": 63.6,
+    "netto": 0.57,
+    "median": 0.601,
+    "sum": 142.5,
+    "t": 4.3,
+    "p_binom": 0.0,
+    "per_aar": 28.1
+   }
+  },
+  {
+   "grense": 1.25,
+   "alle": {
+    "handler": 324,
+    "treff": 62.3,
+    "netto": 0.599,
+    "median": 0.615,
+    "sum": 193.9,
+    "t": 4.98,
+    "p_binom": 0.0,
+    "per_aar": 36.4
+   },
+   "lange": {
+    "handler": 170,
+    "treff": 62.9,
+    "netto": 0.636,
+    "median": 0.653,
+    "sum": 108.2,
+    "t": 3.91,
+    "p_binom": 0.0005,
+    "per_aar": 19.1
+   }
+  },
+  {
+   "grense": 1.5,
+   "alle": {
+    "handler": 232,
+    "treff": 64.7,
+    "netto": 0.686,
+    "median": 0.711,
+    "sum": 159.1,
+    "t": 4.81,
+    "p_binom": 0.0,
+    "per_aar": 26.0
+   },
+   "lange": {
+    "handler": 118,
+    "treff": 64.4,
+    "netto": 0.705,
+    "median": 0.742,
+    "sum": 83.2,
+    "t": 3.66,
+    "p_binom": 0.0011,
+    "per_aar": 13.2
+   }
+  },
+  {
+   "grense": 1.75,
+   "alle": {
+    "handler": 164,
+    "treff": 64.6,
+    "netto": 0.704,
+    "median": 0.728,
+    "sum": 115.5,
+    "t": 3.97,
+    "p_binom": 0.0001,
+    "per_aar": 18.4
+   },
+   "lange": {
+    "handler": 81,
+    "treff": 65.4,
+    "netto": 0.852,
+    "median": 0.82,
+    "sum": 69.0,
+    "t": 3.58,
+    "p_binom": 0.0036,
+    "per_aar": 9.1
+   }
+  },
+  {
+   "grense": 2.0,
+   "alle": {
+    "handler": 128,
+    "treff": 65.6,
+    "netto": 0.619,
+    "median": 0.728,
+    "sum": 79.2,
+    "t": 2.96,
+    "p_binom": 0.0003,
+    "per_aar": 14.4
+   },
+   "lange": {
+    "handler": 65,
+    "treff": 64.6,
+    "netto": 0.71,
+    "median": 0.739,
+    "sum": 46.2,
+    "t": 2.66,
+    "p_binom": 0.0124,
+    "per_aar": 7.3
+   }
+  },
+  {
+   "grense": 2.5,
+   "alle": {
+    "handler": 65,
+    "treff": 64.6,
+    "netto": 0.498,
+    "median": 0.661,
+    "sum": 32.4,
+    "t": 1.53,
+    "p_binom": 0.0124,
+    "per_aar": 7.3
+   },
+   "lange": {
+    "handler": 29,
+    "treff": 55.2,
+    "netto": 0.191,
+    "median": 0.081,
+    "sum": 5.5,
+    "t": 0.41,
+    "p_binom": 0.3555,
+    "per_aar": 3.3
+   }
+  }
+ ],
+ "valgt_grense": 1.0,
+ "kant": false,
+ "v1": {
+  "vinter": {
+   "handler": 211,
+   "treff": 64.5,
+   "netto": 0.591,
+   "median": 0.617,
+   "sum": 124.8,
+   "t": 4.06,
+   "p_binom": 0.0,
+   "per_aar": 23.7
+  },
+  "sommer": {
+   "handler": 263,
+   "treff": 62.4,
+   "netto": 0.534,
+   "median": 0.52,
+   "sum": 140.3,
+   "t": 4.24,
+   "p_binom": 0.0,
+   "per_aar": 30.7
+  },
+  "bestaatt": true
+ },
+ "kontroller": {
+  "DNB": {
+   "handler": 474,
+   "treff": 51.9,
+   "netto": -0.014,
+   "median": -0.023,
+   "sum": -6.8,
+   "t": -0.24,
+   "p_binom": 0.2175,
+   "per_aar": 53.2
+  },
+  "TEL": {
+   "handler": 474,
+   "treff": 41.4,
+   "netto": -0.268,
+   "median": -0.233,
+   "sum": -127.2,
+   "t": -5.18,
+   "p_binom": 0.9999,
+   "per_aar": 53.2
+  }
+ },
+ "kontroll_ok": true,
+ "hold": {
+  "korr": {
+   "r": 0.138,
+   "t": 4.3,
+   "n": 949
+  },
+  "alle": {
+   "handler": 200,
+   "treff": 60.5,
+   "netto": 0.306,
+   "median": 0.265,
+   "sum": 61.2,
+   "t": 2.62,
+   "p_binom": 0.0018,
+   "per_aar": 50.1
+  },
+  "lange": {
+   "handler": 101,
+   "treff": 62.4,
+   "netto": 0.448,
+   "median": 0.414,
+   "sum": 45.3,
+   "t": 2.68,
+   "p_binom": 0.0083,
+   "per_aar": 25.3
+  },
+  "h1": true,
+  "h2": true,
+  "h3": true,
+  "kurve": [
+   {
+    "grense": 0.5,
+    "alle": {
+     "handler": 454,
+     "treff": 59.0,
+     "netto": 0.237,
+     "median": 0.204,
+     "sum": 107.8,
+     "t": 3.04,
+     "p_binom": 0.0001,
+     "per_aar": 113.8
+    },
+    "lange": {
+     "handler": 227,
+     "treff": 60.4,
+     "netto": 0.258,
+     "median": 0.25,
+     "sum": 58.5,
+     "t": 2.38,
+     "p_binom": 0.0011,
+     "per_aar": 56.9
+    }
+   },
+   {
+    "grense": 0.75,
+    "alle": {
+     "handler": 315,
+     "treff": 60.0,
+     "netto": 0.246,
+     "median": 0.239,
+     "sum": 77.4,
+     "t": 2.76,
+     "p_binom": 0.0002,
+     "per_aar": 79.0
+    },
+    "lange": {
+     "handler": 162,
+     "treff": 62.3,
+     "netto": 0.346,
+     "median": 0.341,
+     "sum": 56.0,
+     "t": 2.7,
+     "p_binom": 0.001,
+     "per_aar": 40.6
+    }
+   },
+   {
+    "grense": 1.0,
+    "alle": {
+     "handler": 200,
+     "treff": 60.5,
+     "netto": 0.306,
+     "median": 0.265,
+     "sum": 61.2,
+     "t": 2.62,
+     "p_binom": 0.0018,
+     "per_aar": 50.1
+    },
+    "lange": {
+     "handler": 101,
+     "treff": 62.4,
+     "netto": 0.448,
+     "median": 0.414,
+     "sum": 45.3,
+     "t": 2.68,
+     "p_binom": 0.0083,
+     "per_aar": 25.3
+    }
+   },
+   {
+    "grense": 1.25,
+    "alle": {
+     "handler": 143,
+     "treff": 60.8,
+     "netto": 0.287,
+     "median": 0.295,
+     "sum": 41.0,
+     "t": 2.2,
+     "p_binom": 0.0059,
+     "per_aar": 35.8
+    },
+    "lange": {
+     "handler": 72,
+     "treff": 62.5,
+     "netto": 0.374,
+     "median": 0.459,
+     "sum": 26.9,
+     "t": 2.09,
+     "p_binom": 0.0222,
+     "per_aar": 18.0
+    }
+   },
+   {
+    "grense": 1.5,
+    "alle": {
+     "handler": 101,
+     "treff": 66.3,
+     "netto": 0.44,
+     "median": 0.442,
+     "sum": 44.5,
+     "t": 2.93,
+     "p_binom": 0.0007,
+     "per_aar": 25.3
+    },
+    "lange": {
+     "handler": 48,
+     "treff": 70.8,
+     "netto": 0.543,
+     "median": 0.781,
+     "sum": 26.1,
+     "t": 2.23,
+     "p_binom": 0.0028,
+     "per_aar": 12.0
+    }
+   },
+   {
+    "grense": 1.75,
+    "alle": {
+     "handler": 72,
+     "treff": 69.4,
+     "netto": 0.464,
+     "median": 0.434,
+     "sum": 33.4,
+     "t": 2.68,
+     "p_binom": 0.0006,
+     "per_aar": 18.0
+    },
+    "lange": {
+     "handler": 35,
+     "treff": 74.3,
+     "netto": 0.527,
+     "median": 0.577,
+     "sum": 18.4,
+     "t": 1.93,
+     "p_binom": 0.003,
+     "per_aar": 8.8
+    }
+   },
+   {
+    "grense": 2.0,
+    "alle": {
+     "handler": 50,
+     "treff": 70.0,
+     "netto": 0.583,
+     "median": 0.434,
+     "sum": 29.1,
+     "t": 2.93,
+     "p_binom": 0.0033,
+     "per_aar": 12.5
+    },
+    "lange": {
+     "handler": 27,
+     "treff": 74.1,
+     "netto": 0.651,
+     "median": 0.877,
+     "sum": 17.6,
+     "t": 2.42,
+     "p_binom": 0.0096,
+     "per_aar": 6.8
+    }
+   },
+   {
+    "grense": 2.5,
+    "alle": {
+     "handler": 24,
+     "treff": 58.3,
+     "netto": 0.33,
+     "median": 0.203,
+     "sum": 7.9,
+     "t": 1.17,
+     "p_binom": 0.2706,
+     "per_aar": 6.0
+    },
+    "lange": {
+     "handler": 13,
+     "treff": 61.5,
+     "netto": 0.443,
+     "median": 0.425,
+     "sum": 5.8,
+     "t": 1.07,
+     "p_binom": 0.2905,
+     "per_aar": 3.3
+    }
+   }
+  ]
+ },
+ "sammenligning": {
+  "dager": 384,
+  "fra": "2024-07-16",
+  "al_mot_cme": 0.677,
+  "cme_16": {
+   "korr": 0.159,
+   "handler": 30,
+   "treff": 60.0,
+   "netto": 0.241,
+   "median": 0.157,
+   "sum": 7.2,
+   "t": 0.63,
+   "p_binom": 0.1808,
+   "per_aar": 12.6
+  },
+  "shfe": {
+   "korr": 0.135,
+   "handler": 62,
+   "treff": 64.5,
+   "netto": 0.53,
+   "median": 0.547,
+   "sum": 32.9,
+   "t": 2.29,
+   "p_binom": 0.015,
+   "per_aar": 26.1
+  }
+ },
+ "bestaatt": true
+}

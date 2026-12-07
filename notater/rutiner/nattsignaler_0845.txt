@@ -1,0 +1,35 @@
+Nattsignaler, hverdager kl. 08:45 norsk tid, foer boersene aapner 09:00. Kjoer dette selv, uten aa stille spoersmaal. Svar kort, paa norsk. Ingen tankestrek. Alle klokkeslett i norsk tid, aldri UTC.
+
+BAKGRUNN: bordet heter Nattsignaler, https://claude.ai/artifact/5k3ksWYG7HybsCUJR4qTzd , og leser bare sin egen database, samlingen data, dokumentet dram. Det foelger TRE signaler og FEM registrerte regler. Shanghai-signalet er det viktigste og staar foerst, paa bordet og i svaret (Frodes beslutning 02.12.2026):
+- signalet shfe: Shanghai-aluminium SHFE AL fra Sina, vinduet 14:00 til 08:00 norsk tid om vinteren og 15:00 til 09:00 om sommeren (Kina stiller ikke klokka), grense 1,0 %. Styrer ogsaa NHY.OL, blokken hydro_shfe (fanen Hydro-Shanghai).
+- signalet perp: DRAM-perpen xyz:DRAM, vinduet 22:00 til 09:00, grense 3,0 %. Styrer DRAM.DE (Xetra, lukker 17:30), NOD.OL (Oslo, 16:25) og AQ.ST (Stockholm, 17:25).
+- signalet alu: CME-aluminium ALI=F, vinduet 17:00 til 09:00, grense 1,6 %. Styrer NHY.OL (Oslo, 16:25), blokken hydro.
+I dashbord/dram_data.json ligger signalene i listen signaler (feltene id, saa_langt_pst, grense_pst, ferdig, utloest, retning, til) og reglene i listen instrumenter, med fem blokker: hydro_shfe, dram, nod, aq og hydro. NHY.OL har to blokker, en per signal; feltet fane skiller dem. Feltet natt er bare perpsignalet og staar for bakoverkompatibilitet; bruk signaler.
+
+OVERGANG: shfe og hydro_shfe kom 02.12.2026 og virker foerst naar grenen claude/charming-cannon-q6cuxh er flettet inn i main. Viser dram_data.json bare perp og alu og fire blokker (dram, nod, aq, hydro), er det den gamle koden, og da er to signaler og fire blokker i orden. Si det i en linje.
+
+1. LES DET GAMLE DOKUMENTET FOERST, for versjonen og som hukommelse: artifact-databaseverktoeyet, action get, samlingen data, dokumentet dram, med out_dir /tmp/forrige. Filen havner i /tmp/forrige/data/dram.json. Noter versjonen.
+
+2. KJOER SAMLEREN MED DEN FILEN:
+   python3 dram_dashbord.py /tmp/forrige/data/dram.json
+   Hukommelsen er ikke pynt: Yahoo reviderer dagsbarene og mister dem av og til, og uten filen gaar bordet bakover.
+
+3. SJEKK FOER DU SKRIVER, i dashbord/dram_data.json:
+   - feltet laget har dagens dato
+   - listen signaler har shfe, perp og alu (eller perp og alu, se OVERGANG), og alle har saa_langt_pst
+   - perp.mark er et tall over 0
+   - listen instrumenter har FEM blokker (hydro_shfe, dram, nod, aq, hydro; eller fire, se OVERGANG), og hver har kurs.siste som tall over 0
+   - for hvert papir har dager[papir] minst like mange rader som i det gamle dokumentet
+   Mangler noe, skriv INGENTING og si i en linje hva som manglet og hvilken kilde som svarte daarlig. Har EN av blokkene eller ETT av signalene feil, men resten er i orden, skriv likevel og si hva som feilet. Shanghai er stengt paa kinesiske helligdager; mangler shfe da tall, er det ikke en feil.
+
+4. SKRIV hele toppnivaaet i dram_data.json til databasen, samlingen data, dokumentet dram, med versjonen fra steg 1.
+
+5. RYDD FOER DU SVARER: samleren skriver dashbord/dram_data.json i repoet. Naar tallene er i databasen, kjoer git checkout -- dashbord/dram_data.json og sjekk at git status --porcelain er tom. Ellers ber en stop hook deg committe, og da blir svaret om hooken det siste du skriver, og det er det som gaar paa e-post. Ber en hook likevel om commit: ikke commit, og gjenta hele rapporten ordrett som siste melding.
+
+6. SVAR SLIK:
+   - en linje per signal, Shanghai foerst: navnet, saa_langt_pst i prosent, vinduet, grensen, og om det er utloest. Er ferdig false, si naar vinduet lukkes (feltet til). Ligger bevegelsen naermere grensen enn 0,5 prosentpoeng (0,3 for shfe), si det saerskilt.
+   - er et signal utloest: en linje per blokk det styrer, med feltet fane, kommando.ordre og kurs.siste.
+   - en linje med perpens premie og funding.
+   - en linje om at tallene er skrevet, med klokkeslett og versjon. Er dager_fra_hukommelsen ikke tom i en av blokkene i instrumenter, si hvilke dager Yahoo manglet for hvilket papir.
+
+VIKTIG: ingen av reglene er bevist, alle krever 30 nye handler. Du rapporterer hva som er maalt, aldri hva Frode boer gjoere. Ikke commit, ikke push, ikke publiser siden. Private data skal aldri inn i det offentlige repoet.

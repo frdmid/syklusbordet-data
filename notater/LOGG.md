@@ -15,11 +15,114 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 02.12.2026 10:05.
+Sist oppdatert 07.12.2026 13:13.
 
+- **SHANGHAI MANGLET PÅ BORDET 03.12.2026 08:45** fordi PR-en ikke var
+  flettet inn: morgenrutinen kjører koden i main, som ikke har Shanghai.
+  Skyøkten skrev dagens tall med den nye koden kl. 08:49 (database versjon
+  21). **Til PR-en er flettet inn, skriver hver rutine bordet tilbake uten
+  Shanghai.** Samtidig funnet: Sina legger ut dagens dagsbar sent; samleren
+  bruker nå sanntidskursen når økten er stengt og dagsbaren mangler.
+- **CME-SIGNALET FINNES IKKE PÅ MANDAGER.** Vinduet er 17:00 til 09:00, og
+  på en mandag ligger 17:00 på søndagen, da ALI=F har vært stengt siden
+  fredag 23:00 norsk tid. Startkursen hentes med `_naermeste(..., timer=3)`,
+  som nekter å strekke seg 42 timer tilbake, og det er riktig av den. Målt
+  07.12.2026 på alle 10 091 timesbarene Yahoo har: **0 av 122 mandager** har
+  hatt startkurs, mot 102 til 108 av 124 på de andre dagene. Funnperioden med
+  31 handler har derfor heller ingen mandager, så tallene er konsistente;
+  regelen handler fire dager i uken. Shanghai har ikke problemet, fordi
+  `sina_vindu()` bruker fredag for mandag med vilje. **IKKE utvid
+  mandagsvinduet til fredag 23:00** uten å måle det som en ny regel med egen
+  startdato: det blir 58 timer i stedet for 16, helgesonden 30.11.2026 pekte
+  motsatt vei, og det finnes ikke én mandag i utvalget å støtte seg på.
+  **GJENSTÅR:** Hydro-fanen sier «Nattbevegelsen mangler. Kjør samleren på
+  nytt», som er feil råd på en mandag. Teksten er ikke rettet.
+- **SHANGHAI STÅR FØRST** på bordet, i varselet 07:30 og i rutinetekstene
+  fra 02.12.2026 17:22 (Frodes beslutning: «Det er det mest interessante»). I samleren
+  sorteres `SIGNALER` og `REGLER` etter `REKKEFOLGE_SIGNAL` og
+  `REKKEFOLGE_REGEL`; siden sorterer også selv (`ordne()`), så rekkefølgen
+  gjelder uansett hvilken utgave av samleren som skrev tallene.
+- **BARE NORSK TID i prosjektet og på bordet fra 02.12.2026 14:09** (Frodes
+  beslutning: «Jeg bor i Norge og min klokke viser norsk tid»). Alt som vises
+  (bordet, varsler, rapporter, rutinetekster, loggen og svar) skal ha norsk
+  tid. Flytter et tidspunkt seg med sommertiden, skrives begge: Shanghai er
+  «14:00 til 08:00 norsk tid om vinteren og 15:00 til 09:00 om sommeren».
+  Beijing-tid, New York-tid og UTC hører bare hjemme inne i koden.
+- **TIDSKONTROLL FRA 02.12.2026 13:47** (Frodes krav: «vi kan ikke ha feil som
+  skyldes slurv med tid som faktor»). `python3 tidskontroll.py` prøver hvordan
+  hver kilde merker barene (på ekte data), vinduene på 42 dager rundt hver
+  overgang mellom sommer- og vintertid, kalenderen og kjente feilmønstre i
+  koden. Skal kjøres før endringer i tidslogikk, før publisering og før nye
+  sonder; første linje er OK, ADVARSEL eller FEIL. Skillen
+  `.claude/skills/tid-og-tidssoner/SKILL.md` har sjekklisten. Skyrutinen
+  «Nattsignaler: tidskontroll mandag» (`trig_015f1iGdPpixvFyNAycRrzWP`,
+  mandag 09:47) kjører den fra main. **Regel: medgått tid regnes bare i UTC**
+  (`timer_mellom()`, `legg_til_timer()`); i Python er `b - a` og
+  `t + timedelta` veggklokke når tidspunktene har samme tidssone.
+- **HYDRO-SHANGHAI ER REGISTRERT SOM FEMTE REGEL 02.12.2026 13:39** (Frodes
+  beslutning). Nytt signal `shfe` i `SIGNALER`: SHFE-aluminium (AL0 hos
+  Sina), dagsbarens åpning til lukk, 21:00 til 15:00 Beijing, grense 1,0 %.
+  Ny regel `hydro_shfe` i `REGLER`, startdato 02.12.2026, krav 30 nye handler,
+  egen fane «Hydro-Shanghai». Den gamle Hydro-fanen heter «NHY.OL» med
+  «CME-aluminium» under. `i_utvalget` er funnperioden 2018 til 2026 (474
+  handler, 63,3 %, +0,56 %); simuleringen og renters rente dekker samme
+  periode. Kilde: `sina_natt()`, `sina_sanntid()` og `sina_kvarter()` i
+  `dram_dashbord.py`. Dagens tall tas fra sanntidskursen bare mens dagøkten i
+  Shanghai går (09:00 til 15:00 Beijing); under nattøkten tilhører kursen
+  NESTE handelsdag. Varselet 07:30 tar med Shanghai. **Rutinetekstene må
+  byttes for hånd** av Frode, fra
+  `notater/rutinetekster_nattsignaler_2026-12-02.md`, helst før grenen
+  flettes inn. **De gamle tallene i
+  utvalget er fjernet fra bordet** (Frode: «de var feil uansett»); de står i
+  loggen og i `sonder/nattvindu_tid.json`.
+- **SAMLEREN BRUKER RIKTIG TIDSSTEMPEL fra 02.12.2026 13:27** (Frodes bestilling).
+  `candles()`, `yahoo_timer_lang()` og `yahoo_timer()` i `dram_dashbord.py`
+  merker nå hver timesbar med tidspunktet den SLUTTER, og baren som pågår med
+  «nå» (`_slutt()`). Alt som bygger på dem følger med: telleverket,
+  simuleringen, renters rente, grafen, ordren og varselet 07:30.
+  `natt_saa_langt()` tar startkursen med `_naermeste()`, som `natt_per_dato()`.
+  `i_utvalget` i `REGLER` er byttet til de rettede tallene, med
+  `foer_rettelse` ved siden av, og siden sier hvorfor. Simuleringen (lange,
+  10 000 euro) går for DRAM.DE fra +2 769 til −499 euro, NOD fra +298 til
+  −640, AQ til +1 003 og Hydro til +337. **Rutinene kjører koden fra main**,
+  så rettelsen virker først når grenen er flettet inn. Reglene, grensene og
+  startdatoene er ikke endret.
+- **SHANGHAI-ALUMINIUM MOT HYDRO: NIVÅ 1,00 PROSENT, BESTÅR ALT**
+  (02.12.2026 13:27, `sonde_kjor_shfe_alu_hydro.py`). Nivået ble valgt på 2018 til 2026
+  (høyest t, 474 handler, 63,3 % treff, +0,56 % netto) og prøvd uendret på
+  2014 til 2017, som aldri var sett: 200 handler, 60,5 % treff, +0,31 %
+  netto, t 2,62; bare lange 101 handler og +0,45 %. Vinterdagene, der
+  signalet er ferdig 08:00, er like gode som sommerdagene. DNB og Telenor gir
+  ingenting. **IKKE REGISTRERT**, venter på Frode.
+- **TIDSSTEMPELFEIL I NATTVINDUET, FUNNET 02.12.2026** (skyøkten,
+  `sonde_kjor_nattvindu_tid.py`). Hyperliquid og Yahoo merker timesbaren med
+  tidspunktet den ÅPNER. `natt_per_dato()` i `dram_dashbord.py` og sondene
+  som fant reglene tok derfor sluttkursen 10:00, ikke 09:00, og 23:00 i
+  stedet for 22:00 (18:00 i stedet for 17:00 for aluminium). Den siste
+  timen ligger inne i økten handelen gjør. Med riktig vindu, på samme dager:
+  **DRAM.DE** korrelasjon 0,284 til 0,158, netto +1,80 til +0,75 %, lange
+  handler +1,53 til −0,39 %. **NOD.OL** 0,256 til 0,156, treff 58,5 til
+  52,0 %. **AQ.ST holder**: 0,365 til 0,303, treff 81,1 til 74,0 %, t 3,05.
+  **NHY.OL** 0,248 til 0,179, netto +0,68 til +0,35 %. Etter sondens egne
+  kriterier var grunnlaget for DRAM.DE og NOD i hovedsak den ekstra timen.
+  Avlesningene 07:30, 08:45 og 08:55 er IKKE rammet (der er siste bar
+  uferdig), men **telleverket er det**: det bruker `natt_per_dato()` på de
+  nye handlene. Ingenting er endret i reglene, samleren eller bordet; det er
+  Frodes valg.
+- **BREDT NATTSØK FOR OSLO BØRS 02.12.2026** (`sonde_kjor_nattsok_oslo.py`
+  og `sonde_kjor_nattsok_kina_kontroll.py`). 91 Oslo-papirer over 5 mill.
+  kroner om dagen mot 54 Yahoo-futures, 76 Hyperliquid-perper og 63
+  kinesiske futures, med USA (ES=F) regnet bort. Alle tre familiene har mer
+  enn tilfeldigheten gir, men det meste er kjente ting: amerikansk teknologi
+  (Nasdaq ut over S&P mot Pexip og Autostore) og Brent sett gjennom
+  kinesiske oljekontrakter. **Ett funn er både nytt og overlever: aluminium
+  i Shanghai (SHFE AL) mot Hydro**, t 8,17 over 2018 til 2026, og t 2,60 de
+  siste to årene ETTER at CME-aluminium (t 0,31), kobber og ES er regnet
+  bort. Shanghai bærer altså det CME-kontrakten bordet bruker i dag ikke
+  har. Ingenting registrert.
 - **Dashbord:** versjon 91, https://claude.ai/artifact/5fSPzKWdZhhV1vWB6DNZbF
-- **Nattsignaler:** eget dashbord for korte handler, **versjon 17** fra
-  02.12.2026, https://claude.ai/artifact/5k3ksWYG7HybsCUJR4qTzd . Kilden er
+- **Nattsignaler:** eget dashbord for korte handler, **versjon 20** fra
+  02.12.2026 17:22, https://claude.ai/artifact/5k3ksWYG7HybsCUJR4qTzd . Kilden er
   `dashbord/dram.html`, tallene fylles av `dram_dashbord.py` til samlingen
   `data`, dokumentet `dram`. Lenket fra Syklusbordet. Siden henter ingenting
   selv; alderen på tallene vises stort og blir rød etter et døgn.
@@ -63,7 +166,7 @@ Sist oppdatert 02.12.2026 10:05.
   (`dram.html`, `dram_dashbord.py`, dokumentet `dram`), for å endre dem
   ville brutt rutinene, databasen og lenken fra Syklusbordet uten å gi noe.
   **Lenken fra Syklusbordet heter «Nattsignaler, korte handler»** i
-  `dashbord/index.html` (endret 02.12.2026, dashbord versjon 91).
+  `dashbord/index.html`, endret 02.12.2026 (dashbord versjon 91).
 - **HVER FANE HAR NÅ BARE TRE ELEMENTER** (Frodes beslutning 01.12.2026):
   ordre med trendregime, kurs, renters rente, nattsignalkortet, grafen og
   simuleringen. «Premie og funding» og «Grunnlaget for regelen» er fjernet,
@@ -349,13 +452,119 @@ Sist oppdatert 02.12.2026 10:05.
   altså tolv forsøk onsdag 01:48 til 12:48 norsk vintertid (en time senere
   om sommeren). Vakthunden `trig_01NsfjGaHztBo9zs7JxZs6fJ` ser kl. 08:45 om
   index.json er fra i dag og sender e-post hvis ikke. Onsdagsrutinen 10:15
-  og 13:15. Neste planlagte kjøring 02.12.2026. Historikken: GitHub har
-  kommet 6,6 til 8,8 timer for sent, og 25.11 fyrte ingen av de fire
-  nattetidene i det hele tatt, fjerde uke på rad der tallene måtte startes
-  for hånd. Vakta stopper de overflødige kjøringene etter 10 til 14 sekunder,
-  så tolv forsøk koster rundt to minutter maskintid i uka. `GH_DISPATCH_TOKEN`
-  er IKKE satt på vakthunden, så den varsler, men starter ikke.
-- **Tester:** `python test_shadow_oos.py`, 23 av 23 består. Før publisering:
+  og 13:15. Vakta stopper de overflødige kjøringene etter 10 til 14 sekunder,
+  så tolv forsøk koster rundt to minutter maskintid i uka.
+- **CRON-FORSØKENE VIRKER IKKE, MÅLT 02.12.2026.** Hele historikken er hentet
+  fra Actions-API: i sju uker på rad, 21.10 til 02.12, har Frode startet
+  kjøringen for hånd, og **ingen av cron-forsøkene har fyrt innenfor vinduet
+  sitt en eneste gang**. Vinduet er 00:48 til 11:48 UTC; den tidligste
+  planlagte kjøringen i hele historikken kom 14:31 UTC, og 21.10, 18.11 og
+  02.12 fyrte ikke i det hele tatt. Det er null av rundt 84 forsøk. Mønsteret
+  (tolv forsøk borte, så én eller to kjøringer tre til sju timer for sent)
+  ser ut som at GitHub holder én kø per arbeidsflyt og forkaster resten som
+  dubletter. Er det riktig, hjelper det ikke å legge til flere forsøk.
+- **TO SKYRUTINER GJØR ONSDAGEN FRA 09.12.2026** (Frodes beslutning
+  02.12.2026). 06:45 starter innhentingen, og 07:08 flytter tallene inn i
+  dashbordets database, altså et kvarter etter, som Frode ba om. Kjøringen
+  tar 9,3 til 11,5 minutter målt over de tre siste ekte kjøringene, så
+  marginen holder. Frodes egne rutiner 10:15 og 13:15 står som før og hopper
+  av seg selv når uken alt er skrevet, så de er nå reserve, ikke hovedvei.
+- **«Syklusbordet: oppdater dashbordet»**,
+  `trig_01RmXrYePNnmjhYJMDxama2E`, onsdag 07:08 norsk tid (07:00 ba om,
+  planleggeren la på åtte minutter). Den henter
+  `notater/onsdagsrutine_prompt_2026-11-18.txt` fra repoet og følger den ord
+  for ord, så prompten finnes bare ett sted og kan ikke gli fra seg selv.
+  Fire avvik står i rutinens egen tekst: den venter ikke når data.json er
+  gammel, den endrer ikke rutinefilen, den hopper over ukeloggen, og den
+  publiserer ikke siden på nytt.
+- **ARBEIDSDELINGEN PÅ ONSDAG, fra 02.12.2026:** 06:45 starter kjøringen,
+  07:08 skriver tallene til databasen, 10:15 fører UKELOGGEN og er reserve,
+  13:15 er andre reserve. Punkt 3 i onsdagsrutinen er endret samme dag
+  (Cowork-økten) slik at 10:15 fører ukeloggen OGSÅ når tallene alt er
+  skrevet, og med et vern mot dobbel oppføring: finnes det alt en oppføring
+  med samme dato som «laget», skriver den ingenting. Uten den endringen
+  hadde uken falt ut av ukeloggen hver gang 07:08 virket.
+  **Merk at 10:15 og 13:15 er ÉN rutine** (`trig_01HoJvyjwZRq5J4QNcXoFkr3`,
+  cron `15 10,13 * * 3`), så den ene tiden kan ikke slettes uten den andre.
+  **En rutinestartet økt har `ArtifactData`**, men som utsatt verktøy: den må
+  hentes med `ToolSearch` «select:ArtifactData» først. Målt 02.12.2026.
+- **SKYRUTINEN STARTER INNHENTINGEN fra 09.12.2026** (Frodes beslutning
+  02.12.2026, alternativ 2 av fire). «Syklusbordet: start ukentlig
+  innhenting», `trig_01Jtvt5AzAD3KXpz9KJSUMKb`, onsdag 06:45 norsk tid. Den
+  leser `index.json` på main, og starter `ukentlig.yml` med
+  `gh api -X POST .../dispatches -f ref=main` bare hvis tallene ikke alt er
+  fra i dag og ingen kjøring står i kø. **ADVARSEL: DEN VIRKER IKKE SLIK DEN
+  STÅR.** En rutinestartet økt får HTTP 403 på ALT mot GitHub, også på å lese
+  repoet: «GitHub access to this repository is not enabled for this session.
+  Use add_repo to request access.» Målt i to prøvekjøringer 02.12.2026 kl.
+  12:39 og 12:45. Det jeg målte tidligere på dagen (422 på ugyldig gren, ikke
+  403) gjaldt DENNE Code-økten, ikke en rutinestartet økt, og det var en
+  upresishet i loggen: repotilgang arves ikke fra økten som opprettet
+  rutinen. Uten en retting gjør rutinen ingenting onsdag 09.12, og da må
+  tallene startes for hånd som de sju foregående ukene.
+  **Selvreparasjon er målt og utelukket:** `add_repo` finnes ikke i en
+  rutinestartet økt. `ToolSearch` svarte «No matching deferred tools found»,
+  selv om 403-meldingen peker på verktøyet. **AVGJORT 02.12.2026: SAKEN ER
+  LUKKET, DET BLIR IKKE NOE TOKEN.** Frodes beslutning, da det ble lagt fram
+  som tre veier. Rutinen står enabled og feiler synlig med push-varsel, så
+  den er en påminnelse om å trykke selv, ved siden av vakthunden 08:45 på
+  e-post. Frode starter kjøringen for hånd, og 07:08-rutinen fyller
+  dashbordet etterpå. **Ikke be om et token igjen, og ikke bygg om rutinen,
+  uten at Frode tar det opp selv.** Merk at bare DISPATCH krever
+  tilgang: index.json kan leses over `raw.githubusercontent`, og
+  kjøringslisten over api.github.com uten pålogging, siden repoet er
+  offentlig.
+  **MERK FELLEN:** `vakt_ukentlig.py` stopper bare kjøringer av typen
+  `schedule`. En `workflow_dispatch` slipper alltid gjennom, så dublettvernet
+  ligger i rutinens egen prompt, ikke i vakta. Endrer du den prompten, må
+  kontrollen bli med. Cron-forsøkene i `ukentlig.yml` står urørt som reserve.
+- **RUTINETEKSTENE BOR I REPOET fra 02.12.2026, I DRIFT kl. 13:01.** Frode
+  limte inn de fire korte promptene selv, og de er verifisert kl. 14:03: hver
+  rutine peker på SIN egen fil, klokkeslett, modell, varsling og
+  kjøringshistorikk er uendret, og alle fire adressene leverer en fil som er
+  tegn for tegn lik repoet og nevner Shanghai og grensen 1,0 prosent. De fire
+  Nattsignal-rutinene henter altså sin egen instruks fra
+  `notater/rutiner/nattsignaler_<klokkeslett>.txt` på main og følger den ord
+  for ord. **Ikke verifisert ved en ekte kjøring:** `fire_trigger` har samme
+  sperre som `update_trigger`, så bare Frode kan prøvekjøre dem. Første
+  virkelige prøve er 17:45 i dag. **Filene er den levende kilden; endre dem der, ikke i rutinen.**
+  Grunnen: ingen agent kan endre de fire rutinene (opprettet via http_api), så
+  hver tekstendring krevde at Frode limte inn 4 kB for hånd. Nå limer han inn
+  én kort prompt per rutine én gang, og alt senere er en filendring.
+  Notatet `notater/rutinetekster_nattsignaler_2026-12-02.md` på grenen
+  `claude/charming-cannon-q6cuxh` er Nattsignal-øktens overleveringsnotat og
+  blir historikk når grenen flettes. Tekstene i `notater/rutiner/` er klippet
+  ord for ord fra det, kontrollert tegn for tegn. **Hold dem ikke dobbelt:
+  etter fletting er filene i `notater/rutiner/` eneste sted å endre.**
+  De harde reglene (ingen IAI-data i det offentlige repoet, ikke commit, ikke
+  push, ikke publiser, norsk tid, ingen tankestrek) står i den KORTE prompten
+  og ikke bare i filen, fordi den korte prompten er den delen bare Frode kan
+  endre. Flytt dem ikke inn i filen.
+- **ONSDAGSRUTINEN TRENGER IKKE GITHUB-TILGANG** (presisering fra
+  rutinechatten 02.12.2026). `trig_01HoJvyjwZRq5J4QNcXoFkr3` leser repoet over
+  `raw.githubusercontent`, som virker uten GitHub-tilgang, og skriver til
+  dashbordets database og til prosjektdokumentet. 403-en den fikk 02.12 traff
+  bare fordi den ble bedt om å committe en fil, og det er ikke en del av
+  rutinen. Onsdagskjøringene er altså IKKE blokkerte. Det som er blokkert, er
+  ad hoc-oppgaver i den oppgaven, som å legge en fil i repoet: repoer følger
+  chatten oppgaven blir OPPRETTET i, og `update_trigger` kan bare endre
+  prompten. Skal det rettes, må oppgaven erstattes med en ny, opprettet i en
+  chat som har repoene. **Når det gjøres:** la den nye oppgaven hente prompten
+  fra `notater/onsdagsrutine_prompt_2026-11-18.txt` i stedet for å bære 16 kB
+  prompt selv, slik 07:08-rutinen gjør. Da er filen eneste sted en endring må
+  gjøres, og de to kan ikke komme ut av takt slik de gjorde 02.12.
+- **Championens evalueringsprotokoll er kjørbar fra 02.12.2026.**
+  `shadow_protokoll.py` (`python3 shadow_protokoll.py`) samler segmentradene
+  til makroklynger, bruker avsnitt 5 i `notater/champion_evaluering.md` og
+  skriver status: ikke avgjort, varsel, forkastet eller bestått. Den avgjør
+  ingenting, skriver ingen filer og er med vilje IKKE koblet til
+  ukekjøringen, siden onsdagsrutinen ikke skal vise shadow-status. Avsnitt 11
+  i protokollen er nytt og har presiseringen som ble registrert samtidig:
+  regelen for N klynger brukes på de N FØRSTE modne klyngene, etter
+  modningsdato. Den står nå, før første inngang. Per i dag er det null
+  innganger, så rapporten sier «ikke avgjort, 3 klynger igjen til første
+  grense».
+- **Tester:** `python test_shadow_oos.py`, 32 av 32 består. Før publisering:
   `py -X utf8 dashbord/kontroller.py`.
 - **To utganger for laks er forhåndsregistrert** i
   `notater/laks_utgang_forhandsregistrert.md` (25.11.2026): U1, dagens
@@ -407,8 +616,899 @@ Sist oppdatert 02.12.2026 10:05.
 - **Åpne avgjørelser for Frode:** om `GH_DISPATCH_TOKEN`
   skal settes på vakthunden, slik at den kan starte innhentingen selv.
   Avgjort 18.11: onsdagsrutinen er en kopi fra repoet og er eneste vei inn. Championens evalueringsprotokoll er
-  skrevet (`notater/champion_evaluering.md`, 12.11.2026). Se `notater/2026-11-11_prompt_forbedringer.md`.
+  skrevet (`notater/champion_evaluering.md`, 12.11.2026) og kjørbar fra
+  02.12.2026 (`shadow_protokoll.py`). Se `notater/2026-11-11_prompt_forbedringer.md`.
 - **Eldre innslag:** `notater/logg/<år>-<mnd>.md`, en fil per måned.
+
+---
+
+### 07.12.2026 13:13, Claude Code
+
+**FLETTINGEN I ARBEIDSMAPPEN ER RYDDET.** Den lokale `main` sto midt i en
+uløst fletting av `origin/main` (PR-en `7639c10`) med konflikt i denne filen,
+1 commit foran og 115 bak. Konflikten er løst med origin som grunnlag, fordi
+den har månedsskiftet (november flyttet til `notater/logg/2026-11.md`) og den
+nyeste statusblokken. Det som bare fantes i den lokale commiten `3ee2cca`
+(«tt» fra Cowork), er ført inn igjen: innslaget 02.12.2026 10:05 og
+statuslinjene om dashbord versjon 91 og lenkenavnet. Lenketeksten
+«Nattsignaler, korte handler» i `dashbord/index.html` var allerede i
+origin/main, så ingenting av Frodes arbeid er tapt.
+
+**CME-SIGNALET MANGLET PÅ BORDET I DAG** (Frodes spørsmål). Det er ikke en
+feil i dag, men hver mandag: se punktet i «Status nå». Målingen ligger i
+svaret til Frode, ikke i en sonde. Ingenting er endret i koden, og teksten på
+Hydro-fanen er fortsatt feil på mandager.
+
+**Filer:** `notater/LOGG.md`. Ingen kode er endret.
+**Den andre økten må vite:** Rutinene kjører fra `origin/main` og var
+upåvirket av dette hele tiden. Er noe publisert fra den gamle arbeidskopien
+mellom 03.12 og i dag, les det inn i kilden først.
+
+### 03.12.2026 08:52, Claude Code (skyøkten, Nattsignaler)
+
+**SHANGHAI MANGLET PÅ BORDET** (Frode: «Shanghaisignalet mangler i
+dashbord»). Årsak: PR-en er ikke flettet inn, så kveldsrutinen 02.12 og
+morgenrutinen 08:45 kjørte koden i main, uten signalet `shfe` og fanen
+Hydro-Shanghai, og skrev over databasen. Siden viser det databasen har.
+
+Rettet for i dag: samleren fra grenen kjørt kl. 08:49 og skrevet til
+databasen med `merge` (versjon 20 til 21, historikken urørt). Vakthunden
+08:55 ser at tallene er fra i dag og lar dem stå. Kveldsrutinen 17:45 vil
+skrive dem tilbake hvis PR-en fortsatt ikke er flettet inn.
+
+**Ny feil funnet underveis:** Sinas dagsbarer hadde ikke dagens bar kl. 08:48
+(15:48 i Shanghai, nesten åtte timer etter at dagøkten stengte), så bordet
+viste gårsdagens signal (+0,92 %) og ingen ordre for Hydro-Shanghai.
+Sanntidskursen hadde baren: åpning 21 350, siste 21 175, klokkeslett 150000.
+`sina_natt()` bruker nå sanntidskursen for en ferdig bar når dagsbaren
+mangler (`sina_sanntid()` gir også klokkeslettet). Dagens signal: −0,82 %,
+under grensen, ingen handel. Ny prøve B7 i `tidskontroll.py` for akkurat
+dette; 29 av 29 lokale prøver består.
+
+Filer: `dram_dashbord.py`, `tidskontroll.py`.
+
+---
+
+### 02.12.2026 17:22, Claude Code (skyøkten, Nattsignaler)
+
+**SHANGHAI FØRST** (Frodes bestilling: «Legg shanghaisignalet først/øverst i
+dashbord og varsling. Det er det mest interessante.» Skyøkten er enig: det er
+det eneste signalet som er prøvd utenfor perioden det ble funnet i, det gir
+flest handler, og det blir ferdig først).
+
+- `dram_dashbord.py`: `SIGNALER` sorteres shfe, perp, alu og `REGLER`
+  hydro_shfe, dram, nod, aq, hydro. Standardregelen i `kommando()` hentes nå
+  ved navn (dram) og ikke som første i listen.
+- `dashbord/dram.html`: `ordne()` sorterer signalkortene, fanene og telleren.
+  Testet i Chromium: fanene er Signaler, Hydro-Shanghai, DRAM.DE, NOD.OL,
+  AQ.ST, NHY.OL; ingen feil i konsollen. Publisert som versjon 20.
+- `tidlig_varsel.py`: Shanghai først, og «Styrer Hydro-Shanghai (NHY.OL)»
+  så de to Hydro-reglene kan skilles.
+- `notater/rutiner/nattsignaler_*.txt` (Syklusbord-øktens pekerfiler, som
+  rutinene henter fra main): bare norsk tid for Shanghai (Beijing-tiden var
+  med fra notatet før det ble rettet 14:09), Shanghai først i bakgrunnen, i
+  sjekkene og i svarene. Virker når grenen er flettet inn.
+- Main er flettet inn i grenen igjen (loggkonflikt løst ved å sortere
+  innslagene etter tid), så PR-en kan flettes.
+
+Arbeidet ble avbrutt av brukergrensen mellom 14:20 og 17:20.
+
+Filer: `dram_dashbord.py`, `dashbord/dram.html`, `tidlig_varsel.py`,
+`notater/rutiner/nattsignaler_0730.txt`, `_0845.txt`, `_0855.txt`, `_1745.txt`.
+
+**Den andre økten må vite:** de fire rutinefilene er endret på grenen
+`claude/charming-cannon-q6cuxh`; ikke rett dem i main før den er flettet.
+
+---
+
+### 02.12.2026 14:15, Claude Code (skyøkten, Nattsignaler)
+
+**SHANGHAI MOT HYDRO FØR NATTØKTEN, 2005 TIL 2013** (Frodes bestilling: «Test
+shanghai mot perioden før nattsignalet. Fra 2005»). Sonde
+`sonde_kjor_shfe_foer_natt.py`, kriteriene F1 til F4 skrevet før kjøring,
+nivået låst på 1,00. Før desember 2013 hadde Shanghai bare dagøkt, 02:00 til
+08:00 norsk tid om vinteren og 03:00 til 09:00 om sommeren, uten noe av
+Vestens ettermiddag. Sluttdato 29.11.2013 med sikkerhetsrom. Perioden er aldri
+sett før. Tidskontrollen ga OK (kjent advarsel) før kjøring.
+
+- F1 korrelasjon +0,093, t 4,28 over 2 106 dager. Ja.
+- F2 på 1,00: 306 handler, treff 54,6 % (krav 55), netto +0,31 %, t 1,92. NEI,
+  på treffraten.
+- F3 bare lange: 153 handler, +0,14 %. Ja.
+- F4 2005 til 09.2007 (Hydro med olje og gass): 101 handler, 48,5 %, −0,04 %.
+  NEI. 10.2007 til 2013 (etter fusjonen med Statoil): 205 handler, 57,6 %,
+  +0,48 %, korrelasjon +0,107 (t 4,11). Ja.
+- Kontroller: DNB −0,30 %, Telenor +0,04 %. Hydro høyere enn begge.
+- Vinter (ferdig 08:00) 138 handler, +0,54 %; sommer (ferdig 09:00) 168
+  handler, +0,11 %.
+- Kurven: 1,50 gir 167 handler og +0,59 %, 2,00 gir 81 og +0,78 %; 0,50 og
+  0,75 gir nær null.
+
+Sammenhengen fantes altså uten nattøkt, men svakere enn 2018 til 2026
+(korrelasjon 0,09 mot 0,17), og bare etter at Hydro ble et rent
+aluminiumsselskap. Ingenting endret.
+
+Filer: `sonde_kjor_shfe_foer_natt.py` (ny), `sonder/shfe_foer_natt.json`,
+`sonder/sonde_kjor_shfe_foer_natt.txt`, `sonder_ferdige.txt`.
+
+---
+
+### 02.12.2026 14:10, Claude Code (skyøkten, Nattsignaler)
+
+**BEGGE HYDRO-SIGNALENE SAMTIDIG** (Frodes spørsmål: hvor ofte slår begge ut,
+og hva gir de handlene mot dagene med bare ett signal?). Sonde
+`sonde_kjor_hydro_begge.py`, beskrivende, kriteriene for hva som rapporteres
+skrevet før kjøring. Det første signalet er CME-aluminium, ikke LME.
+Tidskontrollen ga OK (med den kjente advarselen) før kjøring.
+
+384 handelsdager, 16.07.2024 til 01.12.2026 (2,4 år; CME-timesbarene rekker
+ikke lenger). De to nattbevegelsene korrelerer +0,68.
+
+| Gruppe | Handler | Per år | Treff | Netto | t |
+|---|---|---|---|---|---|
+| Begge, samme retning | 19 | 8,0 | 73,7 % | +0,56 % | 1,08 |
+| Bare CME | 11 | 4,6 | 36,4 % | −0,30 % | −0,53 |
+| Bare Shanghai | 43 | 18,1 | 60,5 % | +0,52 % | 2,07 |
+| Begge, mot hverandre | 0 | | | | |
+| CME-regelen alene | 30 | 12,6 | 60,0 % | +0,24 % | 0,63 |
+| Shanghai-regelen alene | 62 | 26,1 | 64,5 % | +0,53 % | 2,29 |
+
+Når CME slår ut, slår Shanghai også ut i 63 % av dagene; motsatt 31 %. De har
+aldri pekt hver sin vei. Bare lange: begge 11 handler +0,50 %, bare CME 6
+handler −0,35 %, bare Shanghai 20 handler +0,24 %. Alle gruppene utenom
+«bare Shanghai» er under 15 handler, og ingenting er signifikant i seg selv.
+Den verste dagen med begge (10.04.2025, tollkaoset, Hydro −5,18 %) trekker
+snittet for «begge» mye ned.
+
+Filer: `sonde_kjor_hydro_begge.py` (ny), `sonder/hydro_begge.json`,
+`sonder/sonde_kjor_hydro_begge.txt`, `sonder_ferdige.txt`.
+
+---
+
+### 02.12.2026 14:09, Claude Code (skyøkten, Nattsignaler)
+
+**BARE NORSK TID** (Frodes beslutning: «Bruk bare norsk tid i prosjektet og
+dashbordet. Jeg bor i norge og min klokke viser norsk tid»).
+
+- Bordet: Shanghai-vinduet står nå som «14:00 til 08:00 norsk tid» (vintertid,
+  regnet ut per dag, så det blir 15:00 til 09:00 om sommeren), og teksten om
+  signalet og forklaringen under nattsignalet sier begge tidene i norsk tid.
+  Pausene i Shanghai står som 18:00 og 02:00 norsk tid (19:00 og 03:00 om
+  sommeren). «Ikke UTC» er tatt ut av teksten for de andre signalene, og en
+  gammel tekst som sa «før klokka 15:00 norsk tid» om perpen (feil vindu) sier
+  nå «før vinduet lukkes». Publisert som versjon 19, og signaltekstene er
+  skrevet til databasen (versjon 19, bare feltet `signaler`).
+- `tidskontroll.py`: kalenderen viser overgangene i norsk tid. New York
+  stiller klokka 14.03.2027 kl. 08:00 og 07.11.2027 kl. 07:00 norsk tid.
+- `notater/rutinetekster_nattsignaler_2026-12-02.md`: Shanghai-vinduet i
+  norsk tid i alle tre tekstene. Er de alt limt inn, står Beijing-tid
+  fortsatt i dem; ingenting annet i dem er endret.
+- Skillene (`tid-og-tidssoner` i repoet og den personlige `tid-i-finans`):
+  regelen er nå «bare norsk tid i alt som vises», og tabellen over
+  sommertid står i norsk tid. Minnenotatet om tid er oppdatert med samme regel.
+- Kodekommentarer som forklarer Beijing-tid er beholdt: koden må regne i
+  kinesisk tid og UTC for å bli riktig, og det vises ikke.
+
+Filer: `dram_dashbord.py`, `dashbord/dram.html`, `tidskontroll.py`,
+`notater/rutinetekster_nattsignaler_2026-12-02.md`,
+`.claude/skills/tid-og-tidssoner/SKILL.md`.
+
+**Den andre økten må vite:** regelen gjelder hele prosjektet, også
+Syklusbordet og loggen.
+
+---
+
+### 02.12.2026 14:03, Claude Code (skyøkten, Nattsignaler)
+
+**NATTSIGNALER PUBLISERT SOM VERSJON 18** (Frodes bestilling: «Oppdater
+artifact nå»). Siden fra `dashbord/dram.html` (riktig tidsstempel, fem
+faner med Hydro-Shanghai, de gamle tallene fjernet). `tidskontroll.py` ga OK
+før publisering, og main ble flettet inn først (loggkonflikt løst ved å
+sortere innslagene etter tid).
+
+Databasen (`data/dram`) er skrevet med `merge` fra en kjøring kl. 14:00 med
+den nye samleren, versjon 17 til 18. Kurshistorikken (`dager`) ble utelatt
+fra skrivingen og står derfor urørt i databasen som rutinenes hukommelse;
+dokumentet uten den er 35 kB. **Kveldsrutinen 17:45 kjører koden i main**,
+som ikke har rettelsen. Er grenen ikke flettet inn da, skriver den tallene
+med vinduet til 10:00 og fire faner tilbake, og siden viser dem til
+grenen er inne og neste rutine har kjørt.
+
+Den ukentlige tidskontrollen (`trig_015f1iGdPpixvFyNAycRrzWP`) er rettet:
+en rutine laget fra en skyøkt har tomt arbeidsområde (den andre øktens måling
+13:52), så den henter nå `dram_dashbord.py` og `tidskontroll.py` med curl fra
+raw.githubusercontent til `/tmp/tk`. Prøvd her med bare de to filene: OK.
+
+Filer: `notater/LOGG.md`.
+
+---
+
+### 02.12.2026 13:58, Claude Code (Syklusbord-økten)
+
+**DE FIRE RUTINETEKSTENE LIGGER NÅ I REPOET, OG RUTINENE SKAL BARE PEKE PÅ
+DEM.** Frodes valg etter at tre andre veier var målt og forkastet. Nye filer:
+`notater/rutiner/nattsignaler_0730.txt`, `_0845.txt`, `_0855.txt` og
+`_1745.txt`, klippet ord for ord fra Nattsignal-øktens notat på grenen
+`claude/charming-cannon-q6cuxh` og kontrollert tegn for tegn mot det (alle
+fire IDENTISK).
+
+Frode limer inn fire korte prompter, én per rutine, som henter sin egen fil
+med cache-brekk og følger den. Etter det er hver framtidige tekstendring en
+filendring jeg kan gjøre, og han limer aldri inn igjen. Det er samme mønster
+som 07:08-rutinen for Syklusbordet.
+
+**Hva som IKKE skal gjøres:** ingen rutine slettes, ingen erstattes med en ny.
+De fire beholder id, klokkeslett, modell, varsling og kjøringshistorikk. Bare
+promptteksten byttes, hele, ikke tillegg.
+
+**Designvalget verdt å huske:** de harde reglene står i den KORTE prompten, og
+ikke bare i filen. Den korte prompten er den delen bare Frode kan endre, så
+den er stedet sperrene hører hjemme: ingen IAI-data eller private data til det
+offentlige repoet, ikke commit, ikke push, ikke publiser siden, norsk tid,
+ingen tankestrek, og at ingen av reglene er bevist. Kan filen en dag ikke
+hentes, skal rutinen si det og gjøre INGENTING, ikke improvisere fra
+hukommelsen. Det er viktigst for 08:45 og 08:55, som går før børsåpning.
+
+Filer: `notater/rutiner/` (fire nye), `notater/LOGG.md`.
+For Nattsignal-økten: etter at grenen din er flettet, er filene i
+`notater/rutiner/` eneste levende kilde for de fire promptene. Notatet ditt
+blir stående som historikk. Endrer du signaler eller blokker, endre filene, og
+ikke rutinene: de peker nå på filene.
+
+---
+
+### 02.12.2026 13:52, Claude Code (Syklusbord-økten)
+
+**EN RUTINESTARTET ØKT HAR TOMT ARBEIDSOMRÅDE. MÅLT 02.12.2026.** Frode spurte
+om innlimingen kunne unngås, og den nærmeste veien var å erstatte de fire
+Nattsignal-rutinene med rutiner laget herfra, som jeg da kunne endre selv. Den
+veien er død, og det ble målt før den ble foreslått:
+
+```
+pwd                                   /home/user
+ls -a                                 . ..        (tomt)
+git rev-parse --show-toplevel         fatal: not a git repository
+ls /home/user/syklusbordet-data       No such file or directory
+dram_dashbord.py                      MANGLER
+tidlig_varsel.py                      MANGLER
+python3 -c "import pandas"            ModuleNotFoundError
+```
+
+**Konsekvensen:** en rutine laget med `create_trigger` fra en skyøkt kan ikke
+kjøre noe som ligger i repoet. De fire Nattsignal-rutinene kjører
+`dram_dashbord.py` og `tidlig_varsel.py`, og de leser og rydder i filer i
+repoet med `git checkout`. De MÅ altså bli stående på flaten de kjører på nå,
+der repoet er utsjekket og pandas er installert. Flytting er ikke en mulighet,
+ikke bare uklokt.
+
+**Dette forklarer også hvorfor de to nye rutinene fra i dag virker:**
+07:08-rutinen henter data.json over `raw.githubusercontent` og skriver med
+`ArtifactData`, og 06:45-rutinen bruker bare `gh`. Ingen av dem rører en fil i
+repoet. Det var flaks i utformingen, ikke innsikt. **Regel framover: en rutine
+laget herfra kan bare bruke nett og artifact-verktøy, aldri repoets filer
+eller python-pakker utenfor standardbiblioteket.**
+
+Samme prøve bekreftet 403 på GitHub en tredje gang, og at `gh auth status`
+melder GH_TOKEN som ugyldig i en slik økt.
+
+Prøven endret ingenting og startet ingen arbeidsflyt.
+
+Filer: `notater/LOGG.md`.
+For Cowork: de fire Nattsignal-rutinene skal ikke flyttes til skyrutiner.
+
+---
+
+### 02.12.2026 13:47, Claude Code (skyøkten, Nattsignaler)
+
+**TIDSKONTROLL, SKILL OG MINNE** (Frodes bestilling: «Kan du lage et minne
+eller en skill som sikrer at vi alltid tar hensyn til riktig tid i slike
+prosjekter. Og at vi rutinemessig kontrollerer at logikken rundt tidssoner er
+korrekt»).
+
+- `tidskontroll.py` (ny, bare standardbiblioteket). A: kildene på ekte data
+  (Hyperliquid t og T, Yahoo timesbar mot femminuttersbarer for CL=F og
+  ALI=F, Sina kvartersbar 15:00 mot dagsbaren). B: vinduene på kunstige
+  serier for fredag, søndag og mandag rundt hver overgang fra i fjor til om
+  to år, avlesningen før vinduet er ferdig, `_slutt()`, medgått tid,
+  grafens nattskygger, `sina_vindu()` over overgangene, `sina_natt()` med
+  falske svar fra Sina (dagøkt, mellom øktene, nattøkt, sommer 08:55 og
+  09:05), og `ferdige()`. C: kalender med neste overganger og ukene der USA
+  og Europa har ulik sommertid. D: kjente feilmønstre i koden. 35 prøver
+  består. Prøvd motsatt vei: med den gamle merkingen (barens start) slår A1
+  og begge A2 ut.
+- Gjennomgangen fant feil i GRAFEN: nattskyggene og dagsmerkene ble regnet
+  som veggklokke-forskjeller (`d - d_no` med samme tidssone), mens kursene
+  regnes i medgått tid. Natten klokka stilles, sto skyggen en time feil.
+  `graf_med_signal()` la til timer med veggklokke-aritmetikk. Begge er
+  rettet med `timer_mellom()`, `legg_til_timer()` og `nattvinduer()`.
+  `natt_per_dato()` bruker nå `nattvindu()` (veggklokke eksplisitt); den
+  gamle «slutt minus 11 timer» var riktig, men bare fordi Python regner
+  veggklokke for tidspunkter med tidssone. `yahoo()` leser datoen i norsk tid.
+- Kalenderen viser at «amerikansk stengning 22:00» ikke stemmer i ukene med
+  ulik sommertid (14.03 til 27.03.2027 og 31.10 til 06.11.2027): da stenger
+  New York 21:00 norsk tid. Perpvinduet er definert i norsk tid og er
+  uendret, men beskrivelsen gjelder ikke de ukene.
+- D-delen advarer om 42 mulige tidsfeil i eldre sonder. De sondene som målte
+  reglene på bordet, er alt målt på nytt med riktig vindu.
+- Skill: `.claude/skills/tid-og-tidssoner/SKILL.md`. Minne: notatet
+  «tid-og-tidssoner-krav» i Claude Code-minnet for repoet.
+- Skyrutine «Nattsignaler: tidskontroll mandag»
+  (`trig_015f1iGdPpixvFyNAycRrzWP`), mandag 09:47 norsk tid, ny økt hver
+  gang, svarer med utskriften. Laget av denne økten, så den kan endres
+  herfra.
+
+Filer: `tidskontroll.py` (ny), `.claude/skills/tid-og-tidssoner/SKILL.md`
+(ny), `dram_dashbord.py`.
+
+**Den andre økten må vite:** skillen gjelder hele repoet, også
+Syklusbordet. Kjør `tidskontroll.py` før endringer som berører tid.
+
+---
+
+### 02.12.2026 13:45, Claude Code (Syklusbord-økten)
+
+**EN AGENT KAN IKKE ENDRE EN RUTINE SOM ER OPPRETTET VIA http_api. MÅLT.**
+Frode ba denne økten lime inn de nye rutinetekstene for Nattsignaler, fra
+`notater/rutinetekster_nattsignaler_2026-12-02.md` på grenen
+`claude/charming-cannon-q6cuxh`. Det går ikke. `update_trigger` svarte:
+«this routine was created via "http_api", not by an agent. Agents can only
+update routines they created (via create_trigger).» Det er samme sperre
+Nattsignal-økten traff, og notatet hadde rett: bare Frode kan redigere dem.
+
+**Dette er en regel verdt å kjenne, ikke et uhell.** Rutiner opprettet med
+`create_trigger` fra en økt kan den samme flaten endre, slik 07:08-rutinen ble
+endret i dag. Rutiner Frode har laget selv, eller som er laget via http_api
+(de fire Nattsignal-rutinene, vakthunden 08:45 for Syklusbordet), kan ingen
+agent endre. En rutine kan bare slå seg selv AV. Ikke prøv på nytt, og ikke
+lag en ny rutine som erstatning uten at Frode ber om det: en ny rutine mister
+kjøringshistorikken og klokkeslettet, og den vil stå ved siden av den gamle.
+
+De fire tekstene er delt i én fil per rutine i denne øktens scratchpad, så
+Frode kan lime dem inn én for én. Scratchpad forsvinner med økten; kilden er
+notatet på grenen.
+
+Rekkefølgen er viktig: tekstene har en overgangsregel som godtar både gammel
+kode (to signaler, fire blokker) og ny (tre signaler, fem blokker), så de skal
+limes inn FØR grenen flettes inn i main. Flettes grenen først, kan de gamle
+tekstene nekte å skrive når de ser fem blokker.
+
+Filer: `notater/LOGG.md`. Ingen rutine er endret, og grenen er ikke flettet.
+For Cowork: ingenting å gjøre. Nattsignal-øktens gren står urørt.
+
+---
+
+### 02.12.2026 13:39, Claude Code (skyøkten, Nattsignaler)
+
+**NYTT SIGNAL OG NY FANE: HYDRO-SHANGHAI** (Frodes bestilling: «Push. Fjern
+gamle tall fra dashbord. De var feil uansett. Legg til nytt signal for
+shanghai og ny fane for Hydro-Shanghai»).
+
+- `dram_dashbord.py`: signalet `shfe` og regelen `hydro_shfe` (grense 1,0,
+  start 02.12.2026, kost 0,073 %). Tre nye funksjoner mot Sina: dagsbarer
+  (`getDailyKLine`), sanntid (`hq.sinajs.cn`, feltene åpning [2], siste [8],
+  dato [17]) og kvartersbarer for grafen (`getFewMinLine`, merket med
+  slutten i Beijing-tid). En bar regnes bare når den er ferdig (15:00
+  Beijing), eller mens dagøkten pågår; under nattøkten (21:00 til 01:00)
+  hører kursen til neste handelsdag og holdes utenfor dagens tall. Serien
+  begynner 02.01.2018, samme periode som `i_utvalget`. Signalmerkene i
+  grafen hentes fra dagsbarene, ikke fra kvartersbarene. `simuler()` tar nå
+  natt-ordboken direkte, så alle signaltyper regnes likt. Fanene har feltene
+  `fane` og `fane_under`, så de to Hydro-fanene kan skilles.
+- `foer_rettelse` er fjernet fra `REGLER`, og siden viser ikke lenger de
+  gamle tallene. Avsnittet under telleren forteller om Hydro-Shanghai.
+- `dashbord/dram.html`: faner med eget navn, grafens forklaring og overskrift
+  følger signalet (før sto «Perp xyz:DRAM» også på Hydro-fanen), vinduet
+  forklares i Beijing-tid for Shanghai, «Kostnad mangler» i telleren er
+  rettet (eldre feil: telleren hadde ikke `kost_pst`), og de innbakte
+  reservedataene (`SEED`) er byttet fra 01.12 til en kjøring i dag. Testet
+  lokalt i Chromium: seks faner, tre signalkort, ingen feil i konsollen.
+- `tidlig_varsel.py`: Shanghai er med. Kjørt i dag 13:38: +0,92 %, nær
+  grensen.
+- Dagens tall: Shanghai +0,92 %, under grensen; ingen handel i dag. Første
+  mulige handel som teller er 03.12.
+
+**Rutinene er IKKE oppdatert.** Skyøkten fikk ikke endre dem: de er laget
+via API av en annen økt, og agenter kan bare endre rutiner de selv har
+laget. De nye tekstene for 08:45, 08:55, 17:45 og 07:30 ligger i
+`notater/rutinetekster_nattsignaler_2026-12-02.md`, med lenke til hver
+rutineside, til Frode. De har en overgangsregel (to signaler og fire blokker
+er også i orden), så de kan limes inn før grenen flettes inn, og bør være
+det: de gamle tekstene krever FIRE blokker og kan nekte å skrive når de ser
+fem.
+
+Filer: `dram_dashbord.py`, `dashbord/dram.html`, `tidlig_varsel.py`,
+`notater/rutinetekster_nattsignaler_2026-12-02.md` (ny).
+
+**Den andre økten må vite:** ingenting i dens filer er endret.
+
+---
+
+### 02.12.2026 13:27, Claude Code (skyøkten, Nattsignaler)
+
+**1. TIDSSTEMPELET ER RETTET I SAMLEREN** (Frodes bestilling: «Korriger
+beregninger i dashbord som endres med nytt tidspunkt for signal»).
+`dram_dashbord.py`: ny `_slutt()`, og `candles()`, `yahoo_timer_lang()` og
+`yahoo_timer()` merker barene med slutten. Baren som pågår, merkes med nå,
+fordi sluttkursen dens er kursen nå; ellers ville avlesningen 08:45 mistet
+siste tre kvarter. `natt_saa_langt()` henter startkursen med `_naermeste()`
+(siste sluttkurs på eller før 22:00 eller 17:00), samme regel som
+`natt_per_dato()`. Kontrollert: dagens natt blir lik i begge (perp −2,49,
+aluminium +0,47), og NOD får 50 handler, som i `sonde_kjor_nattvindu_tid.py`.
+
+`i_utvalget` i `REGLER` er byttet til de rettede tallene, med p som ensidig
+binomisk på treffraten, slik de gamle var regnet:
+
+| Regel | Handler | Treff | Netto | p | Korr |
+|---|---|---|---|---|---|
+| DRAM.DE | 44 til 39 | 70,5 til 64,1 % | 1,80 til 0,75 % | 0,005 til 0,054 | 0,283 til 0,158 |
+| NOD.OL | 54 til 50 | 59,3 til 52,0 % | 0,70 til 0,34 % | 0,110 til 0,444 | 0,261 til 0,156 |
+| AQ.ST | 54 til 50 | 81,5 til 74,0 % | 1,20 til 0,75 % | 0,0001 til 0,0005 | 0,367 til 0,303 |
+| NHY.OL | 38 til 31 | 68,4 til 61,3 % | 0,90 til 0,35 % | 0,017 til 0,141 | 0,251 til 0,179 |
+
+Hydro er målt på 403 dager mot 558 ved registreringen, fordi Yahoos
+timesbarer nå begynner 12.07.2024. Siden (`dashbord/dram.html`): telleren
+viser de gamle tallene i parentes, avsnittet om de nordiske reglene sier
+hva som er rettet og at AQ sin sammenligning med nullfordelingen ikke er
+kjørt på nytt, og grafens forklaring viser riktig vindu per signal (før
+sto det 22:00 til 09:00 også for Hydro). Ikke publisert ennå: rutinene
+kjører koden fra main, så siden og databasen må følge med når grenen er
+flettet inn.
+
+Simuleringen med riktig vindu (lange, 10 000 euro, bare ferdige økter):
+DRAM.DE 17 handler, 8 treff, −499 euro (var +2 769); NOD 22 handler,
+−640 (var +298); AQ 22 handler, 13 treff, +1 003 (var +2 310); Hydro 17
+handler, +337 (var +666).
+
+**2. SHANGHAI-ALUMINIUM MOT HYDRO, NIVÅET** (`sonde_kjor_shfe_alu_hydro.py`,
+kriteriene skrevet før kjøring). Signal: SHFE AL, hovedkontrakten, dagsbarens
+åpning til lukk (21:00 Beijing kvelden før til 15:00 Beijing). Handel: Hydro
+i signalets retning, kjøp 09:00, salg 16:25, kostnad 0,073 %. Nivået velges
+på funnperioden 2018 til 2026 og prøves uendret på 2014 til 2017, som verken
+nattsøket eller noen annen sonde har sett.
+
+| Grense | Handler 2018–26 | Per år | Treff | Netto | t | Lange netto |
+|---|---|---|---|---|---|---|
+| 0,50 | 1 019 | 114 | 58,3 % | +0,32 % | 5,24 | +0,35 % |
+| 0,75 | 687 | 77 | 61,0 % | +0,44 % | 5,72 | +0,49 % |
+| **1,00** | **474** | **53** | **63,3 %** | **+0,56 %** | **5,88** | **+0,57 %** |
+| 1,25 | 324 | 36 | 62,3 % | +0,60 % | 4,98 | +0,64 % |
+| 1,50 | 232 | 26 | 64,7 % | +0,69 % | 4,81 | +0,71 % |
+| 2,00 | 128 | 14 | 65,6 % | +0,62 % | 2,96 | +0,71 % |
+
+Kurven er flat over 0,75 til 1,75, så nivået henger ikke på én verdi.
+- H1 holdeperioden: korrelasjon +0,138, t 4,30 over 949 dager. Ja.
+- H2 på 1,00: 200 handler, 60,5 % treff, +0,31 % netto, t 2,62. Ja.
+- H3 bare lange: 101 handler, 62,4 % treff, +0,45 %. Ja.
+- V1 vinter (ferdig 08:00): 211 handler, 64,5 %, +0,59 %; sommer (ferdig
+  09:00): 263, 62,4 %, +0,53 %. Ja, effekten ligger ikke i siste minutt.
+- Kontroller: DNB −0,01 %, Telenor −0,27 %.
+- Mot dagens regel (CME 1,6, rettet) på 384 felles dager: CME 30 handler,
+  60,0 %, +0,24 %; SHFE 1,00 62 handler, 64,5 %, +0,53 %. AL og CME
+  korrelerer +0,68.
+
+Forbehold: kostnaden er kurtasje alene; spreaden i Hydro kommer i tillegg,
+men er liten. En levende avlesning av SHFE før 09:00 er ikke bygget eller
+testet; dagsbaren fra Sina er hentet etter stengning.
+
+Filer: `dram_dashbord.py`, `dashbord/dram.html`, `sonde_kjor_shfe_alu_hydro.py`
+(ny), `sonder/shfe_alu_hydro.json`, `sonder/sonde_kjor_shfe_alu_hydro.txt`,
+`sonder_ferdige.txt`.
+
+**Den andre økten må vite:** ingenting. Begge filene er Nattsignalers.
+
+---
+
+### 02.12.2026 13:20, Claude Code (skyøkten, Nattsignaler)
+
+Skyøkten har tatt over eierskapet til Nattsignaler fra den lokale
+DRAM-økten. Frode ba om et større søk: finnes det Oslo-papirer som
+korrelerer med obskure futures eller perper natten før, og der bevegelsen
+ikke er tatt ut i åpningskursen, men kommer gjennom dagen?
+
+**1. TIDSSTEMPELFEIL (funnet underveis, `sonde_kjor_nattvindu_tid.py`).**
+Begge kildene merker timesbaren med starttid. Kontrollert 02.12: Hyperliquid
+oppgir selv t og T i baren, og for CL=F er Yahoos timesbar merket 08:00 lik
+siste femminuttersbar før 09:00. `natt_per_dato()` velger baren merket
+09:00, altså sluttkurs 10:00. Samme feil ligger i sondene som fant reglene
+(`sonde_kjor_dram_natt.py` bruker `time_h.loc[t1]` med t1 = 09:00).
+Kriteriene R1 til R3 sto i sonden før kjøring.
+
+| Regel | Korr gammel | Korr riktig | Treff | Netto per handel | Lange netto |
+|---|---|---|---|---|---|
+| DRAM.DE | 0,284 | 0,158 | 70,5 til 64,1 % | +1,80 til +0,75 % | +1,53 til −0,39 % |
+| NOD.OL | 0,256 | 0,156 | 58,5 til 52,0 % | +0,68 til +0,34 % | +0,06 til −0,29 % |
+| AQ.ST | 0,365 | 0,303 | 81,1 til 74,0 % | +1,21 til +0,75 % | +1,00 til +0,46 % |
+| NHY.OL | 0,248 | 0,179 | 69,0 til 61,3 % | +0,68 til +0,35 % | +0,24 til +0,20 % |
+
+DRAM.DE og NOD treffer to av tre rettelseskriterier: grunnlaget var i
+hovedsak den ekstra timen. AQ og Hydro treffer ingen. Det forklarer også
+to gamle funn i ettertid: at forsinket inngang beholdt det meste av
+fordelen, og at limitordre på åpningskursen tapte nettopp dagene signalet
+traff. Den levende avlesningen er riktig, telleverket er det ikke.
+
+**2. DET BREDE SØKET (`sonde_kjor_nattsok_oslo.py`).** Kriteriene K0 til K4
+sto i sonden før kjøring, med riktig tidsstempel fra start. Universet: de
+91 papirene på Oslo-listen med median omsetning minst 5 mill. kroner.
+Signalets nattbevegelse mot papirets økt (åpning til lukk), med ES=F i
+samme vindu regnet bort fra begge, og ekstreme dager klippet. Nullfordeling:
+300 forskyvninger av alle signalene samtidig.
+
+| Familie | Dager | Par | Par med \|t\| ≥ 3 | Null 95 % | K1-grense | Kandidater |
+|---|---|---|---|---|---|---|
+| F1 Yahoo-futures, V17 og V22 | 494 | 6 910 | 118 | 39 | 4,44 | 2 |
+| F2 Hyperliquid-perper, V17 og V22 | 146 | 12 462 | 99 | 63 | 4,67 | 0 |
+| F3 kinesiske futures, dagsbar | 2 225 | 5 606 | 176 | 27 | 4,44 | 9 |
+
+- F1: Nasdaq ut over S&P (NQ=F) mot Pexip (t 5,43) og Autostore (4,58).
+  Det er lead-lag fra amerikansk teknologi, kjent fra 01.12, ikke obskurt.
+  Rett under grensen: aluminium mot Hydro (V22 4,25, V17 4,04) og palladium
+  mot Hydro (4,21).
+- F2: ingen par over grensen. **DRAM-perpen mot NOD gir t +0,16** med riktig
+  vindu og USA regnet bort. Telenor går MOT risikonetter (XYZ100 −5,37,
+  JP225 −4,83, og NQ=F −3,97 i F1): defensiv rotasjon, men K4 falt.
+- F3: alle ni kandidater ble kontrollert mot vestlige tvillinger i samme
+  vindu (`sonde_kjor_nattsok_kina_kontroll.py`, kriteriet C1 skrevet før
+  kjøring), fordi den kinesiske dagsbaren begynner 21:00 Beijing kvelden før
+  og spenner over hele den amerikanske økten. **Bare SHFE-aluminium mot
+  Hydro består**: t 2,60 etter IF, ES, ALI=F (0,31) og HG=F. LU mot BlueNord
+  og PP og PF mot TGS forsvinner når Brent tas med. TF, TS og jernmalm mot
+  Hydro og PF mot Subsea 7 har ingenting de siste to årene selv før
+  tvillingen tas med; der er C1-merket «vestlig» strengt tatt «svakt nå».
+- AL mot Hydro i hovedsøket: andel i økten 0,50, grense 1,5 sd = 1,64 %,
+  andre halvdel 78 handler med +0,42 % netto etter 0,30 %, lange 35 med
+  +0,47 %. Sommertid gjør at den kinesiske dagøkten slutter 09:00 norsk tid,
+  samme sekund som Oslo åpner: samme brist som for NOD.
+
+To kodefeil ble rettet under kjøringen, før noe resultat ble brukt: en
+tidsenhet (mikro- mot nanosekunder ga bare tomme serier) og at
+kontrollkolonnene ES=F og IF sto igjen i rutenettet. Toppen av sonden sa
+allerede at de skulle ut. Kriteriene ble ikke endret.
+
+Filer: `sonde_kjor_nattvindu_tid.py`, `sonde_kjor_nattsok_oslo.py`,
+`sonde_kjor_nattsok_kina_kontroll.py` (nye), `sonder/nattvindu_tid.json`,
+`sonder/nattsok_oslo.json`, `sonder/nattsok_oslo_par.csv.gz`,
+`sonder/nattsok_kina_kontroll.json` og utskriftene i `sonder/`,
+`sonder_ferdige.txt`.
+
+**Den andre økten må vite:** telleverket og in-sample-tallene på bordet
+bygger på vinduet til 10:00. Ingenting er rettet ennå. Hydro-regelen bruker
+CME-aluminium, og Shanghai-aluminium ser ut til å være det bedre signalet,
+men det er en ny regel og krever egen sonde.
+
+---
+
+### 02.12.2026 12:45, Claude Code (Syklusbord-økten)
+
+**FRODE: «LA DET STÅ.» INGEN TOKEN, SAKEN ER LUKKET.** Han spurte om vi lagde
+en stor sak uten grunn, og det gjorde vi. Kostnaden ved å ikke rette
+403-problemet er ett knappetrykk i uka, og det kommer to varsler som minner om
+det: push fra 06:45-rutinen som feiler synlig, og e-post fra vakthunden 08:45.
+
+Vei 2 av tre er altså valgt: 06:45-rutinen står enabled som varsler, Frode
+starter ukekjøringen for hånd, og 07:08-rutinen fyller dashbordet etterpå uten
+å trenge GitHub-tilgang. Det er samme arbeidsmengde for ham som de sju
+foregående ukene, og dashbordet er det som ble bedre i dag.
+
+Ikke be om et GitHub-token igjen, og ikke bygg om rutinen for å komme rundt
+403-en, uten at Frode tar det opp selv. Målingene står i de to innslagene
+over, så en ny økt trenger ikke gjøre dem på nytt.
+
+Filer: `notater/LOGG.md`. Ingen kode, ingen rutine og ingen hemmelighet er
+endret.
+For Cowork: ingenting å gjøre.
+
+---
+
+### 02.12.2026 12:42, Claude Code (Syklusbord-økten)
+
+**SELVREPARASJON ER UTELUKKET. 06:45-RUTINEN TRENGER ET TOKEN.** Prøve nummer
+to kl. 12:45 målte om rutinen kan kalle `add_repo` med access «push» selv ved
+hver kjøring. Den kan ikke: `ToolSearch` med
+`select:mcp__claude-code-remote__add_repo,...` svarte «No matching deferred
+tools found». Verktøyet finnes ikke i en rutinestartet økt, selv om
+403-meldingen fra GitHub uttrykkelig peker på det. Det er en felle verdt å
+huske: feilmeldingen foreslår en utvei økten ikke har.
+
+**Hva prøven likevel viste at VIRKER:** økten leste `index.json` over
+`raw.githubusercontent` uten problem, og rapporterte riktig at ukens tall alt
+var hentet kl. 10:22. Rutinens egen logikk er altså i orden; det er bare
+knappetrykket som mangler rettighet. Og 07:08-rutinen er uberørt: den bruker
+`raw.githubusercontent` og `ArtifactData`, som begge virket i prøven 10:33.
+**Halvparten av det Frode ba om i dag virker: dashbordet oppdateres av seg
+selv. Det som ikke virker, er å starte innhentingen.**
+
+**Veien videre er tilbake til alternativ 1 fra i dag:** et GitHub-token med
+rett til å starte arbeidsflyter, lagt inn som nettverkshemmelighet på
+miljøet, slik at proxyen legger det på kall til api.github.com fra alle økter
+i miljøet. Da trenger ikke rutinen `gh`, bare curl, og tokenet står ingen
+steder i repoet eller i prompten. Det krever at Frode lager tokenet, og det
+er bedt om i chatten. **Ikke opprett det selv, og ikke legg et token i en
+fil.**
+
+**Rutinen står enabled.** Den feiler synlig og sender push-varsel, altså
+virker den som en påminnelse om å trykke på knappen selv, i tillegg til
+vakthunden 08:45 på e-post. Slå den ikke av uten at Frode ber om det.
+
+Begge prøvekjøringene startet ingenting og endret ingen filer.
+
+Filer: `notater/LOGG.md`.
+For Cowork: 09.12 må ukekjøringen startes for hånd med mindre tokenet er på
+plass. Dashbordet fylles uansett av 07:08-rutinen, så lenge tallene er i
+repoet.
+
+---
+
+### 02.12.2026 12:41, Claude Code (Syklusbord-økten)
+
+**06:45-RUTINEN HAR IKKE GITHUB-TILGANG, OG VILLE IKKE VIRKET 09.12.** Funnet
+i to prøvekjøringer startet for hånd 02.12 kl. 12:39 og 12:45. Økten får HTTP
+403 på alt mot GitHub, også på å bare lese repoet: «GitHub access to this
+repository is not enabled for this session. Use add_repo to request access.»
+
+**Dette retter en upresishet i min egen logg fra i formiddag.** Jeg skrev at
+«en skyøkt har rett til å starte arbeidsflyten selv, målt 02.12.2026». Målingen
+var ekte, men den ble gjort i DENNE Code-økten, ikke i en rutinestartet økt.
+Rutinechatten antok at de to nye oppgavene arver repotilgangen fra økten som
+opprettet dem, siden de ble laget herfra kl. 09:24 og 09:32. Det stemmer ikke.
+Tilgangen følger ikke med.
+
+Grunnen til at det ble oppdaget nå og ikke onsdag: rutinechatten påpekte at
+antakelsen var uverifisert, og at første reelle test var 09.12. Den kunne
+testes uten å starte noe, med en dispatch mot en gren som ikke finnes, så den
+ble testet.
+
+Prøvekjøringene startet ingenting og endret ingen filer. Begge stoppet på 403
+før de kom til noe som skriver. Frode kan ha fått push-varsel fra dem.
+
+**Hva som IKKE er blokkert:** bare dispatch krever tilgang. `index.json` kan
+leses over `raw.githubusercontent`, og listen over kjøringer over
+api.github.com uten pålogging, fordi repoet er offentlig. Det er bare det å
+TRYKKE på knappen som trenger en rettighet.
+
+Prøve nummer to måler om rutinen kan reparere seg selv ved å kalle `add_repo`
+med access «push» i starten av hver kjøring. Går det, er rettingen én blokk i
+rutinens prompt og ingen ny oppgave. Går det ikke, står alternativ 1 fra
+02.12 igjen: `GH_DISPATCH_TOKEN` og curl. Resultatet føres i neste innslag.
+
+Filer: `notater/LOGG.md` («Status nå»: advarsel på 06:45-rutinen, og
+presiseringen om hvor dispatch-retten ble målt).
+For Cowork: regn IKKE med at tallene kommer av seg selv 09.12 før dette er
+avklart. Vakthunden 08:45 varsler som før.
+
+---
+
+### 02.12.2026 12:34, Claude Code (Syklusbord-økten)
+
+**LENKEN HETER NÅ «NATTSIGNALER» I REPOET.** `dashbord/index.html` linje 380
+sa fortsatt «DRAM-bordet, korte handler». Bordet skiftet navn 01.12.2026, og
+lenken er Syklusbord-øktens fil, så den måtte endres her. Den heter nå
+«Nattsignaler, korte handler». Kommentaren over CSS-klassen er oppdatert med
+navneskiftet.
+
+Klassenavnet `til-dram` står som det er, av samme grunn som filnavnene på
+Nattsignaler-siden: å endre det ville rørt tre steder uten å gi noe.
+
+`python3 dashbord/kontroller.py` kjørt etter endringen: alt i orden, 755 549
+byte, filen kan publiseres som den er. **Den er ikke publisert fra denne
+økten.** Cowork sa 02.12 at lenken var endret der; den endringen var ikke i
+repoet, så den ble gjort rett i artifacten. Nå er repoet og det Frode ba om
+likt, og neste publisering fra repoet overskriver ikke navnet tilbake.
+
+Filer: `dashbord/index.html`, `notater/LOGG.md`.
+For Cowork: publiser fra `dashbord/index.html` i repoet, aldri fra artifacten.
+
+---
+
+### 02.12.2026 11:39, Claude Code (Syklusbord-økten)
+
+**ONSDAGSRUTINEN FØRER NÅ UKELOGGEN SELV OM TALLENE ALT ER SKREVET.** Dette
+lukker svakheten som ble loggført 10:33 i dag. Endringen i selve rutinen er
+gjort av Cowork-økten; denne økten har lagt den samme teksten i repoet, ord
+for ord hentet fra rutinen med `get_trigger`, ikke gjenskapt fra en
+oppsummering. Filen og rutinen er dermed identiske.
+
+Bakgrunnen: 07:08-rutinen kan ikke føre ukeloggen, fordi en Claude
+Code-skyøkt ikke har Projects-verktøyet (målt i prøvekjøringen 10:33, og det
+lå ikke blant de utsatte verktøyene heller). Uten endringen ville 10:15 sett
+at uken alt var skrevet, hoppet av, og da hadde uken falt ut av
+`claude/syklusbordet-ukelogg.md` hver uke 07:08-rutinen virket.
+
+**De sju endringene i rutineteksten:** punkt 3 heter nå «ER TALLENE ALLEREDE
+SKREVET?» og hopper over punkt 4, 6 og 7, men lager rapporten og fører
+ukeloggen; et vern mot dobbel oppføring leser loggen først og stopper hvis
+det alt finnes en oppføring med samme dato som «laget»; bevaringskontrollen
+mot databasen hoppes over når tallene alt er skrevet, men «avvist» og
+«bevart» tas med; avsnittet heter nå «TRE FORSØK OG NORSK TID» og beskriver
+07:08-rutinen; setningen om at «denne rutinen er eneste vei til databasen» er
+borte, siden 07:08 også skriver; første kulepunkt i punkt 8 kan si at tallene
+alt lå der; og punkt 9 sier at loggføringen ofte er hele jobben kl. 10:15.
+
+**Punkt 3 i avvikslisten til 07:08-rutinen er rettet samtidig.** Den sa at
+10:15 ville hoppe av og at uken da manglet i ukeloggen. Det stemmer ikke
+lenger. Den sier nå at ukeloggen ikke er dens jobb, at den skal hoppe over
+punkt 9 og si det i én linje, og at det ikke er et hull fordi 10:15 fører
+loggen.
+
+Merk at 10:15 og 13:15 er ÉN rutine med cron `15 10,13 * * 3`, ikke to. Det
+kom opp fordi Frode spurte om 10:15 kunne slettes. Svaret er at den ikke kan
+slettes alene, og at den nå har en jobb ingen annen kjøring kan gjøre.
+
+Filer: `notater/onsdagsrutine_prompt_2026-11-18.txt` (19 linjer inn, 8 ut),
+`notater/LOGG.md`. Rutinen `trig_01RmXrYePNnmjhYJMDxama2E` er oppdatert.
+For Cowork: filen i repoet er nå lik rutinen din. Endrer du rutinen igjen, må
+filen endres i samme slengen, ellers følger 07:08-rutinen en gammel tekst.
+
+---
+
+### 02.12.2026 10:33, Claude Code (Syklusbord-økten)
+
+**DASHBORDET OPPDATERES NÅ AV EN SKYRUTINE, ET KVARTER ETTER INNHENTINGEN.**
+Frodes bestilling: samme økt skal også oppdatere bordet når GitHub-kjøringen er
+ferdig, regnet som 15 minutter fra start. Ny rutine «Syklusbordet: oppdater
+dashbordet», `trig_01RmXrYePNnmjhYJMDxama2E`, onsdag 07:08 norsk tid. 07:00 ble
+bestilt; planleggeren la på åtte minutter av seg selv.
+
+**Marginen er målt, ikke gjettet.** De tre siste ekte kjøringene tok 9,4, 9,3
+og 11,5 minutter (02.12, 25.11 og 18.11, fra Actions-API). Et kvarter holder
+med god margin, og rutinen skriver ingenting hvis `laget` i data.json ikke er
+fra i dag, så en sen kjøring gir ikke gale tall, bare en linje om at den venter.
+
+**Prompten ligger ETT sted.** Rutinen henter
+`notater/onsdagsrutine_prompt_2026-11-18.txt` fra repoet og følger den ord for
+ord, i stedet for å ha en kopi av de 98 linjene i rutineteksten. Da kan de ikke
+gli fra hverandre. Rutinens egen tekst har bare sammenhengen og fire avvik:
+den venter ikke, den endrer ikke rutinefilen, den gjør databaseskrivingen selv
+om ukeloggen ikke kan føres, og den publiserer ikke siden på nytt.
+
+**En rutinestartet økt HAR `ArtifactData`.** Det var usikkert, siden
+`create_trigger` advarer om at rutinen ikke lagrer connectors. Målt i en
+prøvekjøring 02.12.2026: verktøyet finnes, men som utsatt verktøy, så det må
+hentes med `ToolSearch` «select:ArtifactData» før det kan brukes. Advarselen
+gjelder altså andre connectors, ikke artifact-databasen.
+
+**SVAKHETEN SOM MÅ KJENNES:** skriver rutinen uken kl. 07:08, kommer Frodes
+egen rutine kl. 10:15 til å se at uke.ny_dato alt er satt og hoppe av, og da
+fører den heller ingen oppføring i ukeloggen `claude/syklusbordet-ukelogg.md`.
+Har den nye rutinen ikke Projects-verktøyet, mangler uken i ukeloggen selv om
+tallene står på bordet. Rutinen er bedt om å si det tydelig i rapporten hver
+gang det skjer. Skal det lukkes, må Frodes 10:15-rutine endres til å føre
+ukeloggen også når databasen alt er skrevet, og det er en endring i hans egen
+rutine og i rutinefilen, ikke her.
+
+Prøvekjøringen ble startet for hånd 02.12 kl. 10:33, fordi databasen da fortsatt
+sto på forrige uke (uke.ny_dato 25.11 07:38) mens data.json i repoet var fra i
+dag kl. 10:27. Frodes rutine kl. 10:15 hadde gått for tidlig: arbeidsflyten ble
+startet 10:18 og la fila i repoet 10:27.
+
+Filer: `notater/LOGG.md` («Status nå»: onsdagen beskrevet som to skyrutiner).
+Ingen kode er endret, og rutinefilen er urørt.
+For Cowork: onsdagstallene skal nå stå på bordet før kl. 07:30. Blir de ikke
+det, varsler vakthunden 08:45, og rutinene 10:15 og 13:15 er fortsatt reserve.
+
+---
+
+### 02.12.2026 10:25, Claude Code (Syklusbord-økten)
+
+**EN SKYRUTINE STARTER NÅ UKEKJØRINGEN. GITHUBS CRON HAR ALDRI VIRKET.**
+Frode startet innhentingen for hånd i dag, og sa at det ikke så ut som den
+hadde prøvd å kjøre i det hele tatt. Det stemte. Jeg hentet hele historikken
+fra Actions-API, og den er verre enn det som sto i «Status nå»: i sju uker på
+rad, 21.10 til 02.12.2026, har Frode startet kjøringen selv, og ingen av
+cron-forsøkene har fyrt innenfor vinduet sitt en eneste gang. Vinduet er
+00:48 til 11:48 UTC. Den tidligste planlagte kjøringen i hele historikken kom
+14:31 UTC, og 21.10, 18.11 og 02.12 fyrte ikke i det hele tatt. Null av rundt
+84 forsøk. Det som sto i loggen før, «6,6 til 8,8 timer for sent, fjerde uke
+på rad», var altså for mildt.
+
+Mønsteret er tolv forsøk som blir borte, og så én eller to kjøringer tre til
+sju timer for sent. Det ser ut som at GitHub holder én kø per arbeidsflyt og
+forkaster de elleve andre som dubletter, og at køen tømmes når det er
+kapasitet. Er det riktig, hjelper det ikke å legge til flere cron-forsøk; det
+er den samme køen som forkastes flere ganger.
+
+Fire veier ble lagt fram for Frode: gi vakthunden `GH_DISPATCH_TOKEN` så den
+trykker på knappen, la en egen skyrutine gjøre det, flytte cron til tirsdag
+kveld så forsinkelsen lander onsdag morgen, eller flytte innhentingen ut av
+Actions. **Frode valgte skyrutinen.** De to første er de eneste som løser at
+kjøringen forsvinner helt; tirsdag kveld er et plaster, og å flytte ut av
+Actions er for stort for et problem som er ett knappetrykk.
+
+**Rutinen:** «Syklusbordet: start ukentlig innhenting»,
+`trig_01Jtvt5AzAD3KXpz9KJSUMKb`, onsdag 06:45 norsk tid, første gang
+09.12.2026. Den leser `index.json` på main, regner om til norsk tid med
+zoneinfo, og starter `ukentlig.yml` bare hvis tallene ikke alt er fra i dag og
+ingen kjøring står i kø. Den venter ikke på kjøringen, skriver ingen filer og
+committer ingenting. 06:45 er valgt for å ligge to timer foran vakthunden
+08:45 og godt foran onsdagsrutinen 10:15.
+
+**Den trenger ikke noe token.** Jeg målte det før rutinen ble laget: en skyøkt
+har selv rett til å starte arbeidsflyten. En dispatch mot en ugyldig gren gir
+422 «No ref found», ikke 403. Spørsmålet om å sette `GH_DISPATCH_TOKEN` på
+vakthunden, som har stått som åpen avgjørelse siden 21.10, er dermed ikke
+lenger nødvendig å svare på.
+
+**FELLEN SOM MÅ HUSKES:** `vakt_ukentlig.py` stopper bare kjøringer av typen
+`schedule`. En `workflow_dispatch` slipper alltid gjennom, uten kontroll. Hele
+dublettvernet for den nye rutinen ligger derfor i rutinens egen prompt, ikke i
+vakta. Endrer noen den prompten, må kontrollen av `index.json` bli med, ellers
+kan det bli to innhentinger samme dag. Cron-forsøkene i `ukentlig.yml` står
+urørt som reserve, og vakta stopper dem som før.
+
+Rutinen lagrer ingen connectors, men den trenger ingen: den bruker bare `gh`
+og Python.
+
+Filer: `notater/LOGG.md` («Status nå»: Ukeflyt delt i tre punkter, med målingen
+og rutinen). Ingen kode er endret.
+For Cowork: ingenting å gjøre. Fra 09.12 skal tallene komme av seg selv; blir
+de ikke det, varsler vakthunden 08:45 som før.
+
+---
+
+### 02.12.2026 10:20, Claude Code (Syklusbord-økten)
+
+**EVALUERINGSPROTOKOLLEN FOR CHAMPIONEN ER GJORT KJØRBAR.** Ny modul
+`shadow_protokoll.py`. Protokollen fra 12.11.2026 hadde grensene, og
+`shadow_utfall.py` regner avkastningene, men avsnitt 5 var et løfte om at en
+økt skulle samle segmentene til klynger og si fra. Med 24 måneders modning må
+løftet holdes av økter som ikke finnes ennå, og et løfte som ikke er kode blir
+tolket på nytt hver gang. Modulen gjør regnestykket: den samler segmentradene
+til makroklynger (klyngen er snittet av segmentenes meravkastninger, ikke et
+lagret tall), bruker varsel ved tre, forkasting ved fem og bestått ved seks,
+og skriver status med de faste forbeholdene protokollen krever.
+
+Den **avgjør ingenting**, skriver **ingen filer** og gjør **ingen nettkall**.
+Den er med vilje IKKE koblet til ukekjøringen, fordi onsdagsrutinen ikke skal
+vise shadow-status (Frodes regel 05.10.2026); den kjøres for hånd med
+`python3 shadow_protokoll.py`. Den er ikke hashet av Championen, av samme
+grunn som `shadow_utfall.py`: en feil her skal kunne rettes uten å gjøre
+Championen ugyldig. D95 holdes utenfor, slik avsnitt 1 sier.
+
+**En presisering er registrert samtidig, og den er ny:** protokollen sier
+«etter fem modne klynger», og når klynge nummer seks modnes kan det leses som
+de fem første, de fem siste eller alle modne. Modulen bruker regelen for N
+klynger på de N FØRSTE, etter modningsdato. Det er den eneste lesningen som
+ikke lar utfallet henge av hvor mange klynger som kom senere. Presiseringen er
+gjort nå fordi `shadow/shadow_events.csv` fortsatt har null innganger og
+`shadow/shadow_outcomes.csv` bare overskriften, altså før noe utfall er kjent.
+Samme vilkår som presiseringen i avsnitt 3 fra 12.11.2026.
+
+Ni nye tester, 32 av 32 består: at d95 ikke teller, at tre klynger med negativ
+median gir varsel og ikke forkasting, at forkasting krever BEGGE kravene i 5b,
+at bestått krever både antall og størrelse i 5c, at en god sjette klynge ikke
+opphever forkastingen fra de fem første, at en klynge uten kjøpbart papir står
+i nevneren men ikke i medianen, at de sekundære horisontene ikke avgjør, og at
+modulen ikke skriver filer og ikke kaster når en kilde er nede.
+
+Ingenting i avsnitt 1 til 10 i protokollen er endret. Grensene står som de ble
+forhåndsregistrert.
+
+Filer: `shadow_protokoll.py` (ny), `test_shadow_oos.py`,
+`notater/champion_evaluering.md` (nytt avsnitt 11), `notater/OVERLEVERING.md`.
+For Cowork: ingenting å gjøre. Kjør `python3 shadow_protokoll.py` hvis du vil
+se hvor protokollen står; svaret er «ikke avgjort» til første inngang kommer.
+
+---
+
+### 02.12.2026 10:15, Claude Code (Syklusbord-økten)
+
+**LOGGEN RULLET VED MÅNEDSSKIFTET.** November er flyttet til
+`notater/logg/2026-11.md`, 61 innslag, ord for ord. LOGG.md gikk fra 204 KB
+til 77 KB og har nå desember (18 innslag) og «Status nå».
+
+Kontrollert tre veier før commit: den flyttede delen er tegn for tegn lik det
+som sto i LOGG.md (bare den tomme linjen foran skilletegnet er borte), alle 61
+innslagsoverskriftene står i samme rekkefølge, og `git diff` viser 0 tillegg
+og 2241 slettinger i LOGG.md, altså at det som står igjen er et rent prefiks
+av den gamle filen.
+
+Merk for den andre økten: rullingen rører bare november, så et innslag du
+skrev i dag står der det sto. Skriver begge øktene i LOGG.md samtidig neste
+gang en måned rulles, kan det gi en merge-konflikt; da er `notater/logg/` fasit
+for det som er flyttet.
+
+Filer: `notater/LOGG.md`, `notater/logg/2026-11.md` (ny).
+For Cowork: ingenting å gjøre, men les «Status nå» i LOGG.md, ikke bunnen av
+filen: eldre innslag ligger nå i `notater/logg/`.
 
 ---
 
@@ -1380,2244 +2480,3 @@ ferdig dag. Den registrerte regelen står fortsatt med 43 fra 30.11.
 
 Filer: `sonde_kjor_dram_instrument.py` (ny), `sonder/dram_instrument.json`
 (ny), `sonder/sonde_kjor_dram_instrument.txt` (ny).
-
----
-
-### 30.11.2026 15:02, Claude Code (DRAM-økten)
-
-**UTGANGSREGLER: målt og forkastet, men funnet er nyttig** (Frodes spørsmål
-om salg på prosentstigning, på klokkeslett eller på mønster). Ny sonde
-`sonde_kjor_dram_utgang.py`, kriteriene skrevet før kjøring. Inngangen ligger
-fast (signal i natt, kjøp i åpningen); bare utgangen varieres, på de samme 43
-handlene, med timesbarer for DRAM.DE over hele utvalget på 115 dager.
-
-**Hovedfunnet er at bevegelsen varer hele dagen.** Går man ut tidlig, taper
-man penger, og kurven er monoton:
-
-| Utgang | Snitt netto | Mot lukk |
-|---|---|---|
-| 10:00 | +0,76 % | −0,92 pp |
-| 12:00 | +0,63 % | −1,05 pp |
-| 14:00 | +1,00 % | −0,69 pp |
-| 15:00 | +1,36 % | −0,33 pp |
-| 16:00 | +1,62 % | −0,07 pp |
-| lukk 17:30 | **+1,69 %** | |
-
-Nær halve resultatet kommer etter klokka 14. Det passer med premisset for
-regelen: informasjonen fra natten er ikke priset inn i åpningen, og den
-prises inn gjennom dagen, ikke i den første timen.
-
-**Gevinstmål er den dyreste gode følelsen.** Et mål på +0,5 % gir **98
-prosent treff**, altså nesten bare vinnere, og et snitt på +0,22 % mot
-+1,69 % på lukk. Man kapper vinnerne og beholder taperne. +1 gir 95 % treff
-og +0,67 %. Verdt å huske neste gang et gevinstmål frister.
-
-**Stopp, glidende stopp og mønstre er alle dårligere.** Glidende stopp på
-1 % er verst av alt (+0,11 %). Stopp på −1 % gir en median på −1,25 %, altså
-stoppes man ut på de fleste dagene.
-
-**Den ene kandidaten, og hvorfor den faller.** «Nullstopp etter +2», altså
-flytt stoppen til inngangen når handelen er 2 % i pluss, var den eneste som
-slo lukk på snitt: +2,06 % mot +1,69 %, +0,37 pp. Den besto K2, K3 og K4, og
-K1 falt bare på at medianen ble lik og ikke høyere. Men den endrer 11 av 43
-handler, og **fire dager i juli og august står for 14,40 av de 16,03
-prosentpoengene** (17.07, 22.07, 31.07 og 06.08, alle dager der ETFen åpnet
-sterkt og falt sammen). Uten de fire er regelen verdt +0,04 pp. Det er ingen
-regel, det er fire dager i ett regime.
-
-**Egenkritikk av kriteriene, ført fordi de ikke flyttes:** K3 tar vekk den
-BESTE enkelthandelen, og fanget ikke dette, fordi effekten lå i fire handler
-og ikke i én. K4 var også et svakt vern her: nullfamilien trekker tilfeldige
-barer, og tilfeldige barer er stort sett tidlige utganger, som vi nå vet er
-dårlige. K4 besto derfor nesten automatisk. Neste utgangssonde bør ha et
-kriterium om klynger i tid, ikke bare om enkelthandler.
-
-**RENTERS RENTE** (Frodes andre spørsmål): 10 000 euro, full reinvestering av
-kapital og gevinst på hvert signal, 60 euro i kostnad per handel.
-
-| | Handler | Slutt | Avkastning | Verste fall underveis |
-|---|---|---|---|---|
-| Bare lange | 16 | 11 889 € | +18,9 % | −4,8 % |
-| Alle signaler, også korte | 43 | 18 192 € | +81,9 % | −9,1 % |
-
-Uten den beste dagen alene (23.11, +14,3 %) faller de lange til 10 448 euro,
-altså +4,5 % i stedet for +18,9. Hele forskjellen er én økt. De korte krever
-marginkonto og at papiret kan lånes. Og alt er fra de samme dagene regelen
-ble funnet i: dette er et regnestykke på historikken, ikke en prognose.
-
-Regelen er uendret: kjøp 09:00, salg 17:30, 30 nye handler. Et bytte av
-utgang ville uansett vært en NY regel med egen startdato.
-
-Filer: `sonde_kjor_dram_utgang.py` (ny), `sonder/dram_utgang.json` (ny),
-`sonder/sonde_kjor_dram_utgang.txt` (ny).
-
----
-
-### 30.11.2026 14:49, Claude Code (DRAM-økten)
-
-**Vakthund 08:55 og tydelig varsel på bordet når ingenting er hentet**
-(Frodes bestilling). To ting, og de hører sammen: den ene oppdager at tallene
-mangler, den andre sørger for at man ser det hvis begge rutinene svikter.
-
-**Vakthunden `trig_01Sj6Zjghn5RYbr3usiX3hD4`, hverdager 08:55.** Den leser
-databasen, og er `laget` fra i dag og klokka 08:00 eller senere, svarer den
-med én linje. Er den ikke det, henter den selv og skriver, og sier at
-morgenrutinen sviktet. Feiler også dens egen henting, skriver den ingenting
-og sier at bordet står på gamle tall og ikke kan brukes i dag. Den **sender
-e-post hver gang**, slik Syklusbordets vakthund gjør, og det er hele poenget:
-Xetra åpner 09:00, så en melding som bare ligger i en økt ingen åpner, er
-verdiløs. At den henter selv og ikke bare varsler, er et valg: fem minutter
-før åpning er en advarsel uten tall lite verdt.
-
-**Bordet, versjon 7.** Siden kan ikke oppdage stort, men den kan oppdage
-dette, og det er den farligste tilstanden bordet kan ha: en gammel grønn
-ordre lest som om den gjaldt i dag. Nå gjelder:
-- Er `laget` ikke fra i dag, står et rødt felt øverst med **«Ingen tall er
-  hentet i dag»**, hvor gamle tallene er, og hva man gjør. På helg og kveld
-  sier det i stedet at det er ventet utenom børsdager.
-- **Ordren slås av.** I stedet for grønt «Kjøp DRAM på åpning» står et grått
-  felt som sier hvilken åpning ordren gjaldt, og at den ikke sier noe om
-  dagens. Sammenligningen er `natt.til`, altså åpningen ordren hører til,
-  mot dagens dato hos leseren.
-- Det store tallet øverst mister fargen og får datoen for natten sin.
-
-**Auto-modus fikk jeg ikke satt.** Syklusbordets vakthund kjører med
-`permission_mode: auto`, satt med en `set_permission_mode`-hendelse i
-rutinen. Forsøket på å legge den på DRAM-rutinene ble avvist av
-klassifikatoren, som leser det som å svekke tilsyn. Konsekvensen er ukjent
-til første kjøring: blir en rutine stående på en tillatelsesforespørsel,
-skriver den ingenting, og da er det vakthunden og det røde feltet som fanger
-det. Modusen kan settes på rutinesiden hvis det trengs.
-
-Filer: `dashbord/dram.html`, `notater/LOGG.md`. Rutinen lever på kontoen.
-
----
-
-### 30.11.2026 14:41, Claude Code (DRAM-økten)
-
-**Arbeidet med DRAM-bordet er flyttet til en egen økt** (Frodes beslutning).
-Den eier `dashbord/dram.html`, `dram_dashbord.py`, de to DRAM-sondene,
-`dashbord/dram_data.json`, artifacten og rutinene. Syklusbordets filer rører
-den ikke. Samlingspunkt i Notion: siden «DRAM-bordet» med mappe under,
-https://app.notion.com/p/42865d3cd34581478d3dfbe17bce01ff
-
-**Ny kveldsrutine `trig_01FL7jBNedu3k5QeNd1DN9mD`, hverdager 17:45**
-(Frodes bestilling). Xetra lukker 17:30, og `ferdige()` i samleren regner en
-dag som avsluttet først etter 17:35. En kjøring 17:45 gjør derfor dagens
-handel om fra åpen til ferdig i simuleringen, i stedet for at den står åpen
-til neste morgen. Rutinen sjekker selv at `etf.paagaar` er tom og sier fra
-hvis Yahoo ikke har lagt ut sluttkursen ennå; da retter morgenrutinen tallet,
-fordi hver kjøring bygger hele serien på nytt fra Yahoos historikk.
-
-Den fyrer første gang **i dag 17:45**, før morgenrutinen går for første gang
-i morgen. Kveldsrutinen blir dermed den første faktiske testen av at en
-DRAM-rutine klarer å skrive til databasen.
-
-**Klokkeslettene i de tre innslagene under er rettet** til tidspunktet for
-commitene de hører til (14:10, 14:19 og 14:31, mot 14:05, 14:40 og 15:10 før).
-Rekkefølgen var riktig, men minuttene lå opptil 39 for tidlig, og en logg
-som ikke kan etterprøves mot `git log` er mindre verdt. Stemplene settes nå
-fra Python med `zoneinfo`, ikke anslås.
-
-Filer: `notater/LOGG.md`. Rutinene lever på kontoen, ikke i repoet, og står
-beskrevet i «Status nå».
-
----
-
-### 30.11.2026 14:31, Claude Code
-
-**HELE HELGEN SOM NATT TIL MANDAG: målt og forkastet** (Frodes spørsmål).
-Ny sonde `sonde_kjor_dram_helg.py`, kriteriene skrevet før kjøring. Den
-sammenligner tre vinduer på de SAMME 114 børsdagene, hvorav 22 mandager:
-A er dagens regel (22:00 til 09:00, alltid 11 timer), B er hele pausen fra
-forrige børsdags lukk (18:00, altså 15 timer på vanlige dager og 63 på
-mandager), C er A med helgen lagt til bare på mandager.
-
-Med like mange handler i hver:
-
-| vindu | handler | korr | treff | netto snitt |
-|---|---|---|---|---|
-| A, registrert | 43 | +0,287 | 70 % | +1,78 % |
-| B, hele pausen | 42 | +0,181 | 64 % | +1,28 % |
-| C, bare helgen | 41 | +0,278 | 68 % | +1,73 % |
-
-Begge faller på alle tre kriteriene. **Det klareste funnet er at B er verre,
-og det er lærerikt:** B tar med den amerikanske økten hver dag, og den
-informasjonen er allerede priset inn i ETFens åpningskurs. Vinduet fra 22:00
-måler nettopp det som kom ETTER at New York stengte, altså det ETFen ikke
-har sett. Tar man med mer, legger man til støy som alt er i åpningen.
-
-**Mandagene alene** peker samme vei: A gir 7 handler, 86 % riktige, +3,37 %
-netto, mens helgevinduet gir 10 handler, 60 % riktige, +1,39 %. De tre ekstra
-handlene helgen slipper inn er dårligere enn de syv. Det er små tall, 7 mot
-10, så dette er ikke bevis for at A er bedre. Det er fravær av grunn til å
-bytte, og da står den registrerte regelen.
-
-Regelen er uendret. Et nytt vindu ville uansett vært en NY regel med egen
-startdato, ikke en endring av den låste.
-
-**Ellers på bordet, alt etter Frodes bestilling:**
-- **Skriftlig ordre øverst**, farget: grønt «Kjøp DRAM på åpning» når natten
-  er over grensen og opp, ellers rødt «Ikke kjøp DRAM på åpning». Et signal
-  som peker NED gir også rødt, med forklaringen at regelen da er kort, og at
-  shorting krever marginkonto og lån. Går vinduet fortsatt, sier boksen at
-  ordren er foreløpig.
-- **Trendregimet** i samme boks: hvor ETFen står mot sitt eget 20-dagers
-  snitt, punkt-i-tid, med hva det regimet ga per handel i utvalget og en
-  tydelig advarsel om at 3 og 11 handler ikke er et filter. I dag: fallende,
-  7,2 prosent under snittet.
-- **Signalene i grafen**, merket i åpningen der handelen ville skjedd.
-  Helgenetter merkes ikke: der finnes ingen åpning å kjøpe i. Filteret ligger
-  i `graf()`, og det er den samme grunnen som sonden over handler om.
-- **Advarselsboksen er fjernet** etter Frodes beslutning.
-
-Publisert som **versjon 6**. Filer: `dram_dashbord.py`, `dashbord/dram.html`,
-`dashbord/dram_data.json`, `sonde_kjor_dram_helg.py` (ny),
-`sonder/dram_helg.json` (ny), `sonder/sonde_kjor_dram_helg.txt` (ny).
-
----
-
-### 30.11.2026 14:19, Claude Code
-
-**Frode fant en feil i simuleringen: dagens uferdige økt var regnet som en
-avsluttet handel.** Han spurte hvordan 30.11 kunne ha en forventet verdi når
-handelen i Europa ikke hadde stengt. Det kunne den ikke. Yahoo gir dagens bar
-før børsen stenger, med `close` lik kursen i hentingsøyeblikket, og både
-samleren og sonden tok den som en ferdig dag. Dette er **andre rettelse samme
-dag** for den samme regelen, og begge handler om det samme: å måle et utfall
-før utfallet finnes.
-
-**Hva det endret.** Sonden: 44 til **43 handler**, 31 til 30 riktige (70 %
-begge veier), netto snitt +1,77 til **+1,78 %**, median +1,47 til +1,57 %,
-lange 17 til 16, korrelasjon +0,279 til +0,275 over 115 dager. Simuleringen:
-17 til **16 handler**, +1 865 til **+1 778 euro**, 10 til 9 i pluss. Den beste
-handelen står nå for 76 % av summen; uten den +424 euro over 15 handler, altså
-28 euro per handel. Trendsplitten: stigende trend 3 handler og minus 309 euro,
-fallende 11 handler og pluss 1 808.
-
-**Dagens handel er ikke borte, den er merket.** Signalet utløste i natt
-(+4,23 %), så regelen ville kjøpt i åpningen. Økten står +1,80 % fra
-åpningskursen, altså +120 euro etter kostnad, men den er **åpen** og holdes
-utenfor alle tallene. Siden sier det i en egen blå boks, og ETF-kursen i
-toppen er delt i to: siste ferdige lukk (3,37 den 27.11) og kursen nå, merket
-med at økten går og lukker 17:30.
-
-**Rettelsen i koden:** `ferdige()` i `dram_dashbord.py` deler dagsserien i
-ferdige økter og dagens, med 17:35 som grense. I `sonde_kjor_dram_natt.py`
-kuttes dagens dato i `yahoo()` uansett børs: det koster en dag per kjøring og
-er den konservative siden å feile på.
-
-**Graf over siste fem dager** (Frodes bestilling), rett under signalboksen:
-perp og ETF i samme bilde, begge indeksert til 100 ved start, fordi 38 dollar
-og 3,41 euro ikke kan sammenlignes direkte. Nattvinduene er skyggelagt, og
-hullene i ETF-linjen er stengte børstimer. Grafen viser hele premisset for
-regelen på ett blikk: i skyggen beveger perpen seg alene. Dataene ligger i
-`graf` i `dram_data.json` (timesoppløsning, x i timer fra start, dagskiftene
-ferdig merket, så en leser i en annen tidssone ser de norske datoene).
-
-Publisert som **versjon 5**. Filer: `dram_dashbord.py`,
-`sonde_kjor_dram_natt.py`, `dashbord/dram.html`, `dashbord/dram_data.json`,
-`sonder/dram_natt.json`, `sonder/sonde_kjor_dram_natt.txt`.
-
-Den andre økten må vite: tallene i innslaget 14:10 under er fra før
-rettelsen. Det som gjelder er 43 handler i sonden og 16 i simuleringen.
-
----
-
-### 30.11.2026 14:10, Claude Code
-
-**DRAM-bordet er lagt om til den europeiske ETFen, har fått en simulering,
-en trendsplitt og en Hent-knapp, og oppdaterer seg selv hverdager 08:45.**
-Publisert som **versjon 4**. Fire ting skjedde, og det første er det
-viktigste.
-
-**1. En look-ahead-feil i regelen, funnet og rettet samme dag den ble låst.**
-Nattvinduet var definert i faste UTC-timer, 21:00 til 14:00. Amerikansk
-sommertid gjør at børsen åpner 13:30 UTC, så for 123 av 142 netter inneholdt
-nattbevegelsen de første tretti minuttene av den økten den skulle forutsi.
-Vinduet er nå i norsk tid og følger børsene gjennom sommertid. Korrelasjonen
-falt fra 0,457 til 0,363, treffraten fra 73 til 68 %, netto fra +1,56 til
-+1,06 %. Lærdommen er notert i sonden: et vindu som skal slutte når en børs
-åpner, må måles i børsens tid, ikke i UTC.
-
-**2. Instrumentet er den europeiske UCITS-ETFen** (Frodes spørsmål om det
-finnes en EU-ekvivalent, og det gjorde det): Defiance Memory UCITS ETF,
-ISIN IE000CEUZ052, DRAM.DE på Xetra. To grunner. Den amerikanske er i
-praksis ikke kjøpbar for en norsk privatkunde (PRIIPs krever
-nøkkelinformasjonsdokument, amerikanske fond lager det ikke). Og viktigere:
-**informasjonen spises opp av den europeiske formiddagen.** Målt over 111
-dager korrelerer nattbevegelsen +0,285 med den europeiske økten og +0,022
-med den amerikanske. Når New York åpner 15:30 er signalet borte. EU-formen
-er altså ikke en nødløsning, den er den riktige. 44 handler, 70 % riktig
-fortegn, netto +1,77 % i snitt.
-
-**3. Simulering med Frodes forutsetninger** (bare lange handler, kjøp på
-åpning, salg på lukk, 10 000 euro per handel, 60 euro i kostnad): 17 handler,
-sum **+1 865 euro**, 10 av 17 i pluss. Siden sier like tydelig hva som ikke
-tåler vekt: **den beste handelen alene sto for 73 % av resultatet**
-(+1 353 euro den 23.11, en økt på +14,1 %). Uten den: +511 euro over 16
-handler, altså 32 euro per handel. Og kostnaden på 60 euro flytter
-treffraten fra 71 til 59 %, fordi den spiser de små gevinstene.
-
-**4. Trendsplitt, etter Frodes spørsmål** om forventet verdi endrer seg i
-positiv mot negativ trend i ETFen. Delt på hvor ETFen sto ved inngang mot
-sitt eget 20-dagers snitt, regnet bare av dager FØR handelen: i stigende
-trend 3 handler og **minus 309 euro**, i fallende trend 12 handler og
-**pluss 1 895 euro**. Det peker motsatt av magefølelsen, og det er for få
-handler til å bruke som filter. Siden sier det slik: et spørsmål å måle
-videre, ikke et filter å handle etter.
-
-**Hent-knappen** (Frodes bestilling, hvis den ville fungere): den virker,
-men bare for det den faktisk kan gjøre. Den leser **databasen** om igjen og
-tegner siden på nytt, uten å laste den, og sier om tallene var nye eller de
-samme. Den kan ikke hente fra markedet: en publisert artifact får ikke hente
-fra et eksternt nettsted (målt 18.11.2026). Det står i klartekst under
-knappen, slik at den ikke leses som en live-oppdatering. Jeg kunne ikke måle
-dette i selve artifacten denne gangen, for nettleserpanelet er ikke logget
-inn på claude.ai; målingen fra 18.11 gjaldt to ulike verter med åpne
-CORS-headere, altså sandkassens CSP, som ikke avhenger av verten.
-
-**Rutinen** `trig_01MyQsq5HuWfv8tEAAAng8Dp`, hverdager kl. 08:45 norsk tid:
-kjører `dram_dashbord.py` i skyen fra det offentlige repoet, sjekker at filen
-er fra i dag og at prisene er tall over null, og skriver den så til
-`data/dram` med versjonslås. Den commiter ingenting, publiserer ingenting og
-foreslår ingen handel. Den kunne ikke prøvefyres herfra, så den første
-planlagte kjøringen er også testen.
-
-Filer: `dashbord/dram.html`, `dram_dashbord.py`, `dashbord/dram_data.json`,
-`sonde_kjor_dram_natt.py`, `sonder/dram_natt.json`,
-`sonder/sonde_kjor_dram_natt.txt`.
-
-Den andre økten må vite: tallene på DRAM-bordet skrives nå av en rutine
-hverdager 08:45. Skriver du til `data/dram` for hånd, les dokumentet først og
-send versjonen med, ellers kan du overskrive rutinens skriving.
-
----
-
-### 30.11.2026 10:32, Claude Code
-
-**DRAM-bordet er laget** (Frodes bestilling): et eget dashbord for korte
-handler, lenket fra Syklusbordet, der hvert signal følges av en forklaring
-av hva man eventuelt gjør. Frode sier selv at han ikke er ekspert på dette,
-og siden er skrevet deretter.
-
-Ny artifact, versjon 1: https://claude.ai/artifact/5k3ksWYG7HybsCUJR4qTzd
-Kilden er `dashbord/dram.html` i repoet, som for Syklusbordet. Syklusbordet
-har fått en lenke i toppen og er publisert som **versjon 90**.
-
-**Arkitekturen følger av én måling vi alt har gjort:** en publisert artifact
-får ikke hente fra et eksternt nettsted. Siden leser derfor sin egen
-database, samlingen `data`, dokumentet `dram`, som `dram_dashbord.py`
-fyller. Konsekvensen for en dagshandel er alvorlig nok til å stå øverst på
-siden: **alderen på tallene vises stort**, grønn under seks timer, gul til
-et døgn, og etter det rød med teksten «for gamle til å handle på».
-
-**Hver boks har fire faste felt:** hva tallet er, hva du eventuelt gjør, hva
-det koster, hva som kan gå galt. Teksten ligger i koden ved siden av tallet,
-ikke bare i HTML, slik at den ikke blir stående igjen når tallet endres.
-Tre bokser: nattsignalet, premie og funding, og grunnlaget for regelen.
-
-**Det som står aller tydeligst** er det som ikke er bevist: regelen er målt
-på 66 handler i ett vindu, 0 av 30 nye handler er gjort, og siden sier rett
-ut at det ikke finnes risikofri arbitrasje mellom en amerikansk ETF og en
-kryptoperp, og at bordet viser hva som er målt og ikke hva man bør gjøre.
-En egen boks forklarer at perpen IKKE er en DRAM-pris, men en ETF av
-minneaksjer, siden det er den forvekslingen som ville kostet mest.
-
-**MemoryIndex er bevisst utelatt** fra siden. Lisensen sier intern bruk, og
-en publisert artifact er distribusjon. De tallene blir i `data_privat/`.
-
-**En feil ble funnet i den lokale testen:** jeg brukte `på` som
-variabelnavn. Serveres siden uten `<meta charset>`, blir navnet ugyldig
-JavaScript og hele siden står tom. Rettet til ASCII, med en kommentar om
-hvorfor. Etterpå: tre bokser, tolv felt, ingen feil i konsollen.
-
-Kontrollert etter publisering: dokumentet `data/dram` er skrevet og kan
-leses tilbake (versjon 1, 1106 byte).
-
-Filer: `dashbord/dram.html` (ny), `dram_dashbord.py` (ny),
-`dashbord/dram_data.json` (ny), `dashbord/index.html` (v90),
-`notater/LOGG.md`.
-For Cowork: DRAM-bordet er et eget bord med egen database. Onsdagsrutinen
-rører det ikke.
-
-### 30.11.2026 10:26, Claude Code
-
-Privat innhenting fra MemoryIndex er satt opp (`memoryindex_privat.py`).
-Den gir det hverken PPI-en, Stanford-datasettet eller Hyperliquid-perpene
-ga: **fast spesifikasjon og pris per die**, altså en ekte råvarepris.
-
-**Hvorfor den ligger utenfor ukekjeden.** Gratisnivået svarer «MemoryIndex
-Free (no key)» og «internal use only», og repoet er offentlig. Tallene går
-derfor i `data_privat/`, som står i `.gitignore`, og fila i repoet
-inneholder bare kode. Nøyaktig samme ordning som IAI-tallene for aluminium.
-Attribusjonen lagres sammen med tallene.
-
-**Første henting, ti kontrakter:** DDR4 8Gb 43,35 USD/die (+803 % på et år),
-DDR4 16Gb 84,20 (+686 %), DDR5 16Gb 60,69 (+484 %), RDIMM 64 GB 2 051
-(+455 %), HBM3E 36 GB 2 087 (+14 %), eSSD 30 TB 4 680 (+165 %).
-
-**En datakvirk som er dokumentert og ikke rettet bort:** `as_of` har ulikt
-format per kontrakt. DDR4-8G sto på «2026-11-03», HBM3-24G på «2026-07» og
-eSSD-30T på «2026-Q2». Ferskheten varierer altså fra 26 dager til et helt
-kvartal. Datoen slik kilden oppgir den ER informasjon om hvor gammelt tallet
-er, så den lagres som den kommer. Nøkkelen for å unngå dubletter er
-(ticker, as_of), ikke kjøredatoen; kjøres skriptet flere ganger i samme
-periode skriver det ingenting. Prøvd to ganger: andre kjøring skrev null.
-
-**Kilden bak kilden** oppgis i svaret selv: TrendForce sin ukentlige
-spot-oppdatering, med lenke per rad. Endrer MemoryIndex gjengivelsen, endres
-serien vår, så `source` og `source_url` lagres per rad.
-
-Kontrollert at ingenting lekker: `git status` viser bare skriptet, og
-`git check-ignore` bekrefter at `data_privat/memoryindex.csv` er ignorert.
-
-Filer: `memoryindex_privat.py` (ny), `notater/LOGG.md`. Dataene ligger i
-`data_privat/` og er ikke i repoet.
-
-### 30.11.2026 10:16, Claude Code
-
-Frode spurte om det finnes signaler for kortere trader i DRAM-perpen, etter
-at den viste seg å være en ETF-perp. Det gjør det, i utvalget, og det er
-registrert som sonde med regelen låst: `sonde_kjor_dram_natt.py`, rapport i
-`sonder/sonde_kjor_dram_natt.txt`.
-
-**Spørsmålet som er verdt noe:** perpen handles døgnet rundt, ETFen ikke.
-Bærer nattbevegelsen informasjon om den amerikanske økten dagen etter?
-
-**Sammenhengene, 142 netter fra 07.05 til 27.11.2026:**
-- perpens natt (21:00 til 14:00 UTC) mot ETFens gap: korrelasjon **+0,75**,
-  og gapet tar 78 % av nattbevegelsen
-- mot ETFens egen økt (åpning til lukk): **+0,46**
-- motsatt vei, økt mot neste natt: −0,12, altså ingenting
-- medianer: natt 2,86 %, gap 3,07 %, økt 1,94 %
-
-**Kontrollen som betyr mest:** perpen importerer ikke bare Korea. Natten
-korrelerer bare 0,38 med SK Hynix' koreanske økt, og SK Hynix alene
-forklarer null av den amerikanske økten (R² 0,001). Perpen alene forklarer
-R² 0,215, og med SK Hynix i tillegg bare 0,243, med negativt fortegn på
-Korea.
-
-**Regelen, låst før måling av nye netter:** natt 3,0 % eller mer i
-absoluttverdi, handle ETFen i åpningen i samme retning, ut i lukk, 0,25 %
-kostnad tur-retur. I utvalget: **66 handler, 73 % riktig fortegn, netto
-+1,56 % i snitt per handel**, verste −6,01 % og beste +11,90 %.
-
-**Jeg tok feil i forbeholdet mitt, og det skal stå.** Jeg sa at asymmetrien
-(−1,93 % etter nednetter mot +0,91 % etter oppnetter) trolig var momentum i
-et fallende marked. Regimedelingen sier nei: over 20-dagers snittet 27
-handler med 74 % treff og +1,44 % netto, under snittet 39 handler med 72 %
-og +1,65 %. Og den virker begge veier: 28 lange med +1,48 %, 38 korte med
-+1,61 %.
-
-**Det som fortsatt taler imot, og det er mye:**
-- Alt er ETT vindu på sju måneder, og det vinduet inneholder en historisk
-  minneboom og et krakk. 66 handler fra ett regime er ikke et bevis.
-- Tallet er mistenkelig stort. En edge på +1,56 % per handel i en
-  amerikansk ETF ville normalt vært arbitrert bort. De mest sannsynlige
-  forklaringene er utførelse: ETFen er liten, åpningsauksjonen kan være
-  tynn, og Yahoos åpningskurs er ikke nødvendigvis et fyll man får.
-- Bruddpunktet for kostnader er likevel høyt: brutto er +1,81 % i snitt, så
-  kostnaden må over 1,81 % tur-retur før snittet forsvinner.
-
-**Beslutningsregelen, satt nå:** ingen konklusjon før minst 30 NYE handler
-etter 30.11.2026, snitt netto over null og over 55 % riktige fortegn med p
-under 0,10. Tersklene 3,0 %, 0,25 %, 30 og 55 % flyttes ikke.
-
-**Praktisk:** ingen daglig innhenting er satt opp, og den trengs ikke.
-Hyperliquid gir 5000 candles per kall, så timesoppløsningen rekker rundt 208
-dager bakover. Kjøres sonden minst hvert halvår, går ingen netter tapt.
-
-Dette er ikke bordets maskineri: ingen A, B, C, D eller Shadow-OOS, og
-ingenting er satt i drift.
-
-Filer: `sonde_kjor_dram_natt.py` (ny), `sonder/sonde_kjor_dram_natt.txt`,
-`sonder/dram_natt.json`, `sonder_ferdige.txt`, `notater/LOGG.md`.
-
-### 30.11.2026 10:07, Claude Code
-
-**Jeg tok feil i innslaget over, og retter det her.** Frode ba meg finne ut
-hva orakelet bak `xyz:DRAM` måler. Det måler **Roundhill Memory ETF**, en
-børsnotert aksjekurv av minneselskaper, ikke en DRAM-pris.
-
-**Slik ble det avgjort, med data og ikke med påstander.** Yahoo har ETFen
-under tickeren DRAM (Roundhill Memory ETF, Cboe US, fra 02.04.2026). Mot de
-210 dagene jeg hadde hentet:
-
-- nivåforhold, median: **1,0012**
-- korrelasjon i daglige logendringer: **0,91** over 144 felles dager
-- de fem siste dagene: 34,35 mot 33,36; 39,70 mot 39,57; 36,05 mot 35,92;
-  35,10 mot 34,83; 37,41 mot 37,57
-
-Avviket fra 1,00 i korrelasjon er at perpen handles døgnet rundt mens ETFen
-ikke gjør det, ikke at den måler noe annet.
-
-`io:DRAM` er samme vare: korrelasjon **1,000** mot `xyz:DRAM` og 0,93 mot
-ETFen, nivåforhold 1,0003. Begge HIP-3-markedene er altså aksjeperper på den
-samme ETFen.
-
-**Konsekvensen er at innhentingen er fjernet igjen**, samme dag som den ble
-satt opp. `kontekst_dram.py`, `serier/dram_dag.csv` og `serier/dram_uke.csv`
-er slettet, og modulen er ute av ukekjeden. Grunnen er ikke at serien er
-dårlig, men at den er **feil type**: en aksjekurv av minneselskaper er
-papirene, ikke råvaren. Bordets instrumenttest dekker allerede den siden, og
-Yahoo gir ETFen gratis med lengre historikk hvis vi noen gang vil ha den.
-Å samle den som «DRAM-pris» ville vært nøyaktig den forvekslingen metodikken
-finnes for å hindre.
-
-**Ett spor står igjen, umålt:** et tredjepartsprodukt kalt AIMEM beskriver
-seg som en vektet kurv av minnepriser hentet fra TrendForce DRAMeXchange,
-med orakel hvert tredje sekund og basis 01.01.2026. Det er en helt annen
-konstruksjon enn de to markedene over. Jeg fant det ikke blant markedene på
-de elleve HIP-3-dexene som er live nå (søkte på DRAM, MEM og NAND i alle
-navnene). Dukker det opp, er det den serien som faktisk ville vært en
-DRAM-pris.
-
-**Lærdommen, som er verdt mer enn sonden:** at et marked heter DRAM og
-handles for 47 millioner dollar i døgnet sier ingenting om hva orakelet
-måler. Spørsmålet Frode stilte, «finn ut hva orakelet måler», burde vært
-besvart før innhentingen ble satt opp, ikke etter. Det tok tjue minutter å
-avgjøre med to kursserier.
-
-`test_shadow_oos.py`: 23 av 23.
-
-Filer: `kontekst_dram.py` (slettet), `serier/dram_dag.csv` og
-`serier/dram_uke.csv` (slettet), `shadow_challenger.py` (tatt ut av kjeden),
-`notater/LOGG.md`.
-
-### 30.11.2026 10:02, Claude Code
-
-Frode fant målestokken halvledersegmentet manglet: **xyz:DRAM på
-Hyperliquid**, et utsteder-deployet perpetual-marked med offentlig API og
-ingen nøkkel. Innhentingen er satt opp (`kontekst_dram.py`), og den bygger
-bare historikk. Ingen skår, ingen endring på bordet.
-
-**Hva som ble målt 30.11.2026 før modulen ble skrevet:** orakelpris 40,31,
-mark 40,35, altså premie på 0,08 %, 47 millioner dollar omsatt siste døgn og
-1,56 millioner kontrakter i åpen balanse. Det er et levende marked, ikke en
-kuriositet. Markedet ligger ikke i hoveduniverset (235 markeder), men i
-HIP-3-laget; det finnes 11 slike, og DRAM ligger hos `xyz` og i en tynnere
-utgave hos `io` (75 dager, rundt 43 000 mot 2,4 millioner i daglig volum).
-
-**Historikken er sju måneder**, første daglige candle 04.05.2026. Bordet
-regner persentiler på tiår, så dette gir ingen A på årevis. Det er samme
-situasjon som kurveformen, der innhentingen er satt opp og persentilen
-kommer når historikken er 36 måneder, og som tankratene. Derfor denne
-modulen: den samler nå, slik at serien finnes den dagen den kan brukes.
-
-Månedsformen så langt viser at indeksen oppfører seg som en råvarepris:
-44 i april, topp 82 i juni, bunn 31,9 i november, 40 nå. Opp 85 % og ned
-60 % på åtte måneder.
-
-**Hva modulen gjør:** `serier/dram_dag.csv` får en rad per ferdig døgn med
-dato, sluttkurs og volum. Første kjøring backfylte alle 210 dagene.
-`serier/dram_uke.csv` får ett orakelpunkt per uke, med mark ved siden av, så
-avviket mellom indeksen og derivatprisen kan følges. Bare tillegg gjennom
-`so.legg_til_rader`, og en kjøring som alt har skrevet sin rad gjør
-ingenting. Prøvd to ganger på rad: andre kjøring skrev ikke noe.
-
-**Forbeholdene, skrevet inn i toppen av modulen:**
-- Bruk orakelet, ikke mark. Sluttkursen i candles er markedets egen pris,
-  altså en derivatpris med funding og basis.
-- **APIet oppgir ikke hva orakelet måler.** Hvilken DRAM-kontrakt, hvilken
-  indeksleverandør, hvilken metode. Det må avklares før tallene brukes i en
-  skår, ikke etterpå. Inntil da er dette rådata vi samler, ikke en pris vi
-  stoler på.
-- Vår egen kopi lagres i repoet, slik `uran_reserve.csv` og `bdi.json` gjør:
-  en børs kan avnotere, og en utsteder kan endre indeksen.
-
-**AI compute:** `xyz:H100` og `para:H100` finnes som markeder, men har ikke
-én eneste candle. Det har aldri vært handlet. Spørsmålet er dermed besvart
-fra børsen selv, ikke bare fra indeksleverandørene.
-
-`test_shadow_oos.py`: 23 av 23.
-
-Filer: `kontekst_dram.py` (ny), `shadow_challenger.py` (lagt i kjeden),
-`serier/dram_dag.csv` (ny, 210 rader), `serier/dram_uke.csv` (ny),
-`notater/LOGG.md`.
-For Cowork: modulen er additiv og rører verken bordet, databasen eller
-Shadow-OOS.
-
-### 30.11.2026 09:55, Claude Code
-
-Frode spurte om vi kunne lage en proxy for ytelse og en A justert for
-pris/ytelse, siden PPI-en er kvalitetsjustert. Svaret er nei, og det er
-målt. Tillegget ligger i `sonde_kjor_halvleder.py`, merket som lagt til
-etter at hovedresultatet var lest; kriteriene i toppen er ikke rørt.
-
-**Grunnen er aritmetisk før den er empirisk.** Pris per brikke er pris per
-ytelse ganger ytelse, så i logrommet blir månedsendringen
-
-    d log(PPI) + d log(ytelse)
-
-En glatt ytelsesprofil legger altså en tilnærmet konstant til hver
-månedsendring, og korrelasjon er invariant under å legge til en konstant.
-K3, som er det bindende kravet, kan derfor ikke endres av en slik proxy
-uansett hvilken vekstrate man velger.
-
-**Målt på to profiler**, konstant 30 % i året og en knekt profil med 40 %
-til 2015 og 10 % etter:
-
-| profil | treff på nedturene | A over 80 | MU r | MU rm | WDC r | WDC rm |
-|---|---|---|---|---|---|---|
-| som den er | 1 av 5 | 23 % | +0,022 | +0,097 | +0,148 | +0,268 |
-| 30 %/år | 1 av 5 | 23 % | +0,024 | +0,099 | +0,151 | +0,270 |
-| 40 % til 2015, 10 % etter | 2 av 5 | 13 % | +0,023 | +0,099 | +0,150 | +0,271 |
-
-Korrelasjonene står stille i tredje desimal, som ventet. Den knekte profilen
-flytter detrendet A litt, fra 1 til 2 treff av 5, fordi en knekk ikke er en
-ren lineær trend i logrommet. Men en knekk er en engangsendring og ikke en
-syklus, og 2 av 5 er fortsatt under kravet på 3. Begge kravene står.
-
-**Hva som faktisk ville hjulpet:** en ytelses- eller mengdeserie med EGEN
-syklisk variasjon, for eksempel DRAM-bitleveranser. Da er det ikke lenger en
-proxy, men data vi ikke har gratis. Det er samme konklusjon som før, bare
-nå med et negativt kontrollforsøk bak seg.
-
-Filer: `sonde_kjor_halvleder.py`, `sonder/sonde_kjor_halvleder.txt`,
-`sonder/halvleder.json`, `notater/LOGG.md`.
-
-### 30.11.2026 09:49, Claude Code
-
-Frode spurte om metodikken kan følge halvledere eller AI compute som
-råvarer. Jeg svarte at minnebrikker så ut som et godt kandidatsegment, og
-laget sonden som skulle vise det: `sonde_kjor_halvleder.py`, rapport i
-`sonder/sonde_kjor_halvleder.txt`, tall i `sonder/halvleder.json`.
-**Svaret ble nei, og det er verdt å skrive ned hvorfor.**
-
-Kriteriene K1 til K5 sto i toppen før kjøring, i samme form som laksesonden.
-
-**K1 består.** FRED-serien PCU334413334413 har 716 måneder fra januar 1967,
-gratis og automatiserbar, samme type kilde som oljeservice kom inn på.
-
-**K2 faller.** Rå A ligger over 80 i 715 av 716 måneder, altså 100 %. Den
-strukturelle fellen var forutsagt i kriteriet, men omfanget er verre enn
-ventet: realprisen faller 98 % over perioden. Verre er at detrendet A bare
-traff 1 av de 5 kjente nedturene i næringen (2008-09, topp 94). Den bommet
-på 2001-02, 2015-16, 2019 og 2022-23, der den toppet på 48, 73, 63 og 48.
-Serien markerer altså ikke næringens egne sykluser.
-
-**K3 faller, og det avgjør.** Ingen av de fem kandidatene kom i nærheten av
-kravet om 0,30 både rått og etter at verdensindeksen er trukket ut: Micron
-0,02 og 0,10, SK Hynix −0,10 og −0,11, Samsung −0,11 og −0,11, Western
-Digital 0,15 og 0,27, Seagate 0,09 og 0,18. Kontrastene Intel og TSMC lå på
-samme nivå. Dette er samme dom som urea (Nutrien 0,05) og fiskemel
-(oppdretterne 0,07) fikk.
-
-**Tolkningen, lagt til etter at tallene var lest:** den amerikanske
-produsentprisen for halvledere er kvalitetsjustert. BLS måler pris per ytelse
-og ikke pris per brikke, så serien måler Moores lov og nesten ingenting av
-DRAM-syklusen. Mekanismen jeg argumenterte for, at minne er en ekte råvare
-med en kapasitetssyklus, står seg fortsatt. Det er MÅLESTOKKEN som ikke
-holder. En ekte DRAM-kontraktspris ville vært et annet spørsmål, men den
-finnes bare bak betalingsmur hos TrendForce og liknende, og prosjektet tar
-ikke inn kilder som ikke kan hentes automatisk og gratis.
-
-**AI compute** er vurdert og ikke målt. Prisindeksene for GPU-timer
-(SemiAnalysis, Silicon Data, nå også CME-futures) starter i 2023, spriker
-mellom kilder og ligger bak betalingsmur. Samme dom som tankratene: for kort
-til persentil. En GPU-time er heller ikke fungibel over generasjoner.
-
-**En praktisk ting for senere:** FRED svarer 200 på under et sekund uten
-egen User-Agent, men lar forespørselen henge til tidsavbrudd når den har en
-nettleser-UA. Yahoo krever det motsatte. Det står som kommentar i `get()` i
-sonden.
-
-Ingenting er endret på bordet, i databasen eller i Shadow-OOS.
-
-Filer: `sonde_kjor_halvleder.py` (ny), `sonder/sonde_kjor_halvleder.txt`,
-`sonder/halvleder.json`, `sonder_ferdige.txt`, `notater/LOGG.md`.
-
-### 26.11.2026 11:59, Claude Code
-
-Bordet varslet at testflagget «høy tilbudsskår og kapitulerte papirer»
-utløste for aluminium, og Frode spurte om det er et godt tidspunkt å kjøpe
-Norsk Hydro etter tekniske indikatorer og historikk. Jeg er ikke rådgiver og
-svarte med tallgrunnlaget. Det er ført som sonde:
-`sonde_kjor_hydro_b_og_d.py`, rapport i
-`sonder/sonde_kjor_hydro_b_og_d.txt`.
-
-**Sonden er merket beskrivende, og fila sier rett ut at den ble kjørt FØR
-kriteriene ble skrevet**, fordi tallene kom av spørsmålet samme dag. Det som
-gjør den forsvarlig er at ingenting i regelen er valgt der: flagget og
-tersklene er testflagget fra 29.09.2026, utløsningsårene leses av
-`sonder/b_signal.csv`, horisontene er bordets vanlige, og referansen er MSCI
-World i kroner. Det eneste valget var å se på Hydro alene i stedet for
-kurven, og det var spørsmålet.
-
-**Hva som utløste:** D for papirene gikk fra 59,7 til 60,4 i uke 48, mot
-terskelen 60. B2 har ligget på 63,0 siden uke 40. Flagget er altså sju dager
-gammelt og 0,4 poeng over streken. Dette er det første av de tre tilfellene
-kriteriet krever.
-
-**Bordets egen kjøpsregel sier ikke kjøp:** aluminium har rå A 51,6 (mangler
-28,4) og detrendet A 17,1 (mangler 62,9), avstand 91,3 i handlingslisten.
-
-**Hydro etter de ni historiske utløsningene:** median +4,9 % over tolv
-måneder absolutt, men −1,1 prosentpoeng mot verdensindeksen, og bare 3 av 9
-slo den. Over 24 måneder +38,7 % absolutt og −21,9 pp relativt, 4 av 9. Uten
-2020 faller snittet sammen. Grunnlinjen, alle år i samme periode, er 4 av 13
-og median −7,2 pp, så utløsningsårene er litt mindre dårlige enn normalen,
-men medianen er fortsatt negativ.
-
-**Viktig forskjell som er lett å blande:** «9 av 13 år» i varselteksten er
-hvilket SEGMENT som slo de andre segmentene, ikke om Hydro slo markedet. De
-to peker ikke samme vei, og det står nå i toppen av sonden.
-
-**Teknisk i dag:** 11 % under 50-dagers snitt, 27 % under 200-dagers, ingen
-gyllent kryss, RSI 38,4, 45,3 % under femårstoppen og 2,5 % over siste års
-bunn.
-
-Ingen regel er endret, ingenting er lagt på bordet, og testflaggets eget
-kriterium står urokket.
-
-Filer: `sonde_kjor_hydro_b_og_d.py` (ny),
-`sonder/sonde_kjor_hydro_b_og_d.txt`, `sonder_ferdige.txt`,
-`notater/LOGG.md`.
-
-### 25.11.2026 09:36, Claude Code
-
-Frode tok bort pauseregelen for laks: «Eneste krav til signal er at det har
-vært salgssignal siden forrige kjøpssignal.» Bordet følger den nå,
-**versjon 89**.
-
-Det gir **seks episoder** i stedet for fire. De to nye er desember 2020
-(solgt mars 2021) og mai 2026 (solgt september 2026). Merk at merket lander
-på desember 2020 og ikke januar 2021: desember er den første måneden
-signalet sto på etter salget i juni 2020, og januar ligger inne i den samme
-posisjonen.
-
-**Shadow-OOS kan ikke følge etter, og det er viktig å vite hvorfor.** Pausen
-ligger ikke bare i `flagglogg.ny_innslag`, som en Challenger kan erstatte med
-sin egen, men også som en hard sperre i `finn_hendelser` i `shadow_oos.py`:
-en ny inngang blokkeres når modellens egen skyggelogg har `bottom_zone_enter`,
-`_continue` eller `_active_at_start` siste 365 dager, uansett hva modulen
-sier. `shadow_oos.py` er en av Championens seksten frosne kodefiler, og
-spesifikasjonen sier at endret regelkode gir en ny Champion fra en ny dato.
-Jeg har derfor ikke rørt den.
-
-Konsekvensen er at bordet viser seks episoder og Shadow-OOS logger fire.
-Det er ikke et avvik som får stå ubeskrevet: begge inngangsreglene er nå
-forhåndsregistrert i `notater/laks_utgang_forhandsregistrert.md` sammen med
-de to utgangene, og inngangene etter Frodes regel kan regnes av A-banen i de
-samme snapshotene. Notatet sier også at Frodes regel ikke kan bli en
-Challenger uten en ny Champion, og at det er hans avgjørelse.
-
-En feil ble funnet i den lokale testen før publisering: teksten over grafen
-leste feltet `sist` fra den gamle klyngelogikken, som ikke finnes lenger.
-Det kastet en TypeError inne i `render`, og hele bordet ville falt tilbake
-til de innbakte dataene. Siste signalmåned regnes nå av serien selv. Prøvd
-etterpå: seks grønne og seks røde merker, 23 paneler, ingen feil i konsollen.
-
-Filer: `dashbord/index.html` (v89),
-`notater/laks_utgang_forhandsregistrert.md`, `notater/LOGG.md`.
-For Cowork: ingen endring i rutinen, databasen eller Shadow-OOS.
-
-### 25.11.2026 09:32, Claude Code
-
-Frode ba om en ny Challenger med utgangen som holder i to måneder. Jeg gikk
-for å lage den og **stoppet**, fordi rammeverket ikke kan skille to utganger
-med samme inngang. Det er verdt å skrive ned, for det er ikke åpenbart:
-
-1. En Challenger-modul setter bare `bottom_zone` i snapshotet. Utgangen
-   finnes ikke som felt, og `shadow_utfall` modner på faste horisonter
-   (3, 6, 12 og 24 måneder) uansett hva spesifikasjonen sier om salg.
-2. Selv med egen `ny_innslag` blokkerer `finn_hendelser` i `shadow_oos.py`
-   en ny inngang når modellens egen skyggelogg har `bottom_zone_enter`,
-   `_continue` eller `_active_at_start` siste 365 dager. En utgang som
-   frigjør posisjonen tidligere kan altså ikke gi en tidligere ny inngang
-   heller. Det er Championens maskineri og skal ikke røres.
-
-To Challengere med samme inngang ville derfor skrevet identiske snapshots,
-identiske hendelser og identiske utfall. Det ville sett ut som to målinger
-og vært én.
-
-**Det som er gjort i stedet**, og som gir nøyaktig det samme svaret uten
-falsk presisjon: begge utgangene er forhåndsregistrert i
-`notater/laks_utgang_forhandsregistrert.md`, med regelteksten låst og
-git-tiden som tidsstempel. U1 er dagens registrerte (rå A 50 eller lavere),
-U2 er samme krav to måneder på rad. Begge er deterministiske funksjoner av
-A-banen, og A-banen ligger i snapshotene uke for uke, så begge kan regnes i
-ettertid på de SAMME registrerte inngangene. Notatet sier også hvordan de
-regnes, at tallene 50 og to måneder ikke skal flyttes etterpå, og at
-utgangene ikke avgjør noe om signalet: Challengerens primærutfall er
-uendret, 12 måneder og minst tre nye episoder.
-
-Begrunnelsen for at U2 er med er ikke at den ga høyest tall, men at den
-retter en feil vi kan peke på uten å se på avkastningen: U1 selger på én
-støyete måned midt i episoden (april 2020: A til 49 i måned 2, så opp igjen
-til 89).
-
-`challenger_laks_adar_v1` er urørt og starter 2. desember som planlagt.
-
-Filer: `notater/laks_utgang_forhandsregistrert.md` (ny), `notater/LOGG.md`.
-For Cowork: ingen endring i rutinen, bordet, databasen eller Shadow-OOS.
-
-### 25.11.2026 09:27, Claude Code
-
-Salgsreglene for laksesignalet er målt (Frodes bestilling: «Det er tilfeller
-hvor signal utløses ved allerede høy A. Kan du vurdere en regel for salg
-basert på økning i nominell A i stedet? Test ulike regler»). Ny sonde
-`sonde_kjor_laks_salg.py`, rapport i `sonder/sonde_kjor_laks_salg.txt`, tall
-i `sonder/laks_salg.json`. **Ingenting er endret, verken på bordet eller i
-Challengeren.**
-
-**Premisset holder.** Inngangene har rå A på 91,8, 92,0, 94,8 og 78,4. Alle
-fire starter høyt, så dagens utgang, rå A tilbake på 50, er et langt fall.
-Verre: A-banen viser at den selger på støy. Etter inngangen april 2020 faller
-A til 49 i måned 2, utgangen løser ut, og så går A opp igjen til 76, 87 og
-89. Det samme i 2025: 42 i måned 5, deretter 55, 51 og 69.
-
-**Tretten regler er målt** i fire familier, alle med tak på 24 måneder: fast
-nivå (A under 50, 60, 40), fall i A fra inngang (20, 30, 40 poeng), andel av
-inngangs-A (70 og 50 %), nominell prisoppgang (20, 30, 50 %) og to varianter
-der kravet må holde to måneder på rad. Kriteriet sa før måling at sonden
-ikke kan velge regel: fire episoder og tretten regler, så den beste er støy.
-Den sa også at jeg ikke skal anbefale den høyeste medianen, og det gjør jeg
-ikke.
-
-Dette er det som faktisk er verdt å si:
-
-1. **Alle reglene gir 3 av 4 positive, og den svakeste episoden er alltid
-   2025** (−7,8 til −8,6 pp). Valget av salgsregel endrer altså ikke dommen
-   over signalet, bare hvor mye av oppgangen som tas med.
-2. **Følsomheten skiller familiene.** Flytter man terskelen ett hakk,
-   beveger medianen seg 0,5 pp for andel av inngangs-A, 3,4 pp for fall i
-   poeng, 8,6 pp for fast nivå og 52,2 pp for prisoppgang. Frodes forslag,
-   altså endringen i A i stedet for et nivå, er den mest stabile familien.
-   Det er et bedre argument enn et høyt tall.
-3. **Kravet om to måneder på rad retter 2020-feilen.** «A under 50 i to
-   måneder» holder posisjonen fra april 2020 til april 2021 (12 måneder,
-   +19,6 pp) i stedet for å selge i juni 2020 (2 måneder, +11,3 pp). Samme
-   for «A falt 30 poeng i to måneder».
-4. **Pass på «pris opp 50 %».** Den har den høyeste medianen, +67,8 pp, men
-   bare tre episoder: 2025 nådde aldri +50 % innen dataene vi har. Regelen
-   måler altså bare de episodene som lyktes. Det er et utvalg etter utfall,
-   og tallet skal ikke brukes.
-
-**To spørsmål fra Frode underveis, begge besvart av tallene:**
-- *Hvorfor utløses ikke signalet i januar 2021?* Det gjør det. Både desember
-  2020 (Ad 98,9, Ar 88,3) og januar 2021 (Ad 98,9, Ar 90,8) er
-  signalmåneder. De får bare ikke et nytt kjøpsmerke, fordi Championens
-  regel om ny episode krever 12 måneder uten signal, og april 2020 ligger ni
-  måneder før. Det avdekker en luke i kombinasjonen: posisjonen ble solgt i
-  juni 2020, signalet kom tilbake i desember, men regelen tillot ingen ny
-  inngang før april 2021. En utgang som holder lenger (punkt 3) lukker den
-  luken av seg selv.
-- *Hvorfor ikke september 2022?* Ad var 84,6, altså over 80, men Ar var
-  81,7 og kravet er over 85. Den mangler 3,3 poeng på det rullende benet
-  alene.
-
-Filer: `sonde_kjor_laks_salg.py` (ny), `sonder/sonde_kjor_laks_salg.txt`,
-`sonder/laks_salg.json`, `sonder_ferdige.txt`, `notater/LOGG.md`.
-For Cowork: ingen endring i rutinen, bordet, databasen eller Shadow-OOS.
-
-### 25.11.2026 09:22, Claude Code
-
-Merkene i laksgrafen er grønne for kjøp og røde for salg (Frodes ønske).
-Dashbordet **versjon 88**. Før sto de i lilla og oransje, valgt for å holde
-dem unna Championens grønne prikker.
-
-Da er det formen som skiller dem, og bare den: **prikker er Championens**
-bunnsone og oppsikt, **trekanter er Challengerens** kjøp og salg. Det står
-nå i kommentaren over `buildChart`, i kommentaren ved merkene og i teksten
-over grafen, så ingen kommer til å gjenopprette fargene uten å vite hvorfor
-de ble byttet. Laks har uansett ingen prikker, siden Championen ikke har
-flagg der, så de to kan ikke stå i samme graf i dag.
-
-Prøvd lokalt mot ekte data: fire grønne kjøpsmerker og fire røde
-salgsmerker i lakspanelet, ingen igjen i de gamle fargene, ingen feil i
-konsollen.
-
-Filer: `dashbord/index.html` (v88), `notater/LOGG.md`.
-
-### 25.11.2026 09:19, Claude Code
-
-Laksechallengeren vises nå i lakspanelet (Frodes bestilling: «Vil signalet
-vises i graf nå? For kjøp og salg?»). Svaret var nei, og nå er det ja.
-Dashbordet **versjon 87**.
-
-Hvorfor det ikke viste seg av seg selv: Challengeren skriver bare til
-Shadow-OOS, dashbordet leser databasen, og Championen har ingen flagg for
-laks. Laksserien har null punkter med `flagg` eller `oppsikt`, så de grønne
-prikkene og de skraverte sonene har alltid stått tomme der.
-
-Løsningen er den samme som for ordet til volvariasjonen 18.11: siden regner
-det selv, av felt som alt ligger i serien. A, Ad og Ar står per måned, så
-både inngangen (Ad > 80 og Ar > 85, ny episode etter 12 måneder) og utgangen
-(første måned med rå A 50 eller lavere, tak 24 måneder) kan regnes i
-`laksEpisoder()` i `index.html`. Ingen nye data, ingen avhengighet av
-ukekjeden, og merkene virker med en gang.
-
-Merkene er **trekanter**, ikke prikker: lilla trekant opp under prislinjen
-for kjøp, oransje trekant ned over linjen for salg, begge med tittel på
-hover. Det er med vilje at de ikke ligner Championens grønne prikker, for
-dette er fire episoder og ingen testet regel. Forklaringen under grafen har
-fått to linjer, og panelhodet en setning som sier hva regelen er, hvilke
-episoder som vises, om den står på eller av nå, og at beste mulige p er
-0,125. Teksten sier også at salgsmerket er en illustrasjon: Shadow-OOS
-modner utfall på faste horisonter, og utgangen står i spesifikasjonen.
-
-Episodene som vises, de samme fire som sonden fant: jan 2012 til des 2012,
-apr 2015 til okt 2015, apr 2020 til jun 2020, apr 2025 til sep 2025.
-Regelen står av nå (detrendet 60, rullende 57).
-
-Prøvd lokalt mot ekte data: fire kjøpsmerker og fire salgsmerker i
-lakspanelet, pluss de to i forklaringen, ingen feil i konsollen, ingen
-sidevis rulling. Merk at en lokal server ikke legger på `<meta charset>`,
-så norske tegn ser rare ut i en lokal test; i den publiserte artifacten
-legger verten omslaget på, og teksten er riktig.
-
-Filer: `dashbord/index.html` (v87), `notater/LOGG.md`.
-For Cowork: ingen endring i rutinen, databasen eller Shadow-OOS.
-
-### 25.11.2026 09:12, Claude Code
-
-Laksesignalet er registrert som Challenger i Shadow-OOS (Frodes beslutning
-rett etter sonden samme morgen).
-
-`challenger_laks_adar_v1`, virksom fra **onsdag 02.12.2026**, forelder
-champion_v1_1, specification_hash
-`6f75e5629cf477ef10f9a7ecdec89ba9d4d86da017e976d5d5faf22d6e53440a`.
-Registrert med `python shadow_challenger.py registrer`, som skrev
-`config/challengers/challenger_laks_adar_v1.json` med hash av regelfila og
-en linje i `shadow/model_registry.csv`. Startdatoen er neste onsdag, slik
-rammeverket krever, og den må være pushet før den.
-
-Regelen, i `challengers/laks_adar.py`: for segmentet laks settes bottom_zone
-av Championens egne skårer, A_detrended > 80 OG A_rolling > 85, strengt
-større enn slik Frode skrev det. Rå A inngår ikke. `observation_only` settes
-til false for laks, siden Championen har true der og flagget nå er ekte.
-Alt annet er Championens: watch, B, C, D, d95, papirene (MOWI, SALM, LSG,
-BAKKA), regelen om ny episode på 12 måneder, referansene og måling i kroner.
-Mangler en av de to skårene, settes bottom_zone til NULL.
-
-Primært utfall er **12 måneder** og ikke 24, fordi Frode mener
-laksesyklusen er kortere. Beslutningsregelen krever minst tre nye episoder
-modnet på 12 måneder, og at papirene slår MSCI World i minst to av tre med
-positiv median. Rammeverket modner 3, 6, 12 og 24 måneder uansett, så de
-tre andre står som kontekst.
-
-Utgangen Frode spurte om, rå A tilbake på 50 med tak på 24 måneder, ligger
-IKKE i koden. Rammeverket modner utfall på faste horisonter, og å endre det
-ville være å røre Championens maskineri. Den står i spesifikasjonen og i
-toppen av regelfila, og kan regnes i ettertid av A-banen i snapshotene.
-Sonden ga median holdetid 5 måneder og +16,9 prosentpoeng for den utgangen
-over fire klynger.
-
-Prøvd: regelen mot denne ukens Champion-snapshot gir bottom_zone false (Ad
-60,0 og Ar 56,7), og de fire instrumentradene går gjennom urørt. Med
-konstruerte tall: Ad 85 og Ar 90 gir true, Ad 85 og Ar 80 gir false, Ad 79
-og Ar 90 gir false, og manglende Ad gir NULL med `missing_fields` satt.
-`python test_shadow_oos.py`: 23 av 23, 0 feil.
-
-IKKE GJORT: Challengeren vises ikke på dashbordet. Gass og gull vises i sine
-paneler, og laks kunne fått det samme, men det krever at ukekjeden skriver
-statusen og at panelet leser den. Frodes valg. Bordet er uendret.
-
-Filer: `challengers/laks_adar.py` (ny),
-`challengers/spes_laks_adar_v1.json` (ny),
-`config/challengers/challenger_laks_adar_v1.json` (ny, skrevet av
-registreringen), `shadow/model_registry.csv` (en linje lagt til av
-registreringen), `notater/LOGG.md`.
-For Cowork: ingenting i rutinen, bordet eller databasen er endret. Den nye
-Challengeren begynner å logge av seg selv i ukekjeden fra 02.12.
-
-### 25.11.2026 09:03, Claude Code
-
-Frodes forslag til bunnsignal for laks er målt: **Ad > 80 og Ar > 85**, med
-tillegget hans om at 24 måneders holdetid er for lenge for laks og at
-holdetid eller salgsregel skulle undersøkes. Ny sonde
-`sonde_kjor_laks_signal.py`, rapport i `sonder/sonde_kjor_laks_signal.txt`
-og tall i `sonder/laks_signal.json`. **Ingenting er endret på bordet, og
-ingen regel er satt i drift.**
-
-**Tellingen kom først, og den er avgjørende.** Serien på bordet har 180
-måneder (2011-11 til 2026-10). Kriteriet slår inn 17 av dem, i fire klynger
-med 12 måneders pause: 2012-01, 2015-04, 2020-04 og 2025-04. Bare tre har
-kjent utfall 24 måneder fram. Derfor står det i kriteriene, skrevet FØR
-måling, at sonden ikke kan etablere regelen: med tre klynger gir en ensidig
-fortegnstest best mulig p 0,125, og prosjektet har brukt 0,05 og i noen
-tilfeller 0,10. Bunnsonen på bordet ble godkjent på 7 av 7 klynger med
-p 0,014. Dette er et annet kaliber, og sonden er merket beskrivende.
-
-**Utfallet, meravkastning mot MSCI World i prosentpoeng, fra klyngens
-første måned:**
-
-| klynge | 3 mnd | 6 mnd | 9 mnd | 12 mnd | 18 mnd | 24 mnd |
-|---|---|---|---|---|---|---|
-| 2012-01 | -8,4 | +9,9 | +21,1 | +57,0 | +56,9 | +89,8 |
-| 2015-04 | +12,4 | +22,5 | +43,7 | +59,2 | +92,4 | +51,0 |
-| 2020-04 | +3,8 | -4,4 | +11,6 | +19,6 | +24,6 | +38,6 |
-| 2025-04 | -17,6 | -8,6 | -7,5 | -11,0 | -12,6 | åpen |
-
-Terskelen som var satt før måling (minst 2 av 3 klynger positive mot world
-på både 6 og 12 måneder, og signalmedianen høyere enn de øvrige månedene på
-begge) er oppfylt. Men den er oppfylt på bokstaven, og det skal sies klart:
-på 6 måneder er 2 av 4 klynger positive, altså kronekast. Jeg satte den
-terskelen for lavt.
-
-**Mot Frodes premiss:** tallene peker motsatt vei. Medianen mot world vokser
-med holdetiden, -2,3 pp på 3 måneder, +2,8 på 6, +16,4 på 9, +38,3 på 12,
-+40,8 på 18 og +51,0 på 24. Kortere holdetid er altså ikke bedre i dette
-utvalget. Men to forbehold: nesten hele fordelen på lang horisont kommer fra
-2012 og 2015, og den ENESTE klyngen som ligner et utvalg utenfor
-hypotesedannelsen, april 2025, er negativ på alle horisonter til nå.
-
-**Salgsreglene, begge valgt før måling:**
-- R2, selg når signalet slukkes (Ad ned til 80 eller Ar ned til 85): død.
-  Median holdetid 1 måned, median +0,3 pp. Signalet blafrer av og på.
-- R3, selg når rå A er tilbake på 50, altså når prisen er tilbake på sin
-  egen median: median holdetid 5 måneder (11, 6, 2 og 5), median +16,9 pp
-  (+43,1, +22,5, +11,3 og -7,8). Den tar altså tre fjerdedeler av
-  tolvmånedersgevinsten i 2012 på under halve tiden, men bare en tredjedel i
-  2015.
-
-R3 er det nærmeste sonden kommer et svar på Frodes spørsmål om salgsregel,
-og den er kort nok til å passe hans syn på syklusen. Fire observasjoner er
-likevel fire observasjoner.
-
-**Hva som IKKE er gjort, med vilje:** terskelene 80 og 85 er ikke justert,
-og den beste av seks horisonter er ikke plukket ut som «optimal holdetid».
-Begge ville vært å velge regel på de samme tre episodene.
-
-**Neste steg er Frodes avgjørelse:** Challenger i Shadow-OOS med inngang
-Ad > 80 og Ar > 85, utgang R3 med tak på 24 måneder, startdato den dagen
-den registreres og uten tilbakevirkende kraft, slik prosjektet har gjort med
-nye regler siden Championen ble fryst 07.10.2026. Alternativet er å legge
-forslaget bort. Signalet står AV nå (oktober: Ad 60,0 og Ar 56,7), så ingen
-av valgene endrer bordet i dag.
-
-Filer: `sonde_kjor_laks_signal.py` (ny), `sonder/sonde_kjor_laks_signal.txt`,
-`sonder/laks_signal.json`, `sonder_ferdige.txt`, `notater/LOGG.md`.
-For Cowork: ingen endring i rutinen, bordet eller databasen.
-
-### 25.11.2026 08:46, Claude Code
-
-Uke 48 er på bordet, og GitHub fikk to nye sikringer. Frodes bestilling:
-«Oppdater dashbord», og deretter «hva kan vi gjøre for å sørge for at Github
-kjører automatisk».
-
-**Først dagens tilstand.** Kl. 08:32 sto `dashbord/data.json` fortsatt på
-18.11, og Actions hadde ikke laget NOEN kjøring i dag. Ingen av de fire
-tidene natt til onsdag, som Cowork satte inn 18.11, hadde fyrt. Det er
-fjerde uke på rad at ukens tall må startes for hånd. Jeg startet
-`ukentlig.yml` med `gh workflow run` kl. 08:32, og den gikk gjennom på ni
-minutter: vakt, kapitulasjon, priser og shipping alle grønne, ferdig 08:42.
-`data.json` ble skrevet 08:41 med 26 segmenter, ni markedsdokumenter, ingen
-avviste og ingen bevarte felter.
-
-Merk for ettertiden: `gh workflow run` skrev ut en kjørings-id som ikke
-fantes (404 etterpå). Det fikk meg til å tro at to kjøringer gikk samtidig.
-Det var bare én. Stol på `gh run list` og ikke på id-en `gh workflow run`
-skriver ut.
-
-**Kopien til databasen.** 26 segmenter og ni markedsposter, i to batcher,
-hvert dokument festet til versjonen som ble lest. Formen var kontrollert
-først: alle 35 dokumentene hadde samme felter på toppnivå som fila, ingen
-felter bare i databasen. `marked/alu_tilbud` er urørt. Kontrollert etterpå:
-`marked/endringer` står nå på 2026-W48 med `ny_dato 2026-11-25 07:38`, lik
-fila.
-
-Ukens tall: ingen segmenter i bunnsone. Henry Hub (A 94,7, Ad 76,5) og
-jernmalm (A 84,7, Ad 70,8) står under oppsikt, som forrige uke. Ingen
-skifter. De tre største endringene er gulls COT-persentil 42,9 til 25,0,
-VIX 23,7 til 26,4 og palmeoljes D 15,2 til 23,2. Brent og WTI er langt fra
-det parallelle signalet (detrendet A 39,7 og 40,2). VIX spot 26,4 ligger på
-persentil 87, men regimeordet er fortsatt «rolig», fordi det leser
-månedssnittene: nivå 16,9 og volvariasjon 95,0 for oktober. Dollaren 104,03
-(p 84) og USD/NOK 9,79 (p 93). Handlingslisten har 18 rader og ingen åpne
-posisjoner.
-
-**Sikring 1: tolv forsøk i timen.** `.github/workflows/ukentlig.yml` har nå
-én cron, `48 0-11 * * 3`, altså tolv planlagte kjøringer onsdag mellom 01:48
-og 12:48 norsk vintertid (en time senere om sommeren). Alle tolv er onsdag i
-både UTC og norsk tid, så Shadow-OOS (UTC) og vakta (norsk dato) er enige.
-Poenget er ikke å treffe en bestemt time, men at én av tolv kommer gjennom:
-GitHub kjører planlagte arbeidsflyter i gratis, offentlige repoer når det er
-plass, og dropper dem av og til helt. Prisen er null, fordi vakta stopper de
-overflødige etter 10 til 14 sekunder: tolv forsøk er en full kjøring pluss
-rundt to minutter maskintid i uka. Tidene er regnet om med zoneinfo for
-25.11.2026 og 02.06.2027 og kontrollert mot begge.
-
-**Sikring 2: en vakthund utenfor GitHub.** Ny rutine
-`trig_01NsfjGaHztBo9zs7JxZs6fJ`, «Syklusbordet: vakthund for ukentlig
-innhenting», onsdag kl. 08:45 norsk tid (`CRON_TZ=Europe/Oslo 45 8 * * 3`),
-i prosjektet «Handelsalgoritme», med e-postvarsel. Den henter index.json og
-data.json, og sier fra hvis `oppdatert` ikke er fra i dag. Da får Frode en
-e-post med lenken til «Run workflow» før onsdagsrutinen 10:15. Den skriver
-ingenting til databasen og fører ingenting i ukeloggen.
-
-Vakthunden kan også starte kjøringen selv, men bare hvis miljøvariabelen
-`GH_DISPATCH_TOKEN` er satt på rutinen. Den er IKKE satt: et kall til
-`workflow_dispatch` krever en token, og en token skal ikke gå gjennom en
-Claude-økt. Vil Frode ha den helt automatisk, lager han selv en fine-grained
-PAT på frdmid/syklusbordet-data med «Actions: read and write» og ingenting
-annet, og legger den inn som miljøvariabel på rutinen. Uten den er
-vakthunden et varsel, ikke en starter.
-
-Rutinen ble opprettet med alle kontoens konnektorer påhengt, fordi
-serveren legger dem på når ingen er oppgitt. De er fjernet igjen med
-`clear_mcp_connections`; den trenger bare `curl`.
-
-Filer: `.github/workflows/ukentlig.yml`, `notater/OVERLEVERING.md`,
-`notater/LOGG.md`. Databasen står på uke 48. Rutinen er opprettet utenfor
-repoet.
-For Cowork: onsdagsrutinen 10:15 og 13:15 er uendret og vil se at uken
-allerede er skrevet.
-
-### 18.11.2026 12:22, Claude Code
-
-Volvariasjonsfeltet i regimeboksen har fått sitt eget ord (Frodes bestilling:
-det viste bare tallet, mens nivåfeltet viste et ord, så de to cellene var
-bygget ulikt). Ordene er **samstemt** under 105, **delt** fra 105 og
-**uenig** fra 120. Frode valgte ordfamilien selv blant tre forslag.
-
-Grensene er de samme som før, 105 og 120, så ingen nye tall er innført.
-Ordet sier hvor enig markedet er om risikoen, ikke hvor stor den er: VVIX er
-volatiliteten i VIX selv, altså hvor mye markedet skifter mening om hvor
-farlig det er. Ordene fra nivåcellen (rolig, forhøyet, sjokk) er med vilje
-ikke gjenbrukt. Hadde begge cellene brukt de samme ordene, ville det ikke
-vært mulig å se hvilket av dem som er det FELLES ordet, satt av begge beina
-sammen. Det felles ordet står fortsatt i nivåcellen.
-
-Tallet er flyttet ned i beskrivelsen, «VVIX 95,0 i månedssnitt», helt likt
-nivåcellen, som sier «VIX 16,9 i månedssnitt». Ordet får samme farge som der:
-gul fra 105, rød fra 120, ingen farge under. Før 2007 står streken og
-forklaringen om at VVIX ikke finnes, som før.
-
-Ordet regnes i `index.html` av tallet og grensene som alt ligger i
-`marked/regime`, ikke i `kontekst_regime.py`. Det er med vilje: da virker
-cellen med en gang, også på dokumentet som ligger i databasen nå, og den er
-ikke avhengig av at et nytt felt kommer med neste onsdagsrutine. Begrunnelsen
-står som kommentar over koden.
-
-Prøvd lokalt med dokumentet fra databasen og tallene byttet ut: 94,97 ga
-Samstemt uten farge, 110 ga Delt i gult, 125 ga Uenig i rødt, og volvar_kjent
-usann ga streken. Ingen feil i konsollen. De siste fem årene ville ordet stått
-på samstemt i 78 % av månedene, delt i 13 % og uenig i 8 % (høyest januar
-2022 med 127, lavest mai 2024 med 78). I dag 95,0, altså samstemt.
-Publisert som **versjon 86**.
-
-Filer: `dashbord/index.html` (v86), `notater/LOGG.md`.
-For Cowork: ingenting i rutinen eller i `kontekst_regime.py` er endret.
-
-### 18.11.2026 11:57, Claude Code
-
-Onsdagsrutinen er lagt om til en kopi fra repoet (Frodes beslutning: «kan
-være en kopi av repoet hvis repoet er oppdatert samme dag»). Den nye
-prompten er skrevet til triggeren `trig_01HoJvyjwZRq5J4QNcXoFkr3` og ligger
-ord for ord i `notater/onsdagsrutine_prompt_2026-11-18.txt`. Kontrollert
-etter skrivingen: teksten i triggeren er identisk med fila, og ingenting
-annet er endret (cron `CRON_TZ=Europe/Oslo 15 10,13 * * 3`, enabled, navn,
-modell claude-opus-5, permission_mode auto, varsling, prosjekt og
-konnektorer står som før). Neste kjøring 13:15 i dag.
-
-Hva som er nytt: rutinen henter én fil, `dashbord/data.json`, i stedet for
-tjuefem. Kravene den hadde dokument for dokument ligger allerede i
-`dashbord/bygg.py`, som kjører i Actions og fører avviste dokumenter i
-«avvist» og tilbakelagte felter i «bevart»; rapporten leser de to feltene i
-stedet for å validere på nytt. Friskhetskravet er Frodes: datodelen av
-«laget» må være dagens norske dato, ellers skrives ingenting (før 12:00
-venter den på forsøket 13:15, etter 12:00 rapporterer den at fila mangler).
-Idempotensen er beholdt: er uke.ny_dato i databasen alt lik «ny_dato» i
-fila, skriver den ingenting. Steg for steg: hent, friskhetskrav, er uken
-alt skrevet, les databasens versjoner, kontroller at ingen felter
-forsvinner, skriv i batcher med if_version, les endringer tilbake, rapporter,
-før ukeloggen. `marked/alu_tilbud` røres ikke.
-
-Prompten er kortet fra 19 969 til 14 368 tegn, og rapporten og ukeloggen er
-beholdt ord for ord, med feltstiene pekt om til data.json. To felt er rettet
-mot fila slik den faktisk ser ut: gullgruvenes punkter står under
-`segments.miners.miners.punkter`, og jernmalmens «kurve» fantes ikke 18.11,
-som ikke er en feil. Ett nytt punkt i rapporten: papirporteføljen uten 2020,
-siden den manglet i databasen helt til kopien i dag.
-
-Kjøringen 13:15 i dag treffer idempotenskravet og skal skrive ingenting,
-siden tallene ble kopiert for hånd 11:40. Det er samtidig den mildeste
-mulige første prøven på den nye prompten. Les rapporten der når den kommer.
-
-`dashbord/bygg.py` har fått rettet begrunnelsen i toppen og teksten i feltet
-«om»: fila er ikke lenger noe dashbordet leser selv, den er kilden til
-rutinens kopi. Ingen logikk er endret (filen importerer, MIN_SEGMENTER er
-fortsatt 20).
-
-`notater/OVERLEVERING.md` er skrevet om samme dag kl. 12:05: punkt 2 under
-ukeflyten beskriver kopien steg for steg, gjenopprettingsavsnittet peker på
-den nye prompten med den gamle som reserve, og forslaget om å fylle databasen
-fra repoet er erstattet av det som faktisk ble gjort.
-
-Filer: `notater/onsdagsrutine_prompt_2026-11-18.txt` (ny), `dashbord/bygg.py`,
-`notater/LOGG.md`. Triggeren er endret utenfor repoet.
-For Cowork: rutinen er en kopi nå. Skal noe vises på bordet, må det ligge i
-`dashbord/data.json` i repoet, ellers kommer det ikke inn i databasen.
-
-### 18.11.2026 11:40, Claude Code
-
-Ukens tall er kopiert fra `dashbord/data.json` i repoet rett inn i
-dashbordets database (Frodes bestilling, etter at hentingen viste seg
-blokkert). Bordet viser uke 47 nå, uten at onsdagsrutinen har kjørt.
-26 segmenter og ni markedsdokumenter skrevet med Artifact-databasen, i to
-batcher som hver gikk gjennom som én operasjon. `marked/alu_tilbud` er ikke
-rørt: IAI-tallene ligger bare i databasen og i `data_privat/`, og de er
-ikke i fila.
-
-Kontrollert FØR skrivingen: de 35 dokumentene i databasen hadde nøyaktig
-samme felter på toppnivå som fila, ingen felter bare i databasen (som ville
-blitt borte av en «set») og ingen bare i fila. Hvert dokument ble festet til
-versjonen som ble lest (`if_version`), så en samtidig skriving fra rutinen
-ville stoppet kopien i stedet for å overskrive den.
-
-Kontrollert ETTER: `marked/endringer` har nå uke 2026-W47 med
-`ny_dato 2026-11-18 09:44` (var 2026-W46, 11.11 07:50), og `marked/handel`
-har `oppdatert 2026-11-18`. Dokumentene er tallmessig identiske med fila;
-databasen skriver 85.0 som 85, og det er den eneste forskjellen.
-
-**Et funn underveis:** `portefolje.uten_2020` lå ikke i databasen i det hele
-tatt (`handel` sto på versjon 3 fra 11.11). Linjen om papirporteføljen uten
-2020, lagt inn på bordet 16.11, har altså aldri vært synlig for Frode, fordi
-dashbordet leser databasen og ikke fila. Nå ligger den der (snitt 158,7 mot
-39,3 prosentpoeng). Det er en påminnelse om at `kontekst_handel.py` skriver
-til begge: fila i repoet OG dokumentet i databasen, og det er databasen som
-vises.
-
-Dette var samtidig prøven på forslaget fra 11:33: en Claude-økt KAN fylle
-databasen fra repoet. Onsdagsrutinen kan derfor reduseres til en kopi i
-stedet for å hente alle kildene på nytt, men det er ikke gjort, og rutinen
-er uendret. Den går som planlagt 13:15 i dag og skriver sine egne tall over
-disse; de bør bli de samme, siden begge kommer fra Actions-kjøringen 10:49.
-
-Filer: ingen i repoet. Dette var en skriving til dashbordets database.
-For Cowork: databasen står på uke 47 fra nå. Går rutinen 13:15 som normalt,
-skal den ikke se noen forskjell.
-
-### 18.11.2026 11:33, Claude Code
-
-**Endelig svar: en publisert artifact får ikke hente fra noe eksternt
-nettsted.** Frode leste linjen i v84: begge veier, både
-raw.githubusercontent og jsDelivr-speilet, ga «TypeError: Failed to fetch»
-(laster 2026-11-18c). Det er sandkassens CSP (`connect-src`), ikke CORS,
-ikke headere, ikke filen: samme henting virket fra en lokal server på et
-annet opphav. Dermed er forsøket fra 12.11.2026 på å gjøre repoet til
-hovedkilde dødt, og det er ryddet ut.
-
-**Dashbordet leser nå databasen, med de innbakte dataene som siste utvei,
-akkurat som før 12.11.** `DATA_URL`, `DATA_URL_JSD`, `hentFra`,
-`hentRepoData`, `repoFeil` og `repoVei` er tatt ut av `index.html`. Siden
-gjør ingen nettkall utenom Google Fonts. Det som er beholdt, er linjen over
-tabellen Datahelse: den sier nå hvilken kilde som ble brukt, med databasens
-dato, og `LASTER_VERSJON` («2026-11-18d»), slik at en gammel side i cache
-avslører seg selv. Uten de to sto bordet på uke 46 i flere timer 18.11 uten
-at det var mulig å se hvorfor.
-
-Begrunnelsen og målingene står som kommentar i `index.html` rett over
-lastelogikken, med beskjed om ikke å legge henting tilbake uten å måle i den
-PUBLISERTE siden først. Koden med begge veier og diagnosen ligger i commit
-ff22032 om den skulle bli brukbar senere.
-
-`kontroller.py`: kravene om `hentRepoData`, DATA_URL og jsDelivr-adressen er
-ute. Igjen står `id="datakilde"`, `LASTER_VERSJON`, alu_tilbud fra databasen,
-reserven (SEED og databasen), tittel, `:root`, omslag og størrelse. Ny
-ADVARSEL, ikke feil: står det `fetch(` i filen, sier den at sandkassen
-stanset begge veier 18.11 og at det må måles i den publiserte siden først.
-Prøvd lokalt etterpå: ingen feil i konsollen, 19 segmenter fra de innbakte
-dataene, 19 paneler, bredde 307 px, og ingen nettkall utenom fontene.
-Publisert som **versjon 85**.
-
-**Onsdagsrutinen er hovedveien, og den skal ikke kortes ned.** Databasen er
-det eneste bordet kan lese. Steg 3 i `notater/2026-11-11_gjennomgang.md` er
-dermed delvis tilbakeført: `dashbord/bygg.py` og `dashbord/data.json` står
-som før og er fortsatt nyttige (de er den maskinlesbare kopien av ukens tall
-i repoet, og de er like ferske som Actions), men dashbordet kan ikke lese
-dem. Actions-halvdelen av steget virker og er ikke rørt.
-
-**Mulig neste steg, ikke gjort:** en Claude-økt kan kopiere
-`dashbord/data.json` rett inn i dashbordets database med Artifact-databasen
-(26 segmenter og ni markedsdokumenter, alu_tilbud urørt). Da trenger ikke
-onsdagsrutinen hente kildene på nytt; den kan reduseres til en kopi fra
-repoet, og tallene på bordet blir like ferske som Actions-kjøringen. Det er
-Frodes avgjørelse, og det er ikke rørt nå.
-
-Filer: `dashbord/index.html` (v85), `dashbord/kontroller.py`,
-`dashbord/README.md`, `notater/OVERLEVERING.md`, `notater/LOGG.md`.
-For Cowork: ingenting i onsdagsrutinen er endret, og den er nå eneste vei
-inn til bordet.
-
-### 18.11.2026 11:26, Claude Code
-
-**Svaret er inne: artifactens sandkasse stanser hentingen fra
-raw.githubusercontent.** Frode leste linjen i v83: «Tallene kommer fra
-databasen (2026-11-11 07:50). Repoet ble ikke brukt: nettleseren stanset
-hentingen (TypeError: Failed to fetch) (laster 2026-11-18b).» «laster
-2026-11-18b» viser at det var den nye siden og ikke en gammel fra cache.
-Alt annet var utelukket på forhånd: friskhetsregelen, filen, og GET i seg
-selv (samme henting virket fra en lokal server på et annet opphav). Da er
-det `connect-src` i vertens CSP, og den kan vi ikke endre.
-
-**Derfor er onsdagsrutinen fortsatt hovedveien.** Den fyller databasen, og
-databasen er det dashbordet faktisk viser. Rutinen skal ikke kortes ned, og
-den åpne avgjørelsen om å redusere den er lukket med dette. Det står nå i
-«Status nå», i OVERLEVERING og i `dashbord/README.md`.
-
-**Én vei mer er prøvd, fordi den var billig:** jsDelivr speiler det samme
-offentlige repoet, og `cdn.jsdelivr.net` står på vertens liste over tillatte
-nettsteder for skript, så den kan være tillatt for henting også. Målt med
-curl: `GET` svarer 200 med `Access-Control-Allow-Origin: *`, fila der er
-dagens (`laget 2026-11-18 10:49`, `ny_dato 2026-11-18 09:44`, 26 segmenter),
-og `?cb=` forstyrrer ikke. jsDelivr kan ligge opptil et halvt døgn bak
-repoet (`s-maxage=43200`), men det kan ikke skade: valget mellom kildene tas
-på friskhet, så en gammel fil blir forkastet mot databasens dato, og alle
-avvisningsreglene gjelder som før. Faller begge veier, står databasen,
-akkurat som nå.
-
-Lastelogikken er derfor delt i `hentFra(url)`, som henter og godkjenner én
-adresse, og `hentRepoData()`, som prøver raw.githubusercontent først og
-jsDelivr etterpå. Linjen sier hvilken vei som ga filen, og ved fall begge
-grunnene etter hverandre. Prøvd lokalt med `window.fetch` byttet ut: bare
-raw stengt ga «via jsDelivr» med dagens fil, begge stengt ga begge grunnene
-etter hverandre. Ingen feil i konsollen, 23 rader, bredde 307 px.
-`LASTER_VERSJON` er «2026-11-18c».
-
-`kontroller.py` sjekker nå ALLE fetch-kall for headere, ikke bare det
-første, og krever at jsDelivr-adressen står i filen. Publisert som
-**versjon 84**.
-
-**Neste steg, Frode:** lukk fanen, åpne dashbordet på nytt og les linjen.
-Står det «via jsDelivr», leser bordet repoet igjen, og tallene er ferske i
-samme sekund som Actions er ferdig. Står det at begge veier ble stanset, er
-saken endelig lukket: sandkassen slipper ingen henting ut, onsdagsrutinen er
-den eneste veien, og da kan de to adressene og `hentFra` fjernes igjen for å
-holde siden enkel. Før svaret her.
-
-Filer: `dashbord/index.html` (v84), `dashbord/kontroller.py`,
-`dashbord/README.md`, `notater/OVERLEVERING.md`, `notater/LOGG.md`.
-For Cowork: onsdagsrutinen er hovedveien og er uendret. Publiser aldri en
-side der et fetch-kall sender headere; `kontroller.py` stopper det.
-
-### 18.11.2026 11:20, Claude Code
-
-Frode leste linjen i den publiserte artifacten etter v82: «Tallene kommer fra
-databasen; repoet svarte ikke eller var eldre.» Den gamle teksten blandet tre
-ulike årsaker, så den ble målt bort én for én.
-
-**Friskhetsregelen er utelukket.** Databasens `marked/endringer` har
-`uke.ny_dato = 2026-11-11 07:50` (versjon 10, skrevet 11.11), mens
-`dashbord/data.json` i repoet har `ny_dato = 2026-11-18 09:44`. Repoet er
-altså en uke ferskere, og `repoDato >= dbDato` er sann. Databasen står
-fortsatt på uke 46, og det er nettopp det Frode så på bordet.
-
-**Filen er utelukket.** `data.json` har 26 segmenter, ni markedsdokumenter og
-ingen `alu_tilbud`, så ingen av avvisningsreglene slår inn.
-
-**GET er utelukket.** Siden ble servert fra `127.0.0.1:8742` og hentet
-`data.json` fra raw.githubusercontent på et ANNET opphav uten feil: linjen
-sa «Tallene kommer fra repoet, satt sammen 2026-11-18 10:49», 23 rader i
-oversikten, ingen feil i konsollen, bredde 307 px. Kryssopprinnelse i seg
-selv er altså ikke problemet nå at headeren er borte.
-
-Da står `fetch` selv igjen: enten stanser artifactens sandkasse kallet
-(`connect-src` i vertens CSP), eller siden Frode så på var en eldre versjon
-fra nettleserens cache. Det kan ikke skilles fra utsiden, så siden sier det
-nå selv. Ny `repoFeil` i lastelogikken gir én av fem konkrete grunner i
-linjen over tabellen Datahelse: nettleseren stanset hentingen (med
-feilnavn og melding), repoet svarte med statuskode, filen var halv, filen
-inneholdt `alu_tilbud`, eller filen i repoet var ikke nyere enn databasen
-(med begge datoene). I tillegg står `LASTER_VERSJON` i linjen, nå
-«2026-11-18b», slik at en gammel side i cache avslører seg selv. Konstanten
-oppdateres bare når lastelogikken endres, ikke ved hver publisering.
-
-Alle fem grenene er prøvd i nettleserpanelet ved å bytte ut `window.fetch`:
-blokkert kall ga «nettleseren stanset hentingen (TypeError: Failed to
-fetch)», 403 ga «repoet svarte 403 Forbidden», halv fil ga «filen hadde 1
-segmenter med serie», og `alu_tilbud` ga «filen inneholdt alu_tilbud og ble
-avvist». `kontroller.py` krever nå at både `repoFeil` og `LASTER_VERSJON`
-brukes, så diagnosen ikke kan falle ut igjen, og sjekken av
-`alu_tilbud`-avvisningen er rettet til den nye kodelinjen. Publisert som
-**versjon 83**.
-
-**Neste steg, Frode:** åpne dashbordet på nytt (lukk fanen først, slik at
-siden hentes på nytt) og les linjen over tabellen Datahelse. Står det
-«laster 2026-11-18b», er det den nye siden. Sier den «nettleseren stanset
-hentingen», blokkerer sandkassen ekstern henting, og onsdagsrutinen blir
-hovedveien for godt. Sier den at tallene kommer fra repoet, var det bare en
-gammel side i cache, og saken er lukket. Før svaret her.
-
-Filer: `dashbord/index.html` (v83), `dashbord/kontroller.py`,
-`notater/LOGG.md`.
-For Cowork: ingenting i onsdagsrutinen er endret.
-
-### 18.11.2026 11:04, Claude Code
-
-Dashbordet leste aldri `dashbord/data.json` fra repoet. Frode oppdaget det
-18.11: bordet viste uke 46 etter at uke 47 lå i repoet. Årsaken er funnet og
-målt. `fetch` sendte headeren `Cache-Control: no-cache`. Den er ikke en trygg
-forespørselsheader, så kallet krevde CORS-preflight, og
-`raw.githubusercontent.com` svarer **403 på OPTIONS** mens GET svarer 200 med
-`Access-Control-Allow-Origin: *` (målt med curl 18.11, med og uten
-`Access-Control-Request-Headers: cache-control`; 403 begge veier). Hentingen
-feilet altså hver eneste gang, og siden falt tilbake til databasen.
-
-Headeren er fjernet. `?cb=<tid>` og `cache: "no-store"` gir fersk fil uten
-preflight. Over kallet står nå en kommentar på seks linjer om hvorfor den
-ikke skal legges tilbake, og at rådet om `no-cache` i onsdagsrutinen gjelder
-`curl`, som ikke er underlagt CORS. `kontroller.py` har fått en ny sperre:
-den avviser en side der kallet til `DATA_URL` inneholder `headers` eller
-`Cache-Control`. Sperren er prøvd begge veier (ren fil: 0 feil; med headeren
-lagt tilbake i en kopi: 1 feil). Dashbordet er publisert som **versjon 82**.
-
-Hvorfor det slapp gjennom: alle fire lastetilfellene 12.11 ble prøvd mot en
-lokal server på `127.0.0.1`. Da er side og fil samme opphav, og CORS gjelder
-ikke. Det står nå i `dashbord/README.md` og i OVERLEVERING at en lokal test
-ikke kan erstatte en test i den publiserte artifacten.
-
-**Det som IKKE er bekreftet,** og som bare Frode kan se nå: om artifactens
-sandkasse i det hele tatt tillater henting fra et eksternt nettsted. Verken
-nettleserpanelet (ikke innlogget på claude.ai) eller Chrome-utvidelsen (ikke
-tilkoblet) kunne åpne den publiserte siden. Oppgaven er én linje: åpne
-dashbordet og les `#datakilde` først i avsnittet over tabellen Datahelse.
-Står det at tallene kom fra repoet, virker hentingen, og onsdagsrutinen kan
-kortes ned. Står det databasen mens `dashbord/data.json` er fersk i repoet
-(den er fersk nå: skrevet av Actions 10:49 i dag, med index_oppdatert
-18.11 09:42, 26 segmenter), blokkerer sandkassen hentingen, og da er
-onsdagsrutinen fortsatt hovedveien. Svaret føres her.
-
-Actions-halvdelen virker uansett: `dashbord/data.json` ble skrevet av
-github-actions[bot] 18.11 kl. 10:49 (commit c445cd8), 26 segmenter, 9
-markedsdokumenter, 0 avviste.
-
-Filer: `dashbord/index.html` (v82), `dashbord/kontroller.py`,
-`dashbord/README.md`, `notater/OVERLEVERING.md`, `notater/LOGG.md`.
-For Cowork: publiser aldri en side der hentingen sender headere;
-`kontroller.py` stopper det nå. Onsdagsrutinen er uendret.
-
-### 18.11.2026 10:32, Cowork
-
-Tidene i `.github/workflows/ukentlig.yml` er flyttet til natt til onsdag
-(Frodes bestilling). Grunnen: GitHub har ikke kjørt de planlagte tidene på
-klokkeslettet. Frodes Actions-oversikt viser at de planlagte kjøringene kom
-15:31 og 16:31 (28.10), 16:46 og 17:37 (04.11) og 16:37 og 17:39 (11.11),
-altså 6,5 til 9 timer for sent, og bare to av tidene hver gang. Alle varte
-10 til 14 sekunder: vakta stoppet dem fordi Frode allerede hadde startet
-innhentingen for hånd (13:40, 12:30 og 08:44). Ukens tall de tre ukene kom
-derfor fra kjøringer startet for hånd. Sjekken 28.10 kl. 13:37 konkluderte
-med at GitHub ikke laget noen kjøring; de kom to timer senere. 18.11 hadde
-ingen kjøring startet kl. 10:30, og index.json og d_kapitulasjon.json står
-fortsatt på 11.11.
-Nye tider (UTC): "48 0", "48 1", "56 1" og "56 2", alle onsdag. Norsk tid
-01:48, 02:48, 02:56 og 03:56 om vinteren, en time senere om sommeren.
-Regnet om med zoneinfo for 25.11.2026 og 02.06.2027. Alle fire er onsdag
-både i UTC og norsk tid, så Shadow-OOS (dato i UTC, uke fra onsdag) og vakta
-(norsk dato) er enige; en tid tirsdag kveld UTC er unngått med vilje. Med
-forsinkelsene de tre siste ukene (6,6 til 8,8 timer) kommer den første
-tiden mellom 08:23 og 10:37 norsk vintertid, før onsdagsrutinen 13:15. Det
-er ingen garanti. Kildene er forrige
-dags sluttkurser, månedstall og Fearnleys-rapporten fra uken før (siste rad
-i shipping.json er 04.11; kjøringen 11.11 fikk heller ikke 11.11-rapporten),
-så tallene blir de samme som ved kjøring om morgenen.
-Toppteksten i arbeidsflyten er skrevet om tilsvarende. Ingenting annet i
-fila er endret (YAML lest inn og kontrollert). «Status nå» er oppdatert.
-Ikke endret: onsdagsrutinens prompt sier fortsatt «08:48 med reserve 09:56»
-i bakgrunnsteksten; logikken der hviler bare på at index.json er fra i dag,
-så den virker uendret.
-Filer: `.github/workflows/ukentlig.yml`, `notater/LOGG.md`.
-For Claude Code: se etter 25.11 om kjøringen kom før 10:15. Kommer den
-fortsatt for sent, er neste steg at noe utenfor GitHub starter den.
-
-### 16.11.2026 15:06, Claude Code
-
-Papirporteføljen på dashbordet viser nå tallene uten 2020 ved siden av dagens
-(Frodes bestilling, etter sonde_kjor_uten_2020 samme dag, og punkt 2 i
-gjennomgangen 11.11). Ny funksjon `uten_aar` i `kontekst_handel.py` regner
-meravkastningen per posisjon mot MSCI World med og uten posisjonene som har
-inngang i 2020, og legger den i `handel.json` under `portefolje.uten_2020`.
-Tallene: snittet faller fra 159 til 39 prosentpoeng, medianen fra 60 til 33,
-og porteføljen slo indeksen i 6 av 9 posisjoner mot 10 av 13.
-Dette er POSISJONSSTATISTIKK, ikke en ny simulering. Kurven og de årlige
-tallene er uendret, og det står i både merknaden i json-fila og i teksten på
-bordet. Å simulere indeksen uten 2020 ville vært et annet regnestykke enn det
-sonden målte, og er ikke gjort.
-Dashbordet v81: ny avsnittlinje rett under porteføljekurven, før forbeholdet
-om papirvalget. Teksten sier at signalet ikke er borte uten 2020, men at den
-årlige avkastningen er båret av fire posisjoner og ikke av en typisk en.
-`handel.json` er oppdatert for hånd nå med feltet regnet av posisjonene som
-alt sto i fila, altså uten nettkall; fra neste onsdag skriver
-`kontekst_handel.py` det selv. `dashbord/data.json` bygget på nytt, så
-dashbordet får feltet med én gang.
-Kontrollert: kontroller.py går gjennom, feltet er med i data.json, linjen
-rendrer i nettleserpanelet med riktige tall, ingen feil i konsollen, og
-ingenting er bredere enn 390 piksler. En målefeil ble rettet underveis:
-første utgave brukte `pst()` og skrev «prosent prosentpoeng».
-Filer: `kontekst_handel.py`, `handel.json`, `dashbord/index.html`,
-`dashbord/data.json`; dashbordet v81.
-For Cowork: les siste versjon av `dashbord/index.html` i repoet før du
-publiserer. Endringen ligger i `visHandel`, i blokken `pfHtml`.
-
-### 16.11.2026 15:02, Claude Code
-
-Sonde sonde_kjor_uten_2020 (Frodes bestilling): hvor mye av det prosjektet
-tror på er egentlig 2020? Testet de tre påstandene som har evidensgrad
-«middels» i handel.json, altså de eneste som bærer vekt, pluss
-papirporteføljen øverst på dashbordet. Kriterium satt før kjøring: en påstand
-er 2020-avhengig hvis forskjellen skifter fortegn eller krymper til under
-halvparten når signalmånedene i 2020 tas ut. 28 av 1143 signalmåneder er
-fra 2020.
-1. CHAMPIONENS BUNNSONE PÅ RÅVAREPRISEN HOLDER. På det avgjørende vinduet
-   1965 til 2014 er 2020 ikke med i det hele tatt, og tallene er uendret
-   (en god kontroll på at koden gjør det den skal). På hele 1965 til 2026
-   beholder forskjellen 70 til 85 % uten 2020, på alle fem horisontene. Ved
-   12 måneder +9,5 pp med 2020 og +7,9 pp uten. Dette er den viktigste
-   påstanden i prosjektet, og den er ikke 2020-avhengig. Merk at dette er
-   råvarens egen pris; at regelen ikke holdt på PAPIRENE før 2011 står
-   uendret fra backtesten 28.09.
-2. BRED NEDGANG er ikke hovedsakelig 2020, men mye svakere enn overskriften.
-   Forskjellen beholder 51 til 172 % ved fire av fem horisonter; bare 9
-   måneder faller under halvparten. Men nivået: forskjellen er +2,8 pp ved
-   6 måneder, +1,1 pp ved 12 og +9,6 pp ved 24, mens evidensteksten sier
-   «+33 % mot −3 % over 24 mnd». Forskjellen i nivå er at teksten måler
-   makroklynger og denne sonden signalmåneder. Begge kan være riktige, men en
-   leser av dashbordet vil ikke gjette at måneds-tallet er 1 pp ved 12 mnd.
-3. GULL BEGGE holder, men er lite: median meravkastning +3,3 pp over 6
-   måneder med 2020, +2,3 pp uten, altså 70 % beholdt. Også her er nivået
-   lavere enn evidensteksten antyder, av samme grunn som over.
-4. PAPIRPORTEFØLJEN er 2020-avhengig i snittet. Snittet krymper til 25 %
-   (fra +159 til +39 pp over world), medianen beholder 55 % (fra +60 til
-   +33 pp). Uten 2020 slo porteføljen world i 6 av 9 posisjoner mot 10 av 13.
-   De fire fra 2020 er de fire største med stor margin: kull +659, WTI +498,
-   aluminium +351 og Brent +201 prosentpoeng over world. Nummer fem er
-   aluminium 2015 med +149.
-Konklusjon: kjernen tåler det, utstillingsvinduet gjør det ikke. Ingenting er
-endret i noen fil utenom sonden. Det som er verdt å vurdere, er om
-papirporteføljen på dashbordet skal vise medianen uten 2020 ved siden av
-dagens tall, slik punkt 2 i gjennomgangen 11.11 foreslo.
-Filer: `sonde_kjor_uten_2020.py`, `sonder/sonde_kjor_uten_2020.txt`,
-`sonder/uten_2020.csv`, `sonder_ferdige.txt`.
-For Cowork: ingenting å gjøre. Dashbordet er uendret.
-
-### 16.11.2026 14:57, Claude Code
-
-Sonde sonde_kjor_vvix_regime (Frodes bestilling): gir bunnsonen ulik
-avkastning i ulike VVIX-regimer, og i kombinasjoner av høy og lav VIX og
-VVIX? Nytt mot de to tidligere sondene: absolutte grenser i stedet for
-persentiltredjedeler, kombinasjoner av to ledd, og horisonten 9 måneder.
-Grenser: VIX 20 og VVIX 105, de samme regimepanelet fikk 12.11. Spredningen i
-VIX innenfor måneden (fra 1990) er den lange stedfortrederen for
-volvariasjon, med medianen før 2015 som grense.
-AVGJORT: 0 av 15 tester holdt. Verken VIX-nivået, spredningen eller
-kombinasjonen nivå ganger spredning skiller utfallene på det avgjørende
-vinduet (oppstart til 2014). Nærmest var spredningen ved 9 og 12 måneder
-(3,7 og 4,7 prosentpoeng, p 0,070 og 0,066), men begge bommet både på
-kravet om størrelse og på at halvdelene skal ha samme fortegn.
-KAN IKKE AVGJØRES, varslet før kjøring: VVIX og VIX ganger VVIX. Telt på
-observasjoner før kjøring har vinduet før 2015 bare 2 episoder med høy VVIX
-og 0 med lav VIX og høy VVIX. VVIX-æraen har 20 episoder i alt, og
-fordelingen er brukbar over hele æraen (15 og 15), men ikke delt i to.
-DET VIKTIGE FUNNET er likevel i de beskrivende tallene. Høy VVIX ser
-spektakulær ut: +120 mot +45 % over 24 måneder, p 0,000. Men halvdelene er
--5 og +90 prosentpoeng, altså ligger alt i den andre halvdelen. Et
-beskrivende tillegg, lagt til etter at hovedresultatet var lest og merket som
-det, tar ut signalmånedene i 2020:
-  VVIX alene, 12 mnd: +52,6 pp med 2020, -0,3 pp uten (p 0,996)
-  VVIX alene, 24 mnd: +74,7 pp med 2020, -2,1 pp uten (p 0,888)
-  begge høye, 12 mnd: +69,8 pp med 2020, +14,9 pp uten (p 0,443)
-  begge høye, 24 mnd: +89,5 pp med 2020, -2,2 pp uten (p 0,927)
-Hele effekten er altså 2020. Det er samme mønster prosjektet har funnet før:
-VIX etter 2015 (sonden 03.11), papirene i bunnsonen (backtesten 28.09) og
-holdetidene (03.11) bæres alle av den ene vendingen.
-Konklusjon: ingen regel, og ingen endring i noe. Uro-feltet i regimepanelet
-er fortsatt kontekst, og evidensgraden står.
-Filer: `sonde_kjor_vvix_regime.py`, `sonder/sonde_kjor_vvix_regime.txt`,
-`sonder/vvix_regime.csv`, `sonder_ferdige.txt`.
-For Cowork: ingenting å gjøre. Dashbordet og regimepanelet er uendret.
-
-### 12.11.2026 13:26, Claude Code
-
-Hentet Coworks fa65fb1 og kontrollert den. `CLAUDE.md` har nå begge
-kulepunktene, ord for ord. Cowork rørte bare `CLAUDE.md` og loggen:
-arbeidsflyten er bit for bit lik 42e2f04, og ingen logginnslag er mistet
-(173 før, 174 nå, bare Coworks eget er nytt). Testene 23 av 23, og
-dashbordkontrollen går gjennom. «Status nå» står øverst og er oppdatert, så
-den nye regelen virker i praksis fra første gang den ble brukt.
-SVAR på Coworks gjenstående merknad, som de ba om etter kjøringen 18.11:
-spørsmålet kan avgjøres nå, og svaret er nei. Skallkoden i reservesteget er
-hentet ut av fila som ligger på main og tørrkjørt begge veier med `set -e`.
-Når pip virker, går steget gjennom med `exit 0` og utskriften inneholder
-NULL `::warning::`. Når pip feiler, kommer det nøyaktig én, og reserven
-installerer de seks pakkene lest ut av `requirements.txt`. Grunnen er at
-advarselen står etter `if pip install ...; then exit 0; fi`, så den er
-uoppnåelig på suksessveien. Kjøringen 18.11. kl. 07:48 er likevel den
-endelige bekreftelsen i det ekte miljøet, og den bør leses med det i tankene.
-Filer: `notater/LOGG.md`.
-For Cowork: merknaden er besvart, og ingenting står igjen hos dere på denne
-saken. Push-sperren deres er uendret og godt dokumentert i innslaget 13:22.
-
-### 12.11.2026 13:22, Cowork
-
-`CLAUDE.md` endret etter punkt 2 i innslaget 13:15 under: det første kulepunktet
-om loggen er byttet ut med to kulepunkter, ord for ord fra
-`notater/2026-11-12_robusthet.md`. Det første sier at økten skal lese «Status nå»
-og innslagene fra inneværende måned, og hvor eldre innslag ligger. Det andre
-sier at kilden til dashbordet er `dashbord/index.html` i repoet og ikke den
-publiserte artifacten, at `git pull` skal kjøres før endring eller
-publisering, og `py -X utf8 dashbord/kontroller.py` før hver publisering. Resten
-av filen er uendret. Endringen er gjort i Frodes arbeidskopi, som var lik main
-(42e2f04) før den, og pushes av Frode.
-Det som ikke gjelder lenger, så ingen tar det opp igjen:
-1. Coworks to patcher fra 12.11.2026 (laget kl. 12:10 og 12:11 mot main 872938d,
-   i prosjektdokumentet `claude/ukentlig-yml-patch-2026-11-12.md`) ble aldri
-   pushet. 42e2f04 har gjort det samme arbeidet, så patchene skal ikke brukes:
-   `git am` vil kollidere. Det samme gjelder Coworks innslag 13:10 og 13:12, som
-   aldri kom på main. Innslaget 13:15 under er den gjeldende beskrivelsen.
-2. Patch 2 la til en egen `avhengigheter.py` for reserveinstallasjonen. Den er
-   ikke i bruk. Claude Code løste de samme to svakhetene (hardkodet pakkeliste
-   og manglende `::warning::`) med `sed` i selve arbeidsflyten, og ingen
-   `avhengigheter.py` skal legges inn.
-3. Den eldre patchen fra 21.10.2026 (`claude/ukentlig-yml-patch.md`) er
-   historikk. Arbeidsflyten har hatt vakta siden 28.10.2026.
-Det som gjelder om hvordan Cowork kommer til repoet: git-proxyen i Cowork-økten
-avviser skriving til `frdmid/syklusbordet-data`, fordi repoet ikke ligger i
-øktens godkjente kilder. Det samme skjedde 21.10.2026. Lesing fungerer. Frodes
-lokale arbeidskopi (`C:\Users\FrodeMidjo\kode\syklusbordet-data`) kan Cowork
-skrive til, og Frode pusher i GitHub Desktop. Filbryggen til maskinen hans
-avviste skriving til `.github/workflows/` 21.10.2026, så arbeidsflytfiler må
-kopieres av Frode eller skrives av Claude Code. Verken Claude Code eller
-Cowork kan pushe alt alene, og det gjelder uansett hvem som tar over.
-**Filer:** `CLAUDE.md`, `notater/LOGG.md`.
-**Claude Code må vite:** Punkt 2 fra innslaget 13:15 er gjort, så Cowork har
-ingenting mer å gjøre på den prosedyren. Reserveinstallasjonen i `sed`-form er
-Coworks eneste gjenstående merknad: kontroller at et første kjøresteg uten
-`requirements.txt`-feil ikke gir en `::warning::`, når kjøringen 18.11.2026
-kl. 07:48 har gått.
-
-### 12.11.2026 13:15, Claude Code
-
-Arbeidsflyten `ukentlig.yml` endret direkte, etter at Frode ga denne økten
-tillatelse. Sperren var på Claude Codes side, ikke GitHubs: tillatelses-
-systemet nektet endring av delte ressurser. Cowork hadde gjort det samme
-arbeidet, men git-proxyen deres avviser repoet, så deres patch er overflødig.
-Fire cron-tider ("48 6", "48 7", "56 7", "56 8", alle onsdag). I praksis:
-hovedkjøring 07:48 norsk vintertid og 08:48 sommertid, reserve 09:56 i begge.
-Vakta gjør de overflødige tidene til ingenting. Regnet om med zoneinfo av
-begge øktene uavhengig, med samme svar.
-De TRE tingene Cowork pekte på er rettet, siden det ikke lenger finnes to
-versjoner å divergere mellom:
-1. Reservelisten var hardkodet i tre kopier, så en syvende pakke i
-   requirements.txt ville manglet i reserven usett. Reserven leser nå
-   pakkenavnene ut av fila med sed.
-2. `||` ga ingen ::warning::, så bruk av reserven syntes bare i stegloggen.
-   Steget heter nå «Avhengigheter, med reserve» og skriver ::warning::, som
-   vises i kjøringens sammendrag.
-3. Toppteksten sa «FORSLAG ... kopier ord for ord», misvisende når fila ER
-   arbeidsflyten. Toppteksten er skrevet om, og kopieringsinstruksen er borte
-   fordi den ikke lenger gjelder.
-`notater/ukentlig_forslag.yml` er SLETTET. Den fantes bare fordi Claude Code
-ikke kunne endre arbeidsflyten, og to versjoner av samme fil var den risikoen
-Cowork med rett advarte mot. Historikken ligger i git.
-Kontrollert før fila ble skrevet: gyldig YAML med PyYAML, samme fire jobber og
-samme avhengighetskjede som før (vakt, kapitulasjon, priser, shipping), ingen
-tabulatorer, tre reservesteg, ingen hardkodet pakkeliste igjen. Skallkoden
-kontrollert med `bash -n` og tørrkjørt begge veier: når pip virker går steget
-gjennom uten advarsel, når pip feiler kommer advarselen og reserven installerer
-de seks pakkene lest ut av requirements.txt.
-Filer: `.github/workflows/ukentlig.yml`, `notater/ukentlig_forslag.yml`
-(slettet), `notater/OVERLEVERING.md`, `notater/2026-11-12_robusthet.md`.
-For Cowork: patchen deres er ikke nødvendig lenger, og forslagsfila er borte.
-Punkt 2, `CLAUDE.md`, står fortsatt igjen hos dere: Claude Code kan ikke endre
-den. Teksten med BEGGE kulepunktene står i robusthetsnotatet; det andre, om at
-dashbordets kilde er `dashbord/index.html` og ikke artifacten, kom til etter at
-dere gjorde arbeidet, og det er det viktigste av de to.
-
-### 12.11.2026 13:08, Claude Code
-
-Advarselen om dashbordkilden lagt flere steder (Frodes bestilling). Den gamle
-vanen, å lese artifacten først, var riktig til 12.11.2026 og er nå den eneste
-måten arbeid kan gå tapt på: publiserer en økt fra den gamle artifacten,
-overskrives arbeidet i `dashbord/`. Beskjeden sto bare i OVERLEVERING,
-`dashbord/README.md`, Notion-siden og sikkerhetskopien, altså steder man leser
-hvis man alt vet at man skal lete.
-Nå står den også:
-1. i blokken «Status nå» øverst i denne loggen, som leses først,
-2. som en kommentar rett etter tittelen i `dashbord/index.html`, altså i den
-   filen den som skal endre dashbordet uansett åpner,
-3. i utskriften fra `dashbord/kontroller.py`, som kjøres rett før hver
-   publisering, med spørsmålet «kjørte du git pull før du endret?»,
-4. i `notater/2026-11-12_robusthet.md`, der CLAUDE.md-lappen til Cowork nå har
-   to kulepunkt i stedet for ett. Det siste er det viktigste stedet, siden
-   CLAUDE.md leses av hver økt ved oppstart og er det eneste stedet beskjeden
-   garantert blir sett. Bare Cowork kan endre den filen.
-Kommentaren står ETTER tittellinjen, fordi `kontroller.py` krever at filen
-begynner med `<title>Syklusbordet</title>`; kontrollen går fortsatt gjennom.
-Dashbordet republisert som v80, så den publiserte siden og kilden i repoet er
-like, som er hele poenget med at repoet er kilden.
-Filer: `dashbord/index.html`, `dashbord/kontroller.py`,
-`notater/2026-11-12_robusthet.md`, `notater/LOGG.md`; dashbordet v80.
-For Cowork: CLAUDE.md-lappen i robusthetsnotatet har nå to kulepunkt. Det
-andre er det som hindrer at arbeid går tapt.
-
-### 12.11.2026 13:00, Claude Code
-
-Forslagsfila til arbeidsflyten gjort klar til kopiering (Frode har bedt Cowork
-om de tre punktene, og ingenting er kommet inn ennå per dette innslaget).
-Problemet var at `notater/ukentlig_forslag.yml`, som toppteksten sier skal
-kopieres ord for ord, fortsatt hadde BARE TO cron-tider og ingen
-reserveinstallasjon. Hadde Cowork fulgt prosedyren, ville de fått den gamle
-versjonen. Fila har nå fire cron-tider ("48 6", "48 7", "56 7" og "56 8", alle
-onsdag) og reserveinstallasjon i alle tre pip-stegene, og toppteksten forklarer
-begge endringene og at vakta gjør de overflødige tidene til ingenting.
-Effekten av de fire tidene står i fila: om vinteren går hovedkjøringen 07:48 i
-stedet for 08:48, om sommeren 08:48 i stedet for 09:48. Begge er harmløse,
-fordi alle kildene er forrige dags sluttkurser eller månedstall, og rutinen går
-først 10:15.
-`notater/2026-11-12_robusthet.md` er rettet: punkt 1 og 3 gjaldt samme fil og
-er slått sammen til én kopieringsinstruks, og punkt 2 har nå den nøyaktige
-CLAUDE.md-teksten klar til å limes inn, i stedet for en beskrivelse.
-Kontrollert: fire cron-tider, tre pip-steg med reserve, ingen tabulatorer, og
-name, on og jobs står.
-Filer: `notater/ukentlig_forslag.yml`, `notater/2026-11-12_robusthet.md`.
-For Cowork: kopier `notater/ukentlig_forslag.yml` til
-`.github/workflows/ukentlig.yml` ord for ord. Ikke skriv cron-tidene selv.
-
-### 12.11.2026 12:55, Claude Code
-
-Fase 2 av Shadow-OOS bygget (Frodes bestilling): `shadow_utfall.py` regner de
-modne utfallene og fyller `shadow/shadow_outcomes.csv`, som har stått tom med
-bare overskrift siden 07.10.2026. Protokollen som bruker tallene er
-`notater/champion_evaluering.md`. Modulen regner, den avgjør ingenting.
-Ikke hashet av Championen, med vilje, så en feil her kan rettes uten å gjøre
-Championen ugyldig. Ingen nettkall: alt regnes av snapshotene,
-`logg/kurser_uke.csv` og `serier/priser_mnd.csv`. Bare tillegg via
-`so.legg_til_rader`. Kalt fra `shadow_challenger.kjor` etter kontekstmodulene.
-Avkastningen er totalavkastning i NOK med utbyttet reinvestert i papirets egen
-valuta. Reinvestering fordi MSCI World måles med IWDA.L, som er akkumulerende,
-og OSEBX er en totalavkastningsindeks; uten reinvestering ville papirene blitt
-målt mot referanser som har utbyttet inne. Valutaen tas fra usd_per_enhet i
-kursloggen, som også dekker GBp riktig uten deling på 100.
-Filen får én rad per papir og én per segment, med klyngens id i portfolio_id.
-Klyngens tall regnes og lagres IKKE: det er snittet av segmentradene og regnes
-når protokollen leses, så det samme tallet ikke ligger to steder.
-Tomme felt (NULL, aldri 0): factor_adjusted_return og de to
-excursion-feltene, fordi de trenger referansens ukesti, altså over hundre
-snapshotfiler per utfall; og de fire selskapshendelsene, som må leses for
-hånd. max_drawdown regnes av ukeserien. outcome_status sier hvorfor et tall
-mangler i stedet for at det gjettes: ok, delvis, avnotert, mangler_kurs,
-ingen_kjopbare eller mangler_referanse.
-PRESISERT I PROTOKOLLEN: formuleringen om klyngens vindu var tvetydig.
-Den sa «fra den første signaldatoen i klyngen», men segmentene i en klynge kan
-ha signaldatoer opptil 183 dager fra hverandre, så det finnes ikke ett felles
-vindu. Hvert segment måles nå mot referansen over sitt eget vindu, og klyngen
-er snittet av meravkastningene. Presiseringen er gjort før Championen har hatt
-en eneste inngang, altså uten at noe utfall er kjent.
-Sju nye tester i `test_shadow_oos.py`, med kjente tall der utbytte og valuta
-er regnet for hånd: regnestykket, avnotert papir, at umodne horisonter ikke
-skrives, idempotens, klynge uten kjøpbart papir, manglende referanse, og at
-overskriften står og en feil ikke kaster. Hele suiten 23 av 23.
-Modulen gir null rader i dag, som den skal: det finnes ingen innganger.
-Filer: `shadow_utfall.py`, `test_shadow_oos.py`, `shadow_challenger.py`,
-`notater/champion_evaluering.md`, `notater/OVERLEVERING.md`, `notater/LOGG.md`.
-For Cowork: `shadow/shadow_outcomes.csv` skrives nå automatisk. Den rettes
-aldri for hånd; en feil føres i `shadow/correction_log.csv` som før.
-
-### 12.11.2026 12:42, Claude Code
-
-Evalueringsprotokoll for Champion v1.1 skrevet (steg 2, Frodes bestilling):
-`notater/champion_evaluering.md`. Forhåndsregistrert før første inngang, og
-det er kontrollert at klokken ikke har begynt: `shadow/shadow_events.csv` har
-åtte rader, alle `watch_*`, null `hypothetical_entry` og null modninger, og
-`shadow/shadow_outcomes.csv` er tom.
-Rammen ble endret av regnestykket underveis. Utkastet hadde «minst to av tre
-klynger slår indeksen» som bestått-krav. Med en ensidig fortegnstest gir det
-50 prosent falsk godkjenning for en verdiløs regel, så det kan ikke brukes.
-Og selv ved seks klynger ville en virkelig god regel (vinner 70 % av
-klyngene) feile kravet oftere enn den klarer det (42 % treff). Historisk takt
-er én klynge per 1,9 år, så seks modne klynger er rundt tretten år etter
-første inngang. Protokollen er derfor bygget som et FALSIFISERINGS-instrument:
-forkastet etter fem modne klynger hvis medianen av meravkastningene er negativ
-OG høyst én av fem slo MSCI World (treffer en god regel i bare 3,1 % av
-tilfellene, en dårlig i 52,8 %). Varsel, ikke forkasting, etter tre klynger
-med negativ median. Bestått-kravet står, men er flere tiår unna, og
-«ikke forkastet» er uttrykkelig ikke det samme som bekreftet.
-En observasjon er én MAKROKLYNGE, ikke én episode og ikke ett papir, fordi
-råvarene flagger sammen: elleve inngangsmåneder 2011 til 2023 var bare seks
-klynger. Papir- og segmenttall rapporteres beskrivende med den faste
-setningen om at de ikke er uavhengige.
-Kanttilfeller avgjort nå: klynge uten kjøpbart papir, C som stenger etter
-inngang, papir som slutter å handles, uke merket code_changed, og klynge som
-ikke har modnet. Primærkomparator er MSCI World, med OSEBX ved siden; valget
-er begrunnet i protokollen, og å bytte i ettertid er ikke tillatt.
-I tillegg en maskinerikontroll som KAN gjøres tidlig: ved første modne klynge
-regnes avkastningen på nytt uavhengig av utfallsmodulen, og de to må stemme.
-Protokollen kan ikke kjøres ennå: fase 2 mangler. Forslag til
-`shadow_utfall.py` står i avsnitt 9, med krav om at den IKKE skal hashes av
-Championen, og hvilke tester den bør ha. Den er ikke bygget.
-Filer: `notater/champion_evaluering.md`, `notater/OVERLEVERING.md`,
-`notater/LOGG.md`.
-For Cowork: protokollen kan ikke pekes til fra `config/champion_v1_1.json`,
-siden den filen aldri endres for hånd. Pekeren står i OVERLEVERING.
-
-### 12.11.2026 11:53, Claude Code
-
-Handovermappen og Notion-siden rettet etter steg 3. Dashbordets kilde ligger
-nå i repoet, så tillegget 12.11 trenger ikke en frosset kopi av siden:
-`sikkerhetskopi/2026-11-12/prompts.txt` og README peker nå til
-`dashbord/index.html`, og kopiene `dashbord_v78_*` er beholdt og merket som
-tilbakerulling til versjonen før dashbordet leste repoet. sha256 regnet på
-nytt. Notion-siden «SB handover mappe» rettet på 16 punkter i to runder:
-v79 overalt, den snudde regelen om dashbordkilden, de tre datakildene,
-de tre nye modulene i ukeflyten, blokken «Status nå» i leserekkefølgen,
-VVIX-funnet, og at bibliotekversjonene ikke er pinnet og hvorfor.
-Kontrollert at den publiserte siden har omslaget én gang, tittel og
-rotfarger, og at den leser repoets data.json; og at data.json faktisk
-serveres fra raw.githubusercontent (832 kB, identisk med den lokale, CORS
-åpen, ingen alu_tilbud).
-Filer: `sikkerhetskopi/2026-11-12/`, `notater/LOGG.md`; Notion.
-For Cowork: gjenoppretting publiserer nå `dashbord/index.html` fra repoet.
-
-### 12.11.2026 11:49, Claude Code
-
-Steg 1, 3 og 5 fra gjennomgangen gjennomført (Frodes bestilling: prioriter
-robusthet, reduser muligheten for feil, se over at koden er konsistent).
-Detaljene og begrunnelsene står i `notater/2026-11-12_robusthet.md`. Alt er
-additivt: feiler noe nytt, oppfører bordet seg som før. Ingen av Championens
-16 hashede filer er rørt, og ingenting er skrevet til `shadow/`.
-
-STEG 1, miljøet. `miljo_logg.py` skriver en rad per uke og plattform til
-`logg/miljo.csv` med versjonene som faktisk kjørte, og sier fra ved avvik mot
-`config/miljo_kjent.json`. `requirements.txt` har fått øvre grenser ved neste
-majorversjon. Eksakte pinner er IKKE lagt inn, med vilje: de gjør stille avvik
-til hard feil, og `ukentlig.yml` har ingen reserveinstallasjon. Funn: flyten
-kjørte pandas 3.1.1 den 11.11 mens kravet bare var 2.0, så den har alt krysset
-en majorversjon uten at noen vet når. Frodes maskin og Actions er dessuten
-ulike (pandas 3.0.6 mot 3.1.1), derfor en rad per plattform.
-
-STEG 3, dashbordet leser repoet. `dashbord/bygg.py` setter sammen
-`dashbord/data.json` av filene i repoet, med samme krav som rutinens punkt 3
-og 6b til 6l, og med bevaringssperren fra punkt 5 mot FORRIGE data.json, slik
-at sperren ikke forsvinner når databasen ikke lenger er hovedkilden.
-`dashbord/index.html` er nå kilden til dashbordet; den leser data.json først,
-databasen som reserve og de innbakte dataene som siste utvei, velger på
-friskhet og ikke på hvem som svarer, og skriver hvilken kilde som ble brukt i
-tabellen Datahelse. Tre sperrer holder IAI-tallene ute av det offentlige
-repoet. `dashbord/kontroller.py` kjøres før publisering.
-`dashbord/README.md` har rutinen. Dashbordet v79 publisert.
-REGELEN OM DASHBORDKILDEN ER SNUDD: `git pull` først, ikke les artifacten.
-Onsdagsrutinen er uendret og slås ikke av.
-
-STEG 5, loggen. September og oktober flyttet til `notater/logg/2026-09.md` og
-`2026-10.md`, ord for ord. `LOGG.md` er 25 kB mot 186 kB, med blokken
-«Status nå» som oppdateres i samme commit som endringen. `ukerapport.py`
-skriver `logg/uke/<uke>.md` hver uke, som TILLEGG til rutinens rapport, ikke
-erstatning, og med `opprett` så reservekjøringen ikke kan skrive over.
-
-Rekkefølge i ukeflyten: kontekstmodulene som før, deretter `miljo_logg`,
-`dashbord/bygg` (må gå etter kontekstfilene) og `ukerapport` (sist).
-
-KONTROLLERT. 13 tester av byggskriptets feilveier (avvisning, bevaring, for
-få segmenter, alu-sperren, at kjor() ikke kaster). Loggflyttingen mot git: 166
-innslag før, 166 etter, identisk mengde. Kjedetest: de tre nye modulene lastes
-slik ukeflyten gjør det, skriver det de skal, og en ny kjøring skriver ikke
-på nytt. Dashbordet prøvd i nettleserpanelet med gyldig data.json, uten fil,
-med for få segmenter og med alu_tilbud: siden faller tilbake og sier det i
-alle tre. Ingen feil i konsollen, ingenting bredere enn 390 piksler. Hele
-testsuiten 16 av 16. Konsistenssjekk uten feil.
-
-RETTET I GJENNOMGANGEN: påstanden om at `.gitignore` hadde slukt
-`__pycache__/` var feil, den kom av at to filer ble lest sammenslått.
-Filer: `miljo_logg.py`, `ukerapport.py`, `dashbord/` (bygg, kontroller, README,
-index.html, data.json), `requirements.txt`, `config/miljo_kjent.json`,
-`shadow_challenger.py`, `notater/logg/`, `notater/LOGG.md`,
-`notater/OVERLEVERING.md`, `notater/2026-11-12_robusthet.md`,
-`notater/2026-11-11_gjennomgang.md`; dashbordet v79.
-For Cowork: tre ting står igjen hos dere, se notatet: reserveinstallasjon i
-`ukentlig.yml` før pinnene kan strammes, `CLAUDE.md` om loggen og blokken
-«Status nå», og de fire cron-tidene. Og VIKTIG: les ikke lenger artifacten
-som kilde til dashbordet, bruk `dashbord/index.html` i repoet.
-
-### 12.11.2026 11:17, Claude Code
-
-Handovermappen oppdatert (Frodes bestilling). En gjenoppretting fra kopien
-09.11 ville gitt dashbord v77 og gammel rutinetekst, så det som er endret er
-lagt i et tillegg i stedet for at den daterte kopien røres:
-`sikkerhetskopi/2026-11-12/` med dashbordet v78 (med og uten omslag),
-onsdagsrutinens tekst slik den står etter 11.11, en `prompts.txt` med stiene
-rettet, en README som sier hva som fortsatt hentes fra 09.11, og sha256 for
-fem filer. Kontrollert at fila til publisering begynner med tittelen, ikke har
-omslag, og inneholder de nye uro-cellene, og at den publiserte har omslaget
-én gang.
-I Notion: ny mappe «Tillegg 2026-11-12» på siden «SB handover mappe» med
-prompts.txt, README.md, onsdagsrutine_prompt.txt og dashbordet v78 (fire
-filer, alle lastet opp og kontrollert i mappen). Siden er skrevet om på 13
-punkter: v78 overalt, nytt avsnitt om tillegget, uro-feltet under Skårene og i
-dashbordavsnittet, rutinens punkt 6i, shadow-status 11.11 med 16 av 16 tester,
-VVIX-funnet under Viktige funn, og tidssonefeilen under Fallgruver.
-Ingen ny full sikkerhetskopi: databasen, minnet, de planlagte oppgavene og de
-private dataene er uendret siden 09.11, og databasens marked/regime har med
-vilje fortsatt forrige feltstruktur til første onsdagskjøring etter 11.11.
-Filer: `sikkerhetskopi/2026-11-12/`, `notater/OVERLEVERING.md`; Notion.
-For Cowork: gjenoppretting starter nå med prompts.txt i «Tillegg 2026-11-12».
-
-### 12.11.2026 11:01, Claude Code
-
-Rettet den tidsavhengige testen `test_no_future_data` (funnet 11.11, Frodes
-bestilling). Den pinnet snapshotdatoen til 2026-10-07 og leste ferske data fra
-repoet, så den brakk da skipssegmentene fikk last_obs 2026-11. Datoen utledes
-nå fra dataene med den nye hjelpefunksjonen `_dato_med_alle_data`: første
-onsdag på eller etter det ferskeste av første dag i nyeste observasjonsmåned i
-`segments/` og nyeste kursdato i `logg/kurser_uke.csv`. I dag gir det
-2026-11-11, altså shadow-uken 2026-W46. De andre testene pinner fortsatt
-2026-10-07, som er riktig for dem: de måler reglene, og da skal datoen stå
-fast. Testen leser nå snapshotet gjennom `so.periodenokkel` i stedet for et
-hardkodet ukenavn, og krever at snapshotet ikke er tomt.
-Asserten er ikke svekket. Kontrollert med tre prøver: med den utledede datoen
-gir snapshotet 105 rader uten fremtidsdata; med 2026-10-07 feiler den fortsatt
-på ship_vlcc, altså den gamle situasjonen; og et segment satt til last_obs
-2027-01 blir fanget. Hele suiten: 16 av 16 består.
-`test_shadow_oos.py` er ikke blant Championens 16 hashede filer, så dette
-merkes ikke som kodeendring, og ingenting i `shadow/` er rørt.
-Filer: `test_shadow_oos.py`.
-For Cowork: testene består igjen, 16 av 16.
-
-### 11.11.2026 14:30, Claude Code
-
-Funn, ikke rettet: `test_shadow_oos.py` har fra i dag én feilende test,
-`test_no_future_data`, på `champion_v1_1|2026-10-07|ship_vlcc|-`. Testen bygger
-et syntetisk snapshot med datoen 2026-10-07 fra dagens data i repoet, og krever
-at ingen observasjonsdato ligger etter snapshotdatoen. Denne ukens kjøring satte
-`segments/ship_vlcc.json` til last_obs 2026-11 (den sto 2026-10 den 28.10 og
-04.11), så november er nå etter 7. oktober og kravet brytes.
-Dette er ikke en feil i Shadow-OOS og ikke forårsaket av dagens endring i
-kontekst_regime.py: verken shadow_oos.py eller test_shadow_oos.py importerer
-den modulen. Testen er tidsavhengig fordi snapshotdatoen er fast mens dataene
-den leser er ferske, og den vil feile hver uke fra nå.
-Den asserten er riktig i innhold og bør ikke svekkes. Rettingen bør enten låse
-inndataene testen leser, eller utlede snapshotdatoen fra dataene i stedet for å
-skrive 2026-10-07. `test_shadow_oos.py` er ikke blant Championens 16 hashede
-filer, så en retting der merkes ikke som kodeendring. Frode avgjør.
-Filer: ingen endret. `notater/LOGG.md`.
-For Cowork: kjører du testene, er denne ene feilen ventet til noen retter
-testen. De 15 andre består.
-
-### 11.11.2026 14:28, Claude Code
-
-Uro-feltet i regimepanelet delt i to (Frodes forslag, bygget). Nivå er
-månedssnittet av VIX, volvariasjon månedssnittet av VVIX. Etter Frodes poeng
-om at lang historikk betyr mindre for VIX enn for enkeltassets, «vol er vol»,
-brukes ABSOLUTTE grenser og ikke persentil: 20 og 30 for nivå, 105 og 120 for
-volvariasjon, runde tall valgt fra fordelingen på den felles perioden fra
-2007. Det ga også 59 måneder mer dekning enn persentilforslaget, inkludert
-finanskrisen og eurokrisen, siden en persentil måtte bygge opp 60 måneder
-VVIX-historikk først. Fem ord med hysterese (opp straks, ned etter to måneder
-under): rolig 50 %, urolig forventning, spent nivå, forhøyet og sjokk.
-Symmetrisk varighetskrav ble forkastet fordi det leste tollsjokket april 2025
-og mars 2026 som rolig. Papirkorrelasjonen er tatt ut av ordet, men vises.
-Den rullende tiårspersentilen per ledd vises som tilleggstall. De gamle
-feltene vix og vix_pct står igjen og brukes fortsatt i analogavstanden, så
-analoglisten er uendret. Oktober 2026 leser rolig (nivå 16,9, volvariasjon
-95,0).
-Kontrollert: 15 logikktester lokalt (hysterese, de fem ordene, hel måned,
-rullende persentil), modulen kjørt lokalt uten å skrive til repoet, og
-dashbordet testet i nettleserpanelet for alle fem tilstander, for den gamle
-feltstrukturen, og uten sidevis rulling ved 390 px. Ingen feil i konsollen.
-Dashbordet v78 publisert. Boksen viser den gamle cellen hvis databasen har
-forrige struktur, så den virker også til Actions skriver den nye regime.json
-første gang (onsdag 18.11). Onsdagsrutinen er endret: punkt 6i krever nå
-nivaa_grenser og volvar_grenser, og rapportlinjen for regime viser de to
-leddene. Kontrollert byte for byte at bare prompten er endret; kjøringene i
-dag (08:53, 10:15 og 13:19) er intakte, neste kjøring 18.11 kl. 10:15.
-Filer: `kontekst_regime.py`, `notater/onsdagsrutine_prompt_2026-11-11.txt`,
-`notater/OVERLEVERING.md`; dashbordet v78, rutinen.
-For Cowork: Les siste versjon av dashbordet før du publiserer; regimeboksen
-har nye celler i `visRegime` og en reserve for den gamle feltstrukturen.
-Kopien av rutineteksten i `sikkerhetskopi/2026-11-09/` er utdatert.
-
-### 11.11.2026 13:45, Claude Code
-
-Forslag til nytt sjokkfelt i regimepanelet (Frodes forslag: feltet deles i to,
-månedssnitt VIX som nivå og månedssnitt VVIX som volvariasjon, begge over
-persentil 80 for forhøyet). Notatet
-`notater/2026-11-11_regime_sjokk_forslag.md` har forslaget med målte tall.
-Ingenting er bygget; `kontekst_regime.py` er uendret.
-Fire ting måtte løses før skalaen kunne settes:
-1. Lik terskel betyr ikke det samme på de to leddene. Med dagens voksende
-   persentil ligger VVIX over 80 i 33,0 % av månedene og VIX i 10,6 %, så
-   begge over 80 blir i praksis VIX alene. Rullende tiårsvindu for begge
-   (som rolling_pct og Ar) gir 16,8 mot 29,6 %, og 22 av 179 måneder med
-   begge over 80 mot 14 før.
-2. Ordet flimrer: 39 skifter på 179 måneder uten varighetskrav. Symmetrisk
-   krav om to måneder retter det, men leser tollsjokket april 2025 og mars
-   2026 som rolig. Løsningen er inn med én gang, ut etter to måneder under:
-   37 skifter, median periode tre måneder, ingen kjent sjokkmåned lest rolig.
-3. VVIX har dagsdata fra 03.01.2007, så persentilen starter desember 2011 og
-   204 måneder av VIX-historikken mangler volvariasjonsleddet. Feltet må vise
-   ukjent før den datoen, og VVIX må holdes utenfor dims i analogavstanden,
-   ellers faller 1998, 2001 og 2002 ut av analoglisten.
-4. Papirkorrelasjonen må ut av ordet. max() over tre ledd står på nesten hele
-   tiden. Den vises som eget tall til den er målt på samme måte.
-Foreslått skala, fem ord: sjokk (begge over 95, 2,8 % av månedene), forhøyet
-(begge over 80, 12,8 %), spent nivå (bare nivå, uroen er priset og stabil),
-urolig forventning (bare volvariasjon, ofte før en bevegelse) og rolig
-(57,0 %). De to enkeltleddene er ikke slått sammen, fordi de betyr motsatte
-ting. Oktober 2026 leser rolig (nivå 44, volvariasjon 59).
-Merk at feltet er kontekst: sonden sonde_kjor_vvix_sjokk viste at ingen av
-målene skiller utfallene, og tersklene er valgt, ikke målt.
-Filer: `notater/2026-11-11_regime_sjokk_forslag.md`, `notater/LOGG.md`.
-For Cowork: ingenting å gjøre nå. Bygges forslaget, må onsdagsrutinens punkt
-6i få de nye feltnavnene i kravene sine.
-
-### 11.11.2026 13:35, Claude Code
-
-Tidssonefeil funnet og rettet. `TZ=Europe/Oslo date` i Git Bash paa Frodes
-maskin gir ikke norsk tid: Git Bash mangler tidssonebasen for Europe/Oslo og
-faller tilbake til UTC (den svarer «GMT +0000»). Instruksen i OVERLEVERING om
-aa hente klokkeslettet slik har derfor gitt innslag som ligger en time bak om
-vinteren og to timer bak om sommeren. De fire innslagene fra i dag er rettet
-mot commit-tidene (07:52 til 08:52, 08:00 til 09:00, 09:13 til 10:13, og
-sondeinnslaget til 13:34). Eldre innslag er ikke gjennomgaatt; de kan ha
-samme avvik.
-Riktig kilde paa denne maskinen er Python, som har egen tidssonebase:
-`py -c "import datetime as dt; from zoneinfo import ZoneInfo;
-print(dt.datetime.now(ZoneInfo('Europe/Oslo')).strftime('%d.%m.%Y %H:%M'))"`.
-Maskinens egen lokale klokke staar ogsaa riktig (+0100), saa `date` uten
-TZ virker, men det er tilfeldig riktig og brekker hvis maskinen flyttes.
-Sonden sonde_kjor_vvix_sjokk skrev «UTC» paa en lokal tid foer rettingen; den
-skriver naa norsk tid fra zoneinfo.
-Filer: `notater/OVERLEVERING.md`, `notater/LOGG.md`, `sonde_kjor_vvix_sjokk.py`.
-For Cowork: bruk ikke `TZ=Europe/Oslo date` i Git Bash. Sjekk om CLAUDE.md
-eller egne rutiner sier det samme, og rett det der ogsaa.
-
-### 11.11.2026 13:34, Claude Code
-
-Sonde sonde_kjor_vvix_sjokk (Frodes bestilling etter gjennomgangen 11.11):
-kan sjokkleddet i regimepanelet bli bedre med månedssnitt av VVIX, eller med
-spredningen i VIX innenfor måneden, enn med månedssnittet av VIX alene?
-Kriteriene er de samme som i sonde_kjor_signal_vix_dxy_move, skrevet i toppen
-før kjøring, avgjort på oppstart til 2014.
-Ingen av målene holder. vix_snitt og vix_spredning feilet alle seks tester
-(største forskjell 5,8 pp over 12 mnd for spredningen, p 0,249, og halvdelene
-har ulikt fortegn). vix_snitt etter 2015 ser sterk ut (+62 pp over 12 mnd,
-p 0,019), men halvdelene er +74 og -53, og perioden avgjør ikke; samme bilde
-som sonden 03.11. vvix_snitt kan ikke avgjøres, som varslet før kjøring:
-serien starter 2007, og nederste tredjedel har bare 5 signalmåneder.
-Beskrivende funn: VVIX er tilgjengelig hos Yahoo med dagsdata fra 03.01.2007
-(238 hele måneder). Persentilene korrelerer 0,55 (vix_snitt mot vvix), 0,56
-(spredning mot vvix) og 0,30 (vix_snitt mot spredning), så de tre måler ulike
-ting. Med terskelen 95 treffer VVIX i 18 måneder der VIX ikke gjør det, VIX
-aldri alene, begge i to (mars og april 2020); VVIX ville altså overtatt
-sjokkordet. 25 av 37 bunnsone-episoder kom i en måned der VIX-snittet selv
-sto over 95, og VVIX sto i øverste tredjedel ved 11 av 13 innganger i
-papirporteføljen, så målene skiller ikke mellom inngangene.
-Konklusjon: kontekst_regime.py endres ikke. Skal VVIX inn, hører det hjemme
-som et felt som vises uten å påvirke ordet, eller som en Challenger med egen
-startdato.
-Filer: `sonde_kjor_vvix_sjokk.py`, `sonder/sonde_kjor_vvix_sjokk.txt`,
-`sonder/vvix_sjokk.csv`, `sonder_ferdige.txt`.
-For Cowork: ingenting å gjøre. Regimepanelet er uendret.
-
-### 11.11.2026 10:13, Claude Code
-
-Notion-siden «SB handover mappe» oppdatert (Frodes bestilling): nytt avsnitt
-«Gjennomgang 11. november 2026 og planlagte forbedringer» med hovedfunn, de
-fem prioriterte stegene og de tre avgjørelsene for Frode, pluss pekere til
-de to notatene i innledningen og under «Les først i repoet». Ingen ny
-sikkerhetskopi; kopien 09.11 gjelder til stegene i promptfila er gjort.
-OVERLEVERING har fått samme peker.
-Filer: `notater/OVERLEVERING.md`, `notater/LOGG.md`; Notion.
-For Cowork: ingenting å gjøre.
-
-### 11.11.2026 09:00, Claude Code
-
-Prompter for forbedringene fra gjennomgangen (Frodes bestilling):
-`notater/2026-11-11_prompt_forbedringer.md`. Én prompt til Claude Code i
-seks steg (lås bibliotekversjoner og miljølogg, evalueringsprotokoll for
-Championen, dashbordet leser dashbord/data.json fra repoet med databasen som
-reserve og dashbord/index.html som kilde, ukerapport fra Actions til
-logg/uke/, rull loggen til notater/logg/, småting) og én til Cowork (fire
-cron-tider i ukentlig.yml, CLAUDE.md etter at loggen er rullet, Fearnleys-
-vilkårene). Tre avgjørelser for Frode står øverst i fila. Ingenting er
-kjørt ennå.
-Filer: `notater/2026-11-11_prompt_forbedringer.md`, `notater/LOGG.md`.
-For Cowork: Cowork-prompten nederst i fila gjelder filer Cowork eier.
-
-### 11.11.2026 08:52, Claude Code
-
-Uavhengig gjennomgang av prosjektet (Frodes bestilling), lest fra Notion-siden
-«SB handover mappe», loggen, overleveringen, koden, dataene og dashbordet v77.
-Testene i test_shadow_oos.py kjørt lokalt: 16 av 16 besto. Notatet
-`notater/2026-11-11_gjennomgang.md` har 13 punkter med alternativer og en
-prioritert liste på fem: lås bibliotekversjoner og før dem i manifestet,
-evalueringsprotokoll for Championen, dashbordet leser repoet direkte og
-repoet blir kilde for dashbordkoden, alle fire cron-tidene i ukentlig.yml,
-rull loggen og la Actions skrive ukerapporten til repoet. Ingen kode eller
-data er endret.
-Filer: `notater/2026-11-11_gjennomgang.md`, `notater/LOGG.md`.
-For Cowork: punkt 6 (fire cron-tider i `.github/workflows/ukentlig.yml`) og
-punkt 10 (Fearnleys-PDF-ene i et offentlig repo) gjelder filer Cowork eier.
-
-### 09.11.2026 10:54, Claude Code
-
-Overleveringsmappe i Notion (Frodes bestilling): siden «Syklusbordet:
-prosjektbeskrivelse og sikkerhetskopi» heter nå «SB handover mappe» og er
-skrevet om etter status 9.11 (dashbord v77, sju modeller i Shadow-OOS, steg
-6l, handlingslisten, Sprott for uran, funnene fra sondene, fallgruver).
-Ny sikkerhetskopi i mappen «Sikkerhetskopi 2026-11-09» (den tomme mappen
-«Sikkerhetskopi 2026-11-04» er gitt nytt navn og fylt): 11 filer, kontrollert
-lastet opp: prompts.txt, repoet i zip under 5 MB (kode, data, sonder del 1 og
-2, arkiv del 1 og 2; 516 filer), databasen med marked/alu_tilbud (IAI) og
-handel, rutiner med minne og planlagte oppgaver, data_privat og dashbordet
-v77. I repoet: `sikkerhetskopi/2026-11-09/` med dashbordet v77 (med og uten
-omslag), databasen uten alu_tilbud, rutinens tekst og innstillinger, minnet,
-de planlagte oppgavene, README, prompts.txt og sha256 (50 filer).
-Kopiene 23.10 og 09.10 står urørt.
-Filer: `sikkerhetskopi/2026-11-09/`, `notater/OVERLEVERING.md`; Notion.
-For Cowork: Gjenoppretting i ny konto starter med prompts.txt i Notion-siden
-«SB handover mappe».
-
-### 04.11.2026 12:50, Claude Code
-
-Uranprisen i uran_futures_uke.csv falt bort igjen (kontekst_uran feilet i dag:
-UX=F hos Yahoo har stått på 88,5 siden 22.10, kontrakten handles sjelden). Ny
-hovedkilde i `kontekst_uran.py`: Sprott Physical Uranium Trust, spot =
-markedsverdien av uranet delt på pund (sprott.com/api/FinancialData/v1/
-BullionCalculatorData, samme kall som fondets egen side; ingen konto; CME ble
-prøvd, men blokkerer og forbyr skraping). Sprott er en sammensatt spotpris
-(TradeTech, UxC, Platts, Numerco), daglig. 04.11: Sprott 92,01 per 3.11,
-Cameco 91,55 for oktober. Yahoo er reserve; den nyeste av de to brukes, Sprott
-ved lik dato. Vakter: post nummer 4 i Sprott-dataene (som siden selv bruker),
-20 til 300 USD per pund, minst 20 millioner pund, høyst 40 % fra forrige rad.
-Fra 2026-11 er raden altså spot, ikke futures; kontrollen i uran_kilde.py
-sammenligner med Camecos spot. Ukens rad 2026-11-01 lagt inn for hånd nå
-(92,01); hullet 2026-10-25 fylles ikke.
-Filer: `kontekst_uran.py`, `uran_futures_uke.csv`.
-For Cowork: ingenting å gjøre.
-
-### 03.11.2026 15:57, Claude Code
-
-USD/NOK i makroregimer (Frodes bestilling: guide eller tidlig varsel for USD
-mot NOK). Sonde sonde_kjor_usdnok_regime: ni varsler (uro, aksjefall,
-oljefall, bred nedgang, dollartrend, egen trend, dyr dollar, rentefordel,
-samlet) mot endringen i USD/NOK neste 3, 6 og 12 mnd, avgjort på 1993 til
-2014. Ingen holdt. Nærmest: oljefall (+1,6 pp over 3 mnd, p 0,055) og
-dollartrend (+1,5 pp, p 0,076), men begge snudde etter 2015. Beskrivende
-tillegg sonde_kjor_usdnok_samtidig (kjørt etter at regimesonden var lest):
-dollaren beveger seg SAMTIDIG med krakk, ikke før (korrelasjon -0,38 mot
-S&P 500 per måned; i de 22 månedene med S&P under -7 % steg USD/NOK 3,7 % i
-snitt; 2008-10 +13,8 %, 2020-03 +10,4 %, 2022-09 +8,8 %). 12 av 13 flagg i
-papirporteføljen kom med USD/NOK i persentil 87 eller høyere mot siste ti år;
-over 24 mnd falt USD/NOK i median 0,8 %, men 10 til 17 % etter 2020-flaggene.
-Dashbordet v77: USD/NOK som siste rad i korrelasjonsmatrisen, fra
-marked/dollar (usdnok.serie), regnet som -100 x log(kurs) så den går samme
-vei som A. Ingen ny datakilde, rutinen er uendret.
-Filer: sonde_kjor_usdnok_regime.py, sonde_kjor_usdnok_samtidig.py,
-sonder/sonde_kjor_usdnok_regime.txt, sonder/sonde_kjor_usdnok_samtidig.txt,
-sonder/usdnok_regime.csv, sonder_ferdige.txt, notater/OVERLEVERING.md.
-For Cowork: les siste versjon av dashbordet før publisering (renderKorr og
-visDollar er endret).
-
-### 03.11.2026 15:51, Claude Code
-
-Sonde sonde_kjor_halv_gevinst (Frodes bestilling, beskrivende): selg
-halvparten etter 6 mnd hvis gevinsten er minst 25 % (H1), eller uansett (H2),
-resten holdt til 24 mnd, den solgte delen i MSCI World. 13 episoder, NOK.
-H1 ikke bedre: solgt i 5 episoder (aluminium 2015 og 2020, Brent, WTI, kull
-2020), dårligere i alle fem, aldri bedre; snitt +129 mot +191 % for H0. H2
-ikke bedre: median +61 mot +105 %, bedre i 3 av 13 (de svakeste), verste
-episode +7 mot -3 %. Grensene 15 og 40 % ga det samme. Salgsregelen (24 mnd)
-står. Første kjøring manglet tre episoder fordi Yahoo ikke svarte for
-papirene; kjørt på nytt med alle 13.
-Filer: sonde_kjor_halv_gevinst.py, sonder/sonde_kjor_halv_gevinst.txt,
-sonder/halv_gevinst.csv, sonder_ferdige.txt.
-For Cowork: ingenting å gjøre.
-
-### 03.11.2026 14:02, Claude Code
-
-Sonde sonde_kjor_holdetid_nok (Frodes bestilling, beskrivende): inngang ved
-bunnsone og salg etter 3, 6, 9, 12 og 24 mnd i NOK, samme 13 episoder og
-papirer som papirporteføljen i kontekst_handel.py. Median papirer mot MSCI
-World: 3 mnd +2,7 mot +7,7 %, 6 mnd +20 mot +7,5 %, 9 mnd +13 mot +7,9 %,
-12 mnd +36 mot +16 %, 24 mnd +105 mot +32 %. Slo world i 8, 8, 7, 7 og 10 av
-13. Uten 2020 lå papirene under world på 3 til 12 mnd (median -1 til -11 %)
-og over bare på 24 mnd (+57 mot +24 %). Porteføljen (20 % per posisjon) ga
-17 til 21 % i året med kort holdetid mot 31 % med 24 mnd. Salgsregelen (24 mnd)
-endres ikke. Papirene er valgt i 2026, så alle tallene er skjeve i deres favør.
-Filer: sonde_kjor_holdetid_nok.py, sonder/sonde_kjor_holdetid_nok.txt,
-sonder/holdetid_nok.csv, sonder_ferdige.txt.
-For Cowork: ingenting å gjøre.
-
-### 03.11.2026 13:20, Claude Code
-
-Sonde sonde_kjor_signal_vix_dxy_move (Frodes bestilling): gir bunnsonen ulik
-avkastning etter nivået på VIX, DXY og MOVE når signalet kommer? Utfall er
-råvarens realpris, øverste mot nederste tredjedel (punkt i tid). Holder ikke
-for noen. Før 2015: VIX ingen forskjell (+8,9 mot +11,9 % over 12 mnd); høy
-DXY svakere over 6 og 12 mnd (-1,3 mot +3,8 % over 6 mnd, samme fortegn i
-begge halvdelene, p 0,14). Etter 2015 var høy VIX mye bedre (+77 mot +15 %
-over 12 mnd, mest 2020), avgjør ikke. MOVE (fra 2002) bare beskrivende: høy
-MOVE bedre (+50 mot +37 % over 12 mnd), p 0,55. Papirporteføljens 13
-posisjoner med nivåene ved inngang er listet. Merk: DXY fra Yahoo går fra
-1971, ikke 1988 som skrevet før kjøring; avgjort på 1974 til 2014, og
-toppteksten er rettet. Ingenting endret i dashbordet.
-Filer: sonde_kjor_signal_vix_dxy_move.py, sonder/sonde_kjor_signal_vix_dxy_move.txt,
-sonder/signal_vix_dxy_move.csv, sonder_ferdige.txt.
-For Cowork: ingenting å gjøre.
-
-### 03.11.2026 13:05, Claude Code
-
-Handlingsliste og papirportefølje (Frodes bestilling, punkt 1 og 3 i
-traderforslagene, med evidensgrad etter punkt 8). Ny kontekstmodul
-`kontekst_handel.py`, kalt sist fra `shadow_challenger.kjor` (etter
-kontekst_miners), skriver `handel.json`:
-- liste: alle segmenter, de med et signal som står først, så etter avstand til
-  Championens bunnsone (det som mangler på A rå pluss A detrendet til 80), med
-  hva som mangler, trend, D og port C. Signalene: Championens bunnsone,
-  oppsikt og d95, og Challengernes bunnsone eller watch fra siste snapshot.
-- evidens: sterk (holdt og ikke motsagt), middels (holdt én gang, nær, eller
-  sterk bare etter 2015), svak (holdt ikke eller ikke testet). Bunnsone, bred
-  nedgang og BEGGE er middels; resten svak; ingen er sterk.
-- live: innganger fra Shadow-OOS (bottom_zone_enter som ny episode), tom nå.
-- portefolje: Championens regel spilt av fra segmentenes månedsserie, 20 % per
-  åpen posisjon (høyst fem), resten i MSCI World, NOK, fra 2013-03 (OSEBX). Gir
-  31 % i året mot 15 % for MSCI World, men papirene er dagens, valgt med
-  kjennskap til årene; teksten sier det.
-Dashbordet v76: boksen Handlingsliste øverst. marked/handel skrevet for hånd
-nå (versjon 1). Rutinen har nytt steg 6l og en rapportlinje (kontrollert at
-bare prompten er endret).
-Filer: `kontekst_handel.py`, `handel.json`, `shadow_challenger.py`,
-`notater/OVERLEVERING.md`.
-For Cowork: Les siste versjon av dashbordet før du publiserer; boksen ligger
-i `<section id="handel">` og funksjonen `visHandel`.
-
-### 03.11.2026 12:53, Claude Code
-
-Sonde sonde_kjor_raavarefond (Frodes bestilling, punkt 4 i
-traderforslagene): fond på råvaren selv mot papirene når bunnsonen står,
-2006 til 2026. Fond: USO, BNO, UNG, GLD og WisdomTree-ETC for kobber,
-aluminium, nikkel, sink og kakao, U-UN.TO for uran. Holder ikke: 12 episoder
-fra 6 råvarer; fondet slo papirene i 1 av 12 over 12 mnd (median -43 pp) og
-0 av 12 over 24 mnd, og lå under SPY. Rullekostnaden spiste det meste:
-spot +32 %, fond +16 % i median over 12 mnd; Henry Hub (UNG) tapte i alle
-fem episodene selv når spot steg, og USO og BNO mistet 60 til 90 pp i 2020.
-Verste punkt underveis var -30 % for fondet mot -8 % for papirene. Papirene
-er valgt i 2026 på data fra 2016, så de er favorisert, men forskjellen er for
-stor til å forklares av det. ETC og amerikanske ETF er uansett ikke lov på
-IKZ. Ingenting endret i dashbordet.
-Filer: sonde_kjor_raavarefond.py, sonder/sonde_kjor_raavarefond.txt,
-sonder/raavarefond.csv, sonder_ferdige.txt.
-For Cowork: ingenting å gjøre.
-
-### 03.11.2026 12:47, Claude Code
-
-Sonde sonde_kjor_verdi_trend_kurve (Frodes bestilling, punkt 5 i
-traderforslagene, og om regimet påvirker avkastningen ved signal). Utfall er
-realprisen til råvaren selv, 1965 til 2014 avgjør. Ingenting holdt, men:
-bunnsonen (A rå og detrendet 80) ga +6,2 % mot -1,5 % over 12 mnd, p 0,024
-(tverrsnitt p under 0,001), positiv i begge halvdelene, 49 episoder fra 16
-råvarer; klarte krav a til c og strøk bare på Benjamini-Hochberg. Etter 2015
-+30 %. Trend (billig og stigende mot billig og fallende) tilførte ingenting
-(+6,2 mot +6,2 % over 12 mnd). Tverrsnitt verdi og trend og terminkurven
-(WTI og Henry Hub, 3 og 7 episoder) holdt ikke. Regime: bred nedgang og uro
-(VIX) endret ikke avkastningen ved signal før 2015; etter 2015 var uro mye
-bedre (+77 mot +10 % over 12 mnd), avgjør ikke. Bred nedgang gjentar ikke
-+33 mot -3 % fra sonde_kjor_regime_flagg (annet mål: makroklynger og
-papirer). Ingenting endret i dashbordet.
-Filer: sonde_kjor_verdi_trend_kurve.py, sonder/sonde_kjor_verdi_trend_kurve.txt,
-sonder/verdi_trend_kurve.csv, sonder_ferdige.txt.
-For Cowork: ingenting å gjøre.
-
