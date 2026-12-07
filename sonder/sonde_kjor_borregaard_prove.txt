@@ -1,0 +1,54 @@
+========================================================================================================
+BORREGAARD: EN ENESTE PROVE UT AV UTVALGET
+========================================================================================================
+   Borregaard 3545 dager. Trening 1802 til 31.12.2019, holdeperiode 1743 etter.
+   SPYs standardavvik i treningen: 0.653 %
+
+TERSKELEN, FASTSATT PAA TRENINGEN ALENE
+   kravet: minst 25 handler, treff minst 55 %, POSITIV median, p under 0,10
+   0.5 sd = 0.33 %                                 474 lange, treff  49.6 %, netto +0.176 %, median -0.073 %, p 0.5908, 65.9 per aar
+   1.0 sd = 0.65 %   <-- VALGT                     206 lange, treff  58.7 %, netto +0.307 %, median +0.351 %, p 0.0073, 29.0 per aar
+   1.5 sd = 0.98 %                                  86 lange, treff  65.1 %, netto +0.386 %, median +0.749 %, p 0.0033, 12.5 per aar
+   2.0 sd = 1.31 %                                  39 lange, treff  66.7 %, netto +0.392 %, median +0.799 %, p 0.0266, 5.9 per aar
+
+   GRENSEN ER 0.65 PROSENT I SPY (= 1.0 sd i treningen)
+
+========================================================================================================
+K1  PROVEN: HOLDEPERIODEN 01.01.2020 TIL I DAG PAA 0.65 PROSENT
+========================================================================================================
+   holdeperioden                                   332 lange, treff  47.0 %, netto -0.088 %, median -0.073 %, p 0.8755, 48.1 per aar
+
+K2  MED 0,10 PROSENT SPREAD
+   kostnad 0.173 %                                 332 lange, treff  45.2 %, netto -0.188 %, median -0.173 %, p 0.9650, 48.1 per aar
+
+K3  HALVDELENE AV HOLDEPERIODEN
+   2020-01 til 2023-06                             217 lange, treff  45.6 %, netto -0.029 %, median -0.073 %, p 0.9128, 63.1 per aar
+   2023-06 til 2026-12                             115 lange, treff  49.6 %, netto -0.199 %, median -0.073 %, p 0.5739, 33.5 per aar
+
+K4  HOLDEPERIODEN UTEN HELE 2020
+   2021 til i dag                                  273 lange, treff  49.1 %, netto -0.020 %, median -0.073 %, p 0.6417, 46.2 per aar
+   bare 2020, til sammenligning                     59 lange, treff  37.3 %, netto -0.400 %, median -0.379 %, p 0.9818, 61.6 per aar
+
+========================================================================================================
+MOT KRITERIENE
+========================================================================================================
+   K1: NEI
+   K2: NEI
+   K3: NEI
+   K4: NEI
+   K5: ja
+
+   -> IKKE BESTAATT
+
+========================================================================================================
+IKKE EN PROVE: DEN BEDRE HYPOTESEN, MAALT BARE PAA TRENINGEN
+   'SPY opp, men Borregaards aapning fulgte ikke etter'. Treningen er
+   alt brukt, saa en hypotese kan formes her. Den er UTESTET.
+========================================================================================================
+   SPY over 0.65 % og gap under +0.00 %             41 lange, treff  75.6 %, netto +0.954 %, median +0.997 %, p 0.0007, 6.0 per aar
+   SPY over 0.65 % og gap under +0.25 %            100 lange, treff  67.0 %, netto +0.665 %, median +0.719 %, p 0.0004, 14.5 per aar
+   SPY over 0.65 % og gap under +0.50 %            144 lange, treff  66.7 %, netto +0.580 %, median +0.636 %, p 0.0000, 20.4 per aar
+   til sammenligning, uten krav til gapet:
+   SPY over 0.65 %                                 206 lange, treff  58.7 %, netto +0.307 %, median +0.351 %, p 0.0073, 29.0 per aar
+
+Lagret C:\Users\FrodeMidjo\kode\syklusbordet-data\sonder\borregaard_prove.json

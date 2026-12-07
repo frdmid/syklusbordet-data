@@ -127,6 +127,11 @@ Borregaard var bare kontroll, men gjør det de tre målaksjene ikke gjør:
 - «defensiv minus syklisk» (XLP minus QQQ dagen før): b -0,090, t -3,05, og
   889 handler på 1,0 sd med netto +0,120 % og p 0,041.
 
+> **AVGJORT SAMME DAG, 14:10: NEI, OG BORREGAARD ER STENGT.** Prøven ut av
+> utvalget (`sonde_kjor_borregaard_prove.py`) ga 332 lange handler, 47,0
+> prosent treff og -0,088 prosent netto i 2020 til 2026, mot 58,7 prosent og
+> +0,307 i 2012 til 2019. Driften er borte i den nyere perioden.
+
 Det er en replikasjon av tverrsnittsfunnet 01.12.2026: tynne papirer priser
 natten inn gjennom ØKTEN. Borregaard omsetter 1,1 millioner euro per dag. Dette
 er IKKE en kandidat herfra, fordi paret ikke var spesifisert før kjøringen og

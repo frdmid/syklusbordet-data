@@ -1,0 +1,178 @@
+{
+ "laget": "2026-12-07 14:02",
+ "kost_pst": 0.073,
+ "spread_pst": 0.1,
+ "sd_trening_pst": 0.653,
+ "trening": {
+  "0.5": {
+   "grense_pst": 0.326,
+   "handler": 474,
+   "treffrate": 49.6,
+   "netto_snitt": 0.176,
+   "netto_median": -0.073,
+   "p": 0.5908,
+   "per_aar": 65.9,
+   "verste": -6.41,
+   "beste": 7.29,
+   "fra": "2012-10-18",
+   "til": "2019-12-27"
+  },
+  "1.0": {
+   "grense_pst": 0.653,
+   "handler": 206,
+   "treffrate": 58.7,
+   "netto_snitt": 0.307,
+   "netto_median": 0.351,
+   "p": 0.0073,
+   "per_aar": 29.0,
+   "verste": -5.77,
+   "beste": 7.29,
+   "fra": "2012-11-02",
+   "til": "2019-12-13"
+  },
+  "1.5": {
+   "grense_pst": 0.979,
+   "handler": 86,
+   "treffrate": 65.1,
+   "netto_snitt": 0.386,
+   "netto_median": 0.749,
+   "p": 0.0033,
+   "per_aar": 12.5,
+   "verste": -4.24,
+   "beste": 4.36,
+   "fra": "2012-11-29",
+   "til": "2019-10-07"
+  },
+  "2.0": {
+   "grense_pst": 1.305,
+   "handler": 39,
+   "treffrate": 66.7,
+   "netto_snitt": 0.392,
+   "netto_median": 0.799,
+   "p": 0.0266,
+   "per_aar": 5.9,
+   "verste": -4.24,
+   "beste": 3.06,
+   "fra": "2013-01-02",
+   "til": "2019-08-14"
+  }
+ },
+ "valgt_sd": 1.0,
+ "valgt_grense_pst": 0.653,
+ "k1": {
+  "grense_pst": 0.653,
+  "handler": 332,
+  "treffrate": 47.0,
+  "netto_snitt": -0.088,
+  "netto_median": -0.073,
+  "p": 0.8755,
+  "per_aar": 48.1,
+  "verste": -7.93,
+  "beste": 7.56,
+  "fra": "2020-01-07",
+  "til": "2026-12-04"
+ },
+ "k2": {
+  "grense_pst": 0.653,
+  "handler": 332,
+  "treffrate": 45.2,
+  "netto_snitt": -0.188,
+  "netto_median": -0.173,
+  "p": 0.965,
+  "per_aar": 48.1,
+  "verste": -8.03,
+  "beste": 7.46,
+  "fra": "2020-01-07",
+  "til": "2026-12-04"
+ },
+ "k3": {
+  "foerste": {
+   "grense_pst": 0.653,
+   "handler": 217,
+   "treffrate": 45.6,
+   "netto_snitt": -0.029,
+   "netto_median": -0.073,
+   "p": 0.9128,
+   "per_aar": 63.1,
+   "verste": -7.93,
+   "beste": 7.56,
+   "fra": "2020-01-07",
+   "til": "2023-06-16"
+  },
+  "andre": {
+   "grense_pst": 0.653,
+   "handler": 115,
+   "treffrate": 49.6,
+   "netto_snitt": -0.199,
+   "netto_median": -0.073,
+   "p": 0.5739,
+   "per_aar": 33.5,
+   "verste": -3.08,
+   "beste": 3.51,
+   "fra": "2023-06-28",
+   "til": "2026-12-04"
+  }
+ },
+ "k4": {
+  "grense_pst": 0.653,
+  "handler": 273,
+  "treffrate": 49.1,
+  "netto_snitt": -0.02,
+  "netto_median": -0.073,
+  "p": 0.6417,
+  "per_aar": 46.2,
+  "verste": -4.46,
+  "beste": 7.56,
+  "fra": "2021-01-06",
+  "til": "2026-12-04"
+ },
+ "dom": {
+  "K1": false,
+  "K2": false,
+  "K3": false,
+  "K4": false,
+  "K5": true
+ },
+ "bestaatt": false,
+ "hypotese_trening": {
+  "0.0": {
+   "grense_pst": 0.653,
+   "handler": 41,
+   "treffrate": 75.6,
+   "netto_snitt": 0.954,
+   "netto_median": 0.997,
+   "p": 0.0007,
+   "per_aar": 6.0,
+   "verste": -5.77,
+   "beste": 4.53,
+   "fra": "2012-11-20",
+   "til": "2019-10-07"
+  },
+  "0.25": {
+   "grense_pst": 0.653,
+   "handler": 100,
+   "treffrate": 67.0,
+   "netto_snitt": 0.665,
+   "netto_median": 0.719,
+   "p": 0.0004,
+   "per_aar": 14.5,
+   "verste": -5.77,
+   "beste": 7.29,
+   "fra": "2012-11-20",
+   "til": "2019-10-11"
+  },
+  "0.5": {
+   "grense_pst": 0.653,
+   "handler": 144,
+   "treffrate": 66.7,
+   "netto_snitt": 0.58,
+   "netto_median": 0.636,
+   "p": 0.0,
+   "per_aar": 20.4,
+   "verste": -5.77,
+   "beste": 7.29,
+   "fra": "2012-11-20",
+   "til": "2019-12-13"
+  }
+ }
+}

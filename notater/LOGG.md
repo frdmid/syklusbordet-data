@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 07.12.2026 14:05.
+Sist oppdatert 07.12.2026 14:10.
 
 - **`OSEBX.OL` HOS YAHOO HAR INGEN EKTE ÅPNINGSKURS.** Median |gap| er 0,004
   prosent: åpningen er forrige lukk, så indeksens «økt» (lukk delt på åpning)
@@ -33,18 +33,22 @@ Sist oppdatert 07.12.2026 14:05.
   som tap etter kostnad. AFG.OL fikk 32,7 prosent treffrate av den grunnen.
   **En sonde som bruker åpningskurser på tynne papirer må først filtrere på
   om papiret faktisk handles, og sjekke lukk delt på åpning for splittspor.**
-- **BORREGAARD MOT FORRIGE SPY-ØKT BESTOD IKKE** (`sonde_kjor_borregaard_usa.py`,
-  07.12.2026), men med en viktig hake: **terskelkriteriet mitt var dårlig
-  utformet.** K2 valgte den LAVESTE terskelen som ga netto over +0,10 prosent
-  i treningen, og det ble 0,5 standardavvik, som har 49,6 prosent treff og
-  NEGATIV median. Tallene på 1,0 sd i treningen var 206 handler, 58,7 prosent
-  treff, +0,307 prosent netto og p 0,0073. Kriteriet er ikke flyttet. **1,0 sd
-  i HOLDEPERIODEN er fortsatt usett**, så en ny sonde med rettet terskelregel
-  (krev positiv median, eller velg den HØYESTE terskelen med nok handler) har
-  en ekte ut-av-utvalg-prøve igjen. Funnet underveis: Borregaards gap
-  REVERSERER (b -0,374, t -13,45), og med gapet i regresjonen dobler SPYs
-  koeffisient seg (0,120 til 0,210, t 5,94). Neste hypotese er derfor «SPY
-  opp, men Borregaards åpning fulgte ikke etter».
+- **BORREGAARD ER STENGT.** To sonder 07.12.2026. Den første
+  (`sonde_kjor_borregaard_usa.py`) bestod ikke, og terskelkriteriet der var
+  dårlig utformet: det valgte den laveste terskelen på snittet alene og landet
+  på 0,5 sd med 49,6 prosent treff og negativ median. Den andre
+  (`sonde_kjor_borregaard_prove.py`) rettet terskelregelen på TRENINGEN alene
+  (krav om positiv median og treff over 55), valgte 1,0 sd = 0,65 prosent i
+  SPY, og brukte det ene usette tallet: **holdeperioden 2020 til 2026 gir 332
+  lange handler, 47,0 prosent treff og -0,088 prosent netto**, mot 58,7
+  prosent og +0,307 i treningen 2012 til 2019. Uten 2020: 49,1 prosent og
+  -0,020. K1 til K4 faller alle. **Driften er borte i den nyere perioden**, og
+  per K6 prøves ingen annen terskel, indeks eller variant på Borregaard.
+  Gap-varianten («SPY opp men åpningen fulgte ikke etter») ser sterk ut på
+  TRENINGEN (75,6 prosent treff, p 0,0007), men den er en finpussing av en
+  sammenheng som nettopp døde ut av utvalget, og den har en innvending som
+  ikke kan besvares med gratis data: når åpningen «ikke fulgte etter» i et
+  tynt papir, kan det bety at ingenting ble handlet på den kursen.
 - **DEN BREDE LETINGEN 07.12.2026 GA INGEN NY REGEL.** 150 celler målt for
   Orkla, Elkem og Norske Skog. Det eneste treffet, Daqo (kinesisk polysilisium
   notert i USA) mot Elkems økt, bestod IKKE registreringssonden
@@ -666,6 +670,38 @@ Sist oppdatert 07.12.2026 14:05.
 - **Eldre innslag:** `notater/logg/<år>-<mnd>.md`, en fil per måned.
 
 ---
+
+### 07.12.2026 14:10, Claude Code
+
+**DEN ENE PRØVEN UT AV UTVALGET FALT, OG BORREGAARD ER STENGT.** Frodes valg
+«Ja, siste prøve». `sonde_kjor_borregaard_prove.py` var ærlig på hva som var
+sett: treningen på alle fire terskler var sett, holdeperioden på 0,5 sd var
+sett, og det ENESTE usette tallet var holdeperioden på 1,0 sd. Terskelregelen
+ble rettet (krav om positiv median og treffrate over 55, ikke bare snittet) og
+valgte 1,0 sd = 0,65 prosent i SPY, slik jeg visste den ville.
+
+Prøven: 332 lange handler, 47,0 prosent treff, netto -0,088 prosent, p 0,88.
+Med spread -0,188. Begge halvdeler negative. Uten 2020: 49,1 prosent og
+-0,020. Alle fire delene av K1 til K4 faller. Treningen hadde 58,7 prosent og
++0,307 med p 0,0073, så dette er et tydelig regimeskifte og ikke et svakt
+funn: driften er borte etter 2019. Per K6 prøves ingenting mer på Borregaard.
+
+Gap-varianten er målt BARE på treningen og tydelig merket som utestet. Den ser
+sterk ut der (gap under null: 41 handler, 75,6 prosent treff, +0,954 prosent,
+p 0,0007), men to ting taler mot å gå videre: den finpusser en sammenheng som
+nettopp døde ut av utvalget, og i et papir som omsetter 1,1 millioner euro per
+dag kan «åpningen fulgte ikke etter» bety at ingenting ble handlet på den
+kursen. Det kan ikke avgjøres uten intradagdata.
+
+**Dagen samlet: fire sonder, fire nei, ingenting registrert.** Daqo mot Elkem,
+den brede letingen for Orkla, Elkem og Norske Skog, og to på Borregaard. De
+tre reglene på bordet står urørt, og ingen kode i produksjon er endret bortsett
+fra mandagsteksten tidligere i dag.
+
+**Filer:** `sonde_kjor_borregaard_prove.py` (ny), `sonder/borregaard_prove.json`,
+`sonder/sonde_kjor_borregaard_prove.txt`, `notater/2026-12-07_leadlag_bredt.md`,
+`notater/LOGG.md`.
+**Den andre økten må vite:** fire commiter fra i dag er ikke pushet.
 
 ### 07.12.2026 14:05, Claude Code
 
