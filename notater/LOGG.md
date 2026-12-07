@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 07.12.2026 13:47.
+Sist oppdatert 07.12.2026 13:55.
 
 - **`OSEBX.OL` HOS YAHOO HAR INGEN EKTE ÅPNINGSKURS.** Median |gap| er 0,004
   prosent: åpningen er forrige lukk, så indeksens «økt» (lukk delt på åpning)
@@ -24,13 +24,16 @@ Sist oppdatert 07.12.2026 13:47.
   involverer åpningskursen**, verken som markedsmål eller kontroll; bruk et
   likevektet snitt av øktene til ekte aksjer. Lukkekurser er i orden. Målt
   07.12.2026, og den feilen ga først et «funn» på t -10 som ikke fins.
-- **ÉN KANDIDAT FRA DEN BREDE LETINGEN 07.12.2026:** Daqo (DQ), kinesisk
-  polysilisium notert i USA, mot ELKEMS ØKT. b 0,047 med t 3,73 på 2184 dager,
-  t 3,51 med First Solar og SPY i samme regresjon, 548 handler på 1,0
-  standardavvik med netto +0,234 prosent etter kostnad, positiv i begge
-  halvdeler. Den var det ENESTE treffet av 150 celler. **Ikke registrert**, og
-  andre halvdel er klart svakere enn den første. Orkla og Norske Skog har
-  ingen nattkandidat i det som finnes gratis. Se
+- **DEN BREDE LETINGEN 07.12.2026 GA INGEN NY REGEL.** 150 celler målt for
+  Orkla, Elkem og Norske Skog. Det eneste treffet, Daqo (kinesisk polysilisium
+  notert i USA) mot Elkems økt, bestod IKKE registreringssonden
+  `sonde_kjor_daqo_elkem.py`: p 0,34 på hele historikken, holdeperioden etter
+  08.2022 gir 11 handler med 45,5 prosent treff, og grensen som måtte velges
+  (9,10 prosent i Daqo) gir bare 6,2 handler i året. **MÅL ALLTID DEN LANGE
+  HALVDELEN FOR SEG I EN SCREENING.** Regresjonen ga t 3,73, men den bruker
+  begge retninger, og toveis-tallet +0,234 prosent var i stor grad båret av
+  SHORT-siden, som Frode ikke handler. Orkla og Norske Skog har ingen
+  nattkandidat i det som finnes gratis. Se
   `notater/2026-12-07_leadlag_bredt.md`.
 
 - **SHANGHAI MANGLET PÅ BORDET 03.12.2026 08:45** fordi PR-en ikke var
@@ -642,6 +645,33 @@ Sist oppdatert 07.12.2026 13:47.
 - **Eldre innslag:** `notater/logg/<år>-<mnd>.md`, en fil per måned.
 
 ---
+
+### 07.12.2026 13:55, Claude Code
+
+**DAQO MOT ELKEM BESTOD IKKE REGISTRERINGSSONDEN.** Frodes valg «Ja, mål
+Daqo» etter den brede letingen. `sonde_kjor_daqo_elkem.py` var strengere enn
+screeningen på tre punkter: bare LANGE handler, standardavviket regnet på
+treningsperioden alene (22.03.2018 til 31.08.2022) i stedet for hele
+historikken, og holdeperioden etter 31.08.2022 skilt ut. Terskelvalget fulgte
+regelen i K2 og landet på 2,0 standardavvik, en fast grense på 9,10 prosent.
+
+K1 nei: 50 lange handler, 54,0 prosent treff, netto +0,409 prosent, men
+p 0,34 mot kravet 0,10. K3 nei: holdeperioden gir 11 handler, 45,5 prosent
+treff og netto +0,027 prosent. K7 nei: 6,2 handler i året, så kravet om 30 nye
+ville tatt fem år. K2, K4 (Daqo og JinkoSolar i snitt gir det samme, så det er
+ikke ett selskaps særheter), K5 og K6 bestod.
+
+**Lærdommen, ført i «Status nå»:** screeningens t 3,73 var ekte som
+regresjon, men en regresjon bruker begge retninger. Den lange halvdelen alene
+er 54 prosent treff på 50 handler. Neste screening skal måle den lange
+halvdelen for seg med én gang.
+
+**Filer:** `sonde_kjor_daqo_elkem.py` (ny), `sonder/daqo_elkem.json`,
+`sonder/sonde_kjor_daqo_elkem.txt`, `notater/2026-12-07_leadlag_bredt.md`
+(etterskrift og en advarsel øverst i Daqo-avsnittet), `notater/LOGG.md`.
+**Den andre økten må vite:** ingenting er registrert, ingen kode i produksjon
+er endret, og de tre reglene på bordet står urørt. Borregaard mot forrige
+amerikanske økt er fortsatt umålt og er det nest mest interessante sporet.
 
 ### 07.12.2026 13:47, Claude Code
 

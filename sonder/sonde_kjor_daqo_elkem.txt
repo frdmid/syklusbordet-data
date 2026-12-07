@@ -1,0 +1,54 @@
+========================================================================================================
+KAN DAQO MOT ELKEM REGISTRERES? BARE LANGE HANDLER, TERSKEL VALGT PAA TRENINGEN
+========================================================================================================
+   Elkem: 2184 dager, 22.03.2018 til 04.12.2026
+   felles med Daqo: 2184 dager. Trening 1112 dager til 31.08.2022, holdeperiode 1072 dager etter.
+   Daqos standardavvik i TRENINGEN: 4.549 % (hele perioden: 3.972 %)
+   korrelasjon signal mot Elkems oekt, hele perioden: +0.080
+
+K2  TERSKELVALGET, MAALT BARE I TRENINGSPERIODEN
+    kravet: laveste terskel med minst 25 lange handler og netto over +0,20 %
+   0.5 sd  = 2.27 %                            299 lange, treff  47.8 %, netto +0.075 %, median -0.073 %, p 0.7909, 67.4 per aar
+   1.0 sd  = 4.55 %                            148 lange, treff  51.4 %, netto +0.194 %, median +0.038 %, p 0.4027, 33.7 per aar
+   1.5 sd  = 6.82 %                             66 lange, treff  53.0 %, netto +0.180 %, median +0.217 %, p 0.3561, 15.4 per aar
+   2.0 sd  = 9.10 %   <-- VALGT                 39 lange, treff  56.4 %, netto +0.516 %, median +0.398 %, p 0.2612, 9.1 per aar
+
+   VALGT GRENSE: 9.10 prosent (= 2.0 standardavvik i treningen)
+
+K1  HELE HISTORIKKEN PAA DEN VALGTE GRENSEN
+   9.10 %, 2018 til 2026                        50 lange, treff  54.0 %, netto +0.409 %, median +0.184 %, p 0.3359, 6.2 per aar
+
+K3  HOLDEPERIODEN, SAMME FASTE GRENSE
+   trening  2018-03-22 til 2022-07-08           39 lange, treff  56.4 %, netto +0.516 %, median +0.398 %, p 0.2612, 9.1 per aar
+   holde    2023-01-11 til 2026-04-23           11 lange, treff  45.5 %, netto +0.027 %, median -0.223 %, p 0.7256, 3.4 per aar
+
+K4  SIGNALET SOM SNITT AV DAQO OG JINKOSOLAR
+   snittets standardavvik i treningen: 4.096 %, grense 8.19 %
+   Daqo og Jinko, 2.0 sd                        49 lange, treff  55.1 %, netto +0.456 %, median +0.220 %, p 0.2841, 6.3 per aar
+
+K5  UTEN DE TRE BESTE HANDLENE
+   hele historikken uten tre beste              47 lange, treff  51.1 %, netto +0.159 %, median +0.065 %, p 0.5000, 6.2 per aar
+   verste enkelthandel: -7.12 %, beste: +5.87 %
+
+K6  MED 0,10 PROSENT SPREAD I TILLEGG
+   kostnad 0.173 %                              50 lange, treff  52.0 %, netto +0.309 %, median +0.084 %, p 0.4439, 6.2 per aar
+
+========================================================================================================
+MOT KRITERIENE
+========================================================================================================
+   K1: NEI
+   K2: ja
+   K3: NEI
+   K4: ja
+   K5: ja
+   K6: ja
+   K7: NEI
+
+   -> IKKE BESTAATT
+
+   Uansett utfall registrerer sonden ingenting. Bestaatt betyr en
+   kandidat Frode kan velge aa registrere som CHALLENGER, med egen
+   startdato og krav om 30 NYE handler. Champion er fryst fra
+   07.10.2026 og beroeres ikke.
+
+Lagret C:\Users\FrodeMidjo\kode\syklusbordet-data\sonder\daqo_elkem.json
