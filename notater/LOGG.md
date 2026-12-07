@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 07.12.2026 13:55.
+Sist oppdatert 07.12.2026 14:05.
 
 - **`OSEBX.OL` HOS YAHOO HAR INGEN EKTE ÅPNINGSKURS.** Median |gap| er 0,004
   prosent: åpningen er forrige lukk, så indeksens «økt» (lukk delt på åpning)
@@ -24,6 +24,27 @@ Sist oppdatert 07.12.2026 13:55.
   involverer åpningskursen**, verken som markedsmål eller kontroll; bruk et
   likevektet snitt av øktene til ekte aksjer. Lukkekurser er i orden. Målt
   07.12.2026, og den feilen ga først et «funn» på t -10 som ikke fins.
+- **TYNNE OSLO-PAPIRER HOS YAHOO: TO FELLER, funnet 07.12.2026.**
+  1) `VEI.OL` har «økter» på +400,0 prosent fordi ÅPNINGEN ikke er
+  splittjustert mens lukk er det (lukk er eksakt 5 ganger åpning, også på
+  dager børsen var stengt). Ett slikt papir ødela et helt kryssnitt: snittet
+  ble +10,3 prosent med median -0,073. 2) Flere tynne papirer har ÅPNING LIK
+  LUKK på mange dager, fordi de nesten ikke handles, og en slik dag teller
+  som tap etter kostnad. AFG.OL fikk 32,7 prosent treffrate av den grunnen.
+  **En sonde som bruker åpningskurser på tynne papirer må først filtrere på
+  om papiret faktisk handles, og sjekke lukk delt på åpning for splittspor.**
+- **BORREGAARD MOT FORRIGE SPY-ØKT BESTOD IKKE** (`sonde_kjor_borregaard_usa.py`,
+  07.12.2026), men med en viktig hake: **terskelkriteriet mitt var dårlig
+  utformet.** K2 valgte den LAVESTE terskelen som ga netto over +0,10 prosent
+  i treningen, og det ble 0,5 standardavvik, som har 49,6 prosent treff og
+  NEGATIV median. Tallene på 1,0 sd i treningen var 206 handler, 58,7 prosent
+  treff, +0,307 prosent netto og p 0,0073. Kriteriet er ikke flyttet. **1,0 sd
+  i HOLDEPERIODEN er fortsatt usett**, så en ny sonde med rettet terskelregel
+  (krev positiv median, eller velg den HØYESTE terskelen med nok handler) har
+  en ekte ut-av-utvalg-prøve igjen. Funnet underveis: Borregaards gap
+  REVERSERER (b -0,374, t -13,45), og med gapet i regresjonen dobler SPYs
+  koeffisient seg (0,120 til 0,210, t 5,94). Neste hypotese er derfor «SPY
+  opp, men Borregaards åpning fulgte ikke etter».
 - **DEN BREDE LETINGEN 07.12.2026 GA INGEN NY REGEL.** 150 celler målt for
   Orkla, Elkem og Norske Skog. Det eneste treffet, Daqo (kinesisk polysilisium
   notert i USA) mot Elkems økt, bestod IKKE registreringssonden
@@ -645,6 +666,35 @@ Sist oppdatert 07.12.2026 13:55.
 - **Eldre innslag:** `notater/logg/<år>-<mnd>.md`, en fil per måned.
 
 ---
+
+### 07.12.2026 14:05, Claude Code
+
+**BORREGAARD MOT FORRIGE AMERIKANSKE ØKT BESTOD IKKE.** Frodes valg «Ja, mål
+Borregaard». `sonde_kjor_borregaard_usa.py`. Signalet er forrige SPY-økt og
+ikke QQQ, selv om QQQ ga høyere t i screeningen (3,79 mot 3,39): å plukke den
+beste av to er den fiskingen kriteriene skal hindre, og SPY er det
+`sonde_kjor_leadlag_norden.py` brukte. Bare lange handler fra første tall,
+etter lærdommen fra Daqo tidligere i dag. Borregaard var IKKE i det nordiske
+universet, så dette var umålt før screeningen.
+
+Dommen: K1 nei (1081 handler, 48,1 prosent treff, netto +0,051, p 0,90),
+K3 nei (holdeperioden -0,046), K6 nei (positiv netto i 5 av 11 tynne
+papirer), K7 nei (med 0,10 prosent spread blir netto -0,049). K2, K4, K5 og
+K8 bestod. **K5 bestod i riktig retning:** samme regel på Equinor (93
+millioner euro per dag) og Orkla (13) gir -0,053 og -0,070, altså under
+Borregaards, slik tverrsnittsfunnet om tynne papirer forutsier.
+
+**Tre ting som er verdt mer enn dommen**, alle ført i «Status nå»: at
+terskelkriteriet mitt valgte den dårligste terskelen og at 1,0 sd i
+holdeperioden fortsatt er usett; at gapet reverserer og at SPYs koeffisient
+dobler seg når gapet er med, som peker på en bedre hypotese; og de to fellene
+i Yahoos åpningskurser for tynne Oslo-papirer.
+
+**Filer:** `sonde_kjor_borregaard_usa.py` (ny), `sonder/borregaard_usa.json`,
+`sonder/sonde_kjor_borregaard_usa.txt`, `notater/LOGG.md`.
+**Den andre økten må vite:** ingenting er registrert, ingen kode i produksjon
+er endret, de tre reglene står urørt. Dagens tre sonder (Daqo, den brede
+letingen, Borregaard) ligger i tre commiter som ikke er pushet.
 
 ### 07.12.2026 13:55, Claude Code
 

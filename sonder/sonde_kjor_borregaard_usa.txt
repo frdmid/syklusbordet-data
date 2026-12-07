@@ -1,0 +1,74 @@
+========================================================================================================
+KAN BORREGAARDS DRIFT GJENNOM OEKTEN HANDLES? SIGNALET ER FORRIGE SPY-OEKT
+========================================================================================================
+   Borregaard: 3545 dager, 18.10.2012 til 04.12.2026, omsetning 1,081,722 euro per dag
+   trening 1802 dager til 31.12.2019, holdeperiode 1743 dager etter
+   SPYs standardavvik i TRENINGEN: 0.653 % (hele perioden 0.803 %)
+
+K2  TERSKELVALGET, BARE I TRENINGSPERIODEN
+    kravet: laveste terskel med minst 25 lange handler og netto over +0,10 %
+   0.5 sd  = 0.33 %   <-- VALGT                  474 lange, treff  49.6 %, netto +0.176 %, median -0.073 %, p 0.5908, 65.9 per aar
+   1.0 sd  = 0.65 %                              206 lange, treff  58.7 %, netto +0.307 %, median +0.351 %, p 0.0073, 29.0 per aar
+   1.5 sd  = 0.98 %                               86 lange, treff  65.1 %, netto +0.386 %, median +0.749 %, p 0.0033, 12.5 per aar
+   2.0 sd  = 1.31 %                               39 lange, treff  66.7 %, netto +0.392 %, median +0.799 %, p 0.0266, 5.9 per aar
+
+   VALGT GRENSE: 0.33 prosent i SPY (= 0.5 sd i treningen)
+
+K1  HELE HISTORIKKEN
+   0.33 %, hele perioden                        1081 lange, treff  48.1 %, netto +0.051 %, median -0.073 %, p 0.8993, 76.5 per aar
+
+K3  HOLDEPERIODEN
+   trening  2012-10-18 til 2019-12-27            474 lange, treff  49.6 %, netto +0.176 %, median -0.073 %, p 0.5908, 65.9 per aar
+   holde    2020-01-02 til 2026-12-04            607 lange, treff  47.0 %, netto -0.046 %, median -0.073 %, p 0.9385, 87.7 per aar
+
+K4  ER DET SPY, ELLER BORREGAARDS EGET ETTERSLEP?
+   SPY alene:                 b +0.1203  t +3.39   3544 dager
+   med egen forrige oekt og dagens gap:  SPY b +0.2100 t +5.94, egen b -0.0102 t -0.62, gap b -0.3740 t -13.45
+
+K5  SAMME REGEL PAA TYKKE PAPIRER
+   EQNR.OL (93 mill. euro per dag)              2205 lange, treff  46.3 %, netto -0.053 %, median -0.073 %, p 0.9997, 82.0 per aar
+   ORK.OL (13 mill. euro per dag)               2205 lange, treff  46.0 %, netto -0.070 %, median -0.073 %, p 0.9999, 82.0 per aar
+
+K6  KRYSSNITTET: 12 TYNNE PAPIRER SOM ALDRI ER MAALT SLIK FOER
+   VEI.OL (1.0 mill. euro per dag)              2205 lange, treff  46.8 %, netto +10.257 %, median -0.073 %, p 0.9989, 82.0 per aar
+   AFG.OL (0.5 mill. euro per dag)              2205 lange, treff  32.7 %, netto +0.005 %, median -0.073 %, p 1.0000, 82.0 per aar
+   KID.OL (0.5 mill. euro per dag)               863 lange, treff  44.6 %, netto -0.101 %, median -0.073 %, p 0.9993, 77.8 per aar
+   PROT.OL (3.6 mill. euro per dag)             1558 lange, treff  36.9 %, netto +0.029 %, median -0.073 %, p 1.0000, 79.8 per aar
+   SRBNK.OL     FEILET: TypeError
+   MING.OL (1.9 mill. euro per dag)             2205 lange, treff  43.3 %, netto -0.041 %, median -0.073 %, p 1.0000, 82.0 per aar
+   NONG.OL (0.9 mill. euro per dag)             1897 lange, treff  46.9 %, netto +0.080 %, median -0.073 %, p 0.9966, 79.3 per aar
+   BWLPG.OL (6.0 mill. euro per dag)            1001 lange, treff  47.8 %, netto -0.072 %, median -0.073 %, p 0.9270, 76.8 per aar
+   GSF.OL (0.9 mill. euro per dag)              1552 lange, treff  42.3 %, netto -0.136 %, median -0.073 %, p 1.0000, 79.8 per aar
+   LSG.OL (1.8 mill. euro per dag)              1929 lange, treff  42.2 %, netto -0.110 %, median -0.073 %, p 1.0000, 79.8 per aar
+   SNI.OL (1.1 mill. euro per dag)              2094 lange, treff  46.5 %, netto +0.079 %, median -0.073 %, p 0.9993, 81.4 per aar
+   ODL.OL (2.3 mill. euro per dag)              1012 lange, treff  44.0 %, netto -0.397 %, median -0.255 %, p 0.9999, 76.8 per aar
+
+   positiv netto i 5 av 11 maalte
+
+K7  MED 0,10 PROSENT SPREAD I TILLEGG
+   kostnad 0.173 %                              1081 lange, treff  46.4 %, netto -0.049 %, median -0.173 %, p 0.9912, 76.5 per aar
+   uten de tre beste handlene (opplysning, ikke kriterium):
+   hele perioden uten tre beste                 1078 lange, treff  48.0 %, netto +0.031 %, median -0.073 %, p 0.9148, 76.5 per aar
+
+QQQ I STEDET FOR SPY (opplysning, ikke en kandidat)
+   QQQ, 0.5 sd = 0.42 %                         1119 lange, treff  47.9 %, netto +0.034 %, median -0.073 %, p 0.9244, 79.2 per aar
+
+========================================================================================================
+MOT KRITERIENE
+========================================================================================================
+   K1: NEI
+   K2: ja
+   K3: NEI
+   K4: ja
+   K5: ja
+   K6: NEI
+   K7: NEI
+   K8: ja
+
+   -> IKKE BESTAATT
+
+   Sonden registrerer ingenting. Bestaatt betyr en kandidat Frode kan
+   velge aa registrere som CHALLENGER, med egen startdato og krav om 30
+   nye handler. Champion er fryst fra 07.10.2026 og beroeres ikke.
+
+Lagret C:\Users\FrodeMidjo\kode\syklusbordet-data\sonder\borregaard_usa.json
