@@ -1,0 +1,50 @@
+====================================================================================================
+K7  DAQO MOT ELKEMS OEKT
+====================================================================================================
+   alene:            b +0.0467  t +3.73   2184 dager fra 22.03.2018, signalets sd 3.97 %
+   K7a med FSLR og SPY:  Daqo b +0.0486 t +3.51, FSLR b +0.0175 t +0.83, SPY b -0.1063 t -1.77
+   K7b tersklene, i standardavvik av signalet:
+      0.5 sd  (1.99 %)                       1173 handler, treff  52.3 %, netto +0.174 %, median +0.099 %, p 0.0645
+      1.0 sd  (3.97 %)                        548 handler, treff  54.0 %, netto +0.234 %, median +0.155 %, p 0.0331
+      1.5 sd  (5.96 %)                        254 handler, treff  56.7 %, netto +0.348 %, median +0.301 %, p 0.0191
+   K7c halvdelene, paa 1,0 sd:
+      foerste halvdel (2018-03 til 2022-08)   336 handler, treff  54.5 %, netto +0.286 %, median +0.216 %, p 0.0567
+      andre halvdel (2022-08 til 2026-12)     212 handler, treff  53.3 %, netto +0.152 %, median +0.103 %, p 0.1860
+   K7d uten de tre beste:
+      1,0 sd uten tre beste                   545 handler, treff  53.8 %, netto +0.183 %, median +0.128 %, p 0.0433
+
+====================================================================================================
+K8  DEN RASKE ROTASJONEN, MOT EN KURV AV EKTE AKSJER
+====================================================================================================
+   kurven: 15 aksjer, likevektet snitt av oektene, aksjen selv alltid utelatt
+   Orkla           6828 dg   raa b -0.006 t -0.11   relativ mot kurven b +0.000 t +0.01
+   Elkem           2184 dg   raa b -0.007 t -0.16   relativ mot kurven b +0.012 t +0.31
+   Norske Skog     1792 dg   raa b +0.028 t +0.53   relativ mot kurven b +0.056 t +1.13
+   Norsk Hydro     6828 dg   raa b -0.010 t -0.62   relativ mot kurven b -0.003 t -0.22
+   Borregaard      3545 dg   raa b +0.104 t +3.79   relativ mot kurven b +0.101 t +3.70
+
+====================================================================================================
+K9  DEN LANGSOMME ROTASJONEN, FOER OG ETTER AT BETA ER REGNET BORT
+   20 dagers IKKE-OVERLAPPENDE blokker, bare lukkekurser
+====================================================================================================
+   Orkla           167 blokker   minus OSEBX b -0.400 t -4.69   beta +0.14   resten mot Nasdaq b -0.075 t -0.99
+   Elkem           105 blokker   minus OSEBX b +0.514 t +3.65   beta +1.50   resten mot Nasdaq b +0.317 t +2.23
+   Norske Skog      86 blokker   minus OSEBX b +0.055 t +0.25   beta +0.94   resten mot Nasdaq b +0.086 t +0.39
+   Norsk Hydro     167 blokker   minus OSEBX b +0.182 t +1.64   beta +1.22   resten mot Nasdaq b +0.098 t +0.88
+   Borregaard      167 blokker   minus OSEBX b -0.168 t -1.45   beta +0.49   resten mot Nasdaq b +0.023 t +0.20
+
+====================================================================================================
+K10  DEFENSIV MINUS SYKLISK SOM ETT SIGNAL (forrige XLP-oekt minus QQQ-oekt)
+====================================================================================================
+   Orkla           6828 dg   b +0.020 t +0.32   signalets sd 1.35 %
+      handel paa 1,0 sd, motsatt fortegn     1235 handler, treff  43.2 %, netto -0.167 %, median -0.073 %, p 1.0000
+   Elkem           2184 dg   b -0.070 t -1.58   signalets sd 1.13 %
+      handel paa 1,0 sd, motsatt fortegn      581 handler, treff  51.6 %, netto +0.090 %, median +0.065 %, p 0.2276
+   Norske Skog     1792 dg   b -0.003 t -0.06   signalets sd 1.16 %
+      handel paa 1,0 sd, motsatt fortegn      485 handler, treff  48.7 %, netto -0.075 %, median -0.073 %, p 0.7375
+   Norsk Hydro     6828 dg   b +0.001 t +0.03   signalets sd 1.35 %
+      handel paa 1,0 sd, motsatt fortegn     1235 handler, treff  45.3 %, netto -0.089 %, median -0.073 %, p 0.9996
+   Borregaard      3545 dg   b -0.090 t -3.05   signalets sd 0.97 %
+      handel paa 1,0 sd, motsatt fortegn      889 handler, treff  53.0 %, netto +0.120 %, median +0.169 %, p 0.0405
+
+Lagret C:\Users\FrodeMidjo\kode\syklusbordet-data\sonder\bredt_oppfolging.json

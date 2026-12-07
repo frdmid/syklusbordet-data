@@ -1,0 +1,310 @@
+============================================================================================================
+BRED LETING ETTER NATTSIGNALER FOR ORKLA, ELKEM OG NORSKE SKOG
+============================================================================================================
+   Orkla            ORK.OL     6828 dager, 2000-01-03 til 2026-12-04
+   Elkem            ELK.OL     2184 dager, 2018-03-22 til 2026-12-04
+   Norske Skog      NSKOG.OL   1792 dager, 2019-10-18 til 2026-12-04
+   Norsk Hydro      NHY.OL     6828 dager, 2000-01-03 til 2026-12-04
+   Borregaard       BRG.OL     3545 dager, 2012-10-18 til 2026-12-04
+
+============================================================================================================
+BLOKK A  KINESISKE FUTURES, DAGOEKTEN (02:00 til 08:00 norsk vintertid)
+============================================================================================================
+
+   SP  cellulose (SHFE)   spesifisert for: Norske Skog
+     Orkla                                       1880 dg  oekt b -0.025 t -1.23   gap b +0.025 t +2.00   tot t -0.01
+     Elkem                                       1880 dg  oekt b +0.089 t +2.08   gap b +0.072 t +2.93   tot t +3.32
+   * Norske Skog                                 1673 dg  oekt b +0.026 t +0.50   gap b +0.077 t +2.51   tot t +1.78
+     Norsk Hydro                                 1880 dg  oekt b +0.091 t +2.61   gap b +0.146 t +6.28   tot t +5.75
+     Borregaard                                  1880 dg  oekt b +0.020 t +0.64   gap b -0.007 t -0.38   tot t +0.40
+
+   P  palmeolje (DCE)   spesifisert for: Orkla
+   * Orkla                                       4487 dg  oekt b +0.014 t +0.89   gap b +0.049 t +4.91   tot t +3.38
+     Elkem                                       2040 dg  oekt b +0.057 t +1.64   gap b +0.074 t +3.74   tot t +3.34
+     Norske Skog                                 1673 dg  oekt b -0.005 t -0.12   gap b +0.060 t +2.49   tot t +1.22
+     Norsk Hydro                                 4487 dg  oekt b +0.091 t +4.08   gap b +0.163 t +11.06   tot t +9.63
+     Borregaard                                  3309 dg  oekt b -0.004 t -0.19   gap b +0.028 t +2.11   tot t +1.02
+
+   SR  sukker (ZCE)   spesifisert for: Orkla
+   * Orkla                                       4910 dg  oekt b -0.128 t -1.03   gap b +0.087 t +3.07   tot t -0.41
+     Elkem                                       2039 dg  oekt b -0.019 t -0.28   gap b +0.149 t +3.78   tot t +1.66
+     Norske Skog                                 1673 dg  oekt b +0.248 t +2.74   gap b +0.102 t +1.89   tot t +3.46
+     Norsk Hydro                                 4910 dg  oekt b +0.045 t +1.53   gap b +0.137 t +6.61   tot t +5.07
+     Borregaard                                  3311 dg  oekt b -0.055 t -1.46   gap b +0.060 t +2.62   tot t +0.11
+
+   OI  rapsolje (ZCE)   spesifisert for: Orkla
+   * Orkla                                       4578 dg  oekt b +0.007 t +0.39   gap b +0.057 t +4.79   tot t +2.89
+     Elkem                                       2038 dg  oekt b +0.046 t +1.05   gap b +0.046 t +1.85   tot t +1.87
+     Norske Skog                                 1673 dg  oekt b -0.008 t -0.15   gap b +0.049 t +1.58   tot t +0.71
+     Norsk Hydro                                 4578 dg  oekt b +0.073 t +2.82   gap b +0.161 t +9.34   tot t +7.59
+     Borregaard                                  3305 dg  oekt b +0.018 t +0.67   gap b +0.017 t +1.02   tot t +1.21
+
+   SI  industrisilisium (GFEX)   spesifisert for: Elkem
+     Orkla                                        925 dg  oekt b -0.028 t -1.13   gap b -0.014 t -0.77   tot t -1.33
+   * Elkem                                        925 dg  oekt b +0.106 t +2.15   gap b +0.017 t +0.58   tot t +2.23
+     Norske Skog                                  925 dg  oekt b +0.023 t +0.34   gap b +0.066 t +1.70   tot t +1.20
+     Norsk Hydro                                  925 dg  oekt b +0.121 t +3.07   gap b +0.096 t +3.36   tot t +4.66
+     Borregaard                                   925 dg  oekt b +0.027 t +0.80   gap b -0.016 t -0.75   tot t +0.31
+
+   SF  ferrosilisium (ZCE)   spesifisert for: Elkem
+     Orkla                                       2869 dg  oekt b -0.017 t -1.33   gap b -0.012 t -1.53   tot t -1.93
+   * Elkem                                       2039 dg  oekt b +0.068 t +2.04   gap b +0.026 t +1.36   tot t +2.49
+     Norske Skog                                 1673 dg  oekt b +0.035 t +0.87   gap b +0.004 t +0.16   tot t +0.87
+     Norsk Hydro                                 2869 dg  oekt b +0.065 t +3.06   gap b +0.059 t +4.17   tot t +4.94
+     Borregaard                                  2869 dg  oekt b +0.017 t +0.82   gap b -0.008 t -0.62   tot t +0.42
+
+   SM  silikomangan (ZCE)   spesifisert for: Elkem
+     Orkla                                       2850 dg  oekt b -0.012 t -0.90   gap b -0.012 t -1.52   tot t -1.56
+   * Elkem                                       2039 dg  oekt b -0.010 t -0.26   gap b +0.041 t +1.95   tot t +0.75
+     Norske Skog                                 1673 dg  oekt b +0.017 t +0.38   gap b -0.012 t -0.45   tot t +0.10
+     Norsk Hydro                                 2850 dg  oekt b +0.080 t +3.61   gap b +0.067 t +4.58   tot t +5.64
+     Borregaard                                  2850 dg  oekt b +0.036 t +1.68   gap b -0.002 t -0.15   tot t +1.50
+
+   PS  polysilisium (GFEX)   spesifisert for: Elkem
+     Orkla                                        455 dg  oekt b +0.000 t +0.00   gap b +0.011 t +0.61   tot t +0.40
+   * Elkem                                        455 dg  oekt b +0.080 t +1.76   gap b +0.004 t +0.14   tot t +1.65
+     Norske Skog                                  455 dg  oekt b +0.048 t +0.73   gap b -0.003 t -0.07   tot t +0.61
+     Norsk Hydro                                  455 dg  oekt b +0.091 t +2.83   gap b +0.056 t +2.16   tot t +3.85
+     Borregaard                                   455 dg  oekt b +0.022 t +0.86   gap b +0.013 t +0.73   tot t +1.14
+
+   RB  armeringsstaal (SHFE)   spesifisert for: Elkem
+     Orkla                                       4154 dg  oekt b -0.019 t -1.32   gap b +0.027 t +3.28   tot t +0.55
+   * Elkem                                       2040 dg  oekt b +0.062 t +1.55   gap b +0.066 t +2.90   tot t +2.84
+     Norske Skog                                 1673 dg  oekt b -0.018 t -0.36   gap b +0.056 t +1.86   tot t +0.67
+     Norsk Hydro                                 4154 dg  oekt b +0.131 t +6.26   gap b +0.161 t +11.92   tot t +11.97
+     Borregaard                                  3314 dg  oekt b +0.028 t +1.33   gap b +0.010 t +0.76   tot t +1.69
+
+   IF  CSI 300 (CFFEX)   spesifisert for: ingen, bare kontroll
+     Orkla                                       2319 dg  oekt b -0.040 t -1.95   gap b +0.045 t +3.70   tot t +0.21
+     Elkem                                       2040 dg  oekt b +0.081 t +1.77   gap b +0.185 t +7.15   tot t +5.17
+     Norske Skog                                 1673 dg  oekt b +0.021 t +0.36   gap b +0.123 t +3.53   tot t +2.20
+     Norsk Hydro                                 2319 dg  oekt b +0.096 t +2.79   gap b +0.229 t +10.04   tot t +8.03
+     Borregaard                                  2319 dg  oekt b -0.054 t -1.69   gap b +0.058 t +3.10   tot t +0.12
+
+============================================================================================================
+BLOKK B  AMERIKANSK OEKT DAGEN FOER (ferdig 22:00 norsk tid)
+============================================================================================================
+
+   SUZ  Suzano, cellulose   spesifisert for: Norske Skog
+     Orkla                                       4540 dg  oekt b -0.016 t -1.32   gap b +0.019 t +2.69   tot t +0.18
+     Elkem                                       2183 dg  oekt b +0.041 t +1.63   gap b +0.081 t +5.42   tot t +4.21
+   * Norske Skog                                 1791 dg  oekt b +0.013 t +0.38   gap b +0.077 t +3.86   tot t +2.42
+     Norsk Hydro                                 4540 dg  oekt b -0.035 t -2.03   gap b +0.057 t +5.08   tot t +1.03
+     Borregaard                                  3544 dg  oekt b +0.003 t +0.18   gap b +0.050 t +4.97   tot t +2.99
+
+   IP  International Paper   spesifisert for: Norske Skog
+     Orkla                                       6827 dg  oekt b +0.037 t +0.85   gap b +0.121 t +3.75   tot t +3.36
+     Elkem                                       2183 dg  oekt b +0.049 t +1.74   gap b +0.072 t +4.38   tot t +3.77
+   * Norske Skog                                 1791 dg  oekt b +0.086 t +2.50   gap b +0.086 t +4.15   tot t +4.47
+     Norsk Hydro                                 6827 dg  oekt b +0.011 t +0.98   gap b +0.149 t +19.42   tot t +11.67
+     Borregaard                                  3544 dg  oekt b +0.022 t +1.20   gap b +0.069 t +6.46   tot t +4.80
+
+   PKG  Packaging Corp   spesifisert for: Norske Skog
+     Orkla                                       6808 dg  oekt b +0.010 t +0.20   gap b +0.224 t +6.15   tot t +4.40
+     Elkem                                       2183 dg  oekt b -0.009 t -0.26   gap b +0.107 t +5.48   tot t +2.58
+   * Norske Skog                                 1791 dg  oekt b +0.056 t +1.33   gap b +0.119 t +4.68   tot t +3.71
+     Norsk Hydro                                 6808 dg  oekt b +0.003 t +0.23   gap b +0.143 t +16.39   tot t +9.37
+     Borregaard                                  3544 dg  oekt b +0.047 t +2.36   gap b +0.084 t +7.07   tot t +6.26
+
+   SW  Smurfit Westrock   spesifisert for: Norske Skog
+     Orkla                                       4640 dg  oekt b -0.002 t -0.10   gap b +0.014 t +1.13   tot t +0.51
+     Elkem                                       2183 dg  oekt b -0.003 t -0.09   gap b +0.049 t +2.50   tot t +1.21
+   * Norske Skog                                 1791 dg  oekt b +0.056 t +1.44   gap b +0.071 t +3.02   tot t +2.91
+     Norsk Hydro                                 4640 dg  oekt b -0.010 t -0.36   gap b +0.060 t +3.28   tot t +1.50
+     Borregaard                                  3544 dg  oekt b -0.006 t -0.26   gap b +0.022 t +1.49   tot t +0.60
+
+   XLP  staples-ETF   spesifisert for: Orkla
+   * Orkla                                       6827 dg  oekt b +0.034 t +0.34   gap b +0.261 t +3.54   tot t +2.74
+     Elkem                                       2183 dg  oekt b -0.149 t -2.43   gap b +0.264 t +7.39   tot t +1.64
+     Norske Skog                                 1791 dg  oekt b +0.050 t +0.67   gap b +0.198 t +4.32   tot t +2.93
+     Norsk Hydro                                 6827 dg  oekt b -0.027 t -1.01   gap b +0.350 t +20.05   tot t +10.28
+     Borregaard                                  3544 dg  oekt b +0.053 t +1.37   gap b +0.163 t +7.07   tot t +5.31
+
+   MDLZ  Mondelez   spesifisert for: Orkla
+   * Orkla                                       6450 dg  oekt b +0.034 t +0.45   gap b +0.137 t +7.64   tot t +2.77
+     Elkem                                       2183 dg  oekt b -0.112 t -2.59   gap b +0.114 t +4.50   tot t +0.05
+     Norske Skog                                 1791 dg  oekt b +0.014 t +0.26   gap b +0.094 t +2.90   tot t +1.80
+     Norsk Hydro                                 6450 dg  oekt b -0.029 t -1.46   gap b +0.177 t +13.30   tot t +6.23
+     Borregaard                                  3544 dg  oekt b +0.041 t +1.62   gap b +0.080 t +5.26   tot t +4.52
+
+   GIS  General Mills   spesifisert for: Orkla
+   * Orkla                                       6827 dg  oekt b +0.036 t +0.49   gap b +0.127 t +2.33   tot t +2.05
+     Elkem                                       2183 dg  oekt b -0.081 t -2.17   gap b +0.015 t +0.67   tot t -1.55
+     Norske Skog                                 1791 dg  oekt b -0.012 t -0.25   gap b +0.001 t +0.04   tot t -0.20
+     Norsk Hydro                                 6827 dg  oekt b -0.034 t -1.72   gap b +0.125 t +9.42   tot t +3.87
+     Borregaard                                  3544 dg  oekt b +0.010 t +0.42   gap b +0.044 t +3.01   tot t +2.11
+
+   HSY  Hershey   spesifisert for: Orkla
+   * Orkla                                       6827 dg  oekt b -0.001 t -0.01   gap b +0.094 t +1.90   tot t +1.29
+     Elkem                                       2183 dg  oekt b -0.101 t -2.68   gap b +0.080 t +3.60   tot t -0.49
+     Norske Skog                                 1791 dg  oekt b -0.011 t -0.25   gap b +0.091 t +3.31   tot t +1.57
+     Norsk Hydro                                 6827 dg  oekt b -0.055 t -3.10   gap b +0.154 t +12.91   tot t +4.64
+     Borregaard                                  3544 dg  oekt b -0.012 t -0.52   gap b +0.055 t +3.83   tot t +1.68
+
+   DQ  Daqo, polysilisium   spesifisert for: Elkem
+     Orkla                                       4059 dg  oekt b -0.001 t -0.13   gap b +0.009 t +3.87   tot t +1.90
+   * Elkem                                       2183 dg  oekt b +0.047 t +3.75   gap b +0.031 t +4.21   tot t +5.46
+     Norske Skog                                 1791 dg  oekt b +0.010 t +0.63   gap b +0.038 t +3.99   tot t +2.71
+     Norsk Hydro                                 4059 dg  oekt b +0.011 t +1.84   gap b +0.024 t +6.16   tot t +4.98
+     Borregaard                                  3544 dg  oekt b +0.017 t +2.63   gap b +0.008 t +2.06   tot t +3.67
+
+   FSLR  First Solar   spesifisert for: Elkem
+     Orkla                                       5033 dg  oekt b -0.016 t -0.61   gap b +0.053 t +7.92   tot t +1.63
+   * Elkem                                       2183 dg  oekt b +0.033 t +1.81   gap b +0.083 t +7.78   tot t +5.57
+     Norske Skog                                 1791 dg  oekt b +0.017 t +0.77   gap b +0.045 t +3.35   tot t +2.50
+     Norsk Hydro                                 5033 dg  oekt b +0.019 t +2.09   gap b +0.085 t +13.98   tot t +9.64
+     Borregaard                                  3544 dg  oekt b +0.019 t +1.84   gap b +0.019 t +3.06   tot t +3.49
+
+   SPY  S&P 500   spesifisert for: ingen, bare kontroll
+     Orkla                                       6827 dg  oekt b -0.017 t -0.19   gap b +0.298 t +4.70   tot t +3.04
+     Elkem                                       2183 dg  oekt b -0.026 t -0.48   gap b +0.472 t +15.21   tot t +7.11
+     Norske Skog                                 1791 dg  oekt b +0.031 t +0.46   gap b +0.360 t +8.85   tot t +5.13
+     Norsk Hydro                                 6827 dg  oekt b -0.034 t -1.50   gap b +0.482 t +33.67   tot t +16.76
+     Borregaard                                  3544 dg  oekt b +0.120 t +3.39   gap b +0.237 t +11.28   tot t +9.63
+
+   QQQ  Nasdaq 100   spesifisert for: ingen, bare kontroll
+     Orkla                                       6827 dg  oekt b -0.007 t -0.12   gap b +0.073 t +1.71   tot t +1.07
+     Elkem                                       2183 dg  oekt b -0.007 t -0.16   gap b +0.336 t +14.06   tot t +6.86
+     Norske Skog                                 1791 dg  oekt b +0.028 t +0.53   gap b +0.260 t +8.32   tot t +4.92
+     Norsk Hydro                                 6827 dg  oekt b -0.009 t -0.61   gap b +0.256 t +25.65   tot t +13.56
+     Borregaard                                  3544 dg  oekt b +0.104 t +3.80   gap b +0.167 t +10.30   tot t +9.49
+
+   GLD  gull   spesifisert for: ingen, bare kontroll
+     Orkla                                       5554 dg  oekt b +0.050 t +0.37   gap b +0.002 t +0.07   tot t +0.48
+     Elkem                                       2183 dg  oekt b +0.046 t +0.61   gap b +0.143 t +3.22   tot t +2.19
+     Norske Skog                                 1791 dg  oekt b +0.070 t +0.77   gap b +0.145 t +2.63   tot t +2.11
+     Norsk Hydro                                 5554 dg  oekt b +0.038 t +1.12   gap b +0.092 t +3.96   tot t +3.19
+     Borregaard                                  3544 dg  oekt b -0.012 t -0.27   gap b +0.034 t +1.26   tot t +0.46
+
+   IEF  statsobligasjoner   spesifisert for: ingen, bare kontroll
+     Orkla                                       6156 dg  oekt b +0.056 t +0.18   gap b -0.350 t -4.79   tot t -1.16
+     Elkem                                       2183 dg  oekt b -0.054 t -0.31   gap b -0.069 t -0.67   tot t -0.62
+     Norske Skog                                 1791 dg  oekt b +0.061 t +0.29   gap b +0.188 t +1.49   tot t +1.06
+     Norsk Hydro                                 6156 dg  oekt b -0.094 t -1.16   gap b -0.480 t -8.83   tot t -5.96
+     Borregaard                                  3544 dg  oekt b +0.070 t +0.66   gap b -0.043 t -0.68   tot t +0.24
+
+============================================================================================================
+BLOKK C  KVELDSVINDUET I YAHOO-FUTURES (17:00 til siste kurs foer 09:00)
+============================================================================================================
+
+   ALI=F  aluminium (CME)   spesifisert for: Elkem
+      sluttkursen er fra time 9:00 i median, 584 dager med maaling
+     Orkla                                        584 dg  oekt b -0.033 t -0.77   gap b +0.032 t +0.90   tot t -0.02
+      sluttkursen er fra time 9:00 i median, 584 dager med maaling
+   * Elkem                                        584 dg  oekt b +0.154 t +1.68   gap b +0.306 t +5.63   tot t +4.47
+      sluttkursen er fra time 9:00 i median, 584 dager med maaling
+     Norske Skog                                  584 dg  oekt b +0.238 t +1.76   gap b +0.083 t +0.99   tot t +2.07
+      sluttkursen er fra time 9:00 i median, 584 dager med maaling
+     Norsk Hydro                                  584 dg  oekt b +0.240 t +3.66   gap b +0.614 t +12.28   tot t +11.53
+      sluttkursen er fra time 9:00 i median, 584 dager med maaling
+     Borregaard                                   584 dg  oekt b +0.139 t +2.47   gap b +0.040 t +1.04   tot t +2.79
+
+   CC=F  kakao (ICE)   spesifisert for: Orkla
+      sluttkursen er fra time 20:00 i median, 581 dager med maaling
+   * Orkla                                        581 dg  oekt b -0.024 t -1.44   gap b -0.003 t -0.22   tot t -1.24
+      sluttkursen er fra time 20:00 i median, 581 dager med maaling
+     Elkem                                        581 dg  oekt b -0.061 t -1.69   gap b +0.020 t +0.92   tot t -1.00
+      sluttkursen er fra time 20:00 i median, 581 dager med maaling
+     Norske Skog                                  581 dg  oekt b -0.005 t -0.09   gap b +0.042 t +1.27   tot t +0.60
+      sluttkursen er fra time 20:00 i median, 581 dager med maaling
+     Norsk Hydro                                  581 dg  oekt b -0.013 t -0.49   gap b +0.040 t +1.81   tot t +0.84
+      sluttkursen er fra time 20:00 i median, 581 dager med maaling
+     Borregaard                                   581 dg  oekt b +0.019 t +0.85   gap b +0.016 t +1.10   tot t +1.39
+
+   SB=F  sukker (ICE)   spesifisert for: Orkla
+      sluttkursen er fra time 19:00 i median, 583 dager med maaling
+   * Orkla                                        583 dg  oekt b -0.025 t -0.78   gap b -0.085 t -3.19   tot t -2.60
+      sluttkursen er fra time 19:00 i median, 583 dager med maaling
+     Elkem                                        583 dg  oekt b -0.027 t -0.38   gap b +0.076 t +1.79   tot t +0.61
+      sluttkursen er fra time 19:00 i median, 583 dager med maaling
+     Norske Skog                                  583 dg  oekt b +0.035 t +0.33   gap b -0.087 t -1.36   tot t -0.44
+      sluttkursen er fra time 19:00 i median, 583 dager med maaling
+     Norsk Hydro                                  583 dg  oekt b +0.013 t +0.25   gap b -0.038 t -0.88   tot t -0.40
+      sluttkursen er fra time 19:00 i median, 583 dager med maaling
+     Borregaard                                   583 dg  oekt b -0.050 t -1.17   gap b +0.008 t +0.28   tot t -0.86
+
+   KC=F  kaffe (ICE)   spesifisert for: Orkla
+      sluttkursen er fra time 20:00 i median, 585 dager med maaling
+   * Orkla                                        585 dg  oekt b +0.004 t +0.15   gap b +0.040 t +1.97   tot t +1.35
+      sluttkursen er fra time 20:00 i median, 585 dager med maaling
+     Elkem                                        585 dg  oekt b -0.014 t -0.25   gap b +0.020 t +0.61   tot t +0.11
+      sluttkursen er fra time 20:00 i median, 585 dager med maaling
+     Norske Skog                                  585 dg  oekt b -0.043 t -0.55   gap b +0.053 t +1.09   tot t +0.11
+      sluttkursen er fra time 20:00 i median, 585 dager med maaling
+     Norsk Hydro                                  585 dg  oekt b -0.033 t -0.86   gap b -0.003 t -0.09   tot t -0.75
+      sluttkursen er fra time 20:00 i median, 585 dager med maaling
+     Borregaard                                   585 dg  oekt b +0.025 t +0.75   gap b -0.023 t -1.01   tot t +0.06
+
+   ZW=F  hvete (CBOT)   spesifisert for: Orkla
+      sluttkursen er fra time 9:00 i median, 585 dager med maaling
+   * Orkla                                        585 dg  oekt b -0.005 t -0.14   gap b -0.024 t -0.92   tot t -0.69
+      sluttkursen er fra time 9:00 i median, 585 dager med maaling
+     Elkem                                        585 dg  oekt b -0.050 t -0.73   gap b +0.065 t +1.58   tot t +0.20
+      sluttkursen er fra time 9:00 i median, 585 dager med maaling
+     Norske Skog                                  585 dg  oekt b +0.124 t +1.22   gap b +0.037 t +0.59   tot t +1.38
+      sluttkursen er fra time 9:00 i median, 585 dager med maaling
+     Norsk Hydro                                  585 dg  oekt b +0.000 t +0.01   gap b +0.140 t +3.35   tot t +2.28
+      sluttkursen er fra time 9:00 i median, 585 dager med maaling
+     Borregaard                                   585 dg  oekt b +0.035 t +0.82   gap b +0.028 t +0.97   tot t +1.29
+
+   LBR=F  tommer (CME)   spesifisert for: Norske Skog
+      sluttkursen er fra time 23:00 i median, 561 dager med maaling
+     Orkla                                        561 dg  oekt b -0.006 t -0.28   gap b +0.024 t +1.30   tot t +0.60
+      sluttkursen er fra time 23:00 i median, 561 dager med maaling
+     Elkem                                        561 dg  oekt b -0.013 t -0.26   gap b +0.018 t +0.61   tot t +0.09
+      sluttkursen er fra time 23:00 i median, 561 dager med maaling
+   * Norske Skog                                  561 dg  oekt b +0.075 t +1.07   gap b +0.068 t +1.53   tot t +1.74
+      sluttkursen er fra time 23:00 i median, 561 dager med maaling
+     Norsk Hydro                                  561 dg  oekt b +0.039 t +1.12   gap b +0.054 t +1.85   tot t +2.17
+      sluttkursen er fra time 23:00 i median, 561 dager med maaling
+     Borregaard                                   561 dg  oekt b +0.034 t +1.16   gap b +0.014 t +0.71   tot t +1.45
+
+============================================================================================================
+BLOKK D  ROTASJONSHYPOTESEN (Frodes hypotese 07.12.2026)
+   'inverse med Nasdaq og generell risk-on, faar flows naar det ikke
+    er andre fristende investeringer'
+============================================================================================================
+   OSEBX: 3431 dager fra 2013-03-05
+
+   LEDENDE: QQQ, forrige amerikanske oekt
+      Orkla             3431 dg  raa b +0.016 t +0.93   relativ b -0.210 t -10.23   ned-netter b -0.342 t -5.72   opp-netter b -0.153 t -2.56
+      Elkem             2171 dg  raa b -0.006 t -0.15   relativ b -0.192 t -4.85   ned-netter b -0.262 t -2.46   opp-netter b -0.564 t -5.28
+      Norske Skog       1779 dg  raa b +0.022 t +0.42   relativ b -0.153 t -3.04   ned-netter b -0.501 t -3.45   opp-netter b -0.194 t -1.48
+      Norsk Hydro       3431 dg  raa b +0.005 t +0.17   relativ b -0.222 t -8.63   ned-netter b -0.425 t -5.86   opp-netter b -0.295 t -3.93
+      Borregaard        3431 dg  raa b +0.100 t +3.61   relativ b -0.126 t -4.35   ned-netter b -0.317 t -3.82   opp-netter b -0.108 t -1.36
+
+   LEDENDE: SPY, forrige amerikanske oekt
+      Orkla             3431 dg  raa b +0.023 t +0.98   relativ b -0.301 t -11.33   ned-netter b -0.472 t -5.51   opp-netter b -0.227 t -2.86
+      Elkem             2171 dg  raa b -0.026 t -0.47   relativ b -0.292 t -5.66   ned-netter b -0.376 t -2.46   opp-netter b -0.715 t -5.10
+      Norske Skog       1779 dg  raa b +0.028 t +0.41   relativ b -0.228 t -3.50   ned-netter b -0.694 t -3.79   opp-netter b -0.289 t -1.82
+      Norsk Hydro       3431 dg  raa b -0.009 t -0.25   relativ b -0.333 t -10.03   ned-netter b -0.578 t -5.73   opp-netter b -0.375 t -3.80
+      Borregaard        3431 dg  raa b +0.114 t +3.17   relativ b -0.210 t -5.57   ned-netter b -0.656 t -5.76   opp-netter b -0.119 t -1.14
+
+   LEDENDE: GLD, forrige amerikanske oekt
+      Orkla             3431 dg  raa b +0.004 t +0.15   relativ b -0.017 t -0.49   ned-netter b -0.235 t -2.04   opp-netter b +0.006 t +0.05
+      Elkem             2171 dg  raa b +0.047 t +0.63   relativ b -0.013 t -0.19   ned-netter b -0.275 t -1.25   opp-netter b -0.172 t -0.62
+      Norske Skog       1779 dg  raa b +0.075 t +0.84   relativ b +0.005 t +0.06   ned-netter b -0.053 t -0.19   opp-netter b +0.134 t +0.43
+      Norsk Hydro       3431 dg  raa b -0.052 t -1.13   relativ b -0.073 t -1.74   ned-netter b -0.390 t -2.69   opp-netter b +0.003 t +0.03
+      Borregaard        3431 dg  raa b -0.008 t -0.18   relativ b -0.029 t -0.61   ned-netter b -0.378 t -2.52   opp-netter b +0.130 t +0.87
+
+   LEDENDE: IEF, forrige amerikanske oekt
+      Orkla             3431 dg  raa b +0.076 t +1.12   relativ b +0.319 t +3.97   ned-netter b -0.984 t -1.97   opp-netter b +0.001 t +0.00
+      Elkem             2171 dg  raa b -0.056 t -0.32   relativ b +0.067 t +0.41   ned-netter b +2.661 t +3.51   opp-netter b -0.841 t -0.76
+      Norske Skog       1779 dg  raa b +0.073 t +0.35   relativ b +0.157 t +0.79   ned-netter b +0.875 t +0.90   opp-netter b +0.599 t +0.52
+      Norsk Hydro       3431 dg  raa b -0.165 t -1.50   relativ b +0.078 t +0.77   ned-netter b -0.301 t -0.46   opp-netter b -0.299 t -0.34
+      Borregaard        3431 dg  raa b +0.088 t +0.82   relativ b +0.330 t +2.94   ned-netter b +0.476 t +0.73   opp-netter b +0.466 t +0.50
+
+   DEN LANGSOMME UTGAVEN: 20 dagers IKKE-OVERLAPPENDE blokker,
+   aksjen minus OSEBX mot Nasdaq i SAMME blokk. Samtidig, ikke ledende.
+      Orkla             167 blokker  relativ b -0.400 t -4.69   korr -0.343
+      Elkem             105 blokker  relativ b +0.514 t +3.65   korr +0.338
+      Norske Skog        86 blokker  relativ b +0.055 t +0.25   korr +0.027
+      Norsk Hydro       167 blokker  relativ b +0.182 t +1.64   korr +0.127
+      Borregaard        167 blokker  relativ b -0.168 t -1.45   korr -0.112
+
+============================================================================================================
+MOT KRITERIENE   (150 celler maalt, kravet er t 3,5)
+============================================================================================================
+   K1: JA for DQ|ELK.OL, t_okt +3.75
+
+Lagret C:\Users\FrodeMidjo\kode\syklusbordet-data\sonder\leadlag_bredt.json

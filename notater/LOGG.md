@@ -15,7 +15,23 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 07.12.2026 13:25.
+Sist oppdatert 07.12.2026 13:47.
+
+- **`OSEBX.OL` HOS YAHOO HAR INGEN EKTE ÅPNINGSKURS.** Median |gap| er 0,004
+  prosent: åpningen er forrige lukk, så indeksens «økt» (lukk delt på åpning)
+  inneholder hele nattgapet. OSEBX får da b 0,323 med t 15,9 mot forrige
+  SPY-økt der enkeltaksjene har rundt null. **Bruk den aldri til noe som
+  involverer åpningskursen**, verken som markedsmål eller kontroll; bruk et
+  likevektet snitt av øktene til ekte aksjer. Lukkekurser er i orden. Målt
+  07.12.2026, og den feilen ga først et «funn» på t -10 som ikke fins.
+- **ÉN KANDIDAT FRA DEN BREDE LETINGEN 07.12.2026:** Daqo (DQ), kinesisk
+  polysilisium notert i USA, mot ELKEMS ØKT. b 0,047 med t 3,73 på 2184 dager,
+  t 3,51 med First Solar og SPY i samme regresjon, 548 handler på 1,0
+  standardavvik med netto +0,234 prosent etter kostnad, positiv i begge
+  halvdeler. Den var det ENESTE treffet av 150 celler. **Ikke registrert**, og
+  andre halvdel er klart svakere enn den første. Orkla og Norske Skog har
+  ingen nattkandidat i det som finnes gratis. Se
+  `notater/2026-12-07_leadlag_bredt.md`.
 
 - **SHANGHAI MANGLET PÅ BORDET 03.12.2026 08:45** fordi PR-en ikke var
   flettet inn: morgenrutinen kjører koden i main, som ikke har Shanghai.
@@ -626,6 +642,44 @@ Sist oppdatert 07.12.2026 13:25.
 - **Eldre innslag:** `notater/logg/<år>-<mnd>.md`, en fil per måned.
 
 ---
+
+### 07.12.2026 13:47, Claude Code
+
+**BRED LETING ETTER NATTSIGNALER FOR ORKLA, ELKEM OG NORSKE SKOG.** Frodes
+bestilling, med hypotesen hans om at de er inverse med Nasdaq lagt til
+underveis. 150 celler målt i tre familier: kinesiske futures i dagsøkten,
+den amerikanske økten dagen før, og kveldsvinduet i Yahoo-futures. Kravet var
+hevet til t 3,5 fordi 150 celler med krav 2,0 ville gitt rundt tre tilfeldige
+treff, og hvert par var spesifisert før kjøringen slik at resten av tabellen
+er kontrollen. Alt står i `notater/2026-12-07_leadlag_bredt.md`.
+
+**Ett treff: Daqo mot Elkems økt**, se «Status nå». Oppfølgingssonden målte
+K7 i fire deler, og alle bestod.
+
+**Frodes hypotese: nei over natten, og over uker er den bare lav beta.**
+Mot en kurv av 15 ekte Oslo-aksjer er Orklas relative b mot forrige
+Nasdaq-økt +0,000 med t 0,01. På 20 dagers blokker er Orkla minus OSEBX
+-0,400 med t -4,69, men betaen mot OSEBX er 0,14, og når den er regnet bort
+er det ingenting igjen (t -0,99). Hypotesen reduseres til at Orkla er et
+lavbetapapir i en syklisk indeks, og den er samtidig, ikke ledende.
+
+**En feil ble funnet og rettet underveis:** `OSEBX.OL` har ingen ekte
+åpningskurs, se «Status nå». Første utgave av rotasjonsmålingen brukte den og
+fikk t -10 for alle fem aksjer, Hydro inkludert, som var det som avslørte det.
+
+**Biprodukt:** Borregaard, som bare var kontroll, har t 3,79 på forrige
+Nasdaq-økt mot sin egen økt og -3,05 på «defensiv minus syklisk». Det er en
+replikasjon av tverrsnittsfunnet 01.12.2026 om tynne papirer, men paret var
+ikke spesifisert før kjøringen, så det er et spørsmål for en egen sonde.
+
+**Filer:** `sonde_kjor_leadlag_bredt.py`, `sonde_kjor_bredt_oppfolging.py`
+(nye), `sonder/leadlag_bredt.json`, `sonder/bredt_oppfolging.json`,
+`sonder/sonde_kjor_leadlag_bredt.txt`,
+`sonder/sonde_kjor_bredt_oppfolging.txt`,
+`notater/2026-12-07_leadlag_bredt.md` (nytt notat), `notater/LOGG.md`.
+**Den andre økten må vite:** ingenting er registrert og ingen kode i
+produksjon er endret. De tre reglene på bordet står urørt. Skal Daqo måles
+videre, er det en NY regel med egen startdato og krav om 30 handler.
 
 ### 07.12.2026 13:25, Claude Code
 

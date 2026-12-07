@@ -1,0 +1,192 @@
+{
+ "laget": "2026-12-07 13:45",
+ "kost_pst": 0.073,
+ "k7": {
+  "n": 2184,
+  "b_alene": 0.0467,
+  "t_alene": 3.73,
+  "b_med_kontroll": 0.0486,
+  "t_med_kontroll": 3.51,
+  "sd_pst": 3.972,
+  "terskler": {
+   "0.5": {
+    "grense_sd": 1.986,
+    "handler": 1173,
+    "treffrate": 52.3,
+    "netto_snitt": 0.174,
+    "netto_median": 0.099,
+    "p": 0.0645
+   },
+   "1.0": {
+    "grense_sd": 3.972,
+    "handler": 548,
+    "treffrate": 54.0,
+    "netto_snitt": 0.234,
+    "netto_median": 0.155,
+    "p": 0.0331
+   },
+   "1.5": {
+    "grense_sd": 5.958,
+    "handler": 254,
+    "treffrate": 56.7,
+    "netto_snitt": 0.348,
+    "netto_median": 0.301,
+    "p": 0.0191
+   }
+  },
+  "uten_tre_beste": {
+   "grense_sd": 3.972,
+   "handler": 545,
+   "treffrate": 53.8,
+   "netto_snitt": 0.183,
+   "netto_median": 0.128,
+   "p": 0.0433
+  }
+ },
+ "k8": {
+  "ORK.OL": {
+   "n": 6828,
+   "b_raa": -0.006,
+   "t_raa": -0.11,
+   "b_rel": 0.0,
+   "t_rel": 0.01
+  },
+  "ELK.OL": {
+   "n": 2184,
+   "b_raa": -0.007,
+   "t_raa": -0.16,
+   "b_rel": 0.012,
+   "t_rel": 0.31
+  },
+  "NSKOG.OL": {
+   "n": 1792,
+   "b_raa": 0.028,
+   "t_raa": 0.53,
+   "b_rel": 0.056,
+   "t_rel": 1.13
+  },
+  "NHY.OL": {
+   "n": 6828,
+   "b_raa": -0.01,
+   "t_raa": -0.62,
+   "b_rel": -0.003,
+   "t_rel": -0.22
+  },
+  "BRG.OL": {
+   "n": 3545,
+   "b_raa": 0.104,
+   "t_raa": 3.79,
+   "b_rel": 0.101,
+   "t_rel": 3.7
+  }
+ },
+ "k9": {
+  "ORK.OL": {
+   "blokker": 167,
+   "b_minus_osebx": -0.4,
+   "t_minus_osebx": -4.69,
+   "beta": 0.138,
+   "b_rest": -0.075,
+   "t_rest": -0.99
+  },
+  "ELK.OL": {
+   "blokker": 105,
+   "b_minus_osebx": 0.514,
+   "t_minus_osebx": 3.65,
+   "beta": 1.498,
+   "b_rest": 0.317,
+   "t_rest": 2.23
+  },
+  "NSKOG.OL": {
+   "blokker": 86,
+   "b_minus_osebx": 0.055,
+   "t_minus_osebx": 0.25,
+   "beta": 0.936,
+   "b_rest": 0.086,
+   "t_rest": 0.39
+  },
+  "NHY.OL": {
+   "blokker": 167,
+   "b_minus_osebx": 0.182,
+   "t_minus_osebx": 1.64,
+   "beta": 1.224,
+   "b_rest": 0.098,
+   "t_rest": 0.88
+  },
+  "BRG.OL": {
+   "blokker": 167,
+   "b_minus_osebx": -0.168,
+   "t_minus_osebx": -1.45,
+   "beta": 0.494,
+   "b_rest": 0.023,
+   "t_rest": 0.2
+  }
+ },
+ "k10": {
+  "ORK.OL": {
+   "n": 6828,
+   "b": 0.02,
+   "t": 0.32,
+   "handel_1sd": {
+    "grense_sd": 1.355,
+    "handler": 1235,
+    "treffrate": 43.2,
+    "netto_snitt": -0.167,
+    "netto_median": -0.073,
+    "p": 1.0
+   }
+  },
+  "ELK.OL": {
+   "n": 2184,
+   "b": -0.07,
+   "t": -1.58,
+   "handel_1sd": {
+    "grense_sd": 1.128,
+    "handler": 581,
+    "treffrate": 51.6,
+    "netto_snitt": 0.09,
+    "netto_median": 0.065,
+    "p": 0.2276
+   }
+  },
+  "NSKOG.OL": {
+   "n": 1792,
+   "b": -0.003,
+   "t": -0.06,
+   "handel_1sd": {
+    "grense_sd": 1.16,
+    "handler": 485,
+    "treffrate": 48.7,
+    "netto_snitt": -0.075,
+    "netto_median": -0.073,
+    "p": 0.7375
+   }
+  },
+  "NHY.OL": {
+   "n": 6828,
+   "b": 0.001,
+   "t": 0.03,
+   "handel_1sd": {
+    "grense_sd": 1.355,
+    "handler": 1235,
+    "treffrate": 45.3,
+    "netto_snitt": -0.089,
+    "netto_median": -0.073,
+    "p": 0.9996
+   }
+  },
+  "BRG.OL": {
+   "n": 3545,
+   "b": -0.09,
+   "t": -3.05,
+   "handel_1sd": {
+    "grense_sd": 0.966,
+    "handler": 889,
+    "treffrate": 53.0,
+    "netto_snitt": 0.12,
+    "netto_median": 0.169,
+    "p": 0.0405
+   }
+  }
+ }
+}
