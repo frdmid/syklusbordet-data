@@ -1,0 +1,51 @@
+==============================================================================
+MANDAGSSIGNAL FOR ALUMINIUM MOT HYDRO, VINDUET FRA FREDAG 23:00
+==============================================================================
+   10092 timesbarer for ALI=F, 2024-07-17 07:00 til 2026-12-07 14:05 norsk tid
+   729 dagsbarer for NHY.OL, 145 mandager
+   vindu M (fredag 23:00): 101 mandager med maaling
+   vindu N (mandag 00:00): 3 mandager med maaling
+   vindu S (Shanghai):     113 mandager med maaling
+   101 mandager med baade signal og oekt
+
+SPENNET AV TERSKLER, VINDU M (registreres paa 3.0)
+   M ved 1.5 %                         12 handler, treff  66.7 %, netto snitt +0.661 %, median +0.352 %, p 0.1938
+   M ved 2.0 %                          6 handler, treff  66.7 %, netto snitt +0.912 %, median +0.686 %, p 0.3438
+   M ved 3.0 %                        2 handler, for faa til aa maale
+   M ved 4.0 %                        2 handler, for faa til aa maale
+
+KONTROLLEN K5, PAA TERSKELEN 3.0 FOR M OG N, GRENSEN 1,0 FOR S
+   M helgevinduet                     2 handler, for faa til aa maale
+   N ferskvinduet                     0 handler, for faa til aa maale
+   S Shanghai (grense 1,0)             22 handler, treff  54.5 %, netto snitt +0.143 %, median +0.051 %, p 0.4159
+
+K3, HALVDELENE AV PERIODEN
+   foerste halvdel 2024-07-22 til 2025-08-18
+      M, foerste halvdel              0 handler, for faa til aa maale
+   andre halvdel   2025-08-25 til 2026-11-23
+      M, andre halvdel                2 handler, for faa til aa maale
+
+K4, UTEN DE TO BESTE HANDLENE
+   M uten de to beste                 2 handler, for faa til aa maale
+
+K6, ER DET VARSEL ELLER SAMTIDIG BEVEGELSE?
+   raa:            {'b': 0.2823, 't': 2.06, 'n': 101}
+   etter dagtid:   {'b': 0.3822, 't': 3.16, 'n': 97}
+
+==============================================================================
+MOT KRITERIENE
+==============================================================================
+   K1: NEI
+   K2: NEI
+   K3: NEI
+   K4: NEI
+   K5: NEI
+   K6: ja
+
+   -> IKKE BESTAATT
+
+   Uansett utfall: den registrerte alu-regelen fra 01.12.2026 staar
+   laast og handler fire dager i uken. Et mandagsvindu som bestaar her
+   er en NY regel med egen startdato og krav om 30 nye handler.
+
+Lagret sonder\alu_mandag.json

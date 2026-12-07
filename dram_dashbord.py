@@ -61,7 +61,19 @@ SIGNALER = [
      "ut_t": 17, "inn_t": 9, "grense_pst": 1.6, "kilde_type": "yahoo",
      "om": ("Aluminium handles mens Oslo er stengt. Merk at ALI=F er "
             "CME-kontrakten; LME er den egentlige referansen og finnes ikke "
-            "gratis, saa signalet er en stoeyete utgave av det ekte.")},
+            "gratis, saa signalet er en stoeyete utgave av det ekte."),
+     # Maalt 07.12.2026 paa alle 10 092 timesbarene Yahoo har: 0 av 122
+     # mandager har hatt startkurs, mot 102 til 108 av 124 paa de andre
+     # dagene. Vinduet begynner 17:00, og paa en mandag ligger det paa
+     # soendagen, da CME har vaert stengt siden fredag 23:00 norsk tid.
+     # Signalet FINNES ikke paa mandager; det er ikke en feil i samleren.
+     # sonde_kjor_alu_mandag.py maalte det utvidede vinduet fra fredag
+     # 23:00 og det bestod ikke, saa vinduet utvides ikke.
+     "ingen_dag": {0: ("CME-aluminium har vært stengt siden fredag 23:00 norsk "
+                       "tid, så vinduet som begynner 17:00 har ingen startkurs "
+                       "på en mandag. Det gjelder hver eneste mandag Yahoo har "
+                       "kurser for. Regelen handler fire dager i uken, og mandag "
+                       "er ikke en av dem. Samleren skal IKKE kjøres på nytt.")}},
     # Shanghai-aluminium, Frodes beslutning 02.12.2026 etter
     # sonde_kjor_shfe_alu_hydro.py: grensen 1,00 ble valgt paa 2018 til 2026 og
     # bestod uendret paa 2014 til 2017, som aldri var sett. Signalet er
@@ -797,7 +809,7 @@ def _n(x, d=2):
     return s.replace(".", ",")
 
 
-def kommando(natt, regel=None, grense=None):
+def kommando(natt, regel=None, grense=None, sig=None, naa=None):
     """Frodes bestilling 30.11.2026: en skriftlig ordre, ikke bare et tall.
     Bare den LANGE halvdelen er en kjoepsordre. Et signal NED er ikke et
     kjoep: der sier regelen shorting, som krever marginkonto og laan, og
@@ -806,6 +818,12 @@ def kommando(natt, regel=None, grense=None):
     grense = (r.get("grense_pst") or GRENSE_PST) if grense is None else grense
     papir, boers = r["papir"], r["boers"]
     if natt is None:
+        # Et signal kan MANGLE en ukedag fordi markedet var stengt da
+        # vinduet begynte. Da er "kjoer samleren paa nytt" feil raad, og
+        # sto feil paa Hydro-fanen hver mandag til 07.12.2026.
+        fast = ((sig or {}).get("ingen_dag") or {}).get(naa.weekday()) if naa else None
+        if fast:
+            return {"farge": "grå", "ordre": "Ingen ordre i dag", "hvorfor": fast}
         return {"farge": "grå", "ordre": "Ingen ordre",
                 "hvorfor": "Nattbevegelsen mangler. Kjør samleren på nytt."}
     if abs(natt) < grense:
@@ -954,7 +972,7 @@ def instrument(regel, sig, kilde, naa, n_dato, forrige, kurs_nok):
                                                   if dagens["aapen"] else None),
                               "lukker": regel["lukker"] + " norsk tid"})},
         "signal": sig["id"], "signal_navn": sig["navn"], "grense_pst": grense,
-        "kommando": kommando(natt_n, regel, grense),
+        "kommando": kommando(natt_n, regel, grense, sig, naa),
         "trend": trendregime(hele),
         "graf": graf_med_signal(kilde, regel["papir"], ut_t, inn_t, sig, n_dato),
         "simulering": simuler(n_dato, hele, dagens, kost_eur, grense),

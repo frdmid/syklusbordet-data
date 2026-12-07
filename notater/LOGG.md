@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 07.12.2026 13:13.
+Sist oppdatert 07.12.2026 13:25.
 
 - **SHANGHAI MANGLET PÅ BORDET 03.12.2026 08:45** fordi PR-en ikke var
   flettet inn: morgenrutinen kjører koden i main, som ikke har Shanghai.
@@ -31,12 +31,17 @@ Sist oppdatert 07.12.2026 13:13.
   hatt startkurs, mot 102 til 108 av 124 på de andre dagene. Funnperioden med
   31 handler har derfor heller ingen mandager, så tallene er konsistente;
   regelen handler fire dager i uken. Shanghai har ikke problemet, fordi
-  `sina_vindu()` bruker fredag for mandag med vilje. **IKKE utvid
-  mandagsvinduet til fredag 23:00** uten å måle det som en ny regel med egen
-  startdato: det blir 58 timer i stedet for 16, helgesonden 30.11.2026 pekte
-  motsatt vei, og det finnes ikke én mandag i utvalget å støtte seg på.
-  **GJENSTÅR:** Hydro-fanen sier «Nattbevegelsen mangler. Kjør samleren på
-  nytt», som er feil råd på en mandag. Teksten er ikke rettet.
+  `sina_vindu()` bruker fredag for mandag med vilje. **DET UTVIDEDE
+  MANDAGSVINDUET ER MÅLT OG BESTOD IKKE** (`sonde_kjor_alu_mandag.py`,
+  07.12.2026): fredag 23:00 til mandag 09:00 gir startkurs på 101 av 145
+  mandager, men bare 2 av dem passerer terskelen 3,0 som ble satt før
+  kjøringen, så K1 til K5 faller på for få handler. Bevegelsen er der (K6
+  består: t = 3,16 etter at dagtidsbevegelsen er regnet bort, altså et ekte
+  varsel og ikke samtidighet), men de store helgehoppene finnes nesten ikke:
+  12 mandager over 1,5 prosent i to og et halvt år, p = 0,19. **Mandagsvinduet
+  utvides ikke.** Teksten på Hydro-fanen er rettet: signalet `alu` har nå
+  feltet `ingen_dag`, og på mandager sier bordet at CME har vært stengt siden
+  fredag 23:00 og at samleren ikke skal kjøres på nytt.
 - **SHANGHAI STÅR FØRST** på bordet, i varselet 07:30 og i rutinetekstene
   fra 02.12.2026 17:22 (Frodes beslutning: «Det er det mest interessante»). I samleren
   sorteres `SIGNALER` og `REGLER` etter `REKKEFOLGE_SIGNAL` og
@@ -621,6 +626,46 @@ Sist oppdatert 07.12.2026 13:13.
 - **Eldre innslag:** `notater/logg/<år>-<mnd>.md`, en fil per måned.
 
 ---
+
+### 07.12.2026 13:25, Claude Code
+
+**MANDAGSSONDEN FOR CME MOT HYDRO BESTOD IKKE, OG TEKSTEN PÅ BORDET ER
+RETTET.** Frode ba om en sonde på mandagssignalet med vinduet utvidet tilbake
+til fredag 23:00, etter funnet tidligere i dag om at `alu`-signalet ikke
+finnes på mandager. Kriteriene K1 til K6 ble skrevet i toppen av filen før
+kjøringen og er ikke flyttet etterpå.
+
+Resultatet: vinduet M (fredag 23:00 til mandag 09:00) gir en måling på 101 av
+145 mandager, mot 3 for et ferskt vindu fra mandag 00:00. Men terskelen 3,0
+(1,6 ganget med 1,9, satt før kjøringen fordi vinduet er mer enn tre ganger så
+langt) treffes bare 2 ganger, så K1 til K5 faller på for få handler. På 1,5
+prosent er det 12 handler, 66,7 prosent treff og +0,661 prosent netto snitt,
+men p = 0,19, og 12 er langt under kravet på 30. K6 består: regressert på
+Oslo-økten er t = 2,06 rått og 3,16 etter at dagtidsbevegelsen er regnet bort,
+så helgebevegelsen i aluminium er et ekte varsel om Hydro, det er bare for
+sjelden stort nok til å bli en regel. Kontrollen K5 viser også at Shanghai på
+de samme mandagene gir 22 handler med bare +0,143 prosent netto snitt.
+
+**Konklusjon: mandagsvinduet utvides ikke.** Den registrerte `alu`-regelen fra
+01.12.2026 står låst og handler fire dager i uken.
+
+Teksten er rettet i stedet: `kommando()` tar nå `sig` og `naa`, og signalet
+`alu` har feltet `ingen_dag` med én tekst for mandag. Bordet sier nå «Ingen
+ordre i dag» og forklarer at CME har vært stengt siden fredag 23:00, at det
+gjelder hver mandag, og at samleren IKKE skal kjøres på nytt. De andre dagene
+og de andre signalene er uendret: mangler nattbevegelsen virkelig, står det
+gamle rådet.
+
+Kontroller: `tidskontroll.py` ADVARSEL, 36 bestått, 0 feil (advarselen er de
+42 kjente tidsmerkene i eldre sonder, ikke produksjon). `kontroller.py`: alt i
+orden.
+
+**Filer:** `sonde_kjor_alu_mandag.py` (ny), `sonder/alu_mandag.json`,
+`sonder/sonde_kjor_alu_mandag.txt`, `dram_dashbord.py`, `notater/LOGG.md`.
+**Den andre økten må vite:** rettingen i `dram_dashbord.py` virker først på
+bordet når den er i `origin/main` og en rutine har skrevet databasen. Bordet
+viser derfor det gamle rådet til neste rutinekjøring. HTML-en er ikke endret,
+så ingen publisering er nødvendig.
 
 ### 07.12.2026 13:13, Claude Code
 

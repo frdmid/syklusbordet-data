@@ -1,0 +1,92 @@
+{
+ "laget": "2026-12-07 13:19",
+ "laget_tz": "Europe/Oslo",
+ "mandager": 145,
+ "mandager_med_maaling": 101,
+ "registrer_paa": 3.0,
+ "kost_pst": 0.073,
+ "spenn": {
+  "1.5": {
+   "handler": 12,
+   "treff": 8,
+   "treffrate": 66.7,
+   "netto_snitt": 0.661,
+   "netto_median": 0.352,
+   "netto_sum": 7.9,
+   "p": 0.1938,
+   "verste": -3.39,
+   "beste": 5.6,
+   "grense": 1.5
+  },
+  "2.0": {
+   "handler": 6,
+   "treff": 4,
+   "treffrate": 66.7,
+   "netto_snitt": 0.912,
+   "netto_median": 0.686,
+   "netto_sum": 5.5,
+   "p": 0.3438,
+   "verste": -3.39,
+   "beste": 5.6,
+   "grense": 2.0
+  },
+  "3.0": {
+   "handler": 2
+  },
+  "4.0": {
+   "handler": 2
+  }
+ },
+ "kontroll": {
+  "M": {
+   "handler": 2
+  },
+  "N": {
+   "handler": 0
+  },
+  "S": {
+   "handler": 22,
+   "treff": 12,
+   "treffrate": 54.5,
+   "netto_snitt": 0.143,
+   "netto_median": 0.051,
+   "netto_sum": 3.1,
+   "p": 0.4159,
+   "verste": -3.39,
+   "beste": 5.6,
+   "grense": 1.0
+  }
+ },
+ "halvdeler": {
+  "foerste": {
+   "handler": 0
+  },
+  "andre": {
+   "handler": 2
+  }
+ },
+ "uten_to_beste": {
+  "handler": 2
+ },
+ "regresjon": {
+  "raa": {
+   "b": 0.2823,
+   "t": 2.06,
+   "n": 101
+  },
+  "etter_dagtid": {
+   "b": 0.3822,
+   "t": 3.16,
+   "n": 97
+  }
+ },
+ "dom": {
+  "K1": false,
+  "K2": false,
+  "K3": false,
+  "K4": false,
+  "K5": false,
+  "K6": true
+ },
+ "bestaatt": false
+}
