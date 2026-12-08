@@ -1,0 +1,48 @@
+====================================================================================================
+1. PAPIRET I MAANED t MOT PRODUSENTPRISEN I MAANED t+lag (fast vindu fra 2016)
+====================================================================================================
+
+   SKURLAST
+      West Fraser      lag 0: r -0.01 rm -0.04   lag 1: r +0.36 rm +0.30   lag 2: r +0.12 rm +0.04   lag 3: r +0.07 rm +0.09
+      Canfor           lag 0: r +0.09 rm +0.08   lag 1: r +0.35 rm +0.28   lag 2: r +0.13 rm +0.06   lag 3: r +0.00 rm +0.01
+      Interfor         lag 0: r +0.09 rm +0.08   lag 1: r +0.43 rm +0.39   lag 2: r +0.13 rm +0.04   lag 3: r +0.04 rm +0.06
+
+   MASSE
+      Stora Enso       lag 0: r +0.01 rm +0.03   lag 1: r +0.01 rm -0.03   lag 2: r +0.02 rm +0.13   lag 3: r +0.16 rm +0.16
+      UPM              lag 0: r -0.00 rm +0.01   lag 1: r +0.01 rm -0.02   lag 2: r +0.03 rm +0.10   lag 3: r +0.19 rm +0.18
+      SCA              lag 0: r -0.04 rm -0.03   lag 1: r -0.01 rm -0.04   lag 2: r -0.01 rm +0.07   lag 3: r +0.15 rm +0.15
+      Suzano           lag 0: r -0.02 rm -0.01   lag 1: r +0.08 rm +0.06   lag 2: r -0.02 rm +0.04   lag 3: r +0.22 rm +0.21
+
+   STAAL
+      SSAB             lag 0: r +0.04 rm +0.01   lag 1: r +0.14 rm +0.14   lag 2: r +0.26 rm +0.22   lag 3: r +0.28 rm +0.28
+      ArcelorMittal    lag 0: r +0.07 rm +0.05   lag 1: r +0.18 rm +0.20   lag 2: r +0.23 rm +0.20   lag 3: r +0.25 rm +0.25
+      Nucor            lag 0: r +0.02 rm -0.02   lag 1: r +0.17 rm +0.19   lag 2: r +0.18 rm +0.13   lag 3: r +0.16 rm +0.12
+
+====================================================================================================
+2. PAPIRENE MOT EN MARKEDSPRIS I SAMME MAANED
+====================================================================================================
+
+   SKURLAST mot LBR=F: 52 mnd fra 2022-08
+      West Fraser      r +0.50 rm +0.46  (51 mnd)   over 0,30 paa begge
+      Canfor           r +0.50 rm +0.45  (51 mnd)   over 0,30 paa begge
+      Interfor         r +0.50 rm +0.45  (51 mnd)   over 0,30 paa begge
+
+   MASSE mot SHFE SP0: 97 mnd fra 2018-11
+      Stora Enso       r +0.41 rm +0.40  (96 mnd)   over 0,30 paa begge
+      UPM              r +0.41 rm +0.38  (96 mnd)   over 0,30 paa begge
+      SCA              r +0.31 rm +0.27  (96 mnd)
+      Suzano           r +0.40 rm +0.37  (96 mnd)   over 0,30 paa begge
+
+   STAAL mot HRC=F: 218 mnd fra 2008-10
+      SSAB             r +0.34 rm +0.30  (131 mnd)   over 0,30 paa begge
+      ArcelorMittal    r +0.32 rm +0.28  (131 mnd)
+      Nucor            r +0.21 rm +0.13  (131 mnd)
+
+====================================================================================================
+3. FOELGER PRODUSENTPRISENS NIVAA FUTURESNIVAAET? (logniva, realt)
+====================================================================================================
+   skurlast  futures foer PPI med 0 mnd: +0.30,  1 mnd: +0.40,  3 mnd: +0.13,  6 mnd: -0.01   |  12-mnd-endringer +0.38  (51 mnd)
+   masse     futures foer PPI med 0 mnd: +0.42,  1 mnd: +0.51,  3 mnd: +0.63,  6 mnd: +0.61   |  12-mnd-endringer +0.60  (96 mnd)
+   staal     futures foer PPI med 0 mnd: +0.73,  1 mnd: +0.81,  3 mnd: +0.87,  6 mnd: +0.79   |  12-mnd-endringer +0.70  (217 mnd)
+
+Lagret C:\Users\FrodeMidjo\kode\syklusbordet-data\sonder\nye_segmenter_diagnose.json

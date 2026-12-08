@@ -1,0 +1,86 @@
+====================================================================================================
+NYE SEGMENTER PAA SYKLUSBORDET: SKURLAST, MASSE, RAFFINERING, STAAL
+====================================================================================================
+
+K2  PRISSERIENE
+   skurlast       958 maaneder, 1947-01 til 2026-10, 80 aar
+   masse          958 maaneder, 1947-01 til 2026-10, 80 aar
+   staal          958 maaneder, 1947-01 til 2026-10, 80 aar
+   raffinering    475 maaneder, 1987-05 til 2026-11, 40 aar
+
+   Skurlast: Pink Sheets tropiske serier mot nordamerikansk bartre,
+   korrelasjon i maanedlige realendringer fra 2000:
+      Sawnwood, Malaysian    r +0.052  (312 maaneder)
+      Sawnwood, Cameroon     r +0.021  (312 maaneder)
+      Logs, Malaysian        r -0.001  (312 maaneder)
+
+====================================================================================================
+K1  PAPIRENE MOT SEGMENTET (r og rm, maanedlige realendringer fra 2016-01)
+    kravet: minst ett papir med r og rm begge minst 0.30
+====================================================================================================
+
+   SKURLAST
+      West Fraser          WFG        r -0.009  rm -0.044  (130 mnd)
+      Canfor               CFP.TO     r +0.089  rm +0.079  (130 mnd)
+      Interfor             IFP.TO     r +0.091  rm +0.082  (130 mnd)
+
+   MASSE
+      Stora Enso           STERV.HE   r +0.012  rm +0.026  (130 mnd)
+      UPM                  UPM.HE     r -0.000  rm +0.008  (130 mnd)
+      SCA                  SCA-B.ST   r -0.037  rm -0.033  (130 mnd)
+      Suzano               SUZ        r -0.017  rm -0.011  (130 mnd)
+      Norske Skog          NSKOG.OL   r +0.042  rm +0.037  (84 mnd)
+
+   RAFFINERING   (endring i dollar per fat, ikke logaritme)
+      Valero               VLO        r +0.237  rm +0.275  (131 mnd)
+      Marathon Petroleum   MPC        r +0.175  rm +0.204  (131 mnd)
+      PBF Energy           PBF        r +0.216  rm +0.233  (131 mnd)
+
+   STAAL
+      SSAB                 SSAB-B.ST  r +0.036  rm +0.010  (130 mnd)
+      ArcelorMittal        MT.AS      r +0.072  rm +0.053  (130 mnd)
+      Nucor                NUE        r +0.016  rm -0.019  (130 mnd)
+      Salzgitter           SZG.DE     r +0.033  rm +0.003  (130 mnd)
+      Steel Dynamics       STLD       r -0.018  rm -0.058  (130 mnd)
+
+====================================================================================================
+K3  STAAL MOT JERNMALM: GIR SEGMENTET NOE NYTT?
+====================================================================================================
+   jernmalmserien er 'Iron ore, cfr spot'
+   raa A-serie, korrelasjon:           +0.473  (733 maaneder fra 1964-12)
+   maanedlige realendringer:           +0.062  (791 maaneder)
+   maanedlige realendringer fra 2016:  -0.083
+   staalets A i dag: 1.8, jernmalmens A i dag: 41.4
+
+====================================================================================================
+K4  RAFFINERINGSMARGINEN: HOLDER BUNNSONEN?
+====================================================================================================
+   marginen i dag: 27.10 dollar per fat (realt), A 6.9, detrendet 17.1
+   31 maaneder i bunnsone, 11 episoder:
+      1992-12  margin  10.41  om 12 mnd  -3.52   raffinerier 12 mnd  -10.2 %
+      1993-12  margin   6.89  om 12 mnd  +1.53   raffinerier 12 mnd  -22.1 %
+      1994-12  margin   8.42  om 12 mnd  +2.55   raffinerier 12 mnd  +41.6 %
+      1998-12  margin   6.70  om 12 mnd  +0.35   raffinerier 12 mnd   -8.9 %
+      2001-06  margin   5.62  om 12 mnd  +4.14   raffinerier 12 mnd   +0.7 %
+      2006-02  margin   7.74  om 12 mnd +12.68   raffinerier 12 mnd   +4.4 %
+      2010-08  margin   8.67  om 12 mnd  +6.92   raffinerier 12 mnd  +38.9 %
+      2011-09  margin   8.29  om 12 mnd +24.71   raffinerier 12 mnd  +86.3 %
+      2019-01  margin   8.13  om 12 mnd  +2.79   raffinerier 12 mnd  -17.9 %
+      2020-05  margin   9.17  om 12 mnd +11.45   raffinerier 12 mnd  +42.5 %
+      2024-09  margin   7.80  om 12 mnd +12.63   raffinerier 12 mnd  +10.6 %
+
+   marginen hoeyere 12 mnd senere:   10 av 11 = 91 %   (grunnrate alle maaneder 51 %)
+   raffineriene positive 12 mnd:     7 av 11 = 64 %   (grunnrate 59 %)
+
+====================================================================================================
+MOT KRITERIENE
+====================================================================================================
+   skurlast     K1 NEI (beste ingen), K2 ja   ->  tas ikke inn
+   masse        K1 NEI (beste ingen), K2 ja   ->  tas ikke inn
+   raffinering  K1 NEI (beste ingen), K2 ja, K4 ja   ->  tas ikke inn
+   staal        K1 NEI (beste ingen), K2 ja, K3 ja   ->  tas ikke inn
+
+   Sonden bygger ingenting. Et bestaatt segment bygges etter moensteret
+   for oljeservice, etter Frodes godkjenning.
+
+Lagret C:\Users\FrodeMidjo\kode\syklusbordet-data\sonder\nye_segmenter.json

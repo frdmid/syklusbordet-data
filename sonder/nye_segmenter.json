@@ -1,0 +1,217 @@
+{
+ "laget": "2026-12-08 13:43",
+ "segmenter": {
+  "skurlast": {
+   "maaneder": 958,
+   "fra": "1947-01",
+   "til": "2026-10",
+   "aar": 79.8,
+   "pink_Sawnwood, Malaysian": 0.052,
+   "pink_Sawnwood, Cameroon": 0.021,
+   "pink_Logs, Malaysian": -0.001,
+   "papirer": {
+    "WFG": {
+     "n": 130,
+     "r": -0.009,
+     "rm": -0.044
+    },
+    "CFP.TO": {
+     "n": 130,
+     "r": 0.089,
+     "rm": 0.079
+    },
+    "IFP.TO": {
+     "n": 130,
+     "r": 0.091,
+     "rm": 0.082
+    }
+   },
+   "k1": false,
+   "beste": null,
+   "bestaatt": false
+  },
+  "masse": {
+   "maaneder": 958,
+   "fra": "1947-01",
+   "til": "2026-10",
+   "aar": 79.8,
+   "papirer": {
+    "STERV.HE": {
+     "n": 130,
+     "r": 0.012,
+     "rm": 0.026
+    },
+    "UPM.HE": {
+     "n": 130,
+     "r": -0.0,
+     "rm": 0.008
+    },
+    "SCA-B.ST": {
+     "n": 130,
+     "r": -0.037,
+     "rm": -0.033
+    },
+    "SUZ": {
+     "n": 130,
+     "r": -0.017,
+     "rm": -0.011
+    },
+    "NSKOG.OL": {
+     "n": 84,
+     "r": 0.042,
+     "rm": 0.037
+    }
+   },
+   "k1": false,
+   "beste": null,
+   "bestaatt": false
+  },
+  "staal": {
+   "maaneder": 958,
+   "fra": "1947-01",
+   "til": "2026-10",
+   "aar": 79.8,
+   "papirer": {
+    "SSAB-B.ST": {
+     "n": 130,
+     "r": 0.036,
+     "rm": 0.01
+    },
+    "MT.AS": {
+     "n": 130,
+     "r": 0.072,
+     "rm": 0.053
+    },
+    "NUE": {
+     "n": 130,
+     "r": 0.016,
+     "rm": -0.019
+    },
+    "SZG.DE": {
+     "n": 130,
+     "r": 0.033,
+     "rm": 0.003
+    },
+    "STLD": {
+     "n": 130,
+     "r": -0.018,
+     "rm": -0.058
+    }
+   },
+   "k1": false,
+   "beste": null,
+   "k3": {
+    "r_A": 0.473,
+    "r_endring": 0.062,
+    "r_endring_2016": -0.083,
+    "A_staal_naa": 1.8,
+    "A_malm_naa": 41.4,
+    "bestaatt": true
+   },
+   "bestaatt": false
+  },
+  "raffinering": {
+   "maaneder": 475,
+   "fra": "1987-05",
+   "til": "2026-11",
+   "aar": 39.6,
+   "papirer": {
+    "VLO": {
+     "n": 131,
+     "r": 0.237,
+     "rm": 0.275
+    },
+    "MPC": {
+     "n": 131,
+     "r": 0.175,
+     "rm": 0.204
+    },
+    "PBF": {
+     "n": 131,
+     "r": 0.216,
+     "rm": 0.233
+    }
+   },
+   "k1": false,
+   "beste": null,
+   "k4": {
+    "episoder": [
+     {
+      "start": "1992-12",
+      "margin": 10.41,
+      "margin_12": -3.52,
+      "raff_12_pst": -10.2
+     },
+     {
+      "start": "1993-12",
+      "margin": 6.89,
+      "margin_12": 1.53,
+      "raff_12_pst": -22.1
+     },
+     {
+      "start": "1994-12",
+      "margin": 8.42,
+      "margin_12": 2.55,
+      "raff_12_pst": 41.6
+     },
+     {
+      "start": "1998-12",
+      "margin": 6.7,
+      "margin_12": 0.35,
+      "raff_12_pst": -8.9
+     },
+     {
+      "start": "2001-06",
+      "margin": 5.62,
+      "margin_12": 4.14,
+      "raff_12_pst": 0.7
+     },
+     {
+      "start": "2006-02",
+      "margin": 7.74,
+      "margin_12": 12.68,
+      "raff_12_pst": 4.4
+     },
+     {
+      "start": "2010-08",
+      "margin": 8.67,
+      "margin_12": 6.92,
+      "raff_12_pst": 38.9
+     },
+     {
+      "start": "2011-09",
+      "margin": 8.29,
+      "margin_12": 24.71,
+      "raff_12_pst": 86.3
+     },
+     {
+      "start": "2019-01",
+      "margin": 8.13,
+      "margin_12": 2.79,
+      "raff_12_pst": -17.9
+     },
+     {
+      "start": "2020-05",
+      "margin": 9.17,
+      "margin_12": 11.45,
+      "raff_12_pst": 42.5
+     },
+     {
+      "start": "2024-09",
+      "margin": 7.8,
+      "margin_12": 12.63,
+      "raff_12_pst": 10.6
+     }
+    ],
+    "andel_margin": 0.909,
+    "grunn_margin": 0.514,
+    "andel_raff": 0.636,
+    "grunn_raff": 0.588,
+    "A_naa": 6.9,
+    "Ad_naa": 17.1,
+    "bestaatt": true
+   },
+   "bestaatt": false
+  }
+ }
+}

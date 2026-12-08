@@ -15,8 +15,27 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 07.12.2026 14:30.
+Sist oppdatert 08.12.2026 13:47.
 
+- **NYE SEGMENTER VURDERT 08.12.2026, INGENTING BYGGET.** Forslaget om
+  skurlast, masse, raffineringsmargin og stål ble målt mot bordets
+  opptakskrav (`sonde_kjor_nye_segmenter.py`): alle fire falt på K1, ingen
+  papirer over 0,30 mot produsentprisene. Diagnosen etterpå
+  (`sonde_kjor_nye_segmenter_diagnose.py`, ikke kriterier) viste at feilen
+  for masse og skurlast ligger i SERIEN og ikke i papirene:
+  **BLS-PRODUSENTPRISENE KOMMER ETTER MARKEDET**, skurlast med en måned, masse
+  og stål med rundt tre. Mot markedspriser i samme måned: Stora Enso, UPM og
+  Suzano har r 0,40 til 0,41 og rm 0,37 til 0,40 mot SHFE-cellulose (96
+  måneder), sagbrukene har r 0,50 og rm 0,45 mot CME-skurlast (bare 51
+  måneder), SSAB akkurat 0,34 og 0,30 mot HRC. Raffinering har ingen slik
+  unnskyldning: marginen er en markedspris, Valero når bare rm 0,275, og
+  selv om marginen var høyere tolv måneder etter 10 av 11 bunnsoner (91 mot
+  51 prosent), steg raffineriene i bare 7 av 11 (grunnrate 59). **Masse er den
+  beste kandidaten**, men krever en blandet løsning bordet ikke har brukt før:
+  A fra den lange produsentprisen, papirene prøvd mot SHFE. Det er Frodes
+  valg. **Pink Sheet har ikke nordamerikansk skurlast**, bare tropisk fra
+  Kamerun og Malaysia (r 0,05 mot bartre). Merk: oljeservice bruker også en
+  BLS-produsentpris, og papirtesten der kan ha samme svakhet.
 - **`OSEBX.OL` HOS YAHOO HAR INGEN EKTE ÅPNINGSKURS.** Median |gap| er 0,004
   prosent: åpningen er forrige lukk, så indeksens «økt» (lukk delt på åpning)
   inneholder hele nattgapet. OSEBX får da b 0,323 med t 15,9 mot forrige
@@ -704,6 +723,61 @@ Sist oppdatert 07.12.2026 14:30.
 - **Eldre innslag:** `notater/logg/<år>-<mnd>.md`, en fil per måned.
 
 ---
+
+### 08.12.2026 13:47, Claude Code
+
+**NYE SEGMENTER VURDERT: SKURLAST, MASSE, RAFFINERINGSMARGIN OG STÅL.**
+Frodes bestilling «Vurder å ta disse inn på syklusbordet», med et forslag om
+tre segmenter. `sonde_kjor_nye_segmenter.py` målte dem mot bordets eget
+opptakskrav fra 22.09.2026 (minst ett IKZ-papir med r og rm over 0,30 i
+månedlige realendringer fra 2016, minst 72 måneder), og mot forslagets egne
+kontroller: stål mot jernmalm-A (K3) og bunnsonen i raffineringsmarginen
+(K4). Kriteriene sto i toppen før kjøring.
+
+**Dommen som skrevet: alle fire falt på K1.** Produsentprisene (WPU0811,
+WPU0911, WPU1017) ga r rundt null for alle papirer, også West Fraser mot
+skurlast. K3 bestod: stål har A-korrelasjon 0,47 og månedskorrelasjon 0,06
+mot jernmalm, så segmentet ville gitt noe nytt. K4 bestod på marginen, men
+papirene fulgte ikke (se «Status nå»).
+
+**Diagnosen, skrevet ETTER dommen og uten å flytte den**
+(`sonde_kjor_nye_segmenter_diagnose.py`): produsentprisene er trege
+kontraktspriser. Papirene treffer skurlast-PPI med én måneds etterslep
+(Interfor r 0,43, rm 0,39) og markedsprisene i samme måned (tallene i
+«Status nå»). Nivået i produsentprisen følger HRC godt (0,87 ved tre
+måneders etterslep), SHFE-cellulose middels (0,63), og CME-skurlast dårlig
+(0,30 til 0,40 på fire år).
+
+**Forslaget hadde rett om papirene og feil om dataene.** De nordiske
+masseselskapene består mot SHFE til tross for blandet virksomhet, som
+forslaget fryktet. Men «Pink Sheet har skurlast fra 1960» gjelder tropisk
+løvtre, og «FRED har produsentprisen for masse» holder for A, ikke for å
+prøve papirene. Norske Skog hører ikke hjemme under masse: selskapet lager
+avispapir og emballasje, ikke salgsmasse, og lå på 0,04.
+
+**Hva som står igjen er et designvalg, ikke en ny sonde.** Tallene mot
+futures er nå sett, så en «registreringssonde» ville ikke vært ut av
+utvalget. Masse kan bygges etter mønsteret for oljeservice med A fra
+WPU0911 og papirene Stora Enso, UPM og Suzano prøvd mot SHFE, hvis Frode
+godtar blandingen. Skurlast har de reneste papirene men den svakeste
+A-serien. Stål er på grensen (bare SSAB når 0,30) og står i dag på A 1,8,
+nær rekordhøyt. Raffinering tas ikke inn.
+
+**Ryddet:** de ti sondene fra 07. og 08.12 er ført i `sonder_ferdige.txt`.
+**15 andre er ikke ført** og blir kjørt på nytt neste gang «ad hoc» startes:
+`sonde_kjor_aq_registrering`, `dram_helg`, `dram_inngang`,
+`dram_instrument`, `dram_limit`, `dram_norden`, `dram_oslo`,
+`dram_oslo_smaa`, `dram_utgang`, `elkem_silisium`, `hydro_alu`,
+`leadlag_norden`, `leadlag_raavare`, `nod_registrering` og
+`perp_terskel`. De er fra Nattsignaler-arbeidet, og jeg har latt dem stå i
+tilfelle noen skal kjøres igjen med vilje.
+
+**Filer:** `sonde_kjor_nye_segmenter.py` og
+`sonde_kjor_nye_segmenter_diagnose.py` (nye), `sonder/nye_segmenter.json`,
+`sonder/nye_segmenter_diagnose.json`, de to utskriftene i `sonder/`,
+`sonder_ferdige.txt`, `notater/LOGG.md`.
+**Den andre økten må vite:** ingenting er bygget på bordet, og ingen kode i
+produksjon er endret. Se lista over sonder som ikke er ferdigmeldt.
 
 ### 07.12.2026 14:30, Claude Code
 
