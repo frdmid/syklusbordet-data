@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 08.12.2026 14:00.
+Sist oppdatert 08.12.2026 14:06.
 
 - **SIGNALNIVÅ FOR MASSE (`sonde_kjor_masse_signal.py`, 08.12.2026 14:00): sonden
   anbefaler INGEN nivå etter kriteriene, men av en grunn i mitt oppsett.**
@@ -28,19 +28,20 @@ Sist oppdatert 08.12.2026 14:00.
   Papirene, fire ekte episoder (2009, 2016, 2019, 2023): +25 og +46 prosent i
   median, mot +3,8 og +7,3. Prisen faller videre i opptil tre måneder etter
   signalet, fordi produsentprisen kommer etter markedet; papirene snur først.
-  Nivå 70 kommer for tidlig, 85 og 90 har for få episoder. Masse står fortsatt
-  uten flagg.
-- **MASSE ER TILBAKE PÅ BORDET fra 08.12.2026, som observasjon uten flagg**
-  (Frodes beslutning «Ja, bygg masse»). Gruppe «Skog», serien er
-  produsentprisen for tremasse (BLS WPU0911 via FRED, realt fra 1926),
-  papirene Suzano, UPM og Stora Enso, valgt mot SHFE-cellulose. D mot
-  skogfondet WOOD. **Den står i dag på A 81,2 og detrendet 83,1, altså det
-  bordet kaller bunnsone, men uten flagg.** Det er bevisst: bunnregelen er
-  testet på spotpriser, ikke på en produsentpris som kommer tre måneder etter
-  markedet, og Championen er fryst. Skal masse få flagg, er det en ny regel
-  og må inn som Challenger med egen startdato, ikke legges på nå som vi har
-  sett at den står i sonen. **C mangler:** ingen av de tre papirene måles
-  automatisk, se innslaget 08.12.2026 13:54 for instruksen til Cowork.
+  Nivå 70 kommer for tidlig, 85 og 90 har for få episoder. Masse står ikke
+  på bordet nå, se neste punkt.
+- **MASSE ER TATT UT IGJEN, 08.12.2026 14:06: den brøt Championens frys.** Masse ble
+  bygget i `priser.py`, `instrumenter.py` og `kapitulasjon_d.py` (commit
+  48c4808, pushet), og alle tre er blant Championens 16 frosne kodefiler
+  (`config/champion_v1_1.json`). `test_shadow_oos.py` fanget det
+  («frosne kodefiler avviker fra config») før noen Champion-kjøring brukte
+  koden. De tre filene er satt tilbake byte for byte til 3a39eba, og alle
+  testene består. **Før en fil endres: sjekk listen over frosne filer.** Et
+  nytt segment etter frysingen bygges som gullgruvene: en egen
+  `kontekst_*.py` som skriver fila i ROTEN og ikke i `segments/`, kalt fra
+  `shadow_challenger.py` (som ikke er fryst), og tatt med i `dashbord/bygg.py`.
+  Målingene fra i dag (sondene for nye segmenter og for signalnivået) står,
+  og Challenger-utkastet ligger utenfor repoet til masse er bygget riktig.
 - **NYE SEGMENTER VURDERT 08.12.2026, INGENTING BYGGET.** Forslaget om
   skurlast, masse, raffineringsmargin og stål ble målt mot bordets
   opptakskrav (`sonde_kjor_nye_segmenter.py`): alle fire falt på K1, ingen
@@ -747,6 +748,43 @@ Sist oppdatert 08.12.2026 14:00.
 - **Eldre innslag:** `notater/logg/<år>-<mnd>.md`, en fil per måned.
 
 ---
+
+### 08.12.2026 14:06, Claude Code
+
+**MASSE ER TATT UT IGJEN: JEG ENDRET TRE AV CHAMPIONENS FROSNE FILER.**
+Da Frode ba om en Challenger for masse, kjørte jeg `test_shadow_oos.py`
+etter registreringen, og to tester feilet: «frosne kodefiler avviker fra
+config» og «kodefilene i repoet er endret etter frysing». Kontrollen mot
+hashene i `config/champion_v1_1.json` viste at `priser.py`,
+`instrumenter.py` og `kapitulasjon_d.py` stemte ved 3a39eba og avvek fra
+48c4808, altså masse-commiten min fra 13:54. Den var pushet. Jeg sjekket
+ikke fryselisten før jeg redigerte; det skulle jeg ha gjort.
+
+**Ingen Champion-kjøring har brukt koden.** Neste ukentlige kjøring er
+onsdag 09.12.2026 07:48 norsk tid. Hadde den kjørt med endringen, ville
+Championens manifest og snapshot den uken fått `code_changed` for alltid.
+
+**Rettet:** de tre filene er satt tilbake til 3a39eba, og hashene stemmer igjen.
+`test_shadow_oos.py`: 0 feil. Challenger-registreringen (konfig og linje i
+`shadow/model_registry.csv`) var ikke committet og er tatt ut igjen, fordi
+den hviler på Championens rader for masse, som ikke lenger finnes. Modulen
+og spesifikasjonen er lagt til side utenfor repoet. Masse står altså ikke på
+bordet, og ingen Challenger er registrert.
+
+**Det riktige mønsteret** er gullgruvenes (`kontekst_miners.py`): egen modul
+som skriver `masse.json` i roten, så Championens skript aldri ser den, med
+A- og D-formlene kopiert og ikke importert. En Challenger for masse må da
+lage sine egne rader fra den fila i stedet for å lese Championens. Det er
+et eget arbeid, og Frode avgjør om det skal gjøres.
+
+**Står fortsatt:** sondene for nye segmenter (13:47) og for signalnivået
+(14:00), og Coworks instruks om porten C for Suzano, UPM og Stora Enso, som
+nå ikke haster.
+
+**Filer:** `priser.py`, `instrumenter.py`, `kapitulasjon_d.py` (tilbake til
+3a39eba), `notater/LOGG.md`.
+**Den andre økten må vite:** commit 48c4808 på origin/main endret frosne
+filer. Denne commiten retter det, og MÅ pushes før onsdagskjøringen 07:48.
 
 ### 08.12.2026 14:00, Claude Code
 

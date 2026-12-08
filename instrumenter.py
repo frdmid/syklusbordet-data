@@ -227,21 +227,6 @@ INSTR = {
    "Offshore installasjon og subsea. Ikke hos SEC, så C må leses manuelt."),
   ("TGS.OL","Oslo","TGS","aksje",
    "Seismikk, etter sammenslåingen med PGS (2024). Ikke hos SEC, så C må leses manuelt.")],
-# Masse kom tilbake 08.12.2026 som observasjonspanel uten flagg (Frodes
-# beslutning etter sonde_kjor_nye_segmenter og diagnosen etter den). Papirene
-# er maalt mot SHFE bleket barvedcellulose (SP0 fra Sina, regnet om fra yuan),
-# IKKE mot produsentprisen som segmentet viser: produsentprisen kommer rundt
-# tre maaneder etter markedet, og mot den laa alle papirene paa r rundt null.
-# Tallene er r og rm i maanedlige realendringer fra 11.2018, 96 maaneder.
-# Under kravet: SCA (r 0,31, rm 0,27). Norske Skog hoerer ikke hjemme her: den
-# lager avispapir og emballasje, ikke salgsmasse, og laa paa 0,04.
-"masse": [
-  ("SUZ","NYSE","Suzano","aksje",
-   "r 0,40  rm 0,37 mot SHFE-cellulose. Verdens største produsent av salgsmasse, eukalyptus fra Brasil. Renest i segmentet."),
-  ("UPM.HE","Helsinki","UPM-Kymmene","aksje",
-   "r 0,41  rm 0,38 mot SHFE-cellulose. Masse, papir, energi og etiketter, men følger massen like godt som Suzano."),
-  ("STERV.HE","Helsinki","Stora Enso","aksje",
-   "r 0,41  rm 0,40 mot SHFE-cellulose. Masse, emballasje og trelast. Høyest rm i segmentet til tross for blandet drift.")],
 }
 
 

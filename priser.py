@@ -644,53 +644,6 @@ try:
 except Exception as e:
     note("oljeservice", False, f"{type(e).__name__}: {str(e)[:70]}")
 
-print("\n2e. Masse")
-# Observasjonspanel uten flagg, bygget som oljeservice (Frodes beslutning
-# 08.12.2026 etter sonde_kjor_nye_segmenter og diagnosen etter den). Masse sto
-# paa bordet foer og falt ut da Verdensbanken fjernet woodpulp fra Pink Sheet.
-# Verdien er produsentprisen for tremasse (BLS WPU0911 via FRED, fra 1926),
-# deflatert som resten av bordet.
-#
-# En BLANDET loesning, som bordet ikke har brukt foer: A regnes paa den lange
-# produsentprisen, men papirene er valgt mot SHFE-cellulose i Shanghai, fordi
-# produsentprisen er kontraktspriser som kommer rundt tre maaneder etter
-# markedet. Mot SHFE har Suzano, UPM og Stora Enso r rundt 0,40, mot
-# produsentprisen nesten null. Nivaaene foelger hverandre med 0,63 ved tre
-# maaneders etterslep (96 maaneder fra 2018).
-#
-# Hvorfor ikke flagg: bunnregelen (raa og detrendet A over 80) er testet paa
-# spotpriser, ikke paa en serie som kommer tre maaneder etter markedet, og
-# Championen er fryst fra 07.10.2026. Et nytt flagg ville vaert en ny regel og
-# maa i saa fall inn som Challenger.
-MASSE_MERKNAD = (
-    "Observasjon, ikke flagg. Verdien er den amerikanske produsentprisen for tremasse (BLS), "
-    "deflatert slik som resten av bordet. Det er kontraktspriser som kommer rundt tre måneder etter "
-    "markedet, så A viser nivået med etterslep. Papirene er valgt mot SHFE-cellulose i Shanghai, "
-    "som er en markedspris: mot den har Suzano, UPM og Stora Enso korrelasjon rundt 0,40, mot "
-    "produsentprisen nesten null. Masse sto på bordet før og falt ut da Verdensbanken fjernet "
-    "serien fra Pink Sheet.")
-
-try:
-    legg_til("masse", "Tremasse", "Skog", "indeks 1982=100",
-             fred_mnd("WPU0911"), cpi,
-             "BLS produsentprisindeks WPU0911 via FRED",
-             "https://fred.stlouisfed.org/series/WPU0911", merknad=MASSE_MERKNAD)
-    if SEGMENTS and SEGMENTS[-1]["id"] == "masse":
-        seg = SEGMENTS[-1]
-        for r in seg["series"]:
-            r["flagg"], r["oppsikt"] = False, False
-        sc = seg["scores"]
-        sc["flagg"], sc["oppsikt"], sc["months_in_zone"] = False, False, 0
-        sc["observasjon"] = True
-        sc["observasjon_grunn"] = seg["observasjon_grunn"] = (
-            "Masse har ikke flagg. Bunnregelen er testet på spotpriser, ikke på en produsentpris som "
-            "kommer tre måneder etter markedet, og Championen er fryst fra 07.10.2026. A vises som "
-            "informasjon.")
-        note("masse", True, f"observasjon, A {sc['A']} detr {sc['Ad']} rull {sc['Ar']}, "
-                            f"siste {seg['last_obs']}")
-except Exception as e:
-    note("masse", False, f"{type(e).__name__}: {str(e)[:70]}")
-
 print("\n3. Metall, innsatsfaktorer og flerårige fra Pink Sheet")
 FLERAARIG_MERKNAD = (
     "Flerårig vekst. Tre til sju år fra planting til full bæring, så tilbudet "
@@ -717,8 +670,7 @@ PINK = [
     ("jernmalm", "Jernmalm 62% Fe", "Metall", "USD/tonn", "Iron ore"),
     ("kull", "Termisk kull (Australia)", "Metall", "USD/tonn", "Coal, Australian"),
     ("ttf", "Naturgass Europa", "Energi", "USD/mmbtu", "Natural gas, Europe"),
-    # Tremasse er tatt ut her: Verdensbanken har fjernet woodpulp fra Pink
-    # Sheet. Den kom tilbake 08.12.2026 fra FRED, se 2e over.
+    # Tremasse er tatt ut: Verdensbanken har fjernet woodpulp fra Pink Sheet.
     # Flerårige vekster. Tre til sju år fra planting til full bæring, så
     # tilbudssiden er et kapitalapparat og ikke en årlig såing.
     ("kakao", "Kakao", "Flerårige", "USD/kg", "Cocoa"),
