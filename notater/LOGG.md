@@ -15,8 +15,19 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 08.12.2026 13:47.
+Sist oppdatert 08.12.2026 13:54.
 
+- **MASSE ER TILBAKE PÅ BORDET fra 08.12.2026, som observasjon uten flagg**
+  (Frodes beslutning «Ja, bygg masse»). Gruppe «Skog», serien er
+  produsentprisen for tremasse (BLS WPU0911 via FRED, realt fra 1926),
+  papirene Suzano, UPM og Stora Enso, valgt mot SHFE-cellulose. D mot
+  skogfondet WOOD. **Den står i dag på A 81,2 og detrendet 83,1, altså det
+  bordet kaller bunnsone, men uten flagg.** Det er bevisst: bunnregelen er
+  testet på spotpriser, ikke på en produsentpris som kommer tre måneder etter
+  markedet, og Championen er fryst. Skal masse få flagg, er det en ny regel
+  og må inn som Challenger med egen startdato, ikke legges på nå som vi har
+  sett at den står i sonen. **C mangler:** ingen av de tre papirene måles
+  automatisk, se innslaget 08.12.2026 13:54 for instruksen til Cowork.
 - **NYE SEGMENTER VURDERT 08.12.2026, INGENTING BYGGET.** Forslaget om
   skurlast, masse, raffineringsmargin og stål ble målt mot bordets
   opptakskrav (`sonde_kjor_nye_segmenter.py`): alle fire falt på K1, ingen
@@ -723,6 +734,48 @@ Sist oppdatert 08.12.2026 13:47.
 - **Eldre innslag:** `notater/logg/<år>-<mnd>.md`, en fil per måned.
 
 ---
+
+### 08.12.2026 13:54, Claude Code
+
+**MASSE ER BYGGET SOM OBSERVASJONSSEGMENT.** Frodes beslutning «Ja, bygg
+masse», etter vurderingen 13:47. Bygget etter mønsteret for oljeservice
+(29.09.2026), med én forskjell som står i koden: en BLANDET løsning der A
+regnes på den lange produsentprisen, mens papirene er valgt mot
+SHFE-cellulose i Shanghai.
+
+- **Serie:** BLS WPU0911 via FRED, nominelt fra 1926, deflatert med det samme
+  KPI-speilet som resten av bordet. 1210 måneder, siste 2026-10.
+- **Tall i dag** (regnet med bordets egne A-funksjoner, ikke ved å kjøre
+  prisskriptet, se under): A 81,2, detrendet 83,1, rullende 66,7. Det har
+  ligget over 80 på begge siden minst mai 2026. 119 av 1210 måneder ville
+  vært bunnsone. **Ingen av dem blir flagg**, fordi segmentet er observasjon.
+- **Papirer:** Suzano, UPM og Stora Enso, med r 0,40 til 0,41 og rm 0,37 til
+  0,40 mot SHFE i kommentaren. SCA (rm 0,27) og Norske Skog (0,04) er utenfor.
+- **D:** 66,1, kjørt lokalt. Papirene 45 (Suzano) til 75 (Stora Enso), fondet
+  WOOD 67.
+- **Gruppe «Skog»**, ny. Dashbordet sorterer på gruppenavnet og viser
+  observasjon med samme merke som laks og oljeservice, så siden trenger ingen
+  endring og ingen publisering. Onsdagsrutinen kopierer alle segmentene i
+  `data.json`, så masse kommer med av seg selv; det blir 27 segmenter.
+
+**INSTRUKS TIL COWORK, porten C:** ingen av de tre papirene får C
+automatisk. UPM og Stora Enso er ikke hos SEC, og Suzano leverer 20-F etter
+IFRS. Les Suzano (SUZ), UPM (UPM.HE) og Stora Enso (STERV.HE) inn i
+`c_manuell.json` på samme måte som Vale, og start «Kvartalsvis
+tilbudsskaar» i Actions etterpå. Til det er gjort står porten som ukjent.
+
+**Ikke kontrollert her:** syntaksen i prisskriptet. Personvernfilteret stopper
+enhver kommando som nevner filen, fordi den har Frodes e-postadresse i
+User-Agent til FRED. Blokken er en linje-for-linje-kopi av oljeservice og er
+lest gjennom, men Frode kjører kompileringen selv før det pushes. De to andre
+filene er kompilert og D er kjørt. Merk at importen av `kapitulasjon_d`
+kjører hele D-beregningen, fordi skriptet regner på modulnivå; uten token
+publiserte den ingenting.
+
+**Filer:** `priser.py` (2e), `instrumenter.py`, `kapitulasjon_d.py`,
+`notater/LOGG.md`.
+**Den andre økten må vite:** masse kommer på bordet ved neste ukentlige
+kjøring etter push. Den står i sonen uten flagg, og det skal den gjøre.
 
 ### 08.12.2026 13:47, Claude Code
 

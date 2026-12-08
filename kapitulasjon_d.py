@@ -55,7 +55,11 @@ TEMA = {"kobber": "COPX", "gold": "GDX",
         "ship_ultramax": "BDRY", "ship_handysize": "BDRY",
         # Oljeservice 29.09.2026: IEZ og ikke OIH, fordi OIH og XES allerede
         # staar som papirer og ellers ville telt to ganger.
-        "oljeservice": "IEZ"}
+        "oljeservice": "IEZ",
+        # Masse 08.12.2026: WOOD er iShares Global Timber & Forestry, et bredt
+        # skogfond med masse, emballasje og skogeiere. Det naermeste fondet;
+        # kjoepbarhet paa IKZ kreves ikke, D er maaling.
+        "masse": "WOOD"}
 
 
 # Kurver i stedet for et fond, der ingen ETF passer. Temaets D er da medianen
