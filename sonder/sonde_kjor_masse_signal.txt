@@ -1,0 +1,189 @@
+============================================================================================================
+MASSE: HVILKET SIGNALNIVAA, OG HVA SKJER ETTER 1 TIL 24 MAANEDER?
+============================================================================================================
+   produsentprisen realt 1926-01 til 2026-10, skaar fra 1930-12. Halvdelene deles ved 1978-11.
+   i dag (2026-10): A 81.2, Ad 83.1
+   UPM          2003-12 til 2026-11
+   Stora Enso   2003-12 til 2026-11
+   Suzano       2008-11 til 2026-11
+
+------------------------------------------------------------------------------------------------------------
+A og Ad >= 70:   234 maaneder paa, 11 episoder totalt, paa i dag: JA
+------------------------------------------------------------------------------------------------------------
+   h  1  PRIS foerste:  4 ep, med   +0.7 % (grunn  +0.0), pos  75 %   andre:  7 ep, med   -0.7 % (grunn  -0.1), pos  43 %
+         PAPIR 2000-:  5 ep, med   +7.6 % (grunn  +0.2), pos  80 %
+   h  3  PRIS foerste:  4 ep, med   +0.7 % (grunn  -0.4), pos  75 %   andre:  7 ep, med   -6.9 % (grunn  -0.0), pos  29 %
+         PAPIR 2000-:  5 ep, med   +8.8 % (grunn  +2.2), pos 100 %
+   h  6  PRIS foerste:  4 ep, med   +1.4 % (grunn  -0.7), pos  75 %   andre:  7 ep, med   -4.0 % (grunn  +0.0), pos  29 %
+         PAPIR 2000-:  5 ep, med  +23.5 % (grunn  +2.1), pos 100 %
+   h  9  PRIS foerste:  4 ep, med   +5.7 % (grunn  -1.0), pos  75 %   andre:  7 ep, med   -5.5 % (grunn  -0.3), pos  43 %
+         PAPIR 2000-:  5 ep, med  +19.0 % (grunn  +1.0), pos 100 %
+   h 12  PRIS foerste:  4 ep, med   +3.6 % (grunn  -1.1), pos  75 %   andre:  7 ep, med   -4.3 % (grunn  -0.5), pos  43 %
+         PAPIR 2000-:  5 ep, med  +15.8 % (grunn  +3.8), pos 100 %
+   h 24  PRIS foerste:  4 ep, med  +22.8 % (grunn  -1.3), pos 100 %   andre:  7 ep, med   +4.0 % (grunn  -3.7), pos  57 %
+         PAPIR 2000-:  5 ep, med  +54.0 % (grunn  +7.3), pos  80 %
+   K1 prisen i begge halvdeler, 12 og 24 mnd: NEI   K2 papirene, 12 og 24 mnd: ja
+
+------------------------------------------------------------------------------------------------------------
+Ad >= 70:   726 maaneder paa, 10 episoder totalt, paa i dag: JA
+------------------------------------------------------------------------------------------------------------
+   h  1  PRIS foerste:  5 ep, med   +0.0 % (grunn  +0.0), pos  40 %   andre:  5 ep, med   -0.7 % (grunn  -0.1), pos  40 %
+         PAPIR 2000-:  3 ep, med   +4.0 % (grunn  +0.2), pos  67 %
+   h  3  PRIS foerste:  5 ep, med   +0.0 % (grunn  -0.4), pos  40 %   andre:  5 ep, med   -5.7 % (grunn  -0.0), pos  20 %
+         PAPIR 2000-:  3 ep, med   -1.3 % (grunn  +2.2), pos  33 %
+   h  6  PRIS foerste:  5 ep, med   +1.3 % (grunn  -0.7), pos  60 %   andre:  5 ep, med   -6.0 % (grunn  +0.0), pos  40 %
+         PAPIR 2000-:  3 ep, med   -1.1 % (grunn  +2.1), pos  33 %
+   h  9  PRIS foerste:  5 ep, med   +0.4 % (grunn  -1.0), pos  60 %   andre:  5 ep, med   -7.9 % (grunn  -0.3), pos  20 %
+         PAPIR 2000-:  3 ep, med   +1.1 % (grunn  +1.0), pos  67 %
+   h 12  PRIS foerste:  5 ep, med   +0.9 % (grunn  -1.1), pos  60 %   andre:  5 ep, med   -7.9 % (grunn  -0.5), pos   0 %
+         PAPIR 2000-:  3 ep, med   -4.0 % (grunn  +3.8), pos  33 %
+   h 24  PRIS foerste:  5 ep, med  +26.9 % (grunn  -1.3), pos  80 %   andre:  5 ep, med   -4.6 % (grunn  -3.7), pos  20 %
+         PAPIR 2000-:  3 ep, med  +21.8 % (grunn  +7.3), pos 100 %
+   K1 prisen i begge halvdeler, 12 og 24 mnd: NEI   K2 papirene, 12 og 24 mnd: NEI
+
+------------------------------------------------------------------------------------------------------------
+A og Ad >= 75:   175 maaneder paa, 10 episoder totalt, paa i dag: JA
+------------------------------------------------------------------------------------------------------------
+   h  1  PRIS foerste:  2 ep, med   +0.7 % (grunn  +0.0), pos 100 %   andre:  8 ep, med   -1.0 % (grunn  -0.1), pos  50 %
+         PAPIR 2000-:  5 ep, med   +4.0 % (grunn  +0.2), pos  80 %
+   h  3  PRIS foerste:  2 ep, med   +0.7 % (grunn  -0.4), pos 100 %   andre:  8 ep, med   -2.8 % (grunn  -0.0), pos  25 %
+         PAPIR 2000-:  5 ep, med   +6.9 % (grunn  +2.2), pos 100 %
+   h  6  PRIS foerste:  2 ep, med   +1.4 % (grunn  -0.7), pos 100 %   andre:  8 ep, med   -1.2 % (grunn  +0.0), pos  50 %
+         PAPIR 2000-:  5 ep, med  +11.7 % (grunn  +2.1), pos 100 %
+   h  9  PRIS foerste:  2 ep, med   +9.5 % (grunn  -1.0), pos 100 %   andre:  8 ep, med   +0.6 % (grunn  -0.3), pos  50 %
+         PAPIR 2000-:  5 ep, med  +10.1 % (grunn  +1.0), pos 100 %
+   h 12  PRIS foerste:  2 ep, med  +19.3 % (grunn  -1.1), pos 100 %   andre:  8 ep, med   +2.9 % (grunn  -0.5), pos  62 %
+         PAPIR 2000-:  5 ep, med  +25.0 % (grunn  +3.8), pos  80 %
+   h 24  PRIS foerste:  2 ep, med  +48.8 % (grunn  -1.3), pos 100 %   andre:  8 ep, med  +22.4 % (grunn  -3.7), pos  75 %
+         PAPIR 2000-:  5 ep, med  +59.8 % (grunn  +7.3), pos  80 %
+   K1 prisen i begge halvdeler, 12 og 24 mnd: NEI   K2 papirene, 12 og 24 mnd: ja
+
+------------------------------------------------------------------------------------------------------------
+Ad >= 75:   672 maaneder paa, 10 episoder totalt, paa i dag: JA
+------------------------------------------------------------------------------------------------------------
+   h  1  PRIS foerste:  4 ep, med   -0.2 % (grunn  +0.0), pos  25 %   andre:  6 ep, med   -0.9 % (grunn  -0.1), pos  33 %
+         PAPIR 2000-:  4 ep, med   +3.7 % (grunn  +0.2), pos  75 %
+   h  3  PRIS foerste:  4 ep, med   -0.4 % (grunn  -0.4), pos  25 %   andre:  6 ep, med   -6.1 % (grunn  -0.0), pos  17 %
+         PAPIR 2000-:  4 ep, med   +1.7 % (grunn  +2.2), pos  50 %
+   h  6  PRIS foerste:  4 ep, med   +0.6 % (grunn  -0.7), pos  50 %   andre:  6 ep, med   -4.3 % (grunn  +0.0), pos  33 %
+         PAPIR 2000-:  4 ep, med   +3.5 % (grunn  +2.1), pos  50 %
+   h  9  PRIS foerste:  4 ep, med   -0.2 % (grunn  -1.0), pos  50 %   andre:  6 ep, med   -5.4 % (grunn  -0.3), pos  33 %
+         PAPIR 2000-:  4 ep, med  +16.2 % (grunn  +1.0), pos 100 %
+   h 12  PRIS foerste:  4 ep, med   +0.5 % (grunn  -1.1), pos  50 %   andre:  6 ep, med   -4.8 % (grunn  -0.5), pos  17 %
+         PAPIR 2000-:  4 ep, med  +15.1 % (grunn  +3.8), pos  75 %
+   h 24  PRIS foerste:  4 ep, med  +21.7 % (grunn  -1.3), pos  75 %   andre:  6 ep, med   -3.6 % (grunn  -3.7), pos  33 %
+         PAPIR 2000-:  4 ep, med  +23.4 % (grunn  +7.3), pos  75 %
+   K1 prisen i begge halvdeler, 12 og 24 mnd: NEI   K2 papirene, 12 og 24 mnd: ja
+
+------------------------------------------------------------------------------------------------------------
+A og Ad >= 80:   119 maaneder paa, 9 episoder totalt, paa i dag: JA
+------------------------------------------------------------------------------------------------------------
+   h  1  PRIS foerste:  2 ep, med   +0.7 % (grunn  +0.0), pos 100 %   andre:  7 ep, med   -0.7 % (grunn  -0.1), pos  29 %
+         PAPIR 2000-:  5 ep, med   +4.0 % (grunn  +0.2), pos  80 %
+   h  3  PRIS foerste:  2 ep, med   +0.7 % (grunn  -0.4), pos 100 %   andre:  7 ep, med   -1.1 % (grunn  -0.0), pos  43 %
+         PAPIR 2000-:  5 ep, med   +4.6 % (grunn  +2.2), pos 100 %
+   h  6  PRIS foerste:  2 ep, med   +1.4 % (grunn  -0.7), pos 100 %   andre:  7 ep, med   +2.8 % (grunn  +0.0), pos  71 %
+         PAPIR 2000-:  5 ep, med  +11.7 % (grunn  +2.1), pos 100 %
+   h  9  PRIS foerste:  2 ep, med   +9.5 % (grunn  -1.0), pos 100 %   andre:  7 ep, med   +8.6 % (grunn  -0.3), pos  71 %
+         PAPIR 2000-:  5 ep, med  +10.1 % (grunn  +1.0), pos 100 %
+   h 12  PRIS foerste:  2 ep, med  +19.3 % (grunn  -1.1), pos 100 %   andre:  7 ep, med  +12.7 % (grunn  -0.5), pos  71 %
+         PAPIR 2000-:  5 ep, med  +25.0 % (grunn  +3.8), pos  80 %
+   h 24  PRIS foerste:  2 ep, med  +48.8 % (grunn  -1.3), pos 100 %   andre:  7 ep, med  +22.0 % (grunn  -3.7), pos  86 %
+         PAPIR 2000-:  5 ep, med  +46.0 % (grunn  +7.3), pos  80 %
+   K1 prisen i begge halvdeler, 12 og 24 mnd: NEI   K2 papirene, 12 og 24 mnd: ja
+
+------------------------------------------------------------------------------------------------------------
+Ad >= 80:   574 maaneder paa, 11 episoder totalt, paa i dag: JA
+------------------------------------------------------------------------------------------------------------
+   h  1  PRIS foerste:  4 ep, med   -0.2 % (grunn  +0.0), pos  25 %   andre:  7 ep, med   -1.3 % (grunn  -0.1), pos  14 %
+         PAPIR 2000-:  5 ep, med   -0.6 % (grunn  +0.2), pos  40 %
+   h  3  PRIS foerste:  4 ep, med   +0.5 % (grunn  -0.4), pos  50 %   andre:  7 ep, med   -4.5 % (grunn  -0.0), pos  14 %
+         PAPIR 2000-:  5 ep, med   +8.8 % (grunn  +2.2), pos 100 %
+   h  6  PRIS foerste:  4 ep, med   +1.2 % (grunn  -0.7), pos  50 %   andre:  7 ep, med   -3.2 % (grunn  +0.0), pos  29 %
+         PAPIR 2000-:  5 ep, med   +8.0 % (grunn  +2.1), pos 100 %
+   h  9  PRIS foerste:  4 ep, med   +1.2 % (grunn  -1.0), pos  50 %   andre:  7 ep, med   -2.4 % (grunn  -0.3), pos  29 %
+         PAPIR 2000-:  5 ep, med  +10.1 % (grunn  +1.0), pos  80 %
+   h 12  PRIS foerste:  4 ep, med   +5.9 % (grunn  -1.1), pos  75 %   andre:  7 ep, med   -1.1 % (grunn  -0.5), pos  29 %
+         PAPIR 2000-:  5 ep, med  +14.4 % (grunn  +3.8), pos  80 %
+   h 24  PRIS foerste:  4 ep, med  +19.4 % (grunn  -1.3), pos  75 %   andre:  7 ep, med   +6.5 % (grunn  -3.7), pos  71 %
+         PAPIR 2000-:  5 ep, med  +48.3 % (grunn  +7.3), pos  80 %
+   K1 prisen i begge halvdeler, 12 og 24 mnd: NEI   K2 papirene, 12 og 24 mnd: ja
+
+------------------------------------------------------------------------------------------------------------
+A og Ad >= 85:   41 maaneder paa, 5 episoder totalt, paa i dag: nei
+------------------------------------------------------------------------------------------------------------
+   h  1  PRIS foerste:  2 ep, med   +0.7 % (grunn  +0.0), pos 100 %   andre:  3 ep, med   -1.8 % (grunn  -0.1), pos  33 %
+         PAPIR 2000-:  3 ep, med   +6.7 % (grunn  +0.2), pos 100 %
+   h  3  PRIS foerste:  2 ep, med   +0.7 % (grunn  -0.4), pos 100 %   andre:  3 ep, med   -2.3 % (grunn  -0.0), pos  33 %
+         PAPIR 2000-:  3 ep, med   +6.1 % (grunn  +2.2), pos  67 %
+   h  6  PRIS foerste:  2 ep, med   +1.4 % (grunn  -0.7), pos 100 %   andre:  3 ep, med   +4.3 % (grunn  +0.0), pos  67 %
+         PAPIR 2000-:  3 ep, med   -5.8 % (grunn  +2.1), pos  33 %
+   h  9  PRIS foerste:  2 ep, med   +9.5 % (grunn  -1.0), pos 100 %   andre:  3 ep, med   +9.0 % (grunn  -0.3), pos  67 %
+         PAPIR 2000-:  3 ep, med   -4.8 % (grunn  +1.0), pos   0 %
+   h 12  PRIS foerste:  2 ep, med  +19.3 % (grunn  -1.1), pos 100 %   andre:  2 ep, med   +5.2 % (grunn  -0.5), pos  50 %
+         PAPIR 2000-:  2 ep, med   +2.9 % (grunn  +3.8), pos  50 %
+   h 24  PRIS foerste:  2 ep, med  +48.8 % (grunn  -1.3), pos 100 %   andre:  2 ep, med  +19.5 % (grunn  -3.7), pos 100 %
+         PAPIR 2000-:  2 ep, med   +7.3 % (grunn  +7.3), pos  50 %
+   K1 prisen i begge halvdeler, 12 og 24 mnd: NEI   K2 papirene, 12 og 24 mnd: NEI
+
+------------------------------------------------------------------------------------------------------------
+Ad >= 85:   472 maaneder paa, 12 episoder totalt, paa i dag: nei
+------------------------------------------------------------------------------------------------------------
+   h  1  PRIS foerste:  3 ep, med   +0.0 % (grunn  +0.0), pos  33 %   andre:  9 ep, med   -2.0 % (grunn  -0.1), pos  22 %
+         PAPIR 2000-:  6 ep, med   +4.4 % (grunn  +0.2), pos 100 %
+   h  3  PRIS foerste:  3 ep, med   -0.7 % (grunn  -0.4), pos  33 %   andre:  9 ep, med   -2.7 % (grunn  -0.0), pos  33 %
+         PAPIR 2000-:  6 ep, med   +5.8 % (grunn  +2.2), pos 100 %
+   h  6  PRIS foerste:  3 ep, med   +1.6 % (grunn  -0.7), pos  67 %   andre:  9 ep, med   -3.2 % (grunn  +0.0), pos  33 %
+         PAPIR 2000-:  6 ep, med  +10.8 % (grunn  +2.1), pos 100 %
+   h  9  PRIS foerste:  3 ep, med   +0.2 % (grunn  -1.0), pos  67 %   andre:  9 ep, med   -0.4 % (grunn  -0.3), pos  44 %
+         PAPIR 2000-:  6 ep, med  +11.2 % (grunn  +1.0), pos 100 %
+   h 12  PRIS foerste:  3 ep, med   +0.9 % (grunn  -1.1), pos  67 %   andre:  9 ep, med   -1.1 % (grunn  -0.5), pos  44 %
+         PAPIR 2000-:  6 ep, med  +19.7 % (grunn  +3.8), pos  83 %
+   h 24  PRIS foerste:  3 ep, med  +26.9 % (grunn  -1.3), pos  67 %   andre:  8 ep, med   +6.8 % (grunn  -3.7), pos  62 %
+         PAPIR 2000-:  5 ep, med  +59.8 % (grunn  +7.3), pos  80 %
+   K1 prisen i begge halvdeler, 12 og 24 mnd: NEI   K2 papirene, 12 og 24 mnd: ja
+
+------------------------------------------------------------------------------------------------------------
+A og Ad >= 90:   16 maaneder paa, 2 episoder totalt, paa i dag: nei
+------------------------------------------------------------------------------------------------------------
+   h  1  PRIS foerste:  1 ep, med   +0.7 % (grunn  +0.0), pos 100 %   andre:  1 ep, med   +2.2 % (grunn  -0.1), pos 100 %
+         PAPIR 2000-:  1 ep, med   +7.1 % (grunn  +0.2), pos 100 %
+   h  3  PRIS foerste:  1 ep, med   +1.4 % (grunn  -0.4), pos 100 %   andre:  1 ep, med   +3.3 % (grunn  -0.0), pos 100 %
+         PAPIR 2000-:  1 ep, med   -9.4 % (grunn  +2.2), pos   0 %
+   h  6  PRIS foerste:  1 ep, med   +2.9 % (grunn  -0.7), pos 100 %   andre:  1 ep, med   +5.6 % (grunn  +0.0), pos 100 %
+         PAPIR 2000-:  1 ep, med  -12.9 % (grunn  +2.1), pos   0 %
+   h  9  PRIS foerste:  1 ep, med   +3.6 % (grunn  -1.0), pos 100 %   andre:  1 ep, med   +0.8 % (grunn  -0.3), pos 100 %
+         PAPIR 2000-:  1 ep, med   +1.6 % (grunn  +1.0), pos 100 %
+   h 12  PRIS foerste:  1 ep, med   +0.9 % (grunn  -1.1), pos 100 %   andre:  1 ep, med   +2.1 % (grunn  -0.5), pos 100 %
+         PAPIR 2000-:  1 ep, med  +14.7 % (grunn  +3.8), pos 100 %
+   h 24  PRIS foerste:  1 ep, med  +26.9 % (grunn  -1.3), pos 100 %   andre:  1 ep, med  +39.7 % (grunn  -3.7), pos 100 %
+         PAPIR 2000-:  1 ep, med  +11.3 % (grunn  +7.3), pos 100 %
+   K1 prisen i begge halvdeler, 12 og 24 mnd: NEI   K2 papirene, 12 og 24 mnd: NEI
+
+------------------------------------------------------------------------------------------------------------
+Ad >= 90:   389 maaneder paa, 10 episoder totalt, paa i dag: nei
+------------------------------------------------------------------------------------------------------------
+   h  1  PRIS foerste:  3 ep, med   +0.0 % (grunn  +0.0), pos  33 %   andre:  7 ep, med   -1.1 % (grunn  -0.1), pos  29 %
+         PAPIR 2000-:  5 ep, med   +5.4 % (grunn  +0.2), pos  80 %
+   h  3  PRIS foerste:  3 ep, med   +0.0 % (grunn  -0.4), pos  33 %   andre:  7 ep, med   -1.8 % (grunn  -0.0), pos  43 %
+         PAPIR 2000-:  5 ep, med   +6.1 % (grunn  +2.2), pos  80 %
+   h  6  PRIS foerste:  3 ep, med   -0.3 % (grunn  -0.7), pos  33 %   andre:  7 ep, med   +0.6 % (grunn  +0.0), pos  57 %
+         PAPIR 2000-:  5 ep, med   +8.0 % (grunn  +2.1), pos  60 %
+   h  9  PRIS foerste:  3 ep, med   -0.7 % (grunn  -1.0), pos  33 %   andre:  6 ep, med   +3.1 % (grunn  -0.3), pos  50 %
+         PAPIR 2000-:  4 ep, med   +4.2 % (grunn  +1.0), pos  50 %
+   h 12  PRIS foerste:  3 ep, med   +0.9 % (grunn  -1.1), pos  67 %   andre:  6 ep, med   +1.6 % (grunn  -0.5), pos  50 %
+         PAPIR 2000-:  4 ep, med  +13.3 % (grunn  +3.8), pos  75 %
+   h 24  PRIS foerste:  3 ep, med  +26.9 % (grunn  -1.3), pos  67 %   andre:  6 ep, med   +9.0 % (grunn  -3.7), pos  83 %
+         PAPIR 2000-:  4 ep, med  +17.7 % (grunn  +7.3), pos  75 %
+   K1 prisen i begge halvdeler, 12 og 24 mnd: NEI   K2 papirene, 12 og 24 mnd: ja
+
+============================================================================================================
+K3  ANBEFALT NIVAA (laveste T som bestaar K1 og K2)
+============================================================================================================
+   A og Ad >= T:  ingen bestaar   (bestaar: ingen)
+   Ad >= T:  ingen bestaar   (bestaar: ingen)
+
+   Bestaatt betyr et forslag til en CHALLENGER med egen startdato. Sonden
+   endrer ingenting paa bordet, og Championen er fryst fra 07.10.2026.
+
+Lagret C:\Users\FrodeMidjo\kode\syklusbordet-data\sonder\masse_signal.json

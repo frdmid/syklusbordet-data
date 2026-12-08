@@ -118,3 +118,4 @@ sonde_kjor_defensiv_kurv
 sonde_kjor_defensiv_stram
 sonde_kjor_nye_segmenter
 sonde_kjor_nye_segmenter_diagnose
+sonde_kjor_masse_signal

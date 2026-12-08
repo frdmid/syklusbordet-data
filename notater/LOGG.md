@@ -15,8 +15,21 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 08.12.2026 13:54.
+Sist oppdatert 08.12.2026 14:00.
 
+- **SIGNALNIVÅ FOR MASSE (`sonde_kjor_masse_signal.py`, 08.12.2026 14:00): sonden
+  anbefaler INGEN nivå etter kriteriene, men av en grunn i mitt oppsett.**
+  K1 krevde minst fire episoder i hver halvdel av prisens historikk, og
+  første halvdel (1931 til 1978) har bare to (1932 og 1938) på ALLE nivåene.
+  Kravet kunne aldri innfris. Beskrivende peker dataene på bordets EGEN regel,
+  ikke på et nytt nivå: A og Ad begge minst 80, holdt i 24 måneder. Andre
+  halvdel, sju episoder: prisen +12,7 prosent etter 12 måneder (71 prosent
+  positive) og +22,0 etter 24 (86 prosent), mot grunnrate -0,5 og -3,7.
+  Papirene, fire ekte episoder (2009, 2016, 2019, 2023): +25 og +46 prosent i
+  median, mot +3,8 og +7,3. Prisen faller videre i opptil tre måneder etter
+  signalet, fordi produsentprisen kommer etter markedet; papirene snur først.
+  Nivå 70 kommer for tidlig, 85 og 90 har for få episoder. Masse står fortsatt
+  uten flagg.
 - **MASSE ER TILBAKE PÅ BORDET fra 08.12.2026, som observasjon uten flagg**
   (Frodes beslutning «Ja, bygg masse»). Gruppe «Skog», serien er
   produsentprisen for tremasse (BLS WPU0911 via FRED, realt fra 1926),
@@ -734,6 +747,48 @@ Sist oppdatert 08.12.2026 13:54.
 - **Eldre innslag:** `notater/logg/<år>-<mnd>.md`, en fil per måned.
 
 ---
+
+### 08.12.2026 14:00, Claude Code
+
+**SIGNALNIVÅ FOR MASSE, TESTET MOT 1, 3, 6, 9, 12 OG 24 MÅNEDER.** Frodes
+bestilling. `sonde_kjor_masse_signal.py`. Forbeholdet sto i toppen før
+kjøring: masse kom på bordet i dag og står i sonen, så et nivå valgt etter
+det er fiske. Regelen for valget sto fast: laveste nivå der prisen slår
+grunnraten på 12 og 24 måneder i BEGGE halvdeler av historikken, og papirene
+gjør det samme. Nivåene 70 til 90, på bordets form (A og Ad) og på Ad alene.
+Inngang ved utgangen av måneden ETTER signalmåneden, fordi BLS publiserer
+rundt den 15.
+
+**Dommen: ingen nivå anbefalt.** Men to feil i mitt oppsett må stå:
+1. Første halvdel (1931 til 1978) har bare to episoder på alle nivåer, 1932
+   og 1938. Etter krigen steg realprisen, så ingenting var lavt mot sin egen
+   historikk før 1993. Kravet om fire episoder per halvdel var umulig, og det
+   var det som stoppet K1, ikke retningen. Begge episodene var positive.
+2. Papirenes første «episode» (2003-12) er der Yahoos kurser for UPM og Stora
+   Enso begynner, mens signalet allerede var på. Den er ikke en inngang. Ekte
+   papirepisoder er fire: 2009-05, 2016-11, 2019-07 og 2023-06.
+Kriteriene er ikke flyttet.
+
+**Hva tallene sier, beskrivende:** bordets egen regel, A og Ad minst 80, er
+den beste i rutenettet (tallene i «Status nå»). Det betyr at svaret på «hvilket
+nivå» ikke er et nytt nivå, men det bordet alt bruker for alle andre segmenter.
+Holdetid: effekten bygger seg opp med tiden, og 24 måneder er klart best for
+både prisen og papirene. 1 til 6 måneder er mest støy for prisen.
+
+**Svakheter:** fire papirepisoder er få. To av dem, 2009 og 2019, faller
+sammen med verdensomspennende krakk og gjenreisning, så en del av papirenes
+avkastning er markedet og ikke massen. Det er ikke justert for her.
+
+**Hva det betyr for bordet:** ingenting endres. Skal masse få flagg, er det
+bordets standardregel (80 på begge, 24 måneder) som eventuelt bør inn, som en
+CHALLENGER med startdato fra registreringen. Den står på i dag, så en slik
+Challenger ville åpne en posisjon med en gang; regelen er ikke tilpasset
+disse dataene, men det skal sies.
+
+**Filer:** `sonde_kjor_masse_signal.py` (ny), `sonder/masse_signal.json`,
+`sonder/sonde_kjor_masse_signal.txt`, `sonder_ferdige.txt`, `notater/LOGG.md`.
+**Den andre økten må vite:** de to commitene med masse-segmentet er pushet
+(48c4808), etter at Frode kompilerte prisskriptet selv uten feil.
 
 ### 08.12.2026 13:54, Claude Code
 
