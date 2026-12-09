@@ -1,0 +1,9 @@
+{
+ "run_id": "challenger_laks_adar_v1|2026-W50|2026-12-09 08:18:02",
+ "filer_git_blob_sha": {
+  "shadow/snapshots/champion_v1_1/2026-W50.csv": "b1561ab473a710c46200017a76b1e2552374b49a"
+ },
+ "kodefiler_sha256": {
+  "challengers/laks_adar.py": "ed8700283b780d970d1ebe1aadff01018058d775987dd7a0bad212296e02da21"
+ }
+}
