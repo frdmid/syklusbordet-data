@@ -1,103 +1,134 @@
 {
  "id": "endringer",
  "uke": {
-  "forrige_dato": "2026-11-25 07:38",
-  "ny_dato": "2026-12-02 09:24",
-  "forrige": "2026-W48",
-  "ny": "2026-W49",
+  "forrige_dato": "2026-12-02 09:24",
+  "ny_dato": "2026-12-09 08:17",
+  "forrige": "2026-W49",
+  "ny": "2026-W50",
   "topp": [
    {
-    "segment": "Marked",
-    "felt": "VIX",
-    "gammel": 26.36,
-    "ny": 19.77,
-    "endring_pst": -25.0,
+    "segment": "Råolje (WTI)",
+    "felt": "A detrendet",
+    "gammel": 40.2,
+    "ny": 75.2,
+    "endring_pst": 87.1,
+    "poeng": 35.0,
+    "vekt": 35.0
+   },
+   {
+    "segment": "Naturgass US (Henry Hub)",
+    "felt": "Realpris",
+    "gammel": 2.42,
+    "ny": 3.1,
+    "endring_pst": 28.1,
     "poeng": null,
-    "vekt": 25.0
+    "vekt": 28.1
+   },
+   {
+    "segment": "Naturgass US (Henry Hub)",
+    "felt": "A detrendet",
+    "gammel": 76.8,
+    "ny": 51.5,
+    "endring_pst": -32.9,
+    "poeng": -25.3,
+    "vekt": 25.3
+   },
+   {
+    "segment": "Råolje (WTI)",
+    "felt": "Realpris",
+    "gammel": 107.56,
+    "ny": 82.77,
+    "endring_pst": -23.0,
+    "poeng": null,
+    "vekt": 23.0
+   },
+   {
+    "segment": "Råolje (Brent)",
+    "felt": "A detrendet",
+    "gammel": 39.7,
+    "ny": 60.8,
+    "endring_pst": 53.1,
+    "poeng": 21.1,
+    "vekt": 21.1
+   },
+   {
+    "segment": "Råolje (Brent)",
+    "felt": "Realpris",
+    "gammel": 120.15,
+    "ny": 99.13,
+    "endring_pst": -17.5,
+    "poeng": null,
+    "vekt": 17.5
+   },
+   {
+    "segment": "Aframax/LR2 (5 år)",
+    "felt": "TC 1 år",
+    "gammel": 90625.0,
+    "ny": 75000.0,
+    "endring_pst": -17.2,
+    "poeng": null,
+    "vekt": 17.2
+   },
+   {
+    "segment": "Råolje (WTI)",
+    "felt": "Prisnivå A",
+    "gammel": 20.0,
+    "ny": 35.8,
+    "endring_pst": 79.0,
+    "poeng": 15.8,
+    "vekt": 15.8
    },
    {
     "segment": "Laks (sesongjustert)",
     "felt": "Prisnivå A",
-    "gammel": 46.4,
-    "ny": 66.5,
-    "endring_pst": 43.3,
-    "poeng": 20.1,
-    "vekt": 20.1
+    "gammel": 66.5,
+    "ny": 51.4,
+    "endring_pst": -22.7,
+    "poeng": -15.1,
+    "vekt": 15.1
    },
    {
-    "segment": "Gull",
-    "felt": "COT-persentil",
-    "gammel": 25.0,
-    "ny": 39.1,
-    "endring_pst": 56.4,
-    "poeng": 14.1,
-    "vekt": 14.1
-   },
-   {
-    "segment": "Laks (sesongjustert)",
-    "felt": "A detrendet",
-    "gammel": 60.0,
-    "ny": 69.8,
-    "endring_pst": 16.3,
-    "poeng": 9.8,
-    "vekt": 9.8
-   },
-   {
-    "segment": "Palmeolje",
-    "felt": "Kapitulasjon D",
-    "gammel": 23.2,
-    "ny": 15.7,
-    "endring_pst": -32.3,
-    "poeng": -7.5,
-    "vekt": 7.5
-   },
+    "segment": "Tinn",
+    "felt": "Realpris",
+    "gammel": 51696.0,
+    "ny": 44151.0,
+    "endring_pst": -14.6,
+    "poeng": null,
+    "vekt": 14.6
+   }
+  ],
+  "skifter": [
    {
     "segment": "Råolje (Brent)",
-    "felt": "Kapitulasjon D",
-    "gammel": 15.4,
-    "ny": 8.0,
-    "endring_pst": -48.1,
-    "poeng": -7.4,
-    "vekt": 7.4
-   },
-   {
-    "segment": "Naturgass Europa",
-    "felt": "Kapitulasjon D",
-    "gammel": 16.8,
-    "ny": 9.6,
-    "endring_pst": -42.9,
-    "poeng": -7.2,
-    "vekt": 7.2
-   },
-   {
-    "segment": "Palmeolje",
-    "felt": "COT-persentil",
-    "gammel": 34.6,
-    "ny": 27.6,
-    "endring_pst": -20.2,
-    "poeng": -7.0,
-    "vekt": 7.0
-   },
-   {
-    "segment": "Oljeservice (boring)",
-    "felt": "Kapitulasjon D",
-    "gammel": 23.4,
-    "ny": 17.0,
-    "endring_pst": -27.4,
-    "poeng": -6.4,
-    "vekt": 6.4
+    "felt": "Trend",
+    "gammel": "bekreftet",
+    "ny": "begynnende"
    },
    {
     "segment": "Råolje (WTI)",
-    "felt": "Kapitulasjon D",
-    "gammel": 14.3,
-    "ny": 8.1,
-    "endring_pst": -43.4,
-    "poeng": -6.2,
-    "vekt": 6.2
+    "felt": "Trend",
+    "gammel": "bekreftet",
+    "ny": "begynnende"
+   },
+   {
+    "segment": "Naturgass US (Henry Hub)",
+    "felt": "Trend",
+    "gammel": "nei",
+    "ny": "begynnende"
+   },
+   {
+    "segment": "Kobber",
+    "felt": "Trend",
+    "gammel": "bekreftet",
+    "ny": "begynnende"
+   },
+   {
+    "segment": "Nikkel",
+    "felt": "Trend",
+    "gammel": "nei",
+    "ny": "begynnende"
    }
-  ],
-  "skifter": []
+  ]
  },
  "kvartal": {
   "forrige_dato": "2026-10-14 07:12",
