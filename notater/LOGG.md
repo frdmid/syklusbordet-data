@@ -15,8 +15,18 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 09.12.2026 09:22.
+Sist oppdatert 09.12.2026 09:40.
 
+- **MASSE ER BYGGET SOM KONTEKSTMODUL, 09.12.2026** (Frodes bestilling «Bygg
+  masse som kontekstmodul»), etter mønsteret til gullgruvene og uten å røre
+  de frosne filene. `kontekst_masse.py` skriver `masse.json` i roten, kalt
+  fra kontekstlista i `shadow_challenger.py` etter `kontekst_miners`, og
+  `dashbord/bygg.py` tar den med under samme krav som gullgruvene
+  (`krav_kontekst`). Observasjon uten flagg, gruppe «Skog», porten C ukjent.
+  Lokalt: A 81,2, Ad 83,1, Ar 66,7, D 67,7, og bygg-steget ga 27 segmenter
+  uten avviste. Kommer på bordet ved neste ukentlige kjøring (16.12).
+  `test_shadow_oos.py` 0 feil, ingen frosne filer avviker. En Challenger for
+  masse er IKKE registrert; den må lage sine egne rader fra `masse.json`.
 - **STARTRUTINEN 06:45 HAR REPOTILGANG FRA 09.12.2026, og testen viser at den
   kan starte arbeidsflyten.** Frode spurte hvorfor ukens kjøring ikke hadde
   gått. Årsaken var den samme som 02.12: GitHubs cron fyrte ikke, og
@@ -761,6 +771,39 @@ Sist oppdatert 09.12.2026 09:22.
 - **Eldre innslag:** `notater/logg/<år>-<mnd>.md`, en fil per måned.
 
 ---
+
+### 09.12.2026 09:40, Claude Code
+
+**MASSE BYGGET SOM KONTEKSTMODUL.** Frodes bestilling. Riktig vei denne
+gangen, etter at forsøket 08.12 i de frosne filene ble tilbakestilt.
+
+- `kontekst_masse.py` (ny): henter produsentprisen for tremasse (FRED
+  WPU0911, med standardagenten til requests og ingen kontaktadresse),
+  deflaterer med `cpi_kopi.csv`, regner A, Ad og Ar, D for Suzano, UPM og
+  Stora Enso pluss fondet WOOD (to deler papirer, én del fond, som
+  kapitulasjon D), og skriver `masse.json` i roten. Formlene for A og D
+  importeres fra `kontekst_miners`, som har dem kopiert fra de frosne
+  filene, så det finnes én kopi. Feiler den, står forrige fil urørt.
+- `shadow_challenger.py`: `kontekst_masse` i kontekstlista, etter
+  `kontekst_miners` og før `dashbord/bygg`.
+- `dashbord/bygg.py`: kravet for gullgruvene er gjort generelt
+  (`krav_kontekst`), og løkken over `KONTEKST_SEGMENTER` tar med både
+  `miners` og `masse`. Meldingene for gullgruvene er uendret.
+
+**Kontrollert lokalt:** modulen ga A 81,2, Ad 83,1, Ar 66,7 og D 67,7 (Suzano
+46, UPM 67, Stora Enso 75, WOOD 68), samme tall som sonden 08.12. Bygg-steget
+ga 27 segmenter med masse og gullgruvene, ingen avviste. `test_shadow_oos.py`
+0 feil. Ingen av de 16 frosne filene avviker. Tidskontroll 0 feil.
+
+**Ikke gjort:** ingen Challenger for masse, og dashbordet er ikke publisert på
+nytt (siden viser nye segmenter av seg selv). Porten C venter på Cowork, se
+instruksen 08.12.
+
+**Filer:** `kontekst_masse.py` (ny), `shadow_challenger.py`,
+`dashbord/bygg.py`, `notater/LOGG.md`.
+**Den andre økten må vite:** masse kommer inn ved den ukentlige kjøringen
+16.12, ikke før. Feiler FRED fra Actions, står det i loggen i index.json som
+«kontekst masse.json feilet».
 
 ### 09.12.2026 09:22, Claude Code
 

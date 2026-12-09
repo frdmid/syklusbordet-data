@@ -97,9 +97,12 @@ def krav_segment(sid, d):
     return None
 
 
-def krav_miners(d, idag_idx):
-    if not isinstance(d, dict) or d.get("id") != "miners":
-        return "id er ikke miners"
+def krav_kontekst(sid, d, idag_idx):
+    """Segmenter som bygges av en kontekstmodul i roten, utenfor Championens
+    frosne filer: gullgruvene (miners.json) og fra 09.12.2026 masse
+    (masse.json). Samme krav for begge; meldingene er de samme som foer."""
+    if not isinstance(d, dict) or d.get("id") != sid:
+        return f"id er ikke {sid}"
     if not isinstance(d.get("series"), list) or len(d["series"]) < 6:
         return "series mangler eller har under 6 punkter"
     if not isinstance(d.get("instrumenter"), list) or not d["instrumenter"]:
@@ -109,10 +112,18 @@ def krav_miners(d, idag_idx):
         if not _tall(sc.get(f)):
             return f"scores.{f} er ikke et tall"
     if not sc.get("observasjon") or sc.get("flagg"):
-        return "miners skal ha observasjon sann og flagg usann"
+        return f"{sid} skal ha observasjon sann og flagg usann"
     if str(d.get("laget", ""))[:10] != idag_idx:
         return f"laget {d.get('laget')} er ikke samme dato som index.json"
     return None
+
+
+def krav_miners(d, idag_idx):
+    return krav_kontekst("miners", d, idag_idx)
+
+
+# Kontekstsegmentene, i den rekkefoelgen de legges i data.json.
+KONTEKST_SEGMENTER = ("miners", "masse")
 
 
 def krav_marked(mid, d, idag, idag_idx):
@@ -217,15 +228,16 @@ def bygg(lager, naa=None, note=print):
             bevart.append({"dok": f"segments/{sid}", "felt": tatt})
         segments[sid] = d
 
-    mn = _les(lager, "miners.json")
-    grunn = "filen mangler" if mn is None else krav_miners(mn, idag_idx)
-    if grunn:
-        avvist.append({"dok": "segments/miners", "grunn": grunn,
-                       "forrige_baaret_videre": "miners" in f_seg})
-        if "miners" in f_seg:
-            segments["miners"] = f_seg["miners"]
-    else:
-        segments["miners"] = mn
+    for ks in KONTEKST_SEGMENTER:
+        mn = _les(lager, f"{ks}.json")
+        grunn = "filen mangler" if mn is None else krav_kontekst(ks, mn, idag_idx)
+        if grunn:
+            avvist.append({"dok": f"segments/{ks}", "grunn": grunn,
+                           "forrige_baaret_videre": ks in f_seg})
+            if ks in f_seg:
+                segments[ks] = f_seg[ks]
+        else:
+            segments[ks] = mn
 
     kilder = {"vix": "marked.json", "dollar": "dollar.json", "endringer": "endringer.json",
               "helse": "helse.json", "gass_b": "gass_b.json",

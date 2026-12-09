@@ -127,9 +127,13 @@ def kjor(lager, rot, naa, note=print):
     #                   handel en uke gamle i den
     #   ukerapport      logg/uke/<uke>.md. Maa gaa SIST, den leser miljoeloggen
     # Alle tre er additive: feiler de, staar dashbordet paa databasen som foer.
+    #
+    # Fra 09.12.2026 ogsaa kontekst_masse (Frodes bestilling): segmentet masse,
+    # bygget her og ikke i Championens frosne filer, etter moensteret til
+    # kontekst_miners. Den maa gaa foer dashbord/bygg, som tar masse.json med.
     for navn in ("kontekst_laks", "kontekst_regime", "kontekst_uran", "kontekst_miners",
-                 "kontekst_handel", "shadow_utfall", "miljo_logg", "dashbord/bygg",
-                 "ukerapport"):
+                 "kontekst_masse", "kontekst_handel", "shadow_utfall", "miljo_logg",
+                 "dashbord/bygg", "ukerapport"):
         try:
             p = os.path.join(rot, f"{navn}.py")
             if os.path.exists(p) and not os.environ.get("KONTEKST_AV"):
