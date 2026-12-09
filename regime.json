@@ -1,11 +1,11 @@
 {
  "id": "regime",
- "laget": "2026-12-02",
+ "laget": "2026-12-09",
  "mnd": "2026-11",
  "vekst": {
-  "ord": "blandet",
-  "bredde": 0.5,
-  "kobber_gull_12m": null,
+  "ord": "bred oppgang",
+  "bredde": 0.65,
+  "kobber_gull_12m": 26.0,
   "nedgang_siden": null
  },
  "sjokk": {
@@ -33,24 +33,24 @@
  },
  "boom": {
   "ord": "nei",
-  "median_A": 37.7,
-  "grense": 16.8
+  "median_A": 25.9,
+  "grense": 17.1
  },
- "kreditt": 1.54,
- "kreditt_pct": 9.0,
+ "kreditt": 1.55,
+ "kreditt_pct": 10.0,
  "rentekurve": 0.29,
  "likviditet": {
-  "dato": "2026-12-02",
-  "fed_netto_mrd": 5829.0,
-  "fed_netto_13u_pst": 1.0,
-  "rrp_mrd": 1.0,
+  "dato": "2026-12-09",
+  "fed_netto_mrd": 5775.0,
+  "fed_netto_13u_pst": -1.4,
+  "rrp_mrd": 0.0,
   "rrp_topp_mrd": 2367.0,
   "rrp_topp_dato": "2022-09-28",
-  "tga_mrd": 902.0,
-  "fed_balanse_mrd": 6732.0,
-  "sb_mnd": "2026-10",
-  "sb_sum_mrd": 17367.0,
-  "sb_6m_pst": -4.3,
+  "tga_mrd": 963.0,
+  "fed_balanse_mrd": 6738.0,
+  "sb_mnd": "2026-11",
+  "sb_sum_mrd": 17221.0,
+  "sb_6m_pst": -5.0,
   "serie": [
    {
     "t": "2022-01",
@@ -349,36 +349,36 @@
    },
    {
     "t": "2026-12",
-    "netto": 5829.0,
-    "n13": 1.0
+    "netto": 5775.0,
+    "n13": -1.4
    }
   ]
  },
  "analoger": [
   {
-   "t": "2024-10",
-   "avstand": 0.81,
-   "naer": "tollsjokket"
-  },
-  {
-   "t": "2018-10",
-   "avstand": 1.1,
-   "naer": "renter og handelskrig"
+   "t": "2022-01",
+   "avstand": 1.12,
+   "naer": "gjenåpningen"
   },
   {
    "t": "2018-02",
-   "avstand": 1.3,
+   "avstand": 1.35,
    "naer": null
   },
   {
-   "t": "2023-10",
-   "avstand": 1.48,
+   "t": "2024-08",
+   "avstand": 1.43,
    "naer": null
   },
   {
-   "t": "2022-09",
-   "avstand": 1.69,
-   "naer": "inflasjonstoppen"
+   "t": "2018-10",
+   "avstand": 1.53,
+   "naer": "renter og handelskrig"
+  },
+  {
+   "t": "2021-07",
+   "avstand": 1.75,
+   "naer": "gjenåpningen"
   }
  ],
  "analog_dim": [
@@ -429,7 +429,7 @@
   {
    "t": "2022-03",
    "bredde": 0.89,
-   "median_A": 15.9,
+   "median_A": 16.2,
    "vix_pct": 88.0,
    "korr_pct": 43.0,
    "nivaa": 26.97,
@@ -477,7 +477,7 @@
   {
    "t": "2022-07",
    "bredde": 0.5,
-   "median_A": 29.2,
+   "median_A": 31.5,
    "vix_pct": 80.0,
    "korr_pct": 90.0,
    "nivaa": 24.87,
@@ -560,7 +560,7 @@
   },
   {
    "t": "2023-02",
-   "bredde": 0.11,
+   "bredde": 0.17,
    "median_A": 31.0,
    "vix_pct": 61.0,
    "korr_pct": 22.0,
@@ -657,7 +657,7 @@
   {
    "t": "2023-10",
    "bredde": 0.44,
-   "median_A": 40.4,
+   "median_A": 37.6,
    "vix_pct": 55.0,
    "korr_pct": 49.0,
    "nivaa": 18.89,
@@ -669,7 +669,7 @@
   {
    "t": "2023-11",
    "bredde": 0.39,
-   "median_A": 39.3,
+   "median_A": 38.6,
    "vix_pct": 25.0,
    "korr_pct": 61.0,
    "nivaa": 14.08,
@@ -681,7 +681,7 @@
   {
    "t": "2023-12",
    "bredde": 0.28,
-   "median_A": 39.9,
+   "median_A": 40.3,
    "vix_pct": 14.0,
    "korr_pct": 63.0,
    "nivaa": 12.72,
@@ -776,7 +776,7 @@
   },
   {
    "t": "2024-08",
-   "bredde": 0.56,
+   "bredde": 0.5,
    "median_A": 39.4,
    "vix_pct": 58.0,
    "korr_pct": 66.0,
@@ -933,7 +933,7 @@
   {
    "t": "2025-09",
    "bredde": 0.56,
-   "median_A": 49.8,
+   "median_A": 48.7,
    "vix_pct": 37.0,
    "korr_pct": 47.0,
    "nivaa": 15.77,
@@ -945,7 +945,7 @@
   {
    "t": "2025-10",
    "bredde": 0.33,
-   "median_A": 50.1,
+   "median_A": 49.2,
    "vix_pct": 54.0,
    "korr_pct": 6.0,
    "nivaa": 18.09,
@@ -993,7 +993,7 @@
   {
    "t": "2026-02",
    "bredde": 0.5,
-   "median_A": 45.8,
+   "median_A": 45.4,
    "vix_pct": 58.0,
    "korr_pct": 6.0,
    "nivaa": 19.24,
@@ -1088,7 +1088,7 @@
   },
   {
    "t": "2026-10",
-   "bredde": 0.61,
+   "bredde": 0.56,
    "median_A": 20.1,
    "vix_pct": 44.0,
    "korr_pct": 12.0,
@@ -1100,8 +1100,8 @@
   },
   {
    "t": "2026-11",
-   "bredde": 0.5,
-   "median_A": 37.7,
+   "bredde": 0.65,
+   "median_A": 25.9,
    "vix_pct": 79.0,
    "korr_pct": 70.0,
    "nivaa": 23.73,
