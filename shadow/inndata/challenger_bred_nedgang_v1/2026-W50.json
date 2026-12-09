@@ -1,0 +1,10 @@
+{
+ "run_id": "challenger_bred_nedgang_v1|2026-W50|2026-12-09 08:18:02",
+ "filer_git_blob_sha": {
+  "serier/priser_mnd.csv": "9cbefca99839a93c0934a26cadb1926a33a004f2",
+  "shadow/snapshots/champion_v1_1/2026-W50.csv": "b1561ab473a710c46200017a76b1e2552374b49a"
+ },
+ "kodefiler_sha256": {
+  "challengers/bred_nedgang.py": "5194c9c8b32b445046f8789cff27b3744304b524f4715f152a720f9c5de1b2fc"
+ }
+}
