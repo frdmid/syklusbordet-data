@@ -1,19 +1,13 @@
 {
  "id": "gass_b",
- "laget": "2026-12-02",
- "mnd": "2026-09",
- "rigger": 93.5,
- "endring_12m_logpst": 18.33,
- "B": 27.4,
+ "laget": "2026-12-09",
+ "mnd": "2026-10",
+ "rigger": 93.0,
+ "endring_12m_logpst": 14.64,
+ "B": 29.5,
  "kilde": "EIA Drilling Productivity Report (arkiv) og STEO tabell 10a",
  "challenger": "challenger_gass_rigger_v1",
  "serie": [
-  {
-   "t": "2021-10",
-   "rigger": 86.0,
-   "x": 27.0,
-   "B": 15.2
-  },
   {
    "t": "2021-11",
    "rigger": 89.0,
@@ -367,6 +361,12 @@
    "rigger": 93.5,
    "x": 18.33,
    "B": 27.4
+  },
+  {
+   "t": "2026-10",
+   "rigger": 93.0,
+   "x": 14.64,
+   "B": 29.5
   }
  ]
 }
