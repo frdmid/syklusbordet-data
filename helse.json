@@ -1,6 +1,6 @@
 {
  "id": "helse",
- "laget": "2026-12-02 09:24",
+ "laget": "2026-12-09 08:18",
  "rader": [
   {
    "id": "innhenting",
@@ -9,8 +9,8 @@
    "type": "auto",
    "frekvens": "uke",
    "etterslep": 2,
-   "siste": "2026-12-02 09:22",
-   "slutt": "2026-12-02"
+   "siste": "2026-12-09 08:15",
+   "slutt": "2026-12-09"
   },
   {
    "id": "kpi",
@@ -29,8 +29,8 @@
    "type": "auto",
    "frekvens": "mnd",
    "etterslep": 10,
-   "siste": "2026-10",
-   "slutt": "2026-10-31"
+   "siste": "2026-11",
+   "slutt": "2026-11-30"
   },
   {
    "id": "wti",
@@ -39,8 +39,8 @@
    "type": "auto",
    "frekvens": "mnd",
    "etterslep": 10,
-   "siste": "2026-10",
-   "slutt": "2026-10-31"
+   "siste": "2026-11",
+   "slutt": "2026-11-30"
   },
   {
    "id": "henryhub",
@@ -49,8 +49,8 @@
    "type": "auto",
    "frekvens": "mnd",
    "etterslep": 10,
-   "siste": "2026-10",
-   "slutt": "2026-10-31"
+   "siste": "2026-11",
+   "slutt": "2026-11-30"
   },
   {
    "id": "gold",
@@ -59,8 +59,8 @@
    "type": "auto",
    "frekvens": "mnd",
    "etterslep": 10,
-   "siste": "2026-10",
-   "slutt": "2026-10-31"
+   "siste": "2026-11",
+   "slutt": "2026-11-30"
   },
   {
    "id": "uran",
@@ -89,8 +89,8 @@
    "type": "auto",
    "frekvens": "uke",
    "etterslep": 7,
-   "siste": "2026-11-26",
-   "slutt": "2026-11-26"
+   "siste": "2026-12-03",
+   "slutt": "2026-12-03"
   },
   {
    "id": "laks_kost",
@@ -129,8 +129,8 @@
    "type": "auto",
    "frekvens": "mnd",
    "etterslep": 14,
-   "siste": "2026-10",
-   "slutt": "2026-10-31"
+   "siste": "2026-11",
+   "slutt": "2026-11-30"
   },
   {
    "id": "nikkel",
@@ -139,8 +139,8 @@
    "type": "auto",
    "frekvens": "mnd",
    "etterslep": 14,
-   "siste": "2026-10",
-   "slutt": "2026-10-31"
+   "siste": "2026-11",
+   "slutt": "2026-11-30"
   },
   {
    "id": "aluminium",
@@ -149,8 +149,8 @@
    "type": "auto",
    "frekvens": "mnd",
    "etterslep": 14,
-   "siste": "2026-10",
-   "slutt": "2026-10-31"
+   "siste": "2026-11",
+   "slutt": "2026-11-30"
   },
   {
    "id": "sink",
@@ -159,8 +159,8 @@
    "type": "auto",
    "frekvens": "mnd",
    "etterslep": 14,
-   "siste": "2026-10",
-   "slutt": "2026-10-31"
+   "siste": "2026-11",
+   "slutt": "2026-11-30"
   },
   {
    "id": "bly",
@@ -169,8 +169,8 @@
    "type": "auto",
    "frekvens": "mnd",
    "etterslep": 14,
-   "siste": "2026-10",
-   "slutt": "2026-10-31"
+   "siste": "2026-11",
+   "slutt": "2026-11-30"
   },
   {
    "id": "tinn",
@@ -179,8 +179,8 @@
    "type": "auto",
    "frekvens": "mnd",
    "etterslep": 14,
-   "siste": "2026-10",
-   "slutt": "2026-10-31"
+   "siste": "2026-11",
+   "slutt": "2026-11-30"
   },
   {
    "id": "jernmalm",
@@ -189,8 +189,8 @@
    "type": "auto",
    "frekvens": "mnd",
    "etterslep": 14,
-   "siste": "2026-10",
-   "slutt": "2026-10-31"
+   "siste": "2026-11",
+   "slutt": "2026-11-30"
   },
   {
    "id": "jernmalm_fersk",
@@ -199,8 +199,8 @@
    "type": "auto",
    "frekvens": "uke",
    "etterslep": 2,
-   "siste": "2026-12-01",
-   "slutt": "2026-12-01"
+   "siste": "2026-12-08",
+   "slutt": "2026-12-08"
   },
   {
    "id": "kull",
@@ -209,8 +209,8 @@
    "type": "auto",
    "frekvens": "mnd",
    "etterslep": 14,
-   "siste": "2026-10",
-   "slutt": "2026-10-31"
+   "siste": "2026-11",
+   "slutt": "2026-11-30"
   },
   {
    "id": "ttf",
@@ -219,8 +219,8 @@
    "type": "auto",
    "frekvens": "mnd",
    "etterslep": 14,
-   "siste": "2026-10",
-   "slutt": "2026-10-31"
+   "siste": "2026-11",
+   "slutt": "2026-11-30"
   },
   {
    "id": "kakao",
@@ -229,8 +229,8 @@
    "type": "auto",
    "frekvens": "mnd",
    "etterslep": 14,
-   "siste": "2026-10",
-   "slutt": "2026-10-31"
+   "siste": "2026-11",
+   "slutt": "2026-11-30"
   },
   {
    "id": "palmeolje",
@@ -239,8 +239,8 @@
    "type": "auto",
    "frekvens": "mnd",
    "etterslep": 14,
-   "siste": "2026-10",
-   "slutt": "2026-10-31"
+   "siste": "2026-11",
+   "slutt": "2026-11-30"
   },
   {
    "id": "brent_cot",
@@ -249,8 +249,8 @@
    "type": "auto",
    "frekvens": "uke",
    "etterslep": 9,
-   "siste": "2026-11-24",
-   "slutt": "2026-11-24"
+   "siste": "2026-12-01",
+   "slutt": "2026-12-01"
   },
   {
    "id": "wti_cot",
@@ -259,8 +259,8 @@
    "type": "auto",
    "frekvens": "uke",
    "etterslep": 9,
-   "siste": "2026-11-24",
-   "slutt": "2026-11-24"
+   "siste": "2026-12-01",
+   "slutt": "2026-12-01"
   },
   {
    "id": "henryhub_cot",
@@ -269,8 +269,8 @@
    "type": "auto",
    "frekvens": "uke",
    "etterslep": 9,
-   "siste": "2026-11-24",
-   "slutt": "2026-11-24"
+   "siste": "2026-12-01",
+   "slutt": "2026-12-01"
   },
   {
    "id": "gold_cot",
@@ -279,8 +279,8 @@
    "type": "auto",
    "frekvens": "uke",
    "etterslep": 9,
-   "siste": "2026-11-24",
-   "slutt": "2026-11-24"
+   "siste": "2026-12-01",
+   "slutt": "2026-12-01"
   },
   {
    "id": "kobber_cot",
@@ -289,8 +289,8 @@
    "type": "auto",
    "frekvens": "uke",
    "etterslep": 9,
-   "siste": "2026-11-24",
-   "slutt": "2026-11-24"
+   "siste": "2026-12-01",
+   "slutt": "2026-12-01"
   },
   {
    "id": "kakao_cot",
@@ -299,8 +299,8 @@
    "type": "auto",
    "frekvens": "uke",
    "etterslep": 9,
-   "siste": "2026-11-24",
-   "slutt": "2026-11-24"
+   "siste": "2026-12-01",
+   "slutt": "2026-12-01"
   },
   {
    "id": "palmeolje_cot",
@@ -309,8 +309,8 @@
    "type": "auto",
    "frekvens": "uke",
    "etterslep": 9,
-   "siste": "2026-11-24",
-   "slutt": "2026-11-24"
+   "siste": "2026-12-01",
+   "slutt": "2026-12-01"
   },
   {
    "id": "brent_kurve",
@@ -319,8 +319,8 @@
    "type": "auto",
    "frekvens": "uke",
    "etterslep": 2,
-   "siste": "2026-12-02",
-   "slutt": "2026-12-02"
+   "siste": "2026-12-09",
+   "slutt": "2026-12-09"
   },
   {
    "id": "wti_kurve",
@@ -329,8 +329,8 @@
    "type": "auto",
    "frekvens": "uke",
    "etterslep": 2,
-   "siste": "2026-12-02",
-   "slutt": "2026-12-02"
+   "siste": "2026-12-09",
+   "slutt": "2026-12-09"
   },
   {
    "id": "henryhub_kurve",
@@ -339,8 +339,8 @@
    "type": "auto",
    "frekvens": "uke",
    "etterslep": 2,
-   "siste": "2026-12-02",
-   "slutt": "2026-12-02"
+   "siste": "2026-12-09",
+   "slutt": "2026-12-09"
   },
   {
    "id": "gold_kurve",
@@ -349,8 +349,8 @@
    "type": "auto",
    "frekvens": "uke",
    "etterslep": 2,
-   "siste": "2026-12-02",
-   "slutt": "2026-12-02"
+   "siste": "2026-12-09",
+   "slutt": "2026-12-09"
   },
   {
    "id": "kobber_kurve",
@@ -359,8 +359,8 @@
    "type": "auto",
    "frekvens": "uke",
    "etterslep": 2,
-   "siste": "2026-12-02",
-   "slutt": "2026-12-02"
+   "siste": "2026-12-09",
+   "slutt": "2026-12-09"
   },
   {
    "id": "kakao_kurve",
@@ -369,8 +369,8 @@
    "type": "auto",
    "frekvens": "uke",
    "etterslep": 2,
-   "siste": "2026-12-01",
-   "slutt": "2026-12-01"
+   "siste": "2026-12-08",
+   "slutt": "2026-12-08"
   },
   {
    "id": "uran_fut",
@@ -379,8 +379,8 @@
    "type": "auto",
    "frekvens": "uke",
    "etterslep": 5,
-   "siste": "2026-11-22",
-   "slutt": "2026-11-22"
+   "siste": "2026-11-29",
+   "slutt": "2026-11-29"
   },
   {
    "id": "fearnleys",
@@ -389,8 +389,8 @@
    "type": "auto",
    "frekvens": "uke",
    "etterslep": 7,
-   "siste": "2026-11-25",
-   "slutt": "2026-11-25"
+   "siste": "2026-12-02",
+   "slutt": "2026-12-02"
   },
   {
    "id": "bdi",
@@ -410,8 +410,8 @@
    "type": "auto",
    "frekvens": "uke",
    "etterslep": 2,
-   "siste": "2026-12-02",
-   "slutt": "2026-12-02"
+   "siste": "2026-12-08",
+   "slutt": "2026-12-08"
   },
   {
    "id": "dxy",
@@ -420,8 +420,8 @@
    "type": "auto",
    "frekvens": "uke",
    "etterslep": 2,
-   "siste": "2026-12-02",
-   "slutt": "2026-12-02"
+   "siste": "2026-12-09",
+   "slutt": "2026-12-09"
   },
   {
    "id": "usdnok",
@@ -430,8 +430,8 @@
    "type": "auto",
    "frekvens": "uke",
    "etterslep": 2,
-   "siste": "2026-12-01",
-   "slutt": "2026-12-01"
+   "siste": "2026-12-08",
+   "slutt": "2026-12-08"
   },
   {
    "id": "owid",
