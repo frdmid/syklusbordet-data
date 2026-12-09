@@ -4,24 +4,24 @@
  "group": "Metall",
  "unit": "fat olje per unse gull",
  "status": "live",
- "laget": "2026-12-02",
+ "laget": "2026-12-09",
  "note": "Forholdet mellom gullpris og oljepris, et grovt mål på gruvenes margin. Observasjon uten flagg: bunnsonen på dette forholdet holdt ikke (sonden 28.10.2026), og heller ikke feilprising av gruvene mot gull og olje, og ingen av signalene som ble testet.",
  "source": "Gull, WTI og Brent fra serier/priser_mnd.csv (Verdensbanken og GitHub-speil)",
  "source_url": "https://github.com/frdmid/syklusbordet-data/blob/main/kontekst_miners.py",
  "hist_start": "1986-01",
- "last_obs": "2026-10",
- "last_nom": 38.165,
- "last_real": 38.165,
- "trend_pst_aar": 1.29,
+ "last_obs": "2026-11",
+ "last_nom": 46.164,
+ "last_real": 46.164,
+ "trend_pst_aar": 1.31,
  "scores": {
-  "A": 6.5,
-  "Ad": 14.7,
-  "Ar": 26.7,
+  "A": 4.5,
+  "Ad": 6.9,
+  "Ar": 18.3,
   "flagg": false,
   "oppsikt": false,
   "A2": null,
   "B": null,
-  "D": 55.8,
+  "D": 52.7,
   "S": null,
   "gate": "uaktuell",
   "months_in_zone": 0,
@@ -29,23 +29,6 @@
   "observasjon_grunn": "Gullgruvene har ikke flagg. Bunnsonen på gull mot olje ga median -14 % for gruveindeksen over 24 mnd (6 klynger, sonden 28.10.2026). Ingen signal: ingen av de testede signalene holdt på 1993 til 2014."
  },
  "series": [
-  {
-   "t": "2011-11",
-   "nom": 17.328,
-   "real": 17.328,
-   "p10": 8.788,
-   "p25": 10.777,
-   "p50": 15.978,
-   "p75": 20.072,
-   "p90": 23.76,
-   "A": 40.5,
-   "Ad": 1.6,
-   "Ar": 6.7,
-   "flagg": false,
-   "oppsikt": false,
-   "sig1": false,
-   "sig2": true
-  },
   {
    "t": "2011-12",
    "nom": 16.594,
@@ -3088,15 +3071,32 @@
    "oppsikt": false,
    "sig1": false,
    "sig2": false
+  },
+  {
+   "t": "2026-11",
+   "nom": 46.164,
+   "real": 46.164,
+   "p10": 9.58,
+   "p25": 13.348,
+   "p50": 18.604,
+   "p75": 24.135,
+   "p90": 30.153,
+   "A": 4.5,
+   "Ad": 6.9,
+   "Ar": 18.3,
+   "flagg": false,
+   "oppsikt": false,
+   "sig1": false,
+   "sig2": false
   }
  ],
  "trend": {
-  "t": "2026-10",
+  "t": "2026-11",
   "basis": "realpris, maanedlig",
-  "mom12_pst": -41.9,
-  "mom6_pst": -12.2,
-  "ma10": 53.0129,
-  "avvik_ma10_pst": -28.0,
+  "mom12_pst": -33.8,
+  "mom6_pst": -8.3,
+  "ma10": 50.2603,
+  "avvik_ma10_pst": -8.2,
   "over_ma10": false,
   "signal": "nei"
  },
@@ -3109,8 +3109,8 @@
    "kommentar": "Store gruver. Samme uke: beta mot gull 1,8, mot olje 0,0 (sonden 28.10.2026).",
    "omvendt": false,
    "handlbar": true,
-   "D": 63.0,
-   "fall_pst": -31.2
+   "D": 61.5,
+   "fall_pst": -29.2
   },
   {
    "ticker": "GDXJ.L",
@@ -3120,8 +3120,8 @@
    "kommentar": "Små gruver. Beta mot gull 1,9, mot olje 0,0. Svinger mest.",
    "omvendt": false,
    "handlbar": true,
-   "D": 62.1,
-   "fall_pst": -38.1
+   "D": 61.0,
+   "fall_pst": -35.9
   },
   {
    "ticker": "IAUP.L",
@@ -3131,8 +3131,8 @@
    "kommentar": "Store produsenter. Beta mot gull 1,7, mot olje 0,0.",
    "omvendt": false,
    "handlbar": true,
-   "D": 40.2,
-   "fall_pst": -29.3
+   "D": 37.6,
+   "fall_pst": -27.0
   },
   {
    "ticker": "AUCO.L",
@@ -3142,19 +3142,19 @@
    "kommentar": "Blandet størrelse, fra 2008. Beta mot gull 1,7, mot olje 0,0.",
    "omvendt": false,
    "handlbar": true,
-   "D": 49.5,
-   "fall_pst": -30.6
+   "D": 44.4,
+   "fall_pst": -28.1
   }
  ],
  "d_detalj": {
-  "D_aksjer": 55.8,
+  "D_aksjer": 52.7,
   "tema": null,
   "tema_D": null,
   "tema_navn": null,
   "n": 4,
   "spredning": [
-   40.2,
-   63.0
+   37.6,
+   61.5
   ]
  },
  "gate_detalj": {
@@ -3163,16 +3163,16 @@
  },
  "miners": {
   "regime": {
-   "mnd": "2026-10",
-   "gull_6m_pst": -13.0,
+   "mnd": "2026-11",
+   "gull_6m_pst": -16.7,
    "regime": "fallende"
   },
   "signal": null,
   "punkter": {
-   "mnd1": "2026-10",
+   "mnd1": "2026-11",
    "sig1": false,
    "sist_sig1": "2026-07",
-   "mnd2": "2026-10",
+   "mnd2": "2026-11",
    "sig2": false,
    "sist_sig2": "2026-09"
   },
