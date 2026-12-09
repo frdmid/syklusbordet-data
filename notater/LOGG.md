@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 09.12.2026 09:40.
+Sist oppdatert 09.12.2026 09:43.
 
 - **MASSE ER BYGGET SOM KONTEKSTMODUL, 09.12.2026** (Frodes bestilling «Bygg
   masse som kontekstmodul»), etter mønsteret til gullgruvene og uten å røre
@@ -771,6 +771,32 @@ Sist oppdatert 09.12.2026 09:40.
 - **Eldre innslag:** `notater/logg/<år>-<mnd>.md`, en fil per måned.
 
 ---
+
+### 09.12.2026 09:43, Claude Code
+
+**SIMULERING: 200 000 KR PÅ HVERT FØRSTE SIGNAL FRA 2018, SOLGT ETTER 24
+MÅNEDER.** Frodes spørsmål. `sonde_kjor_simulering_200k.py`, med samme
+episoder, kurver og kurser som bordets papirportefølje (`kontekst_handel`).
+Championens bunnsone, bare første signal (mer enn 12 måneder siden forrige
+flagg), utbyttejustert i kroner, 0,5 prosent kostnad tur og retur.
+
+Realistisk inngang (utgangen av måneden etter flagget): **7 handler, 1,4
+millioner satt inn, 4,67 millioner tilbake, gevinst 3,27 millioner. XIRR
++75,2 prosent**, mot +14,6 for samme kontantstrømmer i MSCI World og +18,9 i
+OSEBX. Høyst seks posisjoner åpne samtidig, altså 1,2 millioner bundet; som
+pott satt av fra januar 2018 er det **+15,8 prosent i året**. Med bordets
+inngang (utgangen av flaggmåneden) +86,9 og +17,7.
+
+**Nesten alt kommer fra 2020.** Fire av sju handler hadde inngang i
+koronakrakket (Brent, WTI, aluminium, kull), og kull alene ga +755 prosent.
+**Uten 2020: tre handler, +28,5 prosent, XIRR +14,4 mot +16,4 i MSCI World**,
+og som pott fra 2018 +4,1 prosent i året. Skjevhetene står i toppen av fila:
+papirene er valgt i 2026, og regelen ble testet på en periode som omfatter
+2018 til 2026.
+
+**Filer:** `sonde_kjor_simulering_200k.py` (ny), `sonder/simulering_200k.json`,
+`sonder/sonde_kjor_simulering_200k.txt`, `sonder_ferdige.txt`, `notater/LOGG.md`.
+**Den andre økten må vite:** en simulering, ingen regel er endret.
 
 ### 09.12.2026 09:40, Claude Code
 

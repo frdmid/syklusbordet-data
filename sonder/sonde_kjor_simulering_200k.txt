@@ -1,0 +1,42 @@
+========================================================================================================
+200 000 KR PAA HVERT FOERSTE SIGNAL FRA JANUAR 2018, SOLGT ETTER 24 MAANEDER
+data.json laget 2026-12-09 09:21
+========================================================================================================
+
+   HANDLENE (realistisk inngang)
+   2019-04 til 2021-04           Naturgass Europa              -3.6 %      -7,292 kr   World  +32.7 %
+   2019-07 til 2021-07           Naturgass US (Henry Hub)     +79.1 %    +158,151 kr   World  +42.0 %
+   2020-04 til 2022-04           Råolje (Brent)              +156.6 %    +313,201 kr   World  +31.5 %
+   2020-04 til 2022-04           Råolje (WTI)                +342.3 %    +684,536 kr   World  +31.5 %
+   2020-05 til 2022-05           Aluminium                   +293.6 %    +587,188 kr   World  +29.1 %
+   2020-09 til 2022-09           Termisk kull (Australia)    +754.7 %  +1,509,362 kr   World  +20.5 %
+   2023-04 til 2025-04           Naturgass US (Henry Hub)     +10.1 %     +20,282 kr   World  +29.4 %
+
+REALISTISK: inngang ved utgangen av maaneden etter flagget
+--------------------------------------------------------------------------------------------------------
+   7 handler, 0 fortsatt aapne
+   satt inn    1,400,000 kr   verdi i dag    4,665,429 kr   gevinst   +3,265,429 kr (+233.2 %)
+   pengevektet aarlig avkastning (XIRR): +75.2 %
+   samme kontantstroemmer i MSCI World: +14.6 %   i OSEBX: +18.9 %
+   median aarlig avkastning per handel: +60.2 %   positive handler: 6 av 7
+   hoeyst 6 posisjoner aapne samtidig, altsaa 1,200,000 kr bundet paa det meste
+
+BORDETS: inngang ved utgangen av flaggmaaneden
+--------------------------------------------------------------------------------------------------------
+   7 handler, 0 fortsatt aapne
+   satt inn    1,400,000 kr   verdi i dag    5,348,953 kr   gevinst   +3,948,953 kr (+282.1 %)
+   pengevektet aarlig avkastning (XIRR): +86.9 %
+   samme kontantstroemmer i MSCI World: +17.1 %   i OSEBX: +22.0 %
+   median aarlig avkastning per handel: +85.0 %   positive handler: 6 av 7
+   hoeyst 6 posisjoner aapne samtidig, altsaa 1,200,000 kr bundet paa det meste
+
+REALISTISK, UTEN INNGANGER I 2020
+--------------------------------------------------------------------------------------------------------
+   3 handler, 0 fortsatt aapne
+   satt inn      600,000 kr   verdi i dag      771,141 kr   gevinst     +171,141 kr (+28.5 %)
+   pengevektet aarlig avkastning (XIRR): +14.4 %
+   samme kontantstroemmer i MSCI World: +16.4 %   i OSEBX: +12.1 %
+   median aarlig avkastning per handel: +4.9 %   positive handler: 2 av 3
+   hoeyst 2 posisjoner aapne samtidig, altsaa 400,000 kr bundet paa det meste
+
+Lagret C:\Users\FrodeMidjo\kode\syklusbordet-data\sonder\simulering_200k.json

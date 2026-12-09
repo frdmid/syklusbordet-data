@@ -1,0 +1,182 @@
+{
+ "laget": "2026-12-09 09:42",
+ "belop": 200000,
+ "kost_per_side": 0.0025,
+ "varianter": {
+  "REALISTISK: inngang ved utgangen av maaneden etter flagget": {
+   "handler": 7,
+   "aapne": 0,
+   "satt_inn": 1400000,
+   "verdi": 4665429,
+   "gevinst": 3265429,
+   "gevinst_pst": 233.2,
+   "xirr_pst": 75.2,
+   "xirr_world_pst": 14.6,
+   "xirr_osebx_pst": 18.9,
+   "median_aarlig_pst": 60.2,
+   "positive": 6,
+   "maks_samtidig": 6
+  },
+  "BORDETS: inngang ved utgangen av flaggmaaneden": {
+   "handler": 7,
+   "aapne": 0,
+   "satt_inn": 1400000,
+   "verdi": 5348953,
+   "gevinst": 3948953,
+   "gevinst_pst": 282.1,
+   "xirr_pst": 86.9,
+   "xirr_world_pst": 17.1,
+   "xirr_osebx_pst": 22.0,
+   "median_aarlig_pst": 85.0,
+   "positive": 6,
+   "maks_samtidig": 6
+  },
+  "REALISTISK, UTEN INNGANGER I 2020": {
+   "handler": 3,
+   "aapne": 0,
+   "satt_inn": 600000,
+   "verdi": 771141,
+   "gevinst": 171141,
+   "gevinst_pst": 28.5,
+   "xirr_pst": 14.4,
+   "xirr_world_pst": 16.4,
+   "xirr_osebx_pst": 12.1,
+   "median_aarlig_pst": 4.9,
+   "positive": 2,
+   "maks_samtidig": 2
+  }
+ },
+ "handler": [
+  {
+   "segment": "ttf",
+   "navn": "Naturgass Europa",
+   "inngang": "2019-04",
+   "utgang": "2021-04",
+   "aapen": false,
+   "papirer": [
+    "EQNR.OL"
+   ],
+   "inn_dato": "2019-04-30",
+   "ut_dato": "2021-04-30",
+   "verdi": 192707.7630620171,
+   "gevinst": -7292.236937982903,
+   "avk_pst": -3.646118468991455,
+   "world_verdi": 265443.5315394572,
+   "osebx_verdi": 244394.99698915577
+  },
+  {
+   "segment": "henryhub",
+   "navn": "Naturgass US (Henry Hub)",
+   "inngang": "2019-07",
+   "utgang": "2021-07",
+   "aapen": false,
+   "papirer": [
+    "BIR.TO",
+    "TOU.TO",
+    "EQT"
+   ],
+   "inn_dato": "2019-07-31",
+   "ut_dato": "2021-07-31",
+   "verdi": 358150.9143291694,
+   "gevinst": 158150.91432916938,
+   "avk_pst": 79.07545716458469,
+   "world_verdi": 284067.2976674624,
+   "osebx_verdi": 264050.09892619785
+  },
+  {
+   "segment": "brent",
+   "navn": "Råolje (Brent)",
+   "inngang": "2020-04",
+   "utgang": "2022-04",
+   "aapen": false,
+   "papirer": [
+    "IOGP.L",
+    "DNO.OL",
+    "AKRBP.OL"
+   ],
+   "inn_dato": "2020-04-30",
+   "ut_dato": "2022-04-30",
+   "verdi": 513201.135474377,
+   "gevinst": 313201.135474377,
+   "avk_pst": 156.6005677371885,
+   "world_verdi": 263043.4953791413,
+   "osebx_verdi": 319908.1342570304
+  },
+  {
+   "segment": "wti",
+   "navn": "Råolje (WTI)",
+   "inngang": "2020-04",
+   "utgang": "2022-04",
+   "aapen": false,
+   "papirer": [
+    "CVE.TO",
+    "WCP.TO",
+    "IOGP.L"
+   ],
+   "inn_dato": "2020-04-30",
+   "ut_dato": "2022-04-30",
+   "verdi": 884536.272951415,
+   "gevinst": 684536.272951415,
+   "avk_pst": 342.2681364757075,
+   "world_verdi": 263043.4953791413,
+   "osebx_verdi": 319908.1342570304
+  },
+  {
+   "segment": "aluminium",
+   "navn": "Aluminium",
+   "inngang": "2020-05",
+   "utgang": "2022-05",
+   "aapen": false,
+   "papirer": [
+    "NHY.OL",
+    "AA",
+    "CENX"
+   ],
+   "inn_dato": "2020-05-31",
+   "ut_dato": "2022-05-31",
+   "verdi": 787187.9038023024,
+   "gevinst": 587187.9038023024,
+   "avk_pst": 293.59395190115123,
+   "world_verdi": 258112.09518100138,
+   "osebx_verdi": 323152.2228724985
+  },
+  {
+   "segment": "kull",
+   "navn": "Termisk kull (Australia)",
+   "inngang": "2020-09",
+   "utgang": "2022-09",
+   "aapen": false,
+   "papirer": [
+    "BTU",
+    "GLEN.L",
+    "ARLP"
+   ],
+   "inn_dato": "2020-09-30",
+   "ut_dato": "2022-09-30",
+   "verdi": 1709362.3809288144,
+   "gevinst": 1509362.3809288144,
+   "avk_pst": 754.6811904644071,
+   "world_verdi": 241079.61562284234,
+   "osebx_verdi": 257634.12829680843
+  },
+  {
+   "segment": "henryhub",
+   "navn": "Naturgass US (Henry Hub)",
+   "inngang": "2023-04",
+   "utgang": "2025-04",
+   "aapen": false,
+   "papirer": [
+    "BIR.TO",
+    "TOU.TO",
+    "EQT"
+   ],
+   "inn_dato": "2023-04-30",
+   "ut_dato": "2025-04-30",
+   "verdi": 220282.42629228713,
+   "gevinst": 20282.426292287128,
+   "avk_pst": 10.141213146143556,
+   "world_verdi": 258866.7258067868,
+   "osebx_verdi": 242501.87817333656
+  }
+ ]
+}
