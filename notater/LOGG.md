@@ -15,8 +15,20 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 08.12.2026 14:06.
+Sist oppdatert 09.12.2026 09:22.
 
+- **STARTRUTINEN 06:45 HAR REPOTILGANG FRA 09.12.2026, og testen viser at den
+  kan starte arbeidsflyten.** Frode spurte hvorfor ukens kjøring ikke hadde
+  gått. Årsaken var den samme som 02.12: GitHubs cron fyrte ikke, og
+  «Syklusbordet: start ukentlig innhenting» (`trig_01Jtvt5AzAD3KXpz9KJSUMKb`)
+  fikk 403 på alt. Rutinens konfigurasjon hadde `sources: []`, altså INGEN
+  repo koblet til. Det er nå rettet (Frodes «Ja, koble til»): repoet
+  `frdmid/syklusbordet-data` er lagt til som kilde, og prompt, tidspunkt,
+  varsling, miljø og verktøy er kontrollert uendret. **Ingen token.** En
+  engangstest med repoet koblet til (`trig_01Wq4DFFdKr4tgxyF4qWom4A`) leste
+  `index.json` og kjøringslista, og fikk **422 «No ref found»** på en dispatch
+  mot en gren som ikke finnes, altså at økten har `actions=write`. Første
+  ekte prøve er onsdag 16.12.2026 06:45. Vakthunden 08:45 står som før.
 - **SIGNALNIVÅ FOR MASSE (`sonde_kjor_masse_signal.py`, 08.12.2026 14:00): sonden
   anbefaler INGEN nivå etter kriteriene, men av en grunn i mitt oppsett.**
   K1 krevde minst fire episoder i hver halvdel av prisens historikk, og
@@ -620,8 +632,9 @@ Sist oppdatert 08.12.2026 14:06.
   innhenting», `trig_01Jtvt5AzAD3KXpz9KJSUMKb`, onsdag 06:45 norsk tid. Den
   leser `index.json` på main, og starter `ukentlig.yml` med
   `gh api -X POST .../dispatches -f ref=main` bare hvis tallene ikke alt er
-  fra i dag og ingen kjøring står i kø. **ADVARSEL: DEN VIRKER IKKE SLIK DEN
-  STÅR.** En rutinestartet økt får HTTP 403 på ALT mot GitHub, også på å lese
+  fra i dag og ingen kjøring står i kø. **RETTET 09.12.2026, se øverst: rutinen manglet
+  repo i konfigurasjonen, og har det nå.** Det som sto her: **ADVARSEL: DEN
+  VIRKER IKKE SLIK DEN STÅR.** En rutinestartet økt får HTTP 403 på ALT mot GitHub, også på å lese
   repoet: «GitHub access to this repository is not enabled for this session.
   Use add_repo to request access.» Målt i to prøvekjøringer 02.12.2026 kl.
   12:39 og 12:45. Det jeg målte tidligere på dagen (422 på ugyldig gren, ikke
@@ -748,6 +761,35 @@ Sist oppdatert 08.12.2026 14:06.
 - **Eldre innslag:** `notater/logg/<år>-<mnd>.md`, en fil per måned.
 
 ---
+
+### 09.12.2026 09:22, Claude Code
+
+**UKENS KJØRING STARTET FOR HÅND, OG STARTRUTINEN ER RETTET.** Frode: «Hvorfor
+har ikke ukentlig kjøring gått? Hva var det vi satt opp automatisk».
+
+Morgenen, fra rutinenes egne logger: GitHubs tolv cron-forsøk fyrte ikke
+(åttende uke på rad). Startrutinen 06:45 fikk 403 på alle kall og sendte
+varsel. 07:09-rutinen fant tall fra 02.12 og skrev ingenting. Vakthunden
+08:45 varslet på telefon og e-post.
+
+Kjøringen ble startet fra denne Code-økten 09:11 (Frodes «Ja, start nå»,
+kjøring 48258523327), etter kontroll av at ingen sto i kø. Den var ferdig
+09:21: `index.json` 09:15, `data.json` 09:21 med 26 segmenter, ingen avviste
+dokumenter, alle kilder OK. **Shadow-OOS uke 2026-W50: Championen og alle sju
+Challengere `ok` med `code_changed false`**, altså at tilbakestillingen av de
+frosne filene i går virket.
+
+**Årsaken til 403** var at startrutinen hadde `sources: []` i konfigurasjonen.
+Den 02.12 ble det tolket som at en rutineøkt ikke kan få repotilgang uten
+token; det som ikke ble prøvd, var å koble repoet til selve rutinen. Det er
+gjort nå, med hele konfigurasjonen sendt på nytt og kontrollert uendret ellers.
+Testen er beskrevet i «Status nå». Testoppgaven var en engangsjobb og slår seg
+av selv; den hadde fått alle kontoens tilkoblinger automatisk, og de ble tatt
+bort før den kjørte.
+
+**Filer:** `notater/LOGG.md`. Rutinene er endret i claude.ai, ikke i repoet.
+**Den andre økten må vite:** fra 16.12 skal kjøringen starte av seg selv
+06:45. Gjør den ikke det, står vakthunden 08:45 som før.
 
 ### 08.12.2026 14:06, Claude Code
 
