@@ -1,0 +1,10 @@
+{
+ "run_id": "challenger_laks_tilbud_v1|2026-W50|2026-12-09 08:18:02",
+ "filer_git_blob_sha": {
+  "segments/laks.json": "d7ec799d8a436f7b9d5c5573571d4b665f877f16",
+  "shadow/snapshots/champion_v1_1/2026-W50.csv": "b1561ab473a710c46200017a76b1e2552374b49a"
+ },
+ "kodefiler_sha256": {
+  "challengers/laks_tilbud.py": "b2be4b276d93a77cbf8cb3de263a4e9f883ae627a4eda91597a30e92688184e9"
+ }
+}
