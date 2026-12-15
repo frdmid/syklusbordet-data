@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 15.12.2026 15:18.
+Sist oppdatert 15.12.2026 15:24.
 
 - **A, Ad OG Ar FOR AKSJEINDEKSER, 15.12.2026** (Frodes bestillinger om rå A
   for OSEBX, S&P og Nasdaq på P/E og P/B, «Søk bredere» og «Test S&P med
@@ -28,7 +28,10 @@ Sist oppdatert 15.12.2026 15:18.
   WorldPERatio og bare fra fondenes start. **Mangler gratis:** all P/B, og
   OSEBX selv (Börsdata krever konto). **CAPE-SONDEN (`sonde_kjor_cape_spx.py`)
   ANBEFALER INGEN NIVÅ:** for få episoder etter 1956 (1 til 3) til at kravene
-  kan prøves, og signalet har nesten ikke slått til siden 1990. Notat:
+  kan prøves, og signalet har nesten ikke slått til siden 1990. **SONDEN FOR
+  NASDAQ OG OSLO (`sonde_kjor_indekser_ndx_oslo.py`) ANBEFALER HELLER INGEN
+  NIVÅER:** 3 episoder for Nasdaq og 1 til 2 for Norge, og månedene signalet
+  sto på, ligger under grunnraten. Notat:
   `notater/2026-12-15_indekser_verdsettelse.md`.
 - **NATTSIGNALERS DOKUMENT ER UNDER DATABASEGRENSEN FRA 15.12.2026.**
   Dokumentet `data/dram` var 461 kB (307 kB kompakt) mot grensen på 256 KiB per
@@ -827,6 +830,36 @@ Sist oppdatert 15.12.2026 15:18.
 - **Eldre innslag:** `notater/logg/<år>-<mnd>.md`, en fil per måned.
 
 ---
+
+### 15.12.2026 15:24, Claude Code
+
+**SONDEN FOR NASDAQ-100 OG OSLO: INGEN NIVÅER ANBEFALES.** Frodes bestilling:
+«Kjør sonder for nasdaq og oslo også». `sonde_kjor_indekser_ndx_oslo.py` har
+de samme kravene, formene (A og Ad ≥ T, Ad ≥ T, T 70 til 90) og holdetidene
+(1 til 60 måneder) som CAPE-sonden.
+- **Signal:** P/E fra WorldPERatio i fondsperioden (QQQ fra 1999, NORW fra
+  2010).
+- **Utfall, nominelt:** QQQ med ^NDX som kontroll, og OSEBX.OL (fra 2013) med
+  NORW som kontroll. Bare lukkekurser.
+- **Tid:** `tidskontroll.py` ble kjørt først (0 feil). Signalet handles ved
+  utgangen av måneden etter, fordi P/E-en er kjent tidligst 22:00 norsk tid
+  (21:00 i ukene med ulik sommertid), etter at Oslo har stengt.
+- **Lærdommen fra masse og CAPE er brukt:** episodene ble talt FØR
+  kriteriene ble skrevet (uten å se på utfall). Det står i toppen av fila at
+  K1 ikke kan prøves (Nasdaq 3 episoder, alle i første halvdel, Norge 1 til
+  2), og kravene ble ikke endret.
+- **Resultat Nasdaq:** episodene (2004, oktober 2008, 2010) ga +34,6 prosent
+  på 12 måneder mot +12,9. De 37 månedene signalet sto på, ga derimot +10,2
+  mot grunnraten +19,0.
+- **Resultat Oslo:** «A og Ad ≥ 80» har én episode (april 2022), −6,9
+  prosent på 12 måneder mot +11,5. Månedene signalet sto på, ligger under
+  grunnraten på 12 måneder.
+- **Kontrollene på WorldPERatios hele serier** (ukjent kilde før fondene) er
+  blandet til dårlige.
+**Den andre økten må vite:** ingenting er endret på bordet. Sonden står i
+`sonder_ferdige.txt`. Filer: `sonde_kjor_indekser_ndx_oslo.py`,
+`sonder/indekser_ndx_oslo.txt`, `sonder/indekser_ndx_oslo.json`,
+`sonder_ferdige.txt`, `notater/2026-12-15_indekser_verdsettelse.md`.
 
 ### 15.12.2026 15:18, Claude Code
 

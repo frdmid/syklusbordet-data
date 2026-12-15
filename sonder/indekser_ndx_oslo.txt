@@ -1,0 +1,469 @@
+================================================================================================================
+NASDAQ-100 OG OSLO: GIR BORDETS A OG Ad PAA P/E ET SIGNAL, 1 TIL 60 MAANEDER?
+================================================================================================================
+
+================================================================================================================
+NASDAQ-100   (P/E fra QQQ, WorldPERatio per 2026-12-14)
+   hovedutfall QQQ 1999-03 til 2026-11, kontroll ^NDX 1985-10 til 2026-11
+================================================================================================================
+   P/E 1999-03 til 2026-11, skaar fra 2004-02, halvdelene deles ved 2015-07. I dag (2026-11): P/E 28.53, A 39.9, Ad 26.1
+
+----------------------------------------------------------------------------------------------------------------
+A og Ad >= 70:   50 maaneder paa, 3 episoder ['2004-02', '2008-10', '2010-03'], paa i dag: nei
+----------------------------------------------------------------------------------------------------------------
+   h  1  foerste:  3 ep, med   -3.0 % (grunn  +1.6), pos  33 %  andre:   ingen episoder                           
+         kontroll:  3 ep, med   -2.6 % (grunn  +1.7), pos  33 %  alle mnd paa:  50 mnd, med   +0.6 % (grunn  +1.8), pos  50 %
+   h  3  foerste:  3 ep, med   -5.3 % (grunn  +3.6), pos  33 %  andre:   ingen episoder                           
+         kontroll:  3 ep, med   -5.8 % (grunn  +4.0), pos  33 %  alle mnd paa:  50 mnd, med   +2.6 % (grunn  +4.2), pos  70 %
+   h  6  foerste:  3 ep, med   +6.6 % (grunn  +7.5), pos  67 %  andre:   ingen episoder                           
+         kontroll:  3 ep, med   +6.2 % (grunn  +8.8), pos  67 %  alle mnd paa:  50 mnd, med   +6.9 % (grunn  +9.3), pos  76 %
+   h  9  foerste:  3 ep, med  +14.7 % (grunn +11.2), pos 100 %  andre:   ingen episoder                           
+         kontroll:  3 ep, med  +14.1 % (grunn +13.7), pos 100 %  alle mnd paa:  50 mnd, med   +8.5 % (grunn +14.3), pos  82 %
+   h 12  foerste:  3 ep, med  +21.1 % (grunn +12.9), pos 100 %  andre:   ingen episoder                           
+         kontroll:  3 ep, med  +20.2 % (grunn +17.8), pos 100 %  alle mnd paa:  50 mnd, med  +12.2 % (grunn +19.0), pos  96 %
+   h 24  foerste:  3 ep, med  +38.2 % (grunn +27.0), pos 100 %  andre:   ingen episoder                           
+         kontroll:  3 ep, med  +36.1 % (grunn +33.2), pos 100 %  alle mnd paa:  50 mnd, med  +23.1 % (grunn +35.6), pos 100 %
+   h 36  foerste:  3 ep, med  +48.3 % (grunn +54.2), pos 100 %  andre:   ingen episoder                           
+         kontroll:  3 ep, med  +44.3 % (grunn +53.4), pos 100 %  alle mnd paa:  50 mnd, med  +35.4 % (grunn +58.5), pos  80 %
+   h 60  foerste:  3 ep, med +131.9 % (grunn +104.9), pos  67 %  andre:   ingen episoder                           
+         kontroll:  3 ep, med +120.6 % (grunn +106.8), pos  67 %  alle mnd paa:  50 mnd, med  +44.4 % (grunn +115.3), pos  94 %
+   K1 hovedutfallet, begge halvdeler, 12 og 24 mnd: for faa episoder    K2 kontrollutfallet, 12 og 24 mnd: ja
+
+----------------------------------------------------------------------------------------------------------------
+Ad >= 70:   50 maaneder paa, 3 episoder ['2004-02', '2008-10', '2010-03'], paa i dag: nei
+----------------------------------------------------------------------------------------------------------------
+   h  1  foerste:  3 ep, med   -3.0 % (grunn  +1.6), pos  33 %  andre:   ingen episoder                           
+         kontroll:  3 ep, med   -2.6 % (grunn  +1.7), pos  33 %  alle mnd paa:  50 mnd, med   +0.6 % (grunn  +1.8), pos  50 %
+   h  3  foerste:  3 ep, med   -5.3 % (grunn  +3.6), pos  33 %  andre:   ingen episoder                           
+         kontroll:  3 ep, med   -5.8 % (grunn  +4.0), pos  33 %  alle mnd paa:  50 mnd, med   +2.6 % (grunn  +4.2), pos  70 %
+   h  6  foerste:  3 ep, med   +6.6 % (grunn  +7.5), pos  67 %  andre:   ingen episoder                           
+         kontroll:  3 ep, med   +6.2 % (grunn  +8.8), pos  67 %  alle mnd paa:  50 mnd, med   +6.9 % (grunn  +9.3), pos  76 %
+   h  9  foerste:  3 ep, med  +14.7 % (grunn +11.2), pos 100 %  andre:   ingen episoder                           
+         kontroll:  3 ep, med  +14.1 % (grunn +13.7), pos 100 %  alle mnd paa:  50 mnd, med   +8.5 % (grunn +14.3), pos  82 %
+   h 12  foerste:  3 ep, med  +21.1 % (grunn +12.9), pos 100 %  andre:   ingen episoder                           
+         kontroll:  3 ep, med  +20.2 % (grunn +17.8), pos 100 %  alle mnd paa:  50 mnd, med  +12.2 % (grunn +19.0), pos  96 %
+   h 24  foerste:  3 ep, med  +38.2 % (grunn +27.0), pos 100 %  andre:   ingen episoder                           
+         kontroll:  3 ep, med  +36.1 % (grunn +33.2), pos 100 %  alle mnd paa:  50 mnd, med  +23.1 % (grunn +35.6), pos 100 %
+   h 36  foerste:  3 ep, med  +48.3 % (grunn +54.2), pos 100 %  andre:   ingen episoder                           
+         kontroll:  3 ep, med  +44.3 % (grunn +53.4), pos 100 %  alle mnd paa:  50 mnd, med  +35.4 % (grunn +58.5), pos  80 %
+   h 60  foerste:  3 ep, med +131.9 % (grunn +104.9), pos  67 %  andre:   ingen episoder                           
+         kontroll:  3 ep, med +120.6 % (grunn +106.8), pos  67 %  alle mnd paa:  50 mnd, med  +44.4 % (grunn +115.3), pos  94 %
+   K1 hovedutfallet, begge halvdeler, 12 og 24 mnd: for faa episoder    K2 kontrollutfallet, 12 og 24 mnd: ja
+
+----------------------------------------------------------------------------------------------------------------
+A og Ad >= 75:   47 maaneder paa, 3 episoder ['2004-02', '2008-10', '2010-03'], paa i dag: nei
+----------------------------------------------------------------------------------------------------------------
+   h  1  foerste:  3 ep, med   -3.0 % (grunn  +1.6), pos  33 %  andre:   ingen episoder                           
+         kontroll:  3 ep, med   -2.6 % (grunn  +1.7), pos  33 %  alle mnd paa:  47 mnd, med   -0.1 % (grunn  +1.8), pos  49 %
+   h  3  foerste:  3 ep, med   -5.3 % (grunn  +3.6), pos  33 %  andre:   ingen episoder                           
+         kontroll:  3 ep, med   -5.8 % (grunn  +4.0), pos  33 %  alle mnd paa:  47 mnd, med   +2.5 % (grunn  +4.2), pos  68 %
+   h  6  foerste:  3 ep, med   +6.6 % (grunn  +7.5), pos  67 %  andre:   ingen episoder                           
+         kontroll:  3 ep, med   +6.2 % (grunn  +8.8), pos  67 %  alle mnd paa:  47 mnd, med   +6.8 % (grunn  +9.3), pos  77 %
+   h  9  foerste:  3 ep, med  +14.7 % (grunn +11.2), pos 100 %  andre:   ingen episoder                           
+         kontroll:  3 ep, med  +14.1 % (grunn +13.7), pos 100 %  alle mnd paa:  47 mnd, med   +8.4 % (grunn +14.3), pos  81 %
+   h 12  foerste:  3 ep, med  +21.1 % (grunn +12.9), pos 100 %  andre:   ingen episoder                           
+         kontroll:  3 ep, med  +20.2 % (grunn +17.8), pos 100 %  alle mnd paa:  47 mnd, med  +11.9 % (grunn +19.0), pos  96 %
+   h 24  foerste:  3 ep, med  +38.2 % (grunn +27.0), pos 100 %  andre:   ingen episoder                           
+         kontroll:  3 ep, med  +36.1 % (grunn +33.2), pos 100 %  alle mnd paa:  47 mnd, med  +22.4 % (grunn +35.6), pos 100 %
+   h 36  foerste:  3 ep, med  +48.3 % (grunn +54.2), pos 100 %  andre:   ingen episoder                           
+         kontroll:  3 ep, med  +44.3 % (grunn +53.4), pos 100 %  alle mnd paa:  47 mnd, med  +34.4 % (grunn +58.5), pos  81 %
+   h 60  foerste:  3 ep, med +131.9 % (grunn +104.9), pos  67 %  andre:   ingen episoder                           
+         kontroll:  3 ep, med +120.6 % (grunn +106.8), pos  67 %  alle mnd paa:  47 mnd, med  +44.0 % (grunn +115.3), pos  94 %
+   K1 hovedutfallet, begge halvdeler, 12 og 24 mnd: for faa episoder    K2 kontrollutfallet, 12 og 24 mnd: ja
+
+----------------------------------------------------------------------------------------------------------------
+Ad >= 75:   47 maaneder paa, 3 episoder ['2004-02', '2008-10', '2010-03'], paa i dag: nei
+----------------------------------------------------------------------------------------------------------------
+   h  1  foerste:  3 ep, med   -3.0 % (grunn  +1.6), pos  33 %  andre:   ingen episoder                           
+         kontroll:  3 ep, med   -2.6 % (grunn  +1.7), pos  33 %  alle mnd paa:  47 mnd, med   -0.1 % (grunn  +1.8), pos  49 %
+   h  3  foerste:  3 ep, med   -5.3 % (grunn  +3.6), pos  33 %  andre:   ingen episoder                           
+         kontroll:  3 ep, med   -5.8 % (grunn  +4.0), pos  33 %  alle mnd paa:  47 mnd, med   +2.5 % (grunn  +4.2), pos  68 %
+   h  6  foerste:  3 ep, med   +6.6 % (grunn  +7.5), pos  67 %  andre:   ingen episoder                           
+         kontroll:  3 ep, med   +6.2 % (grunn  +8.8), pos  67 %  alle mnd paa:  47 mnd, med   +6.8 % (grunn  +9.3), pos  77 %
+   h  9  foerste:  3 ep, med  +14.7 % (grunn +11.2), pos 100 %  andre:   ingen episoder                           
+         kontroll:  3 ep, med  +14.1 % (grunn +13.7), pos 100 %  alle mnd paa:  47 mnd, med   +8.4 % (grunn +14.3), pos  81 %
+   h 12  foerste:  3 ep, med  +21.1 % (grunn +12.9), pos 100 %  andre:   ingen episoder                           
+         kontroll:  3 ep, med  +20.2 % (grunn +17.8), pos 100 %  alle mnd paa:  47 mnd, med  +11.9 % (grunn +19.0), pos  96 %
+   h 24  foerste:  3 ep, med  +38.2 % (grunn +27.0), pos 100 %  andre:   ingen episoder                           
+         kontroll:  3 ep, med  +36.1 % (grunn +33.2), pos 100 %  alle mnd paa:  47 mnd, med  +22.4 % (grunn +35.6), pos 100 %
+   h 36  foerste:  3 ep, med  +48.3 % (grunn +54.2), pos 100 %  andre:   ingen episoder                           
+         kontroll:  3 ep, med  +44.3 % (grunn +53.4), pos 100 %  alle mnd paa:  47 mnd, med  +34.4 % (grunn +58.5), pos  81 %
+   h 60  foerste:  3 ep, med +131.9 % (grunn +104.9), pos  67 %  andre:   ingen episoder                           
+         kontroll:  3 ep, med +120.6 % (grunn +106.8), pos  67 %  alle mnd paa:  47 mnd, med  +44.0 % (grunn +115.3), pos  94 %
+   K1 hovedutfallet, begge halvdeler, 12 og 24 mnd: for faa episoder    K2 kontrollutfallet, 12 og 24 mnd: ja
+
+----------------------------------------------------------------------------------------------------------------
+A og Ad >= 80:   37 maaneder paa, 3 episoder ['2004-03', '2008-10', '2010-05'], paa i dag: nei
+----------------------------------------------------------------------------------------------------------------
+   h  1  foerste:  3 ep, med   +5.1 % (grunn  +1.6), pos 100 %  andre:   ingen episoder                           
+         kontroll:  3 ep, med   +4.6 % (grunn  +1.7), pos 100 %  alle mnd paa:  37 mnd, med   +1.2 % (grunn  +1.8), pos  51 %
+   h  3  foerste:  3 ep, med   +0.3 % (grunn  +3.6), pos  67 %  andre:   ingen episoder                           
+         kontroll:  3 ep, med   -0.1 % (grunn  +4.0), pos  33 %  alle mnd paa:  37 mnd, med   +2.7 % (grunn  +4.2), pos  70 %
+   h  6  foerste:  3 ep, med  +21.9 % (grunn  +7.5), pos 100 %  andre:   ingen episoder                           
+         kontroll:  3 ep, med  +21.1 % (grunn  +8.8), pos 100 %  alle mnd paa:  37 mnd, med   +8.0 % (grunn  +9.3), pos  84 %
+   h  9  foerste:  3 ep, med  +35.2 % (grunn +11.2), pos 100 %  andre:   ingen episoder                           
+         kontroll:  3 ep, med  +34.5 % (grunn +13.7), pos 100 %  alle mnd paa:  37 mnd, med   +8.4 % (grunn +14.3), pos  86 %
+   h 12  foerste:  3 ep, med  +34.6 % (grunn +12.9), pos 100 %  andre:   ingen episoder                           
+         kontroll:  3 ep, med  +33.7 % (grunn +17.8), pos 100 %  alle mnd paa:  37 mnd, med  +10.2 % (grunn +19.0), pos  95 %
+   h 24  foerste:  3 ep, med  +52.9 % (grunn +27.0), pos 100 %  andre:   ingen episoder                           
+         kontroll:  3 ep, med  +50.4 % (grunn +33.2), pos 100 %  alle mnd paa:  37 mnd, med  +22.0 % (grunn +35.6), pos 100 %
+   h 36  foerste:  3 ep, med  +72.2 % (grunn +54.2), pos 100 %  andre:   ingen episoder                           
+         kontroll:  3 ep, med  +67.3 % (grunn +53.4), pos 100 %  alle mnd paa:  37 mnd, med  +34.4 % (grunn +58.5), pos  81 %
+   h 60  foerste:  3 ep, med +165.5 % (grunn +104.9), pos 100 %  andre:   ingen episoder                           
+         kontroll:  3 ep, med +152.8 % (grunn +106.8), pos  67 %  alle mnd paa:  37 mnd, med  +40.5 % (grunn +115.3), pos  95 %
+   K1 hovedutfallet, begge halvdeler, 12 og 24 mnd: for faa episoder    K2 kontrollutfallet, 12 og 24 mnd: ja
+
+----------------------------------------------------------------------------------------------------------------
+Ad >= 80:   37 maaneder paa, 3 episoder ['2004-03', '2008-10', '2010-05'], paa i dag: nei
+----------------------------------------------------------------------------------------------------------------
+   h  1  foerste:  3 ep, med   +5.1 % (grunn  +1.6), pos 100 %  andre:   ingen episoder                           
+         kontroll:  3 ep, med   +4.6 % (grunn  +1.7), pos 100 %  alle mnd paa:  37 mnd, med   +1.2 % (grunn  +1.8), pos  51 %
+   h  3  foerste:  3 ep, med   +0.3 % (grunn  +3.6), pos  67 %  andre:   ingen episoder                           
+         kontroll:  3 ep, med   -0.1 % (grunn  +4.0), pos  33 %  alle mnd paa:  37 mnd, med   +2.7 % (grunn  +4.2), pos  70 %
+   h  6  foerste:  3 ep, med  +21.9 % (grunn  +7.5), pos 100 %  andre:   ingen episoder                           
+         kontroll:  3 ep, med  +21.1 % (grunn  +8.8), pos 100 %  alle mnd paa:  37 mnd, med   +8.0 % (grunn  +9.3), pos  84 %
+   h  9  foerste:  3 ep, med  +35.2 % (grunn +11.2), pos 100 %  andre:   ingen episoder                           
+         kontroll:  3 ep, med  +34.5 % (grunn +13.7), pos 100 %  alle mnd paa:  37 mnd, med   +8.4 % (grunn +14.3), pos  86 %
+   h 12  foerste:  3 ep, med  +34.6 % (grunn +12.9), pos 100 %  andre:   ingen episoder                           
+         kontroll:  3 ep, med  +33.7 % (grunn +17.8), pos 100 %  alle mnd paa:  37 mnd, med  +10.2 % (grunn +19.0), pos  95 %
+   h 24  foerste:  3 ep, med  +52.9 % (grunn +27.0), pos 100 %  andre:   ingen episoder                           
+         kontroll:  3 ep, med  +50.4 % (grunn +33.2), pos 100 %  alle mnd paa:  37 mnd, med  +22.0 % (grunn +35.6), pos 100 %
+   h 36  foerste:  3 ep, med  +72.2 % (grunn +54.2), pos 100 %  andre:   ingen episoder                           
+         kontroll:  3 ep, med  +67.3 % (grunn +53.4), pos 100 %  alle mnd paa:  37 mnd, med  +34.4 % (grunn +58.5), pos  81 %
+   h 60  foerste:  3 ep, med +165.5 % (grunn +104.9), pos 100 %  andre:   ingen episoder                           
+         kontroll:  3 ep, med +152.8 % (grunn +106.8), pos  67 %  alle mnd paa:  37 mnd, med  +40.5 % (grunn +115.3), pos  95 %
+   K1 hovedutfallet, begge halvdeler, 12 og 24 mnd: for faa episoder    K2 kontrollutfallet, 12 og 24 mnd: ja
+
+----------------------------------------------------------------------------------------------------------------
+A og Ad >= 85:   24 maaneder paa, 3 episoder ['2004-04', '2008-10', '2010-06'], paa i dag: nei
+----------------------------------------------------------------------------------------------------------------
+   h  1  foerste:  3 ep, med   +2.3 % (grunn  +1.6), pos  67 %  andre:   ingen episoder                           
+         kontroll:  3 ep, med   +2.2 % (grunn  +1.7), pos  67 %  alle mnd paa:  24 mnd, med   +2.2 % (grunn  +1.8), pos  58 %
+   h  3  foerste:  3 ep, med   -5.3 % (grunn  +3.6), pos  33 %  andre:   ingen episoder                           
+         kontroll:  3 ep, med   -5.8 % (grunn  +4.0), pos  33 %  alle mnd paa:  24 mnd, med   +4.9 % (grunn  +4.2), pos  71 %
+   h  6  foerste:  3 ep, med  +21.9 % (grunn  +7.5), pos 100 %  andre:   ingen episoder                           
+         kontroll:  3 ep, med  +21.1 % (grunn  +8.8), pos 100 %  alle mnd paa:  24 mnd, med   +7.7 % (grunn  +9.3), pos  79 %
+   h  9  foerste:  3 ep, med  +29.7 % (grunn +11.2), pos 100 %  andre:   ingen episoder                           
+         kontroll:  3 ep, med  +29.0 % (grunn +13.7), pos 100 %  alle mnd paa:  24 mnd, med   +8.3 % (grunn +14.3), pos  92 %
+   h 12  foerste:  3 ep, med  +27.6 % (grunn +12.9), pos 100 %  andre:   ingen episoder                           
+         kontroll:  3 ep, med  +26.8 % (grunn +17.8), pos 100 %  alle mnd paa:  24 mnd, med   +8.4 % (grunn +19.0), pos  96 %
+   h 24  foerste:  3 ep, med  +44.0 % (grunn +27.0), pos 100 %  andre:   ingen episoder                           
+         kontroll:  3 ep, med  +41.8 % (grunn +33.2), pos 100 %  alle mnd paa:  24 mnd, med  +23.8 % (grunn +35.6), pos 100 %
+   h 36  foerste:  3 ep, med  +70.7 % (grunn +54.2), pos 100 %  andre:   ingen episoder                           
+         kontroll:  3 ep, med  +65.8 % (grunn +53.4), pos 100 %  alle mnd paa:  24 mnd, med  +42.7 % (grunn +58.5), pos  83 %
+   h 60  foerste:  3 ep, med +158.8 % (grunn +104.9), pos  67 %  andre:   ingen episoder                           
+         kontroll:  3 ep, med +146.2 % (grunn +106.8), pos  67 %  alle mnd paa:  24 mnd, med  +43.8 % (grunn +115.3), pos  96 %
+   K1 hovedutfallet, begge halvdeler, 12 og 24 mnd: for faa episoder    K2 kontrollutfallet, 12 og 24 mnd: ja
+
+----------------------------------------------------------------------------------------------------------------
+Ad >= 85:   24 maaneder paa, 3 episoder ['2004-04', '2008-10', '2010-06'], paa i dag: nei
+----------------------------------------------------------------------------------------------------------------
+   h  1  foerste:  3 ep, med   +2.3 % (grunn  +1.6), pos  67 %  andre:   ingen episoder                           
+         kontroll:  3 ep, med   +2.2 % (grunn  +1.7), pos  67 %  alle mnd paa:  24 mnd, med   +2.2 % (grunn  +1.8), pos  58 %
+   h  3  foerste:  3 ep, med   -5.3 % (grunn  +3.6), pos  33 %  andre:   ingen episoder                           
+         kontroll:  3 ep, med   -5.8 % (grunn  +4.0), pos  33 %  alle mnd paa:  24 mnd, med   +4.9 % (grunn  +4.2), pos  71 %
+   h  6  foerste:  3 ep, med  +21.9 % (grunn  +7.5), pos 100 %  andre:   ingen episoder                           
+         kontroll:  3 ep, med  +21.1 % (grunn  +8.8), pos 100 %  alle mnd paa:  24 mnd, med   +7.7 % (grunn  +9.3), pos  79 %
+   h  9  foerste:  3 ep, med  +29.7 % (grunn +11.2), pos 100 %  andre:   ingen episoder                           
+         kontroll:  3 ep, med  +29.0 % (grunn +13.7), pos 100 %  alle mnd paa:  24 mnd, med   +8.3 % (grunn +14.3), pos  92 %
+   h 12  foerste:  3 ep, med  +27.6 % (grunn +12.9), pos 100 %  andre:   ingen episoder                           
+         kontroll:  3 ep, med  +26.8 % (grunn +17.8), pos 100 %  alle mnd paa:  24 mnd, med   +8.4 % (grunn +19.0), pos  96 %
+   h 24  foerste:  3 ep, med  +44.0 % (grunn +27.0), pos 100 %  andre:   ingen episoder                           
+         kontroll:  3 ep, med  +41.8 % (grunn +33.2), pos 100 %  alle mnd paa:  24 mnd, med  +23.8 % (grunn +35.6), pos 100 %
+   h 36  foerste:  3 ep, med  +70.7 % (grunn +54.2), pos 100 %  andre:   ingen episoder                           
+         kontroll:  3 ep, med  +65.8 % (grunn +53.4), pos 100 %  alle mnd paa:  24 mnd, med  +42.7 % (grunn +58.5), pos  83 %
+   h 60  foerste:  3 ep, med +158.8 % (grunn +104.9), pos  67 %  andre:   ingen episoder                           
+         kontroll:  3 ep, med +146.2 % (grunn +106.8), pos  67 %  alle mnd paa:  24 mnd, med  +43.8 % (grunn +115.3), pos  96 %
+   K1 hovedutfallet, begge halvdeler, 12 og 24 mnd: for faa episoder    K2 kontrollutfallet, 12 og 24 mnd: ja
+
+----------------------------------------------------------------------------------------------------------------
+A og Ad >= 90:   9 maaneder paa, 3 episoder ['2005-03', '2008-10', '2010-06'], paa i dag: nei
+----------------------------------------------------------------------------------------------------------------
+   h  1  foerste:  3 ep, med   +2.3 % (grunn  +1.6), pos  67 %  andre:   ingen episoder                           
+         kontroll:  3 ep, med   +2.2 % (grunn  +1.7), pos  67 %  alle mnd paa:   9 mnd, med   -0.2 % (grunn  +1.8), pos  44 %
+   h  3  foerste:  3 ep, med  +13.3 % (grunn  +3.6), pos  67 %  andre:   ingen episoder                           
+         kontroll:  3 ep, med  +13.0 % (grunn  +4.0), pos  67 %  alle mnd paa:   9 mnd, med   +7.5 % (grunn  +4.2), pos  78 %
+   h  6  foerste:  3 ep, med  +21.9 % (grunn  +7.5), pos 100 %  andre:   ingen episoder                           
+         kontroll:  3 ep, med  +21.1 % (grunn  +8.8), pos 100 %  alle mnd paa:   9 mnd, med  +17.4 % (grunn  +9.3), pos 100 %
+   h  9  foerste:  3 ep, med  +29.7 % (grunn +11.2), pos 100 %  andre:   ingen episoder                           
+         kontroll:  3 ep, med  +29.0 % (grunn +13.7), pos 100 %  alle mnd paa:   9 mnd, med  +20.5 % (grunn +14.3), pos 100 %
+   h 12  foerste:  3 ep, med  +27.6 % (grunn +12.9), pos 100 %  andre:   ingen episoder                           
+         kontroll:  3 ep, med  +26.8 % (grunn +17.8), pos 100 %  alle mnd paa:   9 mnd, med  +23.2 % (grunn +19.0), pos  89 %
+   h 24  foerste:  3 ep, med  +44.0 % (grunn +27.0), pos 100 %  andre:   ingen episoder                           
+         kontroll:  3 ep, med  +41.8 % (grunn +33.2), pos 100 %  alle mnd paa:   9 mnd, med  +42.3 % (grunn +35.6), pos 100 %
+   h 36  foerste:  3 ep, med  +70.7 % (grunn +54.2), pos 100 %  andre:   ingen episoder                           
+         kontroll:  3 ep, med  +65.8 % (grunn +53.4), pos 100 %  alle mnd paa:   9 mnd, med  +66.0 % (grunn +58.5), pos  89 %
+   h 60  foerste:  3 ep, med +158.8 % (grunn +104.9), pos 100 %  andre:   ingen episoder                           
+         kontroll:  3 ep, med +146.2 % (grunn +106.8), pos 100 %  alle mnd paa:   9 mnd, med +130.1 % (grunn +115.3), pos 100 %
+   K1 hovedutfallet, begge halvdeler, 12 og 24 mnd: for faa episoder    K2 kontrollutfallet, 12 og 24 mnd: ja
+
+----------------------------------------------------------------------------------------------------------------
+Ad >= 90:   9 maaneder paa, 3 episoder ['2005-03', '2008-10', '2010-06'], paa i dag: nei
+----------------------------------------------------------------------------------------------------------------
+   h  1  foerste:  3 ep, med   +2.3 % (grunn  +1.6), pos  67 %  andre:   ingen episoder                           
+         kontroll:  3 ep, med   +2.2 % (grunn  +1.7), pos  67 %  alle mnd paa:   9 mnd, med   -0.2 % (grunn  +1.8), pos  44 %
+   h  3  foerste:  3 ep, med  +13.3 % (grunn  +3.6), pos  67 %  andre:   ingen episoder                           
+         kontroll:  3 ep, med  +13.0 % (grunn  +4.0), pos  67 %  alle mnd paa:   9 mnd, med   +7.5 % (grunn  +4.2), pos  78 %
+   h  6  foerste:  3 ep, med  +21.9 % (grunn  +7.5), pos 100 %  andre:   ingen episoder                           
+         kontroll:  3 ep, med  +21.1 % (grunn  +8.8), pos 100 %  alle mnd paa:   9 mnd, med  +17.4 % (grunn  +9.3), pos 100 %
+   h  9  foerste:  3 ep, med  +29.7 % (grunn +11.2), pos 100 %  andre:   ingen episoder                           
+         kontroll:  3 ep, med  +29.0 % (grunn +13.7), pos 100 %  alle mnd paa:   9 mnd, med  +20.5 % (grunn +14.3), pos 100 %
+   h 12  foerste:  3 ep, med  +27.6 % (grunn +12.9), pos 100 %  andre:   ingen episoder                           
+         kontroll:  3 ep, med  +26.8 % (grunn +17.8), pos 100 %  alle mnd paa:   9 mnd, med  +23.2 % (grunn +19.0), pos  89 %
+   h 24  foerste:  3 ep, med  +44.0 % (grunn +27.0), pos 100 %  andre:   ingen episoder                           
+         kontroll:  3 ep, med  +41.8 % (grunn +33.2), pos 100 %  alle mnd paa:   9 mnd, med  +42.3 % (grunn +35.6), pos 100 %
+   h 36  foerste:  3 ep, med  +70.7 % (grunn +54.2), pos 100 %  andre:   ingen episoder                           
+         kontroll:  3 ep, med  +65.8 % (grunn +53.4), pos 100 %  alle mnd paa:   9 mnd, med  +66.0 % (grunn +58.5), pos  89 %
+   h 60  foerste:  3 ep, med +158.8 % (grunn +104.9), pos 100 %  andre:   ingen episoder                           
+         kontroll:  3 ep, med +146.2 % (grunn +106.8), pos 100 %  alle mnd paa:   9 mnd, med +130.1 % (grunn +115.3), pos 100 %
+   K1 hovedutfallet, begge halvdeler, 12 og 24 mnd: for faa episoder    K2 kontrollutfallet, 12 og 24 mnd: ja
+   K3 A og Ad >= T:  ingen bestaar   (K1/K2: 70: for faa episoder/ja, 75: for faa episoder/ja, 80: for faa episoder/ja, 85: for faa episoder/ja, 90: for faa episoder/ja)
+   K3 Ad >= T:  ingen bestaar   (K1/K2: 70: for faa episoder/ja, 75: for faa episoder/ja, 80: for faa episoder/ja, 85: for faa episoder/ja, 90: for faa episoder/ja)
+
+   TILLEGG b, hele WorldPERatio-serien (ukjent kilde foer 1999-03), utfall ^NDX, avgjoer ingenting:
+   P/E 1990-05 til 2026-11, skaar fra 1995-04, utfall fra 1985-10
+   A og Ad >= 70   h 12:  1 ep, med   +4.8 % (grunn +19.4), pos 100 %   h 24:  1 ep, med   +7.6 % (grunn +33.2), pos 100 %
+   Ad >= 70        h 12:  1 ep, med  -40.2 % (grunn +19.4), pos   0 %   h 24:  1 ep, med  -62.1 % (grunn +33.2), pos   0 %
+   A og Ad >= 75   h 12:  1 ep, med   +5.4 % (grunn +19.4), pos 100 %   h 24:  1 ep, med   +4.5 % (grunn +33.2), pos 100 %
+   Ad >= 75        h 12:  1 ep, med  -28.8 % (grunn +19.4), pos   0 %   h 24:  1 ep, med  -47.1 % (grunn +33.2), pos   0 %
+   A og Ad >= 80   h 12:  2 ep, med   -6.6 % (grunn +19.4), pos  50 %   h 24:  2 ep, med  +10.4 % (grunn +33.2), pos 100 %
+   Ad >= 80        h 12:  2 ep, med   +7.2 % (grunn +19.4), pos  50 %   h 24:  2 ep, med   +1.6 % (grunn +33.2), pos  50 %
+   A og Ad >= 85   h 12:  2 ep, med   -6.4 % (grunn +19.4), pos  50 %   h 24:  2 ep, med  +12.7 % (grunn +33.2), pos 100 %
+   Ad >= 85        h 12:  4 ep, med  +13.0 % (grunn +19.4), pos  75 %   h 24:  4 ep, med  +17.4 % (grunn +33.2), pos  75 %
+   A og Ad >= 90   h 12:  2 ep, med   -3.7 % (grunn +19.4), pos  50 %   h 24:  2 ep, med  +15.5 % (grunn +33.2), pos 100 %
+   Ad >= 90        h 12:  4 ep, med  +13.2 % (grunn +19.4), pos  75 %   h 24:  4 ep, med  +19.8 % (grunn +33.2), pos  75 %
+
+================================================================================================================
+NORGE (MSCI NORWAY) MOT OSLO   (P/E fra NORW, WorldPERatio per 2026-12-14)
+   hovedutfall OSEBX.OL 2013-03 til 2026-11, kontroll NORW 2009-08 til 2026-11
+================================================================================================================
+   P/E 2010-11 til 2026-11, skaar fra 2015-10, halvdelene deles ved 2021-05. I dag (2026-11): P/E 12.84, A 38.9, Ad 47.7
+
+----------------------------------------------------------------------------------------------------------------
+A og Ad >= 70:   26 maaneder paa, 1 episoder ['2022-04'], paa i dag: nei
+----------------------------------------------------------------------------------------------------------------
+   h  1  foerste:   ingen episoder                             andre:  1 ep, med   -9.1 % (grunn  +1.2), pos   0 %
+         kontroll:  1 ep, med  -12.1 % (grunn  +0.9), pos   0 %  alle mnd paa:  26 mnd, med   +0.7 % (grunn  +1.3), pos  58 %
+   h  3  foerste:   ingen episoder                             andre:  1 ep, med   -3.0 % (grunn  +2.5), pos   0 %
+         kontroll:  1 ep, med   -8.3 % (grunn  +2.2), pos   0 %  alle mnd paa:  26 mnd, med   +1.6 % (grunn  +3.5), pos  65 %
+   h  6  foerste:   ingen episoder                             andre:  1 ep, med   -5.2 % (grunn  +5.3), pos   0 %
+         kontroll:  1 ep, med   -9.5 % (grunn  +3.4), pos   0 %  alle mnd paa:  26 mnd, med   +4.4 % (grunn  +6.7), pos  85 %
+   h  9  foerste:   ingen episoder                             andre:  1 ep, med   -3.6 % (grunn  +9.3), pos   0 %
+         kontroll:  1 ep, med  -12.5 % (grunn  +5.9), pos   0 %  alle mnd paa:  26 mnd, med   +7.8 % (grunn +10.3), pos  88 %
+   h 12  foerste:   ingen episoder                             andre:  1 ep, med   -6.9 % (grunn +11.5), pos   0 %
+         kontroll:  1 ep, med  -21.6 % (grunn  +9.7), pos   0 %  alle mnd paa:  26 mnd, med  +10.6 % (grunn +14.0), pos  92 %
+   h 24  foerste:   ingen episoder                             andre:  1 ep, med  +11.9 % (grunn +25.8), pos 100 %
+         kontroll:  1 ep, med   -0.5 % (grunn +14.4), pos   0 %  alle mnd paa:  25 mnd, med  +27.1 % (grunn +25.5), pos 100 %
+   h 36  foerste:   ingen episoder                             andre:  1 ep, med  +21.3 % (grunn +37.1), pos 100 %
+         kontroll:  1 ep, med   +9.5 % (grunn +22.1), pos 100 %  alle mnd paa:  19 mnd, med  +52.5 % (grunn +35.3), pos 100 %
+   h 60  foerste:   ingen episoder                             andre:   ingen episoder                           
+         kontroll:   ingen episoder                             alle mnd paa: ingen maaneder
+   K1 hovedutfallet, begge halvdeler, 12 og 24 mnd: for faa episoder    K2 kontrollutfallet, 12 og 24 mnd: for faa episoder
+
+----------------------------------------------------------------------------------------------------------------
+Ad >= 70:   63 maaneder paa, 2 episoder ['2017-04', '2021-06'], paa i dag: nei
+----------------------------------------------------------------------------------------------------------------
+   h  1  foerste:  1 ep, med   -1.7 % (grunn  +1.3), pos   0 %  andre:  1 ep, med   +0.7 % (grunn  +1.2), pos 100 %
+         kontroll:  2 ep, med   +1.6 % (grunn  +0.9), pos 100 %  alle mnd paa:  63 mnd, med   +1.0 % (grunn  +1.3), pos  62 %
+   h  3  foerste:  1 ep, med   +4.2 % (grunn  +4.2), pos 100 %  andre:  1 ep, med   +5.2 % (grunn  +2.5), pos 100 %
+         kontroll:  2 ep, med   +3.5 % (grunn  +2.2), pos 100 %  alle mnd paa:  63 mnd, med   +1.7 % (grunn  +3.5), pos  67 %
+   h  6  foerste:  1 ep, med  +12.2 % (grunn  +7.8), pos 100 %  andre:  1 ep, med   +3.6 % (grunn  +5.3), pos 100 %
+         kontroll:  2 ep, med   -1.3 % (grunn  +3.4), pos  50 %  alle mnd paa:  63 mnd, med   +3.5 % (grunn  +6.7), pos  67 %
+   h  9  foerste:  1 ep, med  +15.4 % (grunn +12.4), pos 100 %  andre:  1 ep, med   +9.3 % (grunn  +9.3), pos 100 %
+         kontroll:  2 ep, med   -1.0 % (grunn  +5.9), pos  50 %  alle mnd paa:  63 mnd, med   +4.3 % (grunn +10.3), pos  65 %
+   h 12  foerste:  1 ep, med  +23.3 % (grunn +15.8), pos 100 %  andre:  1 ep, med  +10.5 % (grunn +11.5), pos 100 %
+         kontroll:  2 ep, med   -4.4 % (grunn  +9.7), pos  50 %  alle mnd paa:  63 mnd, med   +4.8 % (grunn +14.0), pos  67 %
+   h 24  foerste:  1 ep, med  +20.0 % (grunn +25.4), pos 100 %  andre:  1 ep, med   +9.8 % (grunn +25.8), pos 100 %
+         kontroll:  2 ep, med   -9.0 % (grunn +14.4), pos   0 %  alle mnd paa:  62 mnd, med  +21.8 % (grunn +25.5), pos  89 %
+   h 36  foerste:  1 ep, med  +12.2 % (grunn +34.7), pos 100 %  andre:  1 ep, med  +28.7 % (grunn +37.1), pos 100 %
+         kontroll:  2 ep, med   -3.1 % (grunn +22.1), pos  50 %  alle mnd paa:  56 mnd, med  +35.3 % (grunn +35.3), pos 100 %
+   h 60  foerste:  1 ep, med  +81.2 % (grunn +70.0), pos 100 %  andre:  1 ep, med  +77.9 % (grunn +78.4), pos 100 %
+         kontroll:  2 ep, med  +47.8 % (grunn +47.6), pos 100 %  alle mnd paa:  32 mnd, med  +62.3 % (grunn +72.4), pos 100 %
+   K1 hovedutfallet, begge halvdeler, 12 og 24 mnd: for faa episoder    K2 kontrollutfallet, 12 og 24 mnd: for faa episoder
+
+----------------------------------------------------------------------------------------------------------------
+A og Ad >= 75:   24 maaneder paa, 1 episoder ['2022-04'], paa i dag: nei
+----------------------------------------------------------------------------------------------------------------
+   h  1  foerste:   ingen episoder                             andre:  1 ep, med   -9.1 % (grunn  +1.2), pos   0 %
+         kontroll:  1 ep, med  -12.1 % (grunn  +0.9), pos   0 %  alle mnd paa:  24 mnd, med   +1.1 % (grunn  +1.3), pos  62 %
+   h  3  foerste:   ingen episoder                             andre:  1 ep, med   -3.0 % (grunn  +2.5), pos   0 %
+         kontroll:  1 ep, med   -8.3 % (grunn  +2.2), pos   0 %  alle mnd paa:  24 mnd, med   +1.6 % (grunn  +3.5), pos  67 %
+   h  6  foerste:   ingen episoder                             andre:  1 ep, med   -5.2 % (grunn  +5.3), pos   0 %
+         kontroll:  1 ep, med   -9.5 % (grunn  +3.4), pos   0 %  alle mnd paa:  24 mnd, med   +4.2 % (grunn  +6.7), pos  83 %
+   h  9  foerste:   ingen episoder                             andre:  1 ep, med   -3.6 % (grunn  +9.3), pos   0 %
+         kontroll:  1 ep, med  -12.5 % (grunn  +5.9), pos   0 %  alle mnd paa:  24 mnd, med   +7.8 % (grunn +10.3), pos  88 %
+   h 12  foerste:   ingen episoder                             andre:  1 ep, med   -6.9 % (grunn +11.5), pos   0 %
+         kontroll:  1 ep, med  -21.6 % (grunn  +9.7), pos   0 %  alle mnd paa:  24 mnd, med   +9.8 % (grunn +14.0), pos  92 %
+   h 24  foerste:   ingen episoder                             andre:  1 ep, med  +11.9 % (grunn +25.8), pos 100 %
+         kontroll:  1 ep, med   -0.5 % (grunn +14.4), pos   0 %  alle mnd paa:  24 mnd, med  +26.9 % (grunn +25.5), pos 100 %
+   h 36  foerste:   ingen episoder                             andre:  1 ep, med  +21.3 % (grunn +37.1), pos 100 %
+         kontroll:  1 ep, med   +9.5 % (grunn +22.1), pos 100 %  alle mnd paa:  19 mnd, med  +52.5 % (grunn +35.3), pos 100 %
+   h 60  foerste:   ingen episoder                             andre:   ingen episoder                           
+         kontroll:   ingen episoder                             alle mnd paa: ingen maaneder
+   K1 hovedutfallet, begge halvdeler, 12 og 24 mnd: for faa episoder    K2 kontrollutfallet, 12 og 24 mnd: for faa episoder
+
+----------------------------------------------------------------------------------------------------------------
+Ad >= 75:   62 maaneder paa, 2 episoder ['2017-04', '2021-06'], paa i dag: nei
+----------------------------------------------------------------------------------------------------------------
+   h  1  foerste:  1 ep, med   -1.7 % (grunn  +1.3), pos   0 %  andre:  1 ep, med   +0.7 % (grunn  +1.2), pos 100 %
+         kontroll:  2 ep, med   +1.6 % (grunn  +0.9), pos 100 %  alle mnd paa:  62 mnd, med   +1.1 % (grunn  +1.3), pos  63 %
+   h  3  foerste:  1 ep, med   +4.2 % (grunn  +4.2), pos 100 %  andre:  1 ep, med   +5.2 % (grunn  +2.5), pos 100 %
+         kontroll:  2 ep, med   +3.5 % (grunn  +2.2), pos 100 %  alle mnd paa:  62 mnd, med   +1.7 % (grunn  +3.5), pos  68 %
+   h  6  foerste:  1 ep, med  +12.2 % (grunn  +7.8), pos 100 %  andre:  1 ep, med   +3.6 % (grunn  +5.3), pos 100 %
+         kontroll:  2 ep, med   -1.3 % (grunn  +3.4), pos  50 %  alle mnd paa:  62 mnd, med   +3.2 % (grunn  +6.7), pos  66 %
+   h  9  foerste:  1 ep, med  +15.4 % (grunn +12.4), pos 100 %  andre:  1 ep, med   +9.3 % (grunn  +9.3), pos 100 %
+         kontroll:  2 ep, med   -1.0 % (grunn  +5.9), pos  50 %  alle mnd paa:  62 mnd, med   +4.3 % (grunn +10.3), pos  65 %
+   h 12  foerste:  1 ep, med  +23.3 % (grunn +15.8), pos 100 %  andre:  1 ep, med  +10.5 % (grunn +11.5), pos 100 %
+         kontroll:  2 ep, med   -4.4 % (grunn  +9.7), pos  50 %  alle mnd paa:  62 mnd, med   +4.7 % (grunn +14.0), pos  66 %
+   h 24  foerste:  1 ep, med  +20.0 % (grunn +25.4), pos 100 %  andre:  1 ep, med   +9.8 % (grunn +25.8), pos 100 %
+         kontroll:  2 ep, med   -9.0 % (grunn +14.4), pos   0 %  alle mnd paa:  62 mnd, med  +21.8 % (grunn +25.5), pos  89 %
+   h 36  foerste:  1 ep, med  +12.2 % (grunn +34.7), pos 100 %  andre:  1 ep, med  +28.7 % (grunn +37.1), pos 100 %
+         kontroll:  2 ep, med   -3.1 % (grunn +22.1), pos  50 %  alle mnd paa:  56 mnd, med  +35.3 % (grunn +35.3), pos 100 %
+   h 60  foerste:  1 ep, med  +81.2 % (grunn +70.0), pos 100 %  andre:  1 ep, med  +77.9 % (grunn +78.4), pos 100 %
+         kontroll:  2 ep, med  +47.8 % (grunn +47.6), pos 100 %  alle mnd paa:  32 mnd, med  +62.3 % (grunn +72.4), pos 100 %
+   K1 hovedutfallet, begge halvdeler, 12 og 24 mnd: for faa episoder    K2 kontrollutfallet, 12 og 24 mnd: for faa episoder
+
+----------------------------------------------------------------------------------------------------------------
+A og Ad >= 80:   24 maaneder paa, 1 episoder ['2022-04'], paa i dag: nei
+----------------------------------------------------------------------------------------------------------------
+   h  1  foerste:   ingen episoder                             andre:  1 ep, med   -9.1 % (grunn  +1.2), pos   0 %
+         kontroll:  1 ep, med  -12.1 % (grunn  +0.9), pos   0 %  alle mnd paa:  24 mnd, med   +1.1 % (grunn  +1.3), pos  62 %
+   h  3  foerste:   ingen episoder                             andre:  1 ep, med   -3.0 % (grunn  +2.5), pos   0 %
+         kontroll:  1 ep, med   -8.3 % (grunn  +2.2), pos   0 %  alle mnd paa:  24 mnd, med   +1.6 % (grunn  +3.5), pos  67 %
+   h  6  foerste:   ingen episoder                             andre:  1 ep, med   -5.2 % (grunn  +5.3), pos   0 %
+         kontroll:  1 ep, med   -9.5 % (grunn  +3.4), pos   0 %  alle mnd paa:  24 mnd, med   +4.2 % (grunn  +6.7), pos  83 %
+   h  9  foerste:   ingen episoder                             andre:  1 ep, med   -3.6 % (grunn  +9.3), pos   0 %
+         kontroll:  1 ep, med  -12.5 % (grunn  +5.9), pos   0 %  alle mnd paa:  24 mnd, med   +7.8 % (grunn +10.3), pos  88 %
+   h 12  foerste:   ingen episoder                             andre:  1 ep, med   -6.9 % (grunn +11.5), pos   0 %
+         kontroll:  1 ep, med  -21.6 % (grunn  +9.7), pos   0 %  alle mnd paa:  24 mnd, med   +9.8 % (grunn +14.0), pos  92 %
+   h 24  foerste:   ingen episoder                             andre:  1 ep, med  +11.9 % (grunn +25.8), pos 100 %
+         kontroll:  1 ep, med   -0.5 % (grunn +14.4), pos   0 %  alle mnd paa:  24 mnd, med  +26.9 % (grunn +25.5), pos 100 %
+   h 36  foerste:   ingen episoder                             andre:  1 ep, med  +21.3 % (grunn +37.1), pos 100 %
+         kontroll:  1 ep, med   +9.5 % (grunn +22.1), pos 100 %  alle mnd paa:  19 mnd, med  +52.5 % (grunn +35.3), pos 100 %
+   h 60  foerste:   ingen episoder                             andre:   ingen episoder                           
+         kontroll:   ingen episoder                             alle mnd paa: ingen maaneder
+   K1 hovedutfallet, begge halvdeler, 12 og 24 mnd: for faa episoder    K2 kontrollutfallet, 12 og 24 mnd: for faa episoder
+
+----------------------------------------------------------------------------------------------------------------
+Ad >= 80:   59 maaneder paa, 2 episoder ['2018-03', '2021-06'], paa i dag: nei
+----------------------------------------------------------------------------------------------------------------
+   h  1  foerste:  1 ep, med   +1.8 % (grunn  +1.3), pos 100 %  andre:  1 ep, med   +0.7 % (grunn  +1.2), pos 100 %
+         kontroll:  2 ep, med   +0.3 % (grunn  +0.9), pos  50 %  alle mnd paa:  59 mnd, med   +1.3 % (grunn  +1.3), pos  64 %
+   h  3  foerste:  1 ep, med   +4.2 % (grunn  +4.2), pos 100 %  andre:  1 ep, med   +5.2 % (grunn  +2.5), pos 100 %
+         kontroll:  2 ep, med   +1.8 % (grunn  +2.2), pos 100 %  alle mnd paa:  59 mnd, med   +1.7 % (grunn  +3.5), pos  66 %
+   h  6  foerste:  1 ep, med   +3.5 % (grunn  +7.8), pos 100 %  andre:  1 ep, med   +3.6 % (grunn  +5.3), pos 100 %
+         kontroll:  2 ep, med   -6.2 % (grunn  +3.4), pos   0 %  alle mnd paa:  59 mnd, med   +2.9 % (grunn  +6.7), pos  64 %
+   h  9  foerste:  1 ep, med   -2.9 % (grunn +12.4), pos   0 %  andre:  1 ep, med   +9.3 % (grunn  +9.3), pos 100 %
+         kontroll:  2 ep, med   -5.7 % (grunn  +5.9), pos   0 %  alle mnd paa:  59 mnd, med   +3.7 % (grunn +10.3), pos  63 %
+   h 12  foerste:  1 ep, med   +2.4 % (grunn +15.8), pos 100 %  andre:  1 ep, med  +10.5 % (grunn +11.5), pos 100 %
+         kontroll:  2 ep, med   -4.2 % (grunn  +9.7), pos  50 %  alle mnd paa:  59 mnd, med   +3.7 % (grunn +14.0), pos  64 %
+   h 24  foerste:  1 ep, med   -9.9 % (grunn +25.4), pos   0 %  andre:  1 ep, med   +9.8 % (grunn +25.8), pos 100 %
+         kontroll:  2 ep, med  -10.6 % (grunn +14.4), pos   0 %  alle mnd paa:  59 mnd, med  +21.8 % (grunn +25.5), pos  88 %
+   h 36  foerste:  1 ep, med  +25.2 % (grunn +34.7), pos 100 %  andre:  1 ep, med  +28.7 % (grunn +37.1), pos 100 %
+         kontroll:  2 ep, med  +18.7 % (grunn +22.1), pos  50 %  alle mnd paa:  54 mnd, med  +36.2 % (grunn +35.3), pos 100 %
+   h 60  foerste:  1 ep, med  +42.6 % (grunn +70.0), pos 100 %  andre:  1 ep, med  +77.9 % (grunn +78.4), pos 100 %
+         kontroll:  2 ep, med  +34.4 % (grunn +47.6), pos 100 %  alle mnd paa:  30 mnd, med  +60.4 % (grunn +72.4), pos 100 %
+   K1 hovedutfallet, begge halvdeler, 12 og 24 mnd: for faa episoder    K2 kontrollutfallet, 12 og 24 mnd: for faa episoder
+
+----------------------------------------------------------------------------------------------------------------
+A og Ad >= 85:   22 maaneder paa, 1 episoder ['2022-04'], paa i dag: nei
+----------------------------------------------------------------------------------------------------------------
+   h  1  foerste:   ingen episoder                             andre:  1 ep, med   -9.1 % (grunn  +1.2), pos   0 %
+         kontroll:  1 ep, med  -12.1 % (grunn  +0.9), pos   0 %  alle mnd paa:  22 mnd, med   +1.1 % (grunn  +1.3), pos  64 %
+   h  3  foerste:   ingen episoder                             andre:  1 ep, med   -3.0 % (grunn  +2.5), pos   0 %
+         kontroll:  1 ep, med   -8.3 % (grunn  +2.2), pos   0 %  alle mnd paa:  22 mnd, med   +1.6 % (grunn  +3.5), pos  64 %
+   h  6  foerste:   ingen episoder                             andre:  1 ep, med   -5.2 % (grunn  +5.3), pos   0 %
+         kontroll:  1 ep, med   -9.5 % (grunn  +3.4), pos   0 %  alle mnd paa:  22 mnd, med   +3.5 % (grunn  +6.7), pos  82 %
+   h  9  foerste:   ingen episoder                             andre:  1 ep, med   -3.6 % (grunn  +9.3), pos   0 %
+         kontroll:  1 ep, med  -12.5 % (grunn  +5.9), pos   0 %  alle mnd paa:  22 mnd, med   +7.2 % (grunn +10.3), pos  86 %
+   h 12  foerste:   ingen episoder                             andre:  1 ep, med   -6.9 % (grunn +11.5), pos   0 %
+         kontroll:  1 ep, med  -21.6 % (grunn  +9.7), pos   0 %  alle mnd paa:  22 mnd, med  +10.6 % (grunn +14.0), pos  91 %
+   h 24  foerste:   ingen episoder                             andre:  1 ep, med  +11.9 % (grunn +25.8), pos 100 %
+         kontroll:  1 ep, med   -0.5 % (grunn +14.4), pos   0 %  alle mnd paa:  22 mnd, med  +26.3 % (grunn +25.5), pos 100 %
+   h 36  foerste:   ingen episoder                             andre:  1 ep, med  +21.3 % (grunn +37.1), pos 100 %
+         kontroll:  1 ep, med   +9.5 % (grunn +22.1), pos 100 %  alle mnd paa:  19 mnd, med  +52.5 % (grunn +35.3), pos 100 %
+   h 60  foerste:   ingen episoder                             andre:   ingen episoder                           
+         kontroll:   ingen episoder                             alle mnd paa: ingen maaneder
+   K1 hovedutfallet, begge halvdeler, 12 og 24 mnd: for faa episoder    K2 kontrollutfallet, 12 og 24 mnd: for faa episoder
+
+----------------------------------------------------------------------------------------------------------------
+Ad >= 85:   54 maaneder paa, 2 episoder ['2018-05', '2021-07'], paa i dag: nei
+----------------------------------------------------------------------------------------------------------------
+   h  1  foerste:  1 ep, med   +2.0 % (grunn  +1.3), pos 100 %  andre:  1 ep, med   +1.9 % (grunn  +1.2), pos 100 %
+         kontroll:  2 ep, med   -0.2 % (grunn  +0.9), pos  50 %  alle mnd paa:  54 mnd, med   +1.3 % (grunn  +1.3), pos  63 %
+   h  3  foerste:  1 ep, med   +6.7 % (grunn  +4.2), pos 100 %  andre:  1 ep, med   +3.5 % (grunn  +2.5), pos 100 %
+         kontroll:  2 ep, med   -2.2 % (grunn  +2.2), pos  50 %  alle mnd paa:  54 mnd, med   +1.7 % (grunn  +3.5), pos  67 %
+   h  6  foerste:  1 ep, med   -9.1 % (grunn  +7.8), pos   0 %  andre:  1 ep, med   +5.3 % (grunn  +5.3), pos 100 %
+         kontroll:  2 ep, med   -5.9 % (grunn  +3.4), pos   0 %  alle mnd paa:  54 mnd, med   +2.9 % (grunn  +6.7), pos  67 %
+   h  9  foerste:  1 ep, med   -1.8 % (grunn +12.4), pos   0 %  andre:  1 ep, med  +12.7 % (grunn  +9.3), pos 100 %
+         kontroll:  2 ep, med   -2.8 % (grunn  +5.9), pos  50 %  alle mnd paa:  54 mnd, med   +4.3 % (grunn +10.3), pos  67 %
+   h 12  foerste:  1 ep, med   -1.7 % (grunn +15.8), pos   0 %  andre:  1 ep, med   +9.4 % (grunn +11.5), pos 100 %
+         kontroll:  2 ep, med   -5.4 % (grunn  +9.7), pos  50 %  alle mnd paa:  54 mnd, med   +4.2 % (grunn +14.0), pos  63 %
+   h 24  foerste:  1 ep, med   -9.5 % (grunn +25.4), pos   0 %  andre:  1 ep, med  +10.0 % (grunn +25.8), pos 100 %
+         kontroll:  2 ep, med   -7.0 % (grunn +14.4), pos  50 %  alle mnd paa:  54 mnd, med  +22.0 % (grunn +25.5), pos  91 %
+   h 36  foerste:  1 ep, med  +27.5 % (grunn +34.7), pos 100 %  andre:  1 ep, med  +26.1 % (grunn +37.1), pos 100 %
+         kontroll:  2 ep, med  +22.3 % (grunn +22.1), pos  50 %  alle mnd paa:  49 mnd, med  +38.5 % (grunn +35.3), pos 100 %
+   h 60  foerste:  1 ep, med  +38.1 % (grunn +70.0), pos 100 %  andre:  1 ep, med  +85.5 % (grunn +78.4), pos 100 %
+         kontroll:  2 ep, med  +36.9 % (grunn +47.6), pos 100 %  alle mnd paa:  25 mnd, med  +59.7 % (grunn +72.4), pos 100 %
+   K1 hovedutfallet, begge halvdeler, 12 og 24 mnd: for faa episoder    K2 kontrollutfallet, 12 og 24 mnd: for faa episoder
+
+----------------------------------------------------------------------------------------------------------------
+A og Ad >= 90:   18 maaneder paa, 1 episoder ['2022-05'], paa i dag: nei
+----------------------------------------------------------------------------------------------------------------
+   h  1  foerste:   ingen episoder                             andre:  1 ep, med   +7.1 % (grunn  +1.2), pos 100 %
+         kontroll:  1 ep, med   +7.7 % (grunn  +0.9), pos 100 %  alle mnd paa:  18 mnd, med   +1.1 % (grunn  +1.3), pos  67 %
+   h  3  foerste:   ingen episoder                             andre:  1 ep, med   -5.8 % (grunn  +2.5), pos   0 %
+         kontroll:  1 ep, med  -16.3 % (grunn  +2.2), pos   0 %  alle mnd paa:  18 mnd, med   +1.7 % (grunn  +3.5), pos  72 %
+   h  6  foerste:   ingen episoder                             andre:  1 ep, med   +1.6 % (grunn  +5.3), pos 100 %
+         kontroll:  1 ep, med   +0.1 % (grunn  +3.4), pos 100 %  alle mnd paa:  18 mnd, med   +3.5 % (grunn  +6.7), pos  83 %
+   h  9  foerste:   ingen episoder                             andre:  1 ep, med   +2.0 % (grunn  +9.3), pos 100 %
+         kontroll:  1 ep, med   -5.2 % (grunn  +5.9), pos   0 %  alle mnd paa:  18 mnd, med   +7.9 % (grunn +10.3), pos  89 %
+   h 12  foerste:   ingen episoder                             andre:  1 ep, med   +3.7 % (grunn +11.5), pos 100 %
+         kontroll:  1 ep, med   -6.5 % (grunn  +9.7), pos   0 %  alle mnd paa:  18 mnd, med  +10.6 % (grunn +14.0), pos  94 %
+   h 24  foerste:   ingen episoder                             andre:  1 ep, med  +21.5 % (grunn +25.8), pos 100 %
+         kontroll:  1 ep, med   +9.3 % (grunn +14.4), pos 100 %  alle mnd paa:  18 mnd, med  +25.1 % (grunn +25.5), pos 100 %
+   h 36  foerste:   ingen episoder                             andre:  1 ep, med  +38.5 % (grunn +37.1), pos 100 %
+         kontroll:  1 ep, med  +30.4 % (grunn +22.1), pos 100 %  alle mnd paa:  17 mnd, med  +52.5 % (grunn +35.3), pos 100 %
+   h 60  foerste:   ingen episoder                             andre:   ingen episoder                           
+         kontroll:   ingen episoder                             alle mnd paa: ingen maaneder
+   K1 hovedutfallet, begge halvdeler, 12 og 24 mnd: for faa episoder    K2 kontrollutfallet, 12 og 24 mnd: for faa episoder
+
+----------------------------------------------------------------------------------------------------------------
+Ad >= 90:   45 maaneder paa, 2 episoder ['2018-05', '2021-08'], paa i dag: nei
+----------------------------------------------------------------------------------------------------------------
+   h  1  foerste:  1 ep, med   +2.0 % (grunn  +1.3), pos 100 %  andre:  1 ep, med   +2.5 % (grunn  +1.2), pos 100 %
+         kontroll:  2 ep, med   +4.6 % (grunn  +0.9), pos 100 %  alle mnd paa:  45 mnd, med   +1.3 % (grunn  +1.3), pos  64 %
+   h  3  foerste:  1 ep, med   +6.7 % (grunn  +4.2), pos 100 %  andre:  1 ep, med   +3.3 % (grunn  +2.5), pos 100 %
+         kontroll:  2 ep, med   +2.3 % (grunn  +2.2), pos  50 %  alle mnd paa:  45 mnd, med   +1.7 % (grunn  +3.5), pos  67 %
+   h  6  foerste:  1 ep, med   -9.1 % (grunn  +7.8), pos   0 %  andre:  1 ep, med   +8.4 % (grunn  +5.3), pos 100 %
+         kontroll:  2 ep, med   -1.2 % (grunn  +3.4), pos  50 %  alle mnd paa:  45 mnd, med   +2.9 % (grunn  +6.7), pos  64 %
+   h  9  foerste:  1 ep, med   -1.8 % (grunn +12.4), pos   0 %  andre:  1 ep, med   +0.6 % (grunn  +9.3), pos 100 %
+         kontroll:  2 ep, med   -6.3 % (grunn  +5.9), pos  50 %  alle mnd paa:  45 mnd, med   +4.3 % (grunn +10.3), pos  67 %
+   h 12  foerste:  1 ep, med   -1.7 % (grunn +15.8), pos   0 %  andre:  1 ep, med   -5.2 % (grunn +11.5), pos   0 %
+         kontroll:  2 ep, med  -12.0 % (grunn  +9.7), pos  50 %  alle mnd paa:  45 mnd, med   +3.7 % (grunn +14.0), pos  64 %
+   h 24  foerste:  1 ep, med   -9.5 % (grunn +25.4), pos   0 %  andre:  1 ep, med  +11.0 % (grunn +25.8), pos 100 %
+         kontroll:  2 ep, med   -3.9 % (grunn +14.4), pos  50 %  alle mnd paa:  45 mnd, med  +21.3 % (grunn +25.5), pos  89 %
+   h 36  foerste:  1 ep, med  +27.5 % (grunn +34.7), pos 100 %  andre:  1 ep, med  +21.7 % (grunn +37.1), pos 100 %
+         kontroll:  2 ep, med  +24.2 % (grunn +22.1), pos  50 %  alle mnd paa:  43 mnd, med  +37.2 % (grunn +35.3), pos 100 %
+   h 60  foerste:  1 ep, med  +38.1 % (grunn +70.0), pos 100 %  andre:  1 ep, med  +78.4 % (grunn +78.4), pos 100 %
+         kontroll:  2 ep, med  +36.7 % (grunn +47.6), pos 100 %  alle mnd paa:  19 mnd, med  +53.9 % (grunn +72.4), pos 100 %
+   K1 hovedutfallet, begge halvdeler, 12 og 24 mnd: for faa episoder    K2 kontrollutfallet, 12 og 24 mnd: for faa episoder
+   K3 A og Ad >= T:  ingen bestaar   (K1/K2: 70: for faa episoder/for faa episoder, 75: for faa episoder/for faa episoder, 80: for faa episoder/for faa episoder, 85: for faa episoder/for faa episoder, 90: for faa episoder/for faa episoder)
+   K3 Ad >= T:  ingen bestaar   (K1/K2: 70: for faa episoder/for faa episoder, 75: for faa episoder/for faa episoder, 80: for faa episoder/for faa episoder, 85: for faa episoder/for faa episoder, 90: for faa episoder/for faa episoder)
+
+   TILLEGG b, hele WorldPERatio-serien (ukjent kilde foer 2010-11), utfall OBX.OL, avgjoer ingenting:
+   P/E 1994-12 til 2026-11, skaar fra 1999-11, utfall fra 2004-09
+   A og Ad >= 70   h 12:  4 ep, med  +10.6 % (grunn +14.5), pos  50 %   h 24:  4 ep, med  +15.5 % (grunn +24.3), pos  75 %
+   Ad >= 70        h 12:  2 ep, med  -26.4 % (grunn +14.5), pos   0 %   h 24:  2 ep, med   +0.2 % (grunn +24.3), pos  50 %
+   A og Ad >= 75   h 12:  4 ep, med  +10.6 % (grunn +14.5), pos  50 %   h 24:  4 ep, med  +15.5 % (grunn +24.3), pos  75 %
+   Ad >= 75        h 12:  3 ep, med   -8.7 % (grunn +14.5), pos  33 %   h 24:  3 ep, med  +14.5 % (grunn +24.3), pos  67 %
+   A og Ad >= 80   h 12:  4 ep, med   +3.2 % (grunn +14.5), pos  50 %   h 24:  4 ep, med   +0.2 % (grunn +24.3), pos  50 %
+   Ad >= 80        h 12:  5 ep, med  +15.0 % (grunn +14.5), pos  60 %   h 24:  5 ep, med  +16.5 % (grunn +24.3), pos  80 %
+   A og Ad >= 85   h 12:  3 ep, med   +3.6 % (grunn +14.5), pos  67 %   h 24:  3 ep, med  +23.8 % (grunn +24.3), pos  67 %
+   Ad >= 85        h 12:  5 ep, med  +15.0 % (grunn +14.5), pos  60 %   h 24:  5 ep, med  +16.5 % (grunn +24.3), pos  80 %
+   A og Ad >= 90   h 12:  3 ep, med   +3.6 % (grunn +14.5), pos  67 %   h 24:  3 ep, med  +23.8 % (grunn +24.3), pos  67 %
+   Ad >= 90        h 12:  4 ep, med   +3.2 % (grunn +14.5), pos  50 %   h 24:  4 ep, med   +0.2 % (grunn +24.3), pos  50 %
+
+   Bestaatt betyr et forslag. Sonden endrer ingenting paa bordet.
+
+Lagret C:\Users\FrodeMidjo\kode\syklusbordet-data\sonder\indekser_ndx_oslo.json

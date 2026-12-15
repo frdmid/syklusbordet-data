@@ -195,6 +195,56 @@ ikke prøvd mot antall episoder før kjøring. Sonden skiller nå «for få
 episoder» fra «prøvd og falt». En ny test med andre krav er en ny,
 forhåndsregistrert sonde, ikke en ny kjøring av denne.
 
+## Sonden: Nasdaq-100 og Oslo
+
+Frodes bestilling: «Kjør sonder for nasdaq og oslo også». Sonden
+`sonde_kjor_indekser_ndx_oslo.py` har utskrift i
+`sonder/indekser_ndx_oslo.txt` og `.json`. Kravene er de samme som i
+CAPE-sonden, og formene, nivåene og holdetidene er de samme.
+
+- **Signal:** bordets A og Ad på log(P/E) fra WorldPERatio, bare i
+  fondsperioden.
+- **Utfall, nominelt i fondets valuta:**
+  - Nasdaq-100: hovedutfall QQQ med utbytte, kontroll ^NDX.
+  - Oslo: hovedutfall OSEBX.OL med utbytte (fra 2013), kontroll NORW.
+- **Tid:** P/E-en er regnet på amerikanske sluttkurser, som er kjent
+  tidligst 22:00 norsk tid (21:00 i ukene USA og Europa har ulik sommertid).
+  Oslo er da stengt, så signalet handles ved utgangen av måneden etter.
+  `tidskontroll.py` ble kjørt først og ga 0 feil.
+
+**Episodene ble talt før kriteriene ble skrevet**, uten å se på utfallene.
+Nasdaq-100 har 3 episoder (2004, oktober 2008 og 2010), alle i første
+halvdel, og Norge har 1 til 2 (2017/2018, 2021/2022). Kravet om fire
+episoder per halvdel kan derfor ikke prøves, og sonden er i praksis
+beskrivende. Det står i toppen av fila. Kravene ble ikke endret.
+
+**Resultat: ingen nivåer anbefales, og tallene peker heller ikke mot et
+signal.**
+
+| Regel | Utfall | Episoder, 12 / 24 mnd | Alle måneder signalet sto på, 12 / 24 mnd | Grunnrate, 12 / 24 mnd |
+|---|---|---|---|---|
+| Nasdaq «A og Ad ≥ 80» | QQQ | 3 ep: +34,6 / +52,9 % | 37 mnd: +10,2 / +22,0 % | +19,0 / +35,6 % |
+| Norge «A og Ad ≥ 80» | OSEBX | 1 ep (2022-04): −6,9 / +11,9 % | 24 mnd: +9,8 / +26,9 % | +14,0 / +25,5 % |
+| Norge «Ad ≥ 80» | OSEBX | 2 ep: +2,4 og +10,5 / −9,9 og +9,8 % | 59 mnd: +3,7 / +21,8 % | +14,0 / +25,5 % |
+
+(Episodenes egne grunnrater per halvdel står i utskriften. For Nasdaq er den
++12,9 og +27,0 prosent.)
+
+- **Nasdaq:** episodene ser sterke ut, men en av dem er bunnen i oktober
+  2008. Signalet sto på i lange perioder (2004 til 2007 og 2010 til 2012), og
+  tar man alle de månedene, lå QQQ under grunnraten. Kontrollen på
+  WorldPERatios hele serie fra 1990 (der kilden før 1999 er ukjent) er
+  dårligere: «Ad ≥ 70» slo til i desember 2000, midt i fallet etter
+  IT-boblen, og ga −40 prosent på 12 måneder.
+- **Oslo:** én eller to episoder, og de ligger under grunnraten. Månedene
+  signalet sto på, ligger også under på 12 måneder og rundt grunnraten på 24.
+  Kontrollen med WorldPERatios hele serie mot OBX fra 2004 (3 til 5
+  episoder) er blandet og stort sett under grunnraten.
+
+Kort sagt: med de gratis dataene som finnes, er P/E-historikken for Nasdaq
+og Norge for kort til bordets krav, og det som kan ses, gir ingen grunn til
+å lete videre etter et nivå.
+
 ## Hvis den skal på bordet
 
 1. Frode avgjør om den skal med, og med hvilke indekser.
