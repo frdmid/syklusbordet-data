@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 09.12.2026 09:43.
+Sist oppdatert 15.12.2026 13:32.
 
 - **MASSE ER BYGGET SOM KONTEKSTMODUL, 09.12.2026** (Frodes bestilling «Bygg
   masse som kontekstmodul»), etter mønsteret til gullgruvene og uten å røre
@@ -185,7 +185,9 @@ Sist oppdatert 09.12.2026 09:43.
   12 mandager over 1,5 prosent i to og et halvt år, p = 0,19. **Mandagsvinduet
   utvides ikke.** Teksten på Hydro-fanen er rettet: signalet `alu` har nå
   feltet `ingen_dag`, og på mandager sier bordet at CME har vært stengt siden
-  fredag 23:00 og at samleren ikke skal kjøres på nytt.
+  fredag 23:00 og at samleren ikke skal kjøres på nytt. **Fra 15.12.2026 vet
+  også rutinetekstene 07:30, 08:45 og 08:55 det**, så mandagen meldes ikke
+  lenger som en feil hos Yahoo.
 - **SHANGHAI STÅR FØRST** på bordet, i varselet 07:30 og i rutinetekstene
   fra 02.12.2026 17:22 (Frodes beslutning: «Det er det mest interessante»). I samleren
   sorteres `SIGNALER` og `REGLER` etter `REKKEFOLGE_SIGNAL` og
@@ -771,6 +773,26 @@ Sist oppdatert 09.12.2026 09:43.
 - **Eldre innslag:** `notater/logg/<år>-<mnd>.md`, en fil per måned.
 
 ---
+
+### 15.12.2026 13:32, Claude Code
+
+**MANDAGSREGELEN FOR CME-ALUMINIUM ER LAGT INN I RUTINETEKSTENE.** Frode
+spurte mandag 14.12 hvorfor Nattsignaler ikke hadde data. Svaret: 08:45-rutinen
+skrev ferske tall kl. 08:47 (versjon 33), men varselet meldte at alu «mangler
+tall fra Yahoo». Det var feil diagnose. Alu har aldri tall på mandager, fordi
+CME er stengt fra fredag kveld og vinduet som starter søndag 17:00 ikke har
+noen startkurs (se punktet i «Status nå»). Bordet visste det, rutinetekstene
+gjorde det ikke. Nå har `notater/rutiner/nattsignaler_0730.txt`,
+`nattsignaler_0845.txt` og `nattsignaler_0855.txt` en setning ved siden av
+unntaket for kinesiske helligdager: alu uten tall på en mandag er ikke en feil,
+si det i en linje og meld det ikke som feil hos Yahoo. 08:55 har også fått en
+linje i steg 2. Ingen kode er endret.
+
+**Den andre økten må vite:** endringen virker først når den er på main, fordi
+rutinene henter tekstene derfra. Ikke undersøkt: dokumentet `dram` er rundt
+450 kB, og databasens oppgitte grense for sider er 256 kB. Skrivingen gikk
+bra, men om siden får lest dokumentet, er ikke sjekket. OVERGANG-avsnittene i
+tekstene viser fortsatt til en gren som er flettet inn; de er ikke ryddet.
 
 ### 09.12.2026 09:43, Claude Code
 

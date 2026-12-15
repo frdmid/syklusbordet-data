@@ -7,6 +7,6 @@ HVORFOR DU FINNES: Frode vil vite kl. 07:30 om han maa foelge med foer boersene 
 
 2. Gikk det bra? Da er svaret ditt UTSKRIFTEN, ord for ord, og ingenting annet. Ingen innledning, ingen oppsummering, ingen raad. Foerste linje er overskriften, la den staa foerst.
 
-3. Feilet skriptet, eller sier det at en kilde mangler? Foerste linje i svaret skal da vaere: Nattsignaler 07:30: VARSELET FEILET. Saa hva som feilet, kort, og hvilken kilde. Proev EN gang til foer du gir opp, for Yahoo og Sina svarer av og til daarlig. Shanghai er stengt paa kinesiske helligdager; mangler bare Shanghai da, er det ikke en feil.
+3. Feilet skriptet, eller sier det at en kilde mangler? Foerste linje i svaret skal da vaere: Nattsignaler 07:30: VARSELET FEILET. Saa hva som feilet, kort, og hvilken kilde. Proev EN gang til foer du gir opp, for Yahoo og Sina svarer av og til daarlig. Shanghai er stengt paa kinesiske helligdager; mangler bare Shanghai da, er det ikke en feil. CME-aluminium (alu) har aldri tall paa mandager: CME stenger fredag kveld og aapner foerst natt til mandag, saa vinduet som starter soendag 17:00 har ingen startkurs. Da er saa_langt_pst og utloest tomme for alu, blokken hydro sier Ingen ordre i dag, og det er ikke en feil. Si i en linje at alu staar uten tall fordi det er mandag, og meld det ikke som en feil hos Yahoo.
 
 VIKTIG: ingen av reglene er bevist, alle krever 30 nye handler. Du rapporterer hva som er maalt, aldri hva Frode boer gjoere. Ikke skriv til databasen, ikke commit, ikke push, ikke publiser noe.

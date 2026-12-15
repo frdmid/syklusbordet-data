@@ -12,7 +12,7 @@ OVERGANG: shfe og hydro_shfe kom 02.12.2026 og virker foerst naar grenen claude/
 
 1. Les dokumentet dram i samlingen data med artifact-databaseverktoeyet, med out_dir /tmp/forrige, saa du har baade versjonen og en fil paa /tmp/forrige/data/dram.json. Se paa feltet laget (aaaa-mm-dd tt:mm).
 
-2. ER DET FRA I DAG, og klokkeslettet 08:00 eller senere? Da har morgenrutinen gjort jobben. Svar med EN linje per signal, Shanghai foerst: at tallene er paa plass, klokkeslettet, saa_langt_pst i prosent og om det er over grensen (1,0 for shfe, 3,0 for perp, 1,6 for alu). Ligger en bevegelse naermere grensen enn 0,5 prosentpoeng (0,3 for shfe), si det saerskilt: perp og alu lukkes 09:00, shfe 08:00 om vinteren og 09:00 om sommeren. Gjoer ingenting mer.
+2. ER DET FRA I DAG, og klokkeslettet 08:00 eller senere? Da har morgenrutinen gjort jobben. Svar med EN linje per signal, Shanghai foerst: at tallene er paa plass, klokkeslettet, saa_langt_pst i prosent og om det er over grensen (1,0 for shfe, 3,0 for perp, 1,6 for alu). Ligger en bevegelse naermere grensen enn 0,5 prosentpoeng (0,3 for shfe), si det saerskilt: perp og alu lukkes 09:00, shfe 08:00 om vinteren og 09:00 om sommeren. Paa mandager har alu ikke tall, og det er ventet (se steg 3b). Gjoer ingenting mer.
 
 3. MANGLER DE? Da har morgenrutinen ikke skrevet. Du henter selv, med en gang:
    a. python3 dram_dashbord.py /tmp/forrige/data/dram.json
@@ -23,7 +23,7 @@ OVERGANG: shfe og hydro_shfe kom 02.12.2026 og virker foerst naar grenen claude/
    - perp.mark er et tall over 0
    - listen instrumenter har FEM blokker (hydro_shfe, dram, nod, aq, hydro; eller fire, se OVERGANG), og hver har kurs.siste som tall over 0
    - for hvert papir har dager[papir] minst like mange rader som i det gamle dokumentet
-   Mangler noe, skriv INGENTING og si i en linje hva som manglet og hvilken kilde som svarte daarlig. Har EN av blokkene eller ETT av signalene feil, men resten er i orden, skriv likevel og si hva som feilet. Shanghai er stengt paa kinesiske helligdager; mangler shfe da tall, er det ikke en feil.
+   Mangler noe, skriv INGENTING og si i en linje hva som manglet og hvilken kilde som svarte daarlig. Har EN av blokkene eller ETT av signalene feil, men resten er i orden, skriv likevel og si hva som feilet. Shanghai er stengt paa kinesiske helligdager; mangler shfe da tall, er det ikke en feil. CME-aluminium (alu) har aldri tall paa mandager: CME stenger fredag kveld og aapner foerst natt til mandag, saa vinduet som starter soendag 17:00 har ingen startkurs. Da er saa_langt_pst og utloest tomme for alu, blokken hydro sier Ingen ordre i dag, og det er ikke en feil. Si i en linje at alu staar uten tall fordi det er mandag, og meld det ikke som en feil hos Yahoo.
    c. Er alt i orden, skriv hele toppnivaaet til databasen, samlingen data, dokumentet dram, med versjonen fra steg 1.
    d. RYDD FOER DU SVARER: samleren skriver dashbord/dram_data.json i repoet. Naar tallene er i databasen, kjoer git checkout -- dashbord/dram_data.json og sjekk at git status --porcelain er tom. Ellers ber en stop hook deg committe, og da blir svaret om hooken det siste du skriver, og det er det som gaar paa e-post. Ber en hook likevel om commit: ikke commit, og gjenta hele rapporten ordrett som siste melding.
    e. Svar at MORGENRUTINEN IKKE SKREV, hvilken dato tallene sto paa, og at du har hentet selv, med klokkeslett. Ta med alle signalene og om de er over grensen.
