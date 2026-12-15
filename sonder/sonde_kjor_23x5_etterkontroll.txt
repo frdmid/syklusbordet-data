@@ -1,0 +1,52 @@
+1) Treffcellene uten fredag 11.12 (fem dager):
+   NHY    BRENTOIL  A  r seks dager +0.94  uten 11.12 +0.89
+   NHY    XLE       A  r seks dager +0.98  uten 11.12 +0.96
+   EQNR   SP500     A  r seks dager +0.85  uten 11.12 +0.20
+   EQNR   XYZ100    A  r seks dager +0.80  uten 11.12 +0.11
+   EQNR   BRENTOIL  B  r seks dager +0.94  uten 11.12 +0.18
+   EQNR   XLE       B  r seks dager +0.92  uten 11.12 -0.46
+   AKRBP  BRENTOIL  B  r seks dager +0.88  uten 11.12 -0.03
+   AKRBP  XLE       B  r seks dager +0.90  uten 11.12 +0.08
+   VAR    XYZ100    A  r seks dager +0.86  uten 11.12 +0.51
+   VAR    SMH       A  r seks dager +0.81  uten 11.12 +0.58
+   VAR    NVDA      A  r seks dager +0.85  uten 11.12 +0.71
+   VAR    BRENTOIL  B  r seks dager +0.94  uten 11.12 +0.01
+   VAR    XLE       B  r seks dager +0.93  uten 11.12 -0.36
+   SCATC  SMH       A  r seks dager -0.80  uten 11.12 -0.57
+   SCATC  MU        A  r seks dager -0.83  uten 11.12 -0.62
+   SCATC  SP500     B  r seks dager -0.85  uten 11.12 -0.76
+   SCATC  BRENTOIL  B  r seks dager -0.84  uten 11.12 -0.69
+   SCATC  GOLD      B  r seks dager +0.94  uten 11.12 +0.86
+   DNB    SP500     A  r seks dager +0.82  uten 11.12 +0.30
+   DNB    BRENTOIL  A  r seks dager +0.94  uten 11.12 +0.85
+   DNB    XLE       A  r seks dager +0.91  uten 11.12 +0.88
+   DNB    XLE       B  r seks dager +0.90  uten 11.12 +0.39
+   FRO    BRENTOIL  A  r seks dager +0.83  uten 11.12 +0.59
+   ORK    COPPER    B  r seks dager -0.95  uten 11.12 -0.98
+   SUBC   COPPER    A  r seks dager +0.97  uten 11.12 +0.97
+   TGS    BRENTOIL  A  r seks dager +0.96  uten 11.12 +0.96
+   TGS    XLE       A  r seks dager +0.93  uten 11.12 +1.00
+   TGS    XLE       B  r seks dager +0.88  uten 11.12 -0.06
+
+2) Store netter FOER 23/5 (vindu A, til og med 04.12.2026):
+   EQNR   BRENTOIL  over 2.0 %:  38 netter, fortsatte  19, snitt fortegnsjustert oekt +0.09 %, t +0.29
+   EQNR   XLE       over 2.0 %:   4 netter, fortsatte   3, snitt fortegnsjustert oekt +0.67 %, t +0.75
+   EQNR   SP500     over 1.0 %:  17 netter, fortsatte   9, snitt fortegnsjustert oekt +0.09 %, t +0.23
+   AKRBP  BRENTOIL  over 2.0 %:  38 netter, fortsatte  21, snitt fortegnsjustert oekt +0.18 %, t +0.77
+   AKRBP  XLE       over 2.0 %:   4 netter, fortsatte   2, snitt fortegnsjustert oekt +0.68 %, t +0.56
+   AKRBP  SP500     over 1.0 %:  17 netter, fortsatte   9, snitt fortegnsjustert oekt +0.28 %, t +0.83
+   VAR    BRENTOIL  over 2.0 %:  38 netter, fortsatte  23, snitt fortegnsjustert oekt +0.25 %, t +0.98
+   VAR    XLE       over 2.0 %:   4 netter, fortsatte   3, snitt fortegnsjustert oekt +1.16 %, t +1.99
+   VAR    SP500     over 1.0 %:  17 netter, fortsatte  10, snitt fortegnsjustert oekt +0.37 %, t +0.83
+   TGS    BRENTOIL  over 2.0 %:  38 netter, fortsatte  22, snitt fortegnsjustert oekt +0.13 %, t +0.35
+   TGS    XLE       over 2.0 %:   4 netter, fortsatte   2, snitt fortegnsjustert oekt -0.17 %, t -0.16
+   TGS    SP500     over 1.0 %:  17 netter, fortsatte   7, snitt fortegnsjustert oekt +0.25 %, t +0.53
+   DNB    BRENTOIL  over 2.0 %:  38 netter, fortsatte  17, snitt fortegnsjustert oekt +0.06 %, t +0.39
+   DNB    XLE       over 2.0 %:   4 netter, fortsatte   3, snitt fortegnsjustert oekt +0.55 %, t +1.18
+   DNB    SP500     over 1.0 %:  17 netter, fortsatte  10, snitt fortegnsjustert oekt +0.17 %, t +0.76
+   NHY    BRENTOIL  over 2.0 %:  38 netter, fortsatte  22, snitt fortegnsjustert oekt -0.08 %, t -0.27
+   NHY    XLE       over 2.0 %:   4 netter, fortsatte   3, snitt fortegnsjustert oekt +1.57 %, t +1.26
+   NHY    SP500     over 1.0 %:  17 netter, fortsatte   8, snitt fortegnsjustert oekt -0.13 %, t -0.34
+   FRO    BRENTOIL  over 2.0 %:  38 netter, fortsatte  22, snitt fortegnsjustert oekt +0.65 %, t +1.92
+   FRO    XLE       over 2.0 %:   4 netter, fortsatte   3, snitt fortegnsjustert oekt +0.91 %, t +1.41
+   FRO    SP500     over 1.0 %:  17 netter, fortsatte   9, snitt fortegnsjustert oekt +0.04 %, t +0.08

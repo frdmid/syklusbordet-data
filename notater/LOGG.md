@@ -15,7 +15,19 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 15.12.2026 13:32.
+Sist oppdatert 15.12.2026 13:42.
+
+- **23/5-SONDEN, 15.12.2026: INGEN SAMLET ENDRING, ÉN KANDIDAT Å FØLGE.**
+  Frode senket bevisst kravet til observasjoner for å finne kortlivede signaler
+  etter at amerikanske børser gikk til 23/5 (natt til 07.12). Seks Oslo-dager
+  ble målt mot placebouker før 06.12 (`sonde_kjor_23x5.py`, notat
+  `notater/2026-12-15_23x5_sonde.md`). Vindu A (17:00 til 09:00) har 16 treff
+  mot 95-persentilen 14, og vindu B (03:00 til 09:00) 12 mot 15. Nesten alt
+  bæres av fredag 11.12, og Oslo har ikke tidligere fortsatt etter store
+  netter. Eneste kandidat som består alt: **TGS mot Brent-perpen 17:00 til
+  09:00**, r +0,96 også uten 11.12, mot +0,04 før. Men det er tre netter med
+  stigende olje. NOD mot DRAM går feil vei etter 23/5 (r -0,66 i nattøkten).
+  **Yahoo har ikke nattøkten**; bare Hyperliquid-perpene dekker den.
 
 - **MASSE ER BYGGET SOM KONTEKSTMODUL, 09.12.2026** (Frodes bestilling «Bygg
   masse som kontekstmodul»), etter mønsteret til gullgruvene og uten å røre
@@ -773,6 +785,30 @@ Sist oppdatert 15.12.2026 13:32.
 - **Eldre innslag:** `notater/logg/<år>-<mnd>.md`, en fil per måned.
 
 ---
+
+### 15.12.2026 13:42, Claude Code
+
+**23/5-SONDEN: SEKS DAGER MOT PLACEBOUKER.** Frode spurte etter lead-lag-
+signaler som har oppstått eller endret seg siden amerikanske børser gikk til
+23/5, og senket bevisst kravet til antall observasjoner («Jeg vil utnytte edge
+nå»). `sonde_kjor_23x5.py` har kriteriene K1 til K6 øverst, skrevet før
+kjøring. Den måler 10 Hyperliquid-perper mot 20 Oslo-aksjer i to vinduer, og
+sammenligner 07.12 til 14.12 med hver seksdagersperiode før 06.12.
+`tidskontroll.py` ble kjørt først: ADVARSEL bare for eldre sonder, 0 feil.
+`sonde_kjor_23x5_etterkontroll.py` ble skrevet ETTER at resultatet var kjent,
+og står som forklaring, ikke som kriterium. Den viser at fredag 11.12 bærer
+nesten alle treffene, og at Oslo ikke fortsatte etter store netter før 23/5.
+Resultatet står i notatet `notater/2026-12-15_23x5_sonde.md` og i «Status nå».
+
+**Filer:** `sonde_kjor_23x5.py`, `sonde_kjor_23x5_etterkontroll.py`,
+`sonder/sonde_23x5.json`, `sonder/sonde_kjor_23x5.txt`,
+`sonder/sonde_kjor_23x5_etterkontroll.txt`, notatet, `sonder_ferdige.txt`.
+
+**Den andre økten må vite:** Yahoo har ikke den nye nattøkten (null kurser
+02:00 til 10:00 norsk tid), så alt som skal måle den, må bruke perpene.
+Hyperliquid gir bare 5000 timesbarer (rundt sju måneder), så en ny kjøring
+senere har kortere før-periode i starten. Ingenting er registrert, og bordet er
+ikke endret.
 
 ### 15.12.2026 13:32, Claude Code
 

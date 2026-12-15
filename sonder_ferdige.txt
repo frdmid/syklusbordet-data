@@ -120,3 +120,5 @@ sonde_kjor_nye_segmenter
 sonde_kjor_nye_segmenter_diagnose
 sonde_kjor_masse_signal
 sonde_kjor_simulering_200k
+sonde_kjor_23x5
+sonde_kjor_23x5_etterkontroll

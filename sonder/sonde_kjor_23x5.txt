@@ -1,0 +1,63 @@
+SONDE 23/5, laget 2026-12-15 13:40 norsk tid. Etter: 2026-12-07 til 2026-12-14, 6 Oslo-dager.
+
+K2 vindu A: 16 treff av 200 celler. Placebouker: snitt 6.8, 95-persentil 14, 3 % av 118 uker hadde minst like mange.
+
+K2 vindu B: 12 treff av 200 celler. Placebouker: snitt 7.5, 95-persentil 15, 18 % av 119 uker hadde minst like mange.
+K5 okt: b mot SP500-natten etter 23/5 +0.71, foer +0.13, persentil +81 av 139 placebouker
+K5 gap: b mot SP500-natten etter 23/5 +0.47, foer +0.28, persentil +70 av 139 placebouker
+
+Treff og forhaandspar (r = korrelasjon med Oslo-oekten, pct = persentil mot uker foer):
+maal   signal    V  F   r etter   pct  r foer  b etter  r gap e  r gap f  oekt opp  oekt ned n_opp  treff
+DNB    SP500     A        +0.82   +99   +0.03    +1.05    +0.90    +0.28     +0.10     -0.74     3  TREFF
+DNB    BRENTOIL  A        +0.94  +100   +0.09    +0.49    +0.58    -0.26     +0.43     -1.07     3  TREFF
+DNB    XLE       A        +0.91  +100   +0.04    +1.32    +0.67    -0.08     +0.43     -1.07     3  TREFF
+EQNR   SP500     A        +0.85   +99   +0.06    +1.98    +0.35    -0.31     -0.04     -1.99     3  TREFF
+EQNR   XYZ100    A        +0.80   +99   -0.03    +1.35    +0.32    -0.29     -0.16     -1.44     2  TREFF
+FRO    BRENTOIL  A        +0.83  +100   +0.05    +1.03    +0.71    +0.11     +0.08     -2.19     3  TREFF
+NHY    BRENTOIL  A        +0.94  +100   -0.04    +0.48    +0.79    +0.15     +0.59     -1.19     3  TREFF
+NHY    XLE       A        +0.98  +100   +0.01    +1.39    +0.74    +0.06     +0.59     -1.19     3  TREFF
+SCATC  SMH       A        -0.80    +0   +0.23    -0.36    +0.50    +0.10     -0.33     +0.82     2  TREFF
+SCATC  MU        A        -0.83    +1   +0.13    -0.26    +0.43    +0.11     -0.33     +0.82     2  TREFF
+SUBC   COPPER    A        +0.97  +100   +0.22    +0.84    +0.29    +0.16     +1.44     -0.12     2  TREFF
+TGS    BRENTOIL  A  *     +0.96  +100   +0.04    +1.46    +0.59    +0.46     +2.59     -1.83     3  TREFF
+TGS    XLE       A        +0.93   +99   +0.05    +3.94    +0.64    +0.43     +2.59     -1.83     3  TREFF
+VAR    XYZ100    A        +0.86   +99   -0.01    +1.63    +0.54    -0.14     +0.29     -1.57     2  TREFF
+VAR    SMH       A        +0.81   +98   -0.02    +0.86    +0.33    +0.00     +0.29     -1.57     2  TREFF
+VAR    NVDA      A        +0.85   +99   +0.01    +1.11    +0.40    -0.06     +0.18     -2.08     3  TREFF
+AKRBP  BRENTOIL  B  *     +0.88  +100   +0.05    +0.91    +0.64    +0.22     -0.56     -3.65     5  TREFF
+AKRBP  XLE       B  *     +0.90  +100   +0.17    +3.50    +0.76    +0.20     -0.56     -3.65     5  TREFF
+DNB    XLE       B        +0.90   +99   +0.11    +2.74    +0.70    +0.03     +0.07     -2.26     5  TREFF
+EQNR   BRENTOIL  B  *     +0.94  +100   +0.02    +1.40    +0.26    +0.36     -0.24     -4.90     5  TREFF
+EQNR   XLE       B  *     +0.92   +99   +0.13    +5.11    +0.43    +0.29     -0.24     -4.90     5  TREFF
+ORK    COPPER    B        -0.95    +0   -0.01    -0.92    -0.12    -0.02     -0.87     +0.23     2  TREFF
+SCATC  SP500     B        -0.85    +2   +0.04    -2.52    +0.38    +0.22     -0.12     +1.56     4  TREFF
+SCATC  BRENTOIL  B        -0.84    +0   +0.12    -0.59    +0.52    -0.06     +0.15     +1.86     5  TREFF
+SCATC  GOLD      B        +0.94  +100   +0.15    +1.85    -0.80    +0.07     +0.82     -0.33     4  TREFF
+TGS    XLE       B        +0.88   +98   +0.18    +7.90    +0.78    +0.07     +1.55     -5.50     5  TREFF
+VAR    BRENTOIL  B  *     +0.94  +100   +0.00    +1.56    +0.54    +0.32     -0.08     -5.34     5  TREFF
+VAR    XLE       B  *     +0.93  +100   +0.08    +5.81    +0.69    +0.29     -0.08     -5.34     5  TREFF
+AKRBP  BRENTOIL  A  *     +0.77   +99   +0.00    +0.51    +0.88    +0.67     -0.52     -1.63     3  
+AKRBP  XLE       A  *     +0.70   +92   +0.16    +1.28    +0.88    +0.51     -0.52     -1.63     3  
+BORR   BRENTOIL  A  *     +0.67   +90   +0.14    +0.42    -0.78    +0.00     +2.37     +0.34     3  
+EQNR   BRENTOIL  A  *     +0.65   +96   -0.01    +0.62    +0.83    +0.80     -0.39     -1.64     3  
+EQNR   XLE       A  *     +0.59   +92   +0.13    +1.56    +0.84    +0.70     -0.39     -1.64     3  
+NEL    XYZ100    A  *     +0.43   +61   +0.17    +1.55    -0.46    +0.26     +3.30     -0.83     2  
+NHY    COPPER    A  *     +0.17   +41   +0.12    +0.19    +0.37    +0.43     -0.14     -0.38     2  
+NOD    SMH       A  *     -0.44   +17   +0.14    -0.31    +0.90    +0.63     +0.63     +1.07     2  
+NOD    MU        A  *     -0.54   +12   +0.06    -0.27    +0.73    +0.60     +0.63     +1.07     2  
+NOD    NVDA      A  *     -0.28   +24   +0.08    -0.24    +0.94    +0.46     +0.21     +1.63     3  
+NOD    DRAM      A  *     -0.69    +2   +0.13    -0.37    +0.65    +0.60     -0.25     +1.50     2  
+SCATC  XYZ100    A  *     -0.74    +1   +0.17    -0.58    +0.62    +0.14     -0.33     +0.82     2  
+SUBC   BRENTOIL  A  *     +0.14   +72   -0.06    +0.06    +0.74    +0.37     +0.41     +0.39     3  
+VAR    BRENTOIL  A  *     +0.69   +90   +0.02    +0.74    +0.88    +0.69     -0.04     -1.86     3  
+VAR    XLE       A  *     +0.65   +87   +0.19    +1.94    +0.84    +0.58     -0.04     -1.86     3  
+BORR   BRENTOIL  B  *     +0.20   +69   +0.08    +0.20    -0.89    +0.04     +1.54     +0.45     5  
+NEL    XYZ100    B  *     -0.19   +29   +0.00    -1.54    -0.72    +0.22     -0.36     +1.45     3  
+NHY    COPPER    B  *     +0.03   +30   +0.15    +0.06    -0.38    +0.36     +0.15     -0.52     2  
+NOD    SMH       B  *     -0.47    +8   +0.09    -0.62    +0.46    +0.36     +0.21     +1.63     3  
+NOD    MU        B  *     -0.69    +4   +0.05    -0.77    +0.16    +0.30     -0.72     +1.74     2  
+NOD    NVDA      B  *     -0.48   +10   +0.03    -0.52    +0.57    +0.28     +0.21     +1.63     3  
+NOD    DRAM      B  *     -0.66    +4   +0.08    -0.78    +0.28    +0.30     -0.72     +1.74     2  
+SCATC  XYZ100    B  *     -0.65   +10   +0.06    -1.14    +0.14    +0.20     -0.15     +1.02     3  
+SUBC   BRENTOIL  B  *     +0.41   +70   +0.15    +0.25    +0.80    +0.24     +0.50     -0.11     5  
+TGS    BRENTOIL  B  *     +0.80   +96   +0.14    +1.89    +0.72    +0.10     +1.55     -5.50     5  
