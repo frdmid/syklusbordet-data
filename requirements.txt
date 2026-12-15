@@ -20,3 +20,6 @@ requests>=2.31,<3.0
 openpyxl>=3.1,<4.0
 pdfplumber>=0.11,<1.0
 lxml>=5.0,<7.0
+# Fra 15.12.2026: Shillers ie_data.xls (gammelt Excel-format) for
+# kontekst_indekser_d.py og challenger_indekser_d_v1. Lokalt kjorte 2.0.2.
+xlrd>=2.0,<3.0

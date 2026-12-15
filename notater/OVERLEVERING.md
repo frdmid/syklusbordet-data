@@ -82,6 +82,10 @@ sikkerhetskopi tas når stegene der er gjort.
    den kaller Challengerne og til slutt kontekstmodulene laks, regime, uran,
    miners og handel, og fra 12.11.2026 også `miljo_logg.py`,
    `dashbord/bygg.py` og `ukerapport.py`, i den rekkefølgen).
+   Fra 15.12.2026 kjører `kontekst_indekser_d.py` FØR Challengerne (den
+   skriver `serier/indekser_d.json` til challenger_indekser_d_v1 og
+   `indekser_d.json` til dashbordets graf over indeksenes D). Den trenger
+   xlrd, som står i `requirements.txt`.
    Skriptene skriver til repoet gjennom GitHub-API med
    `GITHUB_TOKEN`; commits heter «oppdatert ...» og føres ikke i loggen.
 2. **Rutinen `trig_01HoJvyjwZRq5J4QNcXoFkr3`** («Syklusbordet: oppdater
@@ -142,7 +146,8 @@ kriterium skrives i toppen før kjøring. Ferdig sonde føres i
 ## Dashbordet
 
 - Adresse: https://claude.ai/artifact/5fSPzKWdZhhV1vWB6DNZbF (siste versjon
-  85 per 18.11 (repoveien ryddet ut, databasen er eneste kilde); 84 per
+  92 per 15.12.2026 (grafen over indeksenes D, markedsdokumentet
+  indekser_d); 85 per 18.11 (repoveien ryddet ut, databasen er eneste kilde); 84 per
   18.11 (jsDelivr som reservevei inn, stanset av sandkassen); 83 per 18.11
   (linjen over Datahelse sier hvorfor en reserve ble brukt, og hvilken
   lastelogikk som kjører); 82 per 18.11 (Cache-Control-headeren ute av

@@ -100,6 +100,20 @@ def registrer(rot, spes, idag=None, lager=None):
 def kjor(lager, rot, naa, note=print):
     """Kalles fra shadow_oos.kjor_challengere. Returnerer {id: status}."""
     ut = {}
+    # Fra 15.12.2026 (Frodes bestilling, challenger_indekser_d_v1): data som en
+    # Challenger leser, skrives FOER Challengerne, saa de leser ukens fil og ikke
+    # forrige ukes. kontekst_indekser_d skriver serier/indekser_d.json. En feil
+    # her stopper ingenting; Challengeren ser da at fila er gammel.
+    for navn in ("kontekst_indekser_d",):
+        try:
+            p = os.path.join(rot, f"{navn}.py")
+            if os.path.exists(p) and not os.environ.get("KONTEKST_AV"):
+                spes = importlib.util.spec_from_file_location(navn, p)
+                kl = importlib.util.module_from_spec(spes)
+                spes.loader.exec_module(kl)
+                kl.kjor(lager, note)
+        except Exception as e:
+            note(f"   kontekst {navn} feilet: {type(e).__name__}: {str(e)[:80]}")
     for f in lager.liste(MAPPE):
         if not f.endswith(".json"):
             continue

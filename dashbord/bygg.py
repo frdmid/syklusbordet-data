@@ -49,7 +49,10 @@ SKIP = ("ship_vlcc", "ship_suezmax", "ship_aframax", "ship_kamsarmax",
 # Dokumenter i samlingen marked som hentes fra repoet. alu_tilbud staar med
 # vilje IKKE her, se toppen av fila.
 MARKED = ("vix", "dollar", "endringer", "helse", "gass_b", "laks_biomasse",
-          "regime", "uran_kontrakt", "handel")
+          "regime", "uran_kontrakt", "handel", "indekser_d")
+# indekser_d (15.12.2026, Frodes bestilling «Lag en egen graf for indeksenes D i
+# dashbordet. Historikk fra 1990»): D for S&P 500, Nasdaq-100 og Oslo fra
+# kontekst_indekser_d.py, samme D som challenger_indekser_d_v1 bruker.
 FORBUDT = ("alu_tilbud",)
 # Felt som skal baeres videre hvis de faller bort (rutinens punkt 5).
 BEVAR_TOPP = ("ettersp", "cot", "trend", "rate", "rigg_b", "instrumenter")
@@ -146,7 +149,8 @@ def krav_marked(mid, d, idag, idag_idx):
         return None if isinstance(d.get("rader"), list) and d["rader"] else "rader er tom"
     # de ferske kontekstfilene: samme dato som index.json
     datokrav = {"gass_b": ("endring_12m_logpst",), "laks_biomasse": ("dB",),
-                "regime": (), "uran_kontrakt": ("kontrakt", "spot"), "handel": ()}
+                "regime": (), "uran_kontrakt": ("kontrakt", "spot"), "handel": (),
+                "indekser_d": ()}
     if mid in datokrav:
         for f in datokrav[mid]:
             if not _tall(d.get(f)):
@@ -162,6 +166,11 @@ def krav_marked(mid, d, idag, idag_idx):
                 return "serie er tom"
         if mid == "uran_kontrakt" and not (isinstance(d.get("serie"), list) and d["serie"]):
             return "serie er tom"
+        if mid == "indekser_d":
+            ind = d.get("indekser")
+            if not (isinstance(ind, list) and ind and all(isinstance(x.get("serie"), list) and x["serie"]
+                                                          for x in ind)):
+                return "indekser mangler eller har tom serie"
         if mid == "handel":
             if not (isinstance(d.get("liste"), list) and len(d["liste"]) >= 10):
                 return "liste har under 10 rader"
@@ -242,7 +251,8 @@ def bygg(lager, naa=None, note=print):
     kilder = {"vix": "marked.json", "dollar": "dollar.json", "endringer": "endringer.json",
               "helse": "helse.json", "gass_b": "gass_b.json",
               "laks_biomasse": "laks_biomasse.json", "regime": "regime.json",
-              "uran_kontrakt": "uran_kontrakt.json", "handel": "handel.json"}
+              "uran_kontrakt": "uran_kontrakt.json", "handel": "handel.json",
+              "indekser_d": "indekser_d.json"}
     for mid in MARKED:
         d = _les(lager, kilder[mid])
         grunn = "filen mangler" if d is None else krav_marked(mid, d, idag, idag_idx)

@@ -15,8 +15,23 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 15.12.2026 15:30.
+Sist oppdatert 15.12.2026 15:42.
 
+- **CHALLENGER FOR INDEKSENES D OG NY GRAF I DASHBORDET, 15.12.2026.**
+  (Frodes bestillinger: «Lag en Challenger for D med 24 måneders holdetid»
+  og «Lag en egen graf for indeksenes D i dashbordet. Historikk fra 1990».)
+  - **`challenger_indekser_d_v1`** er registrert og **starter onsdag
+    23.12.2026.** Regelen: bottom_zone ved D ≥ 60 for S&P 500, Nasdaq-100 og
+    Oslo, og for S&P i tillegg at Shillers Excess CAPE Yield ikke ligger i
+    den dyreste tredjedelen. Utfallet måles på 24 måneder.
+  - **Datamodulen:** `kontekst_indekser_d.py` kjører FØR Challengerne og
+    skriver `serier/indekser_d.json` og `indekser_d.json`.
+  - **Bygg:** `dashbord/bygg.py` har det nye markedsdokumentet `indekser_d`.
+  - **Dashbordet versjon 92** viser grafen, med tallene fra i dag innbakt.
+  - **xlrd er lagt i `requirements.txt`.**
+  - **Må pushes før 23.12.** Pushes det før kjøringen 16.12 (start 06:45), får
+    datamodulen og dashborddokumentet en prøvekjøring i Actions uken før
+    Challengeren begynner å skrive.
 - **A, Ad OG Ar FOR AKSJEINDEKSER, 15.12.2026** (Frodes bestillinger om rå A
   for OSEBX, S&P og Nasdaq på P/E og P/B, «Søk bredere» og «Test S&P med
   cape som sonde»). `kontekst_indekser.py` skriver `indekser.json` i roten med
@@ -835,6 +850,66 @@ Sist oppdatert 15.12.2026 15:30.
 - **Eldre innslag:** `notater/logg/<år>-<mnd>.md`, en fil per måned.
 
 ---
+
+### 15.12.2026 15:42, Claude Code
+
+**CHALLENGER_INDEKSER_D_V1 REGISTRERT (START 23.12.2026), OG GRAF OVER
+INDEKSENES D I DASHBORDET (VERSJON 92).** Frodes bestillinger: «Lag en
+Challenger for D med 24 måneders holdetid» og, underveis, «Lag en egen graf
+for indeksenes D i dashbordet. Historikk fra 1990».
+- **Regelen** (`challengers/indekser_d.py`, frosset): tre nye segmenter,
+  indeks_spx, indeks_ndx og indeks_oslo. bottom_zone ved D ≥ 60, og for S&P
+  i tillegg at Shillers Excess CAPE Yield ikke ligger i den dyreste
+  tredjedelen.
+- **D** er bordets formel, kopiert inn i regelen. Den er kontrollert mot
+  sonden: største avvik er 0,000006 over 1123, 430 og 499 måneder.
+- **Nivå 60** er det laveste nivået der S&P 500 hadde nok episoder til at
+  kravene kunne prøves. Nivå og holdetid er valgt in-sample, og det står i
+  spesifikasjonen.
+- **Spesifikasjonen:** `challengers/spes_indekser_d_v1.json`. Registrert med
+  `shadow_challenger.py registrer`, som skrev
+  `config/challengers/challenger_indekser_d_v1.json` og en linje i
+  `shadow/model_registry.csv`.
+- **Avgjøres** først når tre nye makroklynger har modnet på 24 måneder. Med
+  i snitt én episode per tiår per indeks kan det ta mange år.
+- **Data:** `kontekst_indekser_d.py` henter tallene og skriver
+  `serier/indekser_d.json`:
+  - månedsslutt og andel uker under 200-dagers snitt for ^GSPC (fra 1927),
+    ^NDX (fra 1985) og Oslo (Ødegaard VW fra 1980, lenket til OSEBX fra
+    2013);
+  - Shillers ECY;
+  - siste kurs for SPY, QQQ, OSEBX.OL og USD/NOK.
+  Dagens bar tas ikke med før børsen har stengt (`ferdige()`: New York
+  16:00 lokal tid, Oslo 16:20). Feiler en kilde, beholdes forrige del med
+  sin gamle dato, og Challengeren setter da bottom_zone til NULL.
+- **Rekkefølgen:** modulen kalles FØR Challengerne i `shadow_challenger.kjor`
+  (ny forløkke), så de leser ukens fil.
+- **Utfallet:** papirene står ikke i `logg/kurser_uke.csv`, så
+  `shadow_utfall` vil skrive mangler_kurs for dem. Utfallet regnes av
+  kursene i Challengerens egne ukesnapshots, og det står i spesifikasjonen.
+- **Grafen:** modulen skriver også `indekser_d.json` (D per indeks fra 1990,
+  med Challengerens egen D-funksjon). `dashbord/bygg.py` tar den med som
+  markedsdokumentet `indekser_d`, og onsdagsrutinen kopierer alt under
+  «marked» generisk.
+- **Dashbordet:** ny seksjon i `dashbord/index.html` etter regimeboksen, med
+  tallene fra i dag innbakt (`INDD_SEED`) og overstyrt av databasen. Også
+  lagt til: meta-taggen `claude:search`. `kontroller.py` er i orden, siden
+  er sett i nettleser, og den er publisert som versjon 92 (1797345759-67ff).
+- **I dag:** D er 14,8 for S&P 500 (ECY dyr), 30,9 for Nasdaq og 1,6 for
+  Oslo. Ingen signal.
+- **Tester:** `test_shadow_oos.py` 0 feil, og ingen frosne filer er endret.
+- **Avvik i miljøet:** xlrd er lagt i `requirements.txt` (`>=2.0,<3.0`).
+  `miljo_logg.py` kan melde den som ny pakke, og
+  `config/miljo_kjent.json` oppdateres når første kjøring har vist
+  versjonen.
+**Den andre økten må vite:** alt må pushes før 23.12, helst før 16.12 06:45,
+så datafila og dokumentet prøves i Actions først. Filer:
+`kontekst_indekser_d.py`, `challengers/indekser_d.py`,
+`challengers/spes_indekser_d_v1.json`,
+`config/challengers/challenger_indekser_d_v1.json`,
+`shadow/model_registry.csv`, `shadow_challenger.py`, `requirements.txt`,
+`serier/indekser_d.json`, `indekser_d.json`, `dashbord/bygg.py`,
+`dashbord/index.html`, `notater/OVERLEVERING.md`.
 
 ### 15.12.2026 15:30, Claude Code
 
