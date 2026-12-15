@@ -15,8 +15,19 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 15.12.2026 13:42.
+Sist oppdatert 15.12.2026 13:50.
 
+- **TGS MOT BRENT-NATTEN ER SJETTE REGEL PÅ NATTSIGNALER, 15.12.2026**
+  (Frodes bestilling: «Legg inn TGS mot Brent i varselet og legg inn egen fane
+  for TGS ... Bruk samme mal og forutsetninger som for de andre»). Nytt signal
+  `brent` (xyz:BRENTOIL på Hyperliquid, 17:00 til 09:00, **grense 0,5 %**) og
+  ny blokk `tgs` (TGS.OL, fanen «TGS», Nordnet-kurtasje som de andre norske).
+  Telleverket starter 16.12. i_utvalget er hele perphistorikken 22.05 til
+  14.12.2026: 53 lange handler, 60,4 % treff, +0,44 % netto, p 0,084. Grensen
+  er valgt på de samme dagene og ikke prøvd utenfor. Fire rutinetekster og
+  `tidlig_varsel.py` kjenner signalet. **Siden er ikke publisert på nytt**:
+  den tegner faner og signalkort fra dataene, så TGS-fanen kommer når 08:45
+  skriver 16.12, sist i rekken. Virker først når endringen er på main.
 - **23/5-SONDEN, 15.12.2026: INGEN SAMLET ENDRING, ÉN KANDIDAT Å FØLGE.**
   Frode senket bevisst kravet til observasjoner for å finne kortlivede signaler
   etter at amerikanske børser gikk til 23/5 (natt til 07.12). Seks Oslo-dager
@@ -785,6 +796,39 @@ Sist oppdatert 15.12.2026 13:42.
 - **Eldre innslag:** `notater/logg/<år>-<mnd>.md`, en fil per måned.
 
 ---
+
+### 15.12.2026 13:50, Claude Code
+
+**TGS MOT BRENT-NATTEN ER LAGT INN SOM REGEL, FANE OG LINJE I VARSLENE.**
+Frodes bestilling etter 23/5-sonden. Samme mal som de fem andre: 10 000 euro,
+bare lange handler, kjøp i åpningen og salg i lukk, krav om 30 nye handler,
+Nordnet Gold i Norden (0,035 %, minst 39 kroner hver vei).
+
+- `dram_dashbord.py`: `candles()` tar nå `coin` (standard er DRAM-perpen), og
+  bygg-steget henter hver Hyperliquid-perp med sin egen kode. Nytt signal
+  `brent` og ny regel `tgs` sist i rekkefølgen. Teksten «Fem registrerte
+  regler på tre signaler» er nå «Seks ... fire».
+- **Grensen 0,5 % er et valg, ikke et funn.** Målt på perpens hele
+  historikk (5000 timesbarer fra 21.05.2026): 0,0 og 0,5 ga omtrent samme snitt
+  (+0,27 og +0,31 % netto før 23/5), 0,5 siler bort småbevegelser som bare
+  koster kurtasje, og 1,5 og 2,0 var negative før 23/5. Perpen handles også i
+  helgene (1441 av 5000 timesbarer), så mandagen har startkurs.
+- Kjørt lokalt 13:47: TGS-blokken bygger uten feil. Simuleringen gir 53
+  handler, 30 i pluss, +2 340 euro (+1 014 med spread), renters rente 10 000 til
+  12 493 euro. Dokumentet er 460 kB (var 450).
+- `tidlig_varsel.py` leser Brent-perpen. Rutinetekstene 07:30, 08:45, 08:55 og
+  17:45 sier fire signaler og seks blokker, har Brent-grensen, og har fått et
+  nytt OVERGANG-avsnitt. Det gamle viste til en gren som for lengst er flettet
+  inn.
+- `tidskontroll.py` før og etter: ADVARSEL bare for eldre sonder, 0 feil.
+  Prøve B dekker alt vinduet 17:00 til 09:00 (aluminium), og prøve A dekker
+  Hyperliquid, så ingen ny prøve er lagt til.
+
+**Den andre økten må vite:** `dashbord/dram.html` er ikke endret og ikke
+publisert. Siden lager faner og signalkort fra dataene, så Brent og TGS kommer
+sist i rekken (ORDEN i siden kjenner dem ikke). Skal de ha en annen plass, må
+siden publiseres på nytt. Dokumentet er nå 460 kB mot oppgitt sidegrense på
+256 kB, og det er fortsatt ikke sjekket om siden leser det.
 
 ### 15.12.2026 13:42, Claude Code
 

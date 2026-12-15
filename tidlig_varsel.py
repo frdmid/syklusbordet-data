@@ -51,7 +51,7 @@ def les(s, naa):
         _, n, start, slutt, ferdig = D.sina_natt(s["sina"], naa, s.get("fra", "2014-01-01"))
         return n, start, slutt, (naa if n is not None and not ferdig else slutt)
     if s["kilde_type"] == "hl":
-        kilde = D.candles("1h")
+        kilde = D.candles("1h", s["marked"])
     else:
         kilde = D.yahoo_timer_lang(s["marked"], "5d")
     n, start, slutt = D.natt_saa_langt(kilde, naa, s["ut_t"], s["inn_t"])
@@ -114,7 +114,7 @@ def main():
     print()
     print("\n".join(linjer).rstrip())
     print()
-    print("Tallene er ikke endelige. Perpen og CME-aluminium lukkes 09:00, Shanghai "
+    print("Tallene er ikke endelige. DRAM-perpen, CME-aluminium og Brent-perpen lukkes 09:00, Shanghai "
           "08:00 om vinteren og 09:00 om sommeren. Bordet får ferske tall fra "
           "morgenrutinen 08:45, og vakthunden sjekker 08:55.")
 

@@ -94,6 +94,23 @@ SIGNALER = [
             "stiller ikke klokka, saa vinduet flytter seg en time naar vi gjoer det. "
             "Signalet er aapning til lukk i dagsbaren paa Shanghai-boersen. Maalt mot "
             "Hydro var den sterkere enn CME-aluminium, ogsaa etter at CME var regnet bort.")},
+    # Brent-perpen, Frodes bestilling 15.12.2026 etter sonde_kjor_23x5.py:
+    # "Legg inn TGS mot Brent i varselet og legg inn egen fane for TGS".
+    # Eneste kandidat som bestod alt i 23/5-sonden. Vinduet er det samme som
+    # sonden maalte og som aluminium bruker, 17:00 til 09:00, altsaa etter
+    # Oslo-stengning. Perpen handles ogsaa i helgene (1441 av 5000 timesbarer
+    # 15.12.2026), saa mandagen har startkurs soendag 17:00.
+    # GRENSEN 0,5 er valgt 15.12.2026 paa perpens hele historikk (fra
+    # 21.05.2026, 5000 timesbarer): 0,0 og 0,5 ga omtrent samme snitt, 0,5
+    # siler bort smaabevegelser som bare koster kurtasje, og 1,5 og hoeyere
+    # var negative foer 23/5. Grensen er IKKE proevd utenfor utvalget.
+    {"id": "brent", "navn": "Brent-perpen", "marked": "xyz:BRENTOIL", "kilde": "Hyperliquid",
+     "ut_t": 17, "inn_t": 9, "grense_pst": 0.5, "kilde_type": "hl",
+     "om": ("Brent-olje som perp paa Hyperliquid, handlet doegnet rundt. Vinduet gaar fra "
+            "17:00, etter Oslo-stengning, til 09:00. Signalet ble funnet i sonden paa de "
+            "seks foerste dagene etter at amerikanske boerser gikk til 23/5-handel "
+            "(07.12.2026), og bygger paa svaert faa handler. Foer 23/5 var sammenhengen "
+            "med TGS svak.")},
 ]
 
 # De registrerte reglene. Hver henger paa ETT signal. Bordet viser en fane
@@ -151,14 +168,27 @@ REGLER = [
      "i_utvalget": {"handler": 474, "treffrate": 63.3, "netto_snitt": 0.56, "p": 0.0000,
                     "korr": 0.165},
      "fane": "Hydro-Shanghai", "fane_under": "NHY.OL"},
+    # TGS mot Brent-natten, Frodes bestilling 15.12.2026. i_utvalget er hele
+    # perphistorikken 22.05 til 14.12.2026 med grensen 0,5 (146 Oslo-dager),
+    # p ensidig binomisk paa treffraten. I sonden: r +0,96 paa de seks dagene
+    # etter 23/5, og +0,04 foer. Telleverket starter 16.12.2026.
+    {"id": "tgs", "signal": "brent", "papir": "TGS.OL", "navn": "TGS",
+     "boers": "Oslo Børs", "valuta": "NOK", "isin": None,
+     "start": "2026-12-15", "maalt_med_kost_pst": 0.073, "krav": 30,
+     "kost_kilde": "Nordnet Gold i Norden, 39 kroner hver vei",
+     "kurt_pst_side": 0.035, "kurt_min_nok": 39,
+     "aapner": "09:00", "lukker": "16:25",
+     "i_utvalget": {"handler": 53, "treffrate": 60.4, "netto_snitt": 0.44, "p": 0.084,
+                    "korr": 0.12},
+     "fane": "TGS", "fane_under": "Brent-natten"},
 ]
 
 # REKKEFØLGEN på bordet, i varselet 07:30 og i rutinene (Frodes beslutning
 # 02.12.2026): Shanghai først. Det er det eneste signalet som er prøvd
 # utenfor perioden det ble funnet i (2014 til 2017, og før nattøkten), det
 # gir flest handler, og det blir ferdig først (08:00 norsk tid om vinteren).
-REKKEFOLGE_SIGNAL = ["shfe", "perp", "alu"]
-REKKEFOLGE_REGEL = ["hydro_shfe", "dram", "nod", "aq", "hydro"]
+REKKEFOLGE_SIGNAL = ["shfe", "perp", "alu", "brent"]
+REKKEFOLGE_REGEL = ["hydro_shfe", "dram", "nod", "aq", "hydro", "tgs"]
 SIGNALER.sort(key=lambda s: REKKEFOLGE_SIGNAL.index(s["id"]))
 REGLER.sort(key=lambda r: REKKEFOLGE_REGEL.index(r["id"]))
 # i_utvalget ble RETTET 02.12.2026 (sonde_kjor_nattvindu_tid.py): tallene
@@ -290,11 +320,13 @@ def nattvinduer(start, slutt, ut_t, inn_t, vindu_fn=None):
     return ut
 
 
-def candles(interval):
+def candles(interval, coin=PERP):
+    """Timescandles fra Hyperliquid. coin er DRAM-perpen hvis ikke annet er
+    oppgitt; Brent-perpen (fra 15.12.2026) bruker samme kilde."""
     naa = dt.datetime.now(dt.timezone.utc)
     na = int(naa.timestamp() * 1000)
     d = hl({"type": "candleSnapshot",
-            "req": {"coin": PERP, "interval": interval, "startTime": 0, "endTime": na}})
+            "req": {"coin": coin, "interval": interval, "startTime": 0, "endTime": na}})
     steg = dt.timedelta(hours=1) if interval == "1h" else dt.timedelta(
         minutes=int(interval[:-1]) if interval.endswith("m") else 60 * int(interval[:-1]))
     return {_slutt(dt.datetime.fromtimestamp(x["t"] / 1000, dt.timezone.utc), steg, naa):
@@ -1007,7 +1039,7 @@ def bygg():
                 sig = {**sig, "ut_t": st.hour, "inn_t": sl.hour}
                 vindu = f"{st:%H:%M} til {sl:%H:%M} norsk tid"
             else:
-                serier[sig["id"]] = (candles("1h") if sig["kilde_type"] == "hl"
+                serier[sig["id"]] = (candles("1h", sig["marked"]) if sig["kilde_type"] == "hl"
                                      else yahoo_timer_lang(sig["marked"]))
                 n, st, sl = natt_saa_langt(serier[sig["id"]], naa, sig["ut_t"], sig["inn_t"])
                 vindu = f"{sig['ut_t']}:00 til {sig['inn_t']:02d}:00 norsk tid"
@@ -1045,7 +1077,7 @@ def bygg():
         "id": "dram",
         "laget": naa.strftime("%Y-%m-%d %H:%M"),
         "laget_tz": "Europe/Oslo",
-        "om": ("Tallene til Nattsignaler. Fem registrerte regler paa tre signaler. "
+        "om": ("Tallene til Nattsignaler. Seks registrerte regler paa fire signaler. "
                "Fylt av dram_dashbord.py. En publisert artifact faar ikke hente selv, "
                "saa alderen er alt siden er."),
         "eurnok": round(kurs_nok, 3),
