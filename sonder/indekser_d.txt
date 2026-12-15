@@ -1,0 +1,543 @@
+================================================================================================================
+KAPITULASJON D PAA AKSJEINDEKSER, MED VERDSETTELSE SOM TILLEGGSKRAV
+================================================================================================================
+   ECY (Shiller) 1881-01 til 2026-11; i dag 1.06 prosent, persentil 19.7 (ikke dyrt: NEI)
+
+================================================================================================================
+S&P 500 (^GSPC fra 1927)
+================================================================================================================
+   D fra 1933-05 til 2026-11 (1123 mnd), halvdelene deles ved 1980-02. I dag (2026-11): D 5.8
+
+----------------------------------------------------------------------------------------------------------------
+S&P 500  D >= 40:   238 maaneder paa, 14 episoder ['1933-10', '1937-10', '1947-04', '1949-05', '1957-12', '1962-06', '1970-01', '1973-11', '1977-08', '1982-02', '1987-11', '2001-02', '2008-06', '2022-06']
+----------------------------------------------------------------------------------------------------------------
+   h  1  foerste:  9 ep, med   +0.1 % (grunn  +0.7), pos  56 %  andre:  5 ep, med   +4.0 % (grunn  +1.2), pos  80 %
+         fra 1993:  3 ep, med   +1.2 % (grunn  +1.2), pos  67 %  alle mnd paa: 238 mnd, med   +0.8 % (grunn  +0.9), pos  57 %
+   h  3  foerste:  9 ep, med   +2.1 % (grunn  +2.1), pos  56 %  andre:  5 ep, med   -2.1 % (grunn  +3.0), pos  40 %
+         fra 1993:  3 ep, med   -6.3 % (grunn  +3.0), pos  33 %  alle mnd paa: 238 mnd, med   +3.4 % (grunn  +2.5), pos  59 %
+   h  6  foerste:  9 ep, med   -2.7 % (grunn  +3.9), pos  44 %  andre:  5 ep, med   -1.3 % (grunn  +5.5), pos  40 %
+         fra 1993:  3 ep, med  -10.3 % (grunn  +5.4), pos   0 %  alle mnd paa: 238 mnd, med   +4.8 % (grunn  +4.9), pos  65 %
+   h  9  foerste:  9 ep, med   -1.0 % (grunn  +5.4), pos  44 %  andre:  5 ep, med   +0.9 % (grunn  +8.7), pos  60 %
+         fra 1993:  3 ep, med   -1.1 % (grunn  +9.0), pos  33 %  alle mnd paa: 238 mnd, med   +7.9 % (grunn  +7.3), pos  68 %
+   h 12  foerste:  9 ep, med  +14.6 % (grunn  +6.8), pos  78 %  andre:  5 ep, med  +11.1 % (grunn +12.1), pos  60 %
+         fra 1993:  3 ep, med   -1.1 % (grunn +12.2), pos  33 %  alle mnd paa: 238 mnd, med  +11.7 % (grunn +10.1), pos  71 %
+   h 24  foerste:  9 ep, med  +19.1 % (grunn +12.5), pos  78 %  andre:  5 ep, med  +33.7 % (grunn +21.2), pos  60 %
+         fra 1993:  3 ep, med  -13.1 % (grunn +21.8), pos  33 %  alle mnd paa: 238 mnd, med  +22.0 % (grunn +17.7), pos  80 %
+   h 36  foerste:  9 ep, med  +30.0 % (grunn +18.4), pos  89 %  andre:  5 ep, med  +33.6 % (grunn +35.4), pos  80 %
+         fra 1993:  3 ep, med   +2.0 % (grunn +33.8), pos  67 %  alle mnd paa: 238 mnd, med  +30.0 % (grunn +27.3), pos  86 %
+   h 60  foerste:  9 ep, med  +28.8 % (grunn +32.3), pos  67 %  andre:  4 ep, med  +54.7 % (grunn +65.5), pos 100 %
+         fra 1993:  2 ep, med  +22.3 % (grunn +56.3), pos 100 %  alle mnd paa: 232 mnd, med  +43.8 % (grunn +48.5), pos  83 %
+   K1 begge halvdeler, 12 og 24 mnd: NEI    K2 fra 1993, 12 og 24 mnd: NEI
+
+----------------------------------------------------------------------------------------------------------------
+S&P 500  D >= 40 og ikke dyrt:   213 maaneder paa, 14 episoder ['1933-10', '1937-10', '1947-04', '1949-05', '1957-12', '1962-06', '1970-05', '1973-11', '1977-08', '1982-02', '1987-11', '2002-07', '2008-06', '2022-06']
+----------------------------------------------------------------------------------------------------------------
+   h  1  foerste:  9 ep, med   +0.9 % (grunn  +0.7), pos  56 %  andre:  5 ep, med   +1.2 % (grunn  +1.2), pos  60 %
+         fra 1993:  3 ep, med   -4.2 % (grunn  +1.2), pos  33 %  alle mnd paa: 213 mnd, med   +1.1 % (grunn  +0.9), pos  58 %
+   h  3  foerste:  9 ep, med   +4.2 % (grunn  +2.1), pos  67 %  andre:  5 ep, med   -2.1 % (grunn  +3.0), pos  40 %
+         fra 1993:  3 ep, med   -6.3 % (grunn  +3.0), pos  33 %  alle mnd paa: 213 mnd, med   +4.2 % (grunn  +2.5), pos  63 %
+   h  6  foerste:  9 ep, med   +3.7 % (grunn  +3.9), pos  56 %  andre:  5 ep, med   -1.3 % (grunn  +5.5), pos  40 %
+         fra 1993:  3 ep, med   -8.2 % (grunn  +5.4), pos   0 %  alle mnd paa: 213 mnd, med   +5.8 % (grunn  +4.9), pos  69 %
+   h  9  foerste:  9 ep, med   +8.6 % (grunn  +5.4), pos  56 %  andre:  5 ep, med   +5.2 % (grunn  +8.7), pos  80 %
+         fra 1993:  3 ep, med   +0.9 % (grunn  +9.0), pos  67 %  alle mnd paa: 213 mnd, med   +9.0 % (grunn  +7.3), pos  72 %
+   h 12  foerste:  9 ep, med  +15.5 % (grunn  +6.8), pos  78 %  andre:  5 ep, med  +11.1 % (grunn +12.1), pos  80 %
+         fra 1993:  3 ep, med  +10.0 % (grunn +12.2), pos  67 %  alle mnd paa: 213 mnd, med  +12.4 % (grunn +10.1), pos  75 %
+   h 24  foerste:  9 ep, med  +31.0 % (grunn +12.5), pos  78 %  andre:  5 ep, med  +33.7 % (grunn +21.2), pos  80 %
+         fra 1993:  3 ep, med  +20.5 % (grunn +21.8), pos  67 %  alle mnd paa: 213 mnd, med  +24.5 % (grunn +17.7), pos  83 %
+   h 36  foerste:  9 ep, med  +43.4 % (grunn +18.4), pos  89 %  andre:  5 ep, med  +33.6 % (grunn +35.4), pos 100 %
+         fra 1993:  3 ep, med  +33.2 % (grunn +33.8), pos 100 %  alle mnd paa: 213 mnd, med  +33.4 % (grunn +27.3), pos  87 %
+   h 60  foerste:  9 ep, med  +30.9 % (grunn +32.3), pos  78 %  andre:  4 ep, med  +68.6 % (grunn +65.5), pos 100 %
+         fra 1993:  2 ep, med  +47.0 % (grunn +56.3), pos 100 %  alle mnd paa: 207 mnd, med  +49.0 % (grunn +48.5), pos  84 %
+   K1 begge halvdeler, 12 og 24 mnd: NEI    K2 fra 1993, 12 og 24 mnd: NEI
+
+----------------------------------------------------------------------------------------------------------------
+S&P 500  D >= 50:   151 maaneder paa, 11 episoder ['1934-07', '1937-11', '1940-05', '1970-01', '1974-03', '1977-10', '1982-03', '1987-11', '2001-03', '2008-09', '2022-09']
+----------------------------------------------------------------------------------------------------------------
+   h  1  foerste:  6 ep, med   +0.2 % (grunn  +0.7), pos  67 %  andre:  5 ep, med   +0.5 % (grunn  +1.2), pos  60 %
+         fra 1993:  3 ep, med   +0.5 % (grunn  +1.2), pos  67 %  alle mnd paa: 151 mnd, med   +1.1 % (grunn  +0.9), pos  60 %
+   h  3  foerste:  6 ep, med  -10.2 % (grunn  +2.1), pos  33 %  andre:  5 ep, med   -3.1 % (grunn  +3.0), pos  40 %
+         fra 1993:  3 ep, med   -3.1 % (grunn  +3.0), pos  33 %  alle mnd paa: 151 mnd, med   +4.9 % (grunn  +2.5), pos  64 %
+   h  6  foerste:  6 ep, med   -1.0 % (grunn  +3.9), pos  50 %  andre:  5 ep, med   +7.7 % (grunn  +5.5), pos  60 %
+         fra 1993:  3 ep, med   -9.9 % (grunn  +5.4), pos  33 %  alle mnd paa: 151 mnd, med   +6.5 % (grunn  +4.9), pos  70 %
+   h  9  foerste:  6 ep, med   +2.2 % (grunn  +5.4), pos  50 %  andre:  5 ep, med  +10.0 % (grunn  +8.7), pos  80 %
+         fra 1993:  3 ep, med   +1.9 % (grunn  +9.0), pos  67 %  alle mnd paa: 151 mnd, med  +10.0 % (grunn  +7.3), pos  71 %
+   h 12  foerste:  6 ep, med   +4.0 % (grunn  +6.8), pos  50 %  andre:  5 ep, med   +8.3 % (grunn +12.1), pos  80 %
+         fra 1993:  3 ep, med   +7.0 % (grunn +12.2), pos  67 %  alle mnd paa: 151 mnd, med  +12.7 % (grunn +10.1), pos  75 %
+   h 24  foerste:  6 ep, med  +15.3 % (grunn +12.5), pos  83 %  andre:  5 ep, med  +37.5 % (grunn +21.2), pos  80 %
+         fra 1993:  3 ep, med  +22.1 % (grunn +21.8), pos  67 %  alle mnd paa: 151 mnd, med  +23.4 % (grunn +17.7), pos  86 %
+   h 36  foerste:  6 ep, med  +24.3 % (grunn +18.4), pos 100 %  andre:  5 ep, med  +33.6 % (grunn +35.4), pos  80 %
+         fra 1993:  3 ep, med  +29.4 % (grunn +33.8), pos  67 %  alle mnd paa: 151 mnd, med  +31.1 % (grunn +27.3), pos  92 %
+   h 60  foerste:  6 ep, med  +17.4 % (grunn +32.3), pos  67 %  andre:  4 ep, med  +78.8 % (grunn +65.5), pos 100 %
+         fra 1993:  2 ep, med  +43.1 % (grunn +56.3), pos 100 %  alle mnd paa: 149 mnd, med  +50.3 % (grunn +48.5), pos  87 %
+   K1 begge halvdeler, 12 og 24 mnd: NEI    K2 fra 1993, 12 og 24 mnd: NEI
+
+----------------------------------------------------------------------------------------------------------------
+S&P 500  D >= 50 og ikke dyrt:   133 maaneder paa, 11 episoder ['1934-07', '1937-11', '1940-05', '1970-05', '1974-03', '1977-10', '1982-03', '1987-11', '2002-07', '2008-09', '2022-09']
+----------------------------------------------------------------------------------------------------------------
+   h  1  foerste:  6 ep, med   +0.8 % (grunn  +0.7), pos  67 %  andre:  5 ep, med   -3.9 % (grunn  +1.2), pos  40 %
+         fra 1993:  3 ep, med   -7.5 % (grunn  +1.2), pos  33 %  alle mnd paa: 133 mnd, med   +1.5 % (grunn  +0.9), pos  62 %
+   h  3  foerste:  6 ep, med   -2.0 % (grunn  +2.1), pos  50 %  andre:  5 ep, med   +2.2 % (grunn  +3.0), pos  60 %
+         fra 1993:  3 ep, med   +2.2 % (grunn  +3.0), pos  67 %  alle mnd paa: 133 mnd, med   +5.5 % (grunn  +2.5), pos  70 %
+   h  6  foerste:  6 ep, med   +4.3 % (grunn  +3.9), pos  67 %  andre:  5 ep, med   +7.7 % (grunn  +5.5), pos  60 %
+         fra 1993:  3 ep, med   -8.2 % (grunn  +5.4), pos  33 %  alle mnd paa: 133 mnd, med   +9.8 % (grunn  +4.9), pos  77 %
+   h  9  foerste:  6 ep, med   +6.8 % (grunn  +5.4), pos  67 %  andre:  5 ep, med  +10.0 % (grunn  +8.7), pos 100 %
+         fra 1993:  3 ep, med   +5.2 % (grunn  +9.0), pos 100 %  alle mnd paa: 133 mnd, med  +12.3 % (grunn  +7.3), pos  78 %
+   h 12  foerste:  6 ep, med  +11.4 % (grunn  +6.8), pos  50 %  andre:  5 ep, med  +10.0 % (grunn +12.1), pos 100 %
+         fra 1993:  3 ep, med   +8.3 % (grunn +12.2), pos 100 %  alle mnd paa: 133 mnd, med  +15.6 % (grunn +10.1), pos  82 %
+   h 24  foerste:  6 ep, med  +15.3 % (grunn +12.5), pos  83 %  andre:  5 ep, med  +37.5 % (grunn +21.2), pos 100 %
+         fra 1993:  3 ep, med  +22.1 % (grunn +21.8), pos 100 %  alle mnd paa: 133 mnd, med  +25.4 % (grunn +17.7), pos  90 %
+   h 36  foerste:  6 ep, med  +33.6 % (grunn +18.4), pos 100 %  andre:  5 ep, med  +33.6 % (grunn +35.4), pos 100 %
+         fra 1993:  3 ep, med  +33.2 % (grunn +33.8), pos 100 %  alle mnd paa: 133 mnd, med  +33.6 % (grunn +27.3), pos  93 %
+   h 60  foerste:  6 ep, med  +26.5 % (grunn +32.3), pos  83 %  andre:  4 ep, med  +78.8 % (grunn +65.5), pos 100 %
+         fra 1993:  2 ep, med  +71.1 % (grunn +56.3), pos 100 %  alle mnd paa: 131 mnd, med  +57.4 % (grunn +48.5), pos  88 %
+   K1 begge halvdeler, 12 og 24 mnd: NEI    K2 fra 1993, 12 og 24 mnd: NEI
+
+----------------------------------------------------------------------------------------------------------------
+S&P 500  D >= 60:   97 maaneder paa, 10 episoder ['1935-03', '1938-03', '1940-12', '1970-04', '1974-04', '1978-02', '1982-06', '2001-03', '2008-09', '2022-09']
+----------------------------------------------------------------------------------------------------------------
+   h  1  foerste:  6 ep, med   -1.5 % (grunn  +0.7), pos  33 %  andre:  4 ep, med   +2.9 % (grunn  +1.2), pos  75 %
+         fra 1993:  3 ep, med   +0.5 % (grunn  +1.2), pos  67 %  alle mnd paa:  97 mnd, med   +1.6 % (grunn  +0.9), pos  64 %
+   h  3  foerste:  6 ep, med   +6.8 % (grunn  +2.1), pos  67 %  andre:  4 ep, med   +1.1 % (grunn  +3.0), pos  50 %
+         fra 1993:  3 ep, med   -3.1 % (grunn  +3.0), pos  33 %  alle mnd paa:  97 mnd, med   +5.5 % (grunn  +2.5), pos  65 %
+   h  6  foerste:  6 ep, med  +14.4 % (grunn  +3.9), pos  83 %  andre:  4 ep, med   -1.1 % (grunn  +5.5), pos  50 %
+         fra 1993:  3 ep, med   -9.9 % (grunn  +5.4), pos  33 %  alle mnd paa:  97 mnd, med   +8.2 % (grunn  +4.9), pos  71 %
+   h  9  foerste:  6 ep, med  +16.8 % (grunn  +5.4), pos  67 %  andre:  4 ep, med  +10.2 % (grunn  +8.7), pos  75 %
+         fra 1993:  3 ep, med   +1.9 % (grunn  +9.0), pos  67 %  alle mnd paa:  97 mnd, med  +11.8 % (grunn  +7.3), pos  72 %
+   h 12  foerste:  6 ep, med  +12.8 % (grunn  +6.8), pos  83 %  andre:  4 ep, med   +7.6 % (grunn +12.1), pos  75 %
+         fra 1993:  3 ep, med   +7.0 % (grunn +12.2), pos  67 %  alle mnd paa:  97 mnd, med  +13.2 % (grunn +10.1), pos  76 %
+   h 24  foerste:  6 ep, med  +19.7 % (grunn +12.5), pos 100 %  andre:  4 ep, med  +31.4 % (grunn +21.2), pos  75 %
+         fra 1993:  3 ep, med  +22.1 % (grunn +21.8), pos  67 %  alle mnd paa:  97 mnd, med  +24.6 % (grunn +17.7), pos  92 %
+   h 36  foerste:  6 ep, med  +13.9 % (grunn +18.4), pos  83 %  andre:  4 ep, med  +53.0 % (grunn +35.4), pos  75 %
+         fra 1993:  3 ep, med  +29.4 % (grunn +33.8), pos  67 %  alle mnd paa:  97 mnd, med  +33.2 % (grunn +27.3), pos  97 %
+   h 60  foerste:  6 ep, med  +25.2 % (grunn +32.3), pos 100 %  andre:  3 ep, med  +81.3 % (grunn +65.5), pos 100 %
+         fra 1993:  2 ep, med  +43.1 % (grunn +56.3), pos 100 %  alle mnd paa:  96 mnd, med  +58.2 % (grunn +48.5), pos  96 %
+   K1 begge halvdeler, 12 og 24 mnd: NEI    K2 fra 1993, 12 og 24 mnd: NEI
+
+----------------------------------------------------------------------------------------------------------------
+S&P 500  D >= 60 og ikke dyrt:   84 maaneder paa, 10 episoder ['1935-03', '1938-03', '1940-12', '1970-05', '1974-04', '1978-02', '1982-06', '2002-07', '2008-09', '2022-09']
+----------------------------------------------------------------------------------------------------------------
+   h  1  foerste:  6 ep, med   +0.9 % (grunn  +0.7), pos  50 %  andre:  4 ep, med   -1.1 % (grunn  +1.2), pos  50 %
+         fra 1993:  3 ep, med   -7.5 % (grunn  +1.2), pos  33 %  alle mnd paa:  84 mnd, med   +1.8 % (grunn  +0.9), pos  67 %
+   h  3  foerste:  6 ep, med  +11.5 % (grunn  +2.1), pos  67 %  andre:  4 ep, med   +3.7 % (grunn  +3.0), pos  75 %
+         fra 1993:  3 ep, med   +2.2 % (grunn  +3.0), pos  67 %  alle mnd paa:  84 mnd, med   +6.0 % (grunn  +2.5), pos  71 %
+   h  6  foerste:  6 ep, med  +20.8 % (grunn  +3.9), pos  83 %  andre:  4 ep, med   -0.2 % (grunn  +5.5), pos  50 %
+         fra 1993:  3 ep, med   -8.2 % (grunn  +5.4), pos  33 %  alle mnd paa:  84 mnd, med  +10.7 % (grunn  +4.9), pos  79 %
+   h  9  foerste:  6 ep, med  +16.8 % (grunn  +5.4), pos  67 %  andre:  4 ep, med  +11.9 % (grunn  +8.7), pos 100 %
+         fra 1993:  3 ep, med   +5.2 % (grunn  +9.0), pos 100 %  alle mnd paa:  84 mnd, med  +14.2 % (grunn  +7.3), pos  81 %
+   h 12  foerste:  6 ep, med  +12.8 % (grunn  +6.8), pos  83 %  andre:  4 ep, med   +9.2 % (grunn +12.1), pos 100 %
+         fra 1993:  3 ep, med   +8.3 % (grunn +12.2), pos 100 %  alle mnd paa:  84 mnd, med  +16.4 % (grunn +10.1), pos  86 %
+   h 24  foerste:  6 ep, med  +19.7 % (grunn +12.5), pos 100 %  andre:  4 ep, med  +31.4 % (grunn +21.2), pos 100 %
+         fra 1993:  3 ep, med  +22.1 % (grunn +21.8), pos 100 %  alle mnd paa:  84 mnd, med  +26.9 % (grunn +17.7), pos  98 %
+   h 36  foerste:  6 ep, med  +13.9 % (grunn +18.4), pos  83 %  andre:  4 ep, med  +54.9 % (grunn +35.4), pos 100 %
+         fra 1993:  3 ep, med  +33.2 % (grunn +33.8), pos 100 %  alle mnd paa:  84 mnd, med  +34.4 % (grunn +27.3), pos  98 %
+   h 60  foerste:  6 ep, med  +31.1 % (grunn +32.3), pos 100 %  andre:  3 ep, med  +81.3 % (grunn +65.5), pos 100 %
+         fra 1993:  2 ep, med  +71.1 % (grunn +56.3), pos 100 %  alle mnd paa:  83 mnd, med  +66.9 % (grunn +48.5), pos  95 %
+   K1 begge halvdeler, 12 og 24 mnd: NEI    K2 fra 1993, 12 og 24 mnd: NEI
+
+----------------------------------------------------------------------------------------------------------------
+S&P 500  D >= 70:   59 maaneder paa, 5 episoder ['1941-04', '1970-05', '1974-05', '2001-08', '2008-09']
+----------------------------------------------------------------------------------------------------------------
+   h  1  foerste:  3 ep, med   +5.0 % (grunn  +0.7), pos  67 %  andre:  2 ep, med   -2.8 % (grunn  +1.2), pos  50 %
+         fra 1993:  2 ep, med   -2.8 % (grunn  +1.2), pos  50 %  alle mnd paa:  59 mnd, med   +1.7 % (grunn  +0.9), pos  64 %
+   h  3  foerste:  3 ep, med   +9.6 % (grunn  +2.1), pos  67 %  andre:  2 ep, med   -2.2 % (grunn  +3.0), pos  50 %
+         fra 1993:  2 ep, med   -2.2 % (grunn  +3.0), pos  50 %  alle mnd paa:  59 mnd, med   +5.0 % (grunn  +2.5), pos  68 %
+   h  6  foerste:  3 ep, med   -2.8 % (grunn  +3.9), pos  33 %  andre:  2 ep, med   +0.2 % (grunn  +5.5), pos  50 %
+         fra 1993:  2 ep, med   +0.2 % (grunn  +5.4), pos  50 %  alle mnd paa:  59 mnd, med   +8.2 % (grunn  +4.9), pos  71 %
+   h  9  foerste:  3 ep, med   -3.1 % (grunn  +5.4), pos  33 %  andre:  2 ep, med   -1.5 % (grunn  +8.7), pos  50 %
+         fra 1993:  2 ep, med   -1.5 % (grunn  +9.0), pos  50 %  alle mnd paa:  59 mnd, med  +11.8 % (grunn  +7.3), pos  76 %
+   h 12  foerste:  3 ep, med  +10.7 % (grunn  +6.8), pos  67 %  andre:  2 ep, med   -7.4 % (grunn +12.1), pos  50 %
+         fra 1993:  2 ep, med   -7.4 % (grunn +12.2), pos  50 %  alle mnd paa:  59 mnd, med  +14.2 % (grunn +10.1), pos  81 %
+   h 24  foerste:  3 ep, med  +28.5 % (grunn +12.5), pos 100 %  andre:  2 ep, med   +8.9 % (grunn +21.2), pos  50 %
+         fra 1993:  2 ep, med   +8.9 % (grunn +21.8), pos  50 %  alle mnd paa:  59 mnd, med  +23.7 % (grunn +17.7), pos  92 %
+   h 36  foerste:  3 ep, med  +31.7 % (grunn +18.4), pos 100 %  andre:  2 ep, med  +18.2 % (grunn +35.4), pos 100 %
+         fra 1993:  2 ep, med  +18.2 % (grunn +33.8), pos 100 %  alle mnd paa:  59 mnd, med  +33.2 % (grunn +27.3), pos 100 %
+   h 60  foerste:  3 ep, med  +30.9 % (grunn +32.3), pos 100 %  andre:  2 ep, med  +54.8 % (grunn +65.5), pos 100 %
+         fra 1993:  2 ep, med  +54.8 % (grunn +56.3), pos 100 %  alle mnd paa:  59 mnd, med  +51.7 % (grunn +48.5), pos  95 %
+   K1 begge halvdeler, 12 og 24 mnd: for faa episoder    K2 fra 1993, 12 og 24 mnd: for faa episoder
+
+----------------------------------------------------------------------------------------------------------------
+S&P 500  D >= 70 og ikke dyrt:   48 maaneder paa, 5 episoder ['1941-04', '1970-05', '1974-05', '2002-07', '2008-09']
+----------------------------------------------------------------------------------------------------------------
+   h  1  foerste:  3 ep, med   +5.0 % (grunn  +0.7), pos  67 %  andre:  2 ep, med   -9.2 % (grunn  +1.2), pos   0 %
+         fra 1993:  2 ep, med   -9.2 % (grunn  +1.2), pos   0 %  alle mnd paa:  48 mnd, med   +2.0 % (grunn  +0.9), pos  69 %
+   h  3  foerste:  3 ep, med   +9.6 % (grunn  +2.1), pos  67 %  andre:  2 ep, med   -6.3 % (grunn  +3.0), pos  50 %
+         fra 1993:  2 ep, med   -6.3 % (grunn  +3.0), pos  50 %  alle mnd paa:  48 mnd, med   +6.4 % (grunn  +2.5), pos  79 %
+   h  6  foerste:  3 ep, med   -2.8 % (grunn  +3.9), pos  33 %  andre:  2 ep, med   -9.0 % (grunn  +5.5), pos   0 %
+         fra 1993:  2 ep, med   -9.0 % (grunn  +5.4), pos   0 %  alle mnd paa:  48 mnd, med  +11.9 % (grunn  +4.9), pos  83 %
+   h  9  foerste:  3 ep, med   -3.1 % (grunn  +5.4), pos  33 %  andre:  2 ep, med   +3.6 % (grunn  +8.7), pos 100 %
+         fra 1993:  2 ep, med   +3.6 % (grunn  +9.0), pos 100 %  alle mnd paa:  48 mnd, med  +15.6 % (grunn  +7.3), pos  92 %
+   h 12  foerste:  3 ep, med  +10.7 % (grunn  +6.8), pos  67 %  andre:  2 ep, med   +8.5 % (grunn +12.1), pos 100 %
+         fra 1993:  2 ep, med   +8.5 % (grunn +12.2), pos 100 %  alle mnd paa:  48 mnd, med  +19.4 % (grunn +10.1), pos  98 %
+   h 24  foerste:  3 ep, med  +28.5 % (grunn +12.5), pos 100 %  andre:  2 ep, med  +21.3 % (grunn +21.2), pos 100 %
+         fra 1993:  2 ep, med  +21.3 % (grunn +21.8), pos 100 %  alle mnd paa:  48 mnd, med  +29.4 % (grunn +17.7), pos 100 %
+   h 36  foerste:  3 ep, med  +31.7 % (grunn +18.4), pos 100 %  andre:  2 ep, med  +31.3 % (grunn +35.4), pos 100 %
+         fra 1993:  2 ep, med  +31.3 % (grunn +33.8), pos 100 %  alle mnd paa:  48 mnd, med  +35.9 % (grunn +27.3), pos 100 %
+   h 60  foerste:  3 ep, med  +30.9 % (grunn +32.3), pos 100 %  andre:  2 ep, med  +71.1 % (grunn +65.5), pos 100 %
+         fra 1993:  2 ep, med  +71.1 % (grunn +56.3), pos 100 %  alle mnd paa:  48 mnd, med  +58.2 % (grunn +48.5), pos  94 %
+   K1 begge halvdeler, 12 og 24 mnd: for faa episoder    K2 fra 1993, 12 og 24 mnd: for faa episoder
+
+----------------------------------------------------------------------------------------------------------------
+S&P 500  D >= 80:   44 maaneder paa, 4 episoder ['1970-05', '1974-07', '2001-09', '2008-10']
+----------------------------------------------------------------------------------------------------------------
+   h  1  foerste:  2 ep, med   -2.3 % (grunn  +0.7), pos  50 %  andre:  2 ep, med   +4.1 % (grunn  +1.2), pos 100 %
+         fra 1993:  2 ep, med   +4.1 % (grunn  +1.2), pos 100 %  alle mnd paa:  44 mnd, med   +1.8 % (grunn  +0.9), pos  68 %
+   h  3  foerste:  2 ep, med   +6.5 % (grunn  +2.1), pos  50 %  andre:  2 ep, med   -5.7 % (grunn  +3.0), pos  50 %
+         fra 1993:  2 ep, med   -5.7 % (grunn  +3.0), pos  50 %  alle mnd paa:  44 mnd, med   +5.9 % (grunn  +2.5), pos  75 %
+   h  6  foerste:  2 ep, med  +19.9 % (grunn  +3.9), pos 100 %  andre:  2 ep, med   +2.1 % (grunn  +5.5), pos 100 %
+         fra 1993:  2 ep, med   +2.1 % (grunn  +5.4), pos 100 %  alle mnd paa:  44 mnd, med  +13.1 % (grunn  +4.9), pos  84 %
+   h  9  foerste:  2 ep, med  +32.1 % (grunn  +5.4), pos 100 %  andre:  2 ep, med   -0.1 % (grunn  +8.7), pos  50 %
+         fra 1993:  2 ep, med   -0.1 % (grunn  +9.0), pos  50 %  alle mnd paa:  44 mnd, med  +15.6 % (grunn  +7.3), pos  84 %
+   h 12  foerste:  2 ep, med  +28.1 % (grunn  +6.8), pos 100 %  andre:  2 ep, med   +2.9 % (grunn +12.1), pos  50 %
+         fra 1993:  2 ep, med   +2.9 % (grunn +12.2), pos  50 %  alle mnd paa:  44 mnd, med  +19.5 % (grunn +10.1), pos  89 %
+   h 24  foerste:  2 ep, med  +45.0 % (grunn +12.5), pos 100 %  andre:  2 ep, med  +15.4 % (grunn +21.2), pos  50 %
+         fra 1993:  2 ep, med  +15.4 % (grunn +21.8), pos  50 %  alle mnd paa:  44 mnd, med  +29.2 % (grunn +17.7), pos  93 %
+   h 36  foerste:  2 ep, med  +38.7 % (grunn +18.4), pos 100 %  andre:  2 ep, med  +22.9 % (grunn +35.4), pos 100 %
+         fra 1993:  2 ep, med  +22.9 % (grunn +33.8), pos 100 %  alle mnd paa:  44 mnd, med  +36.3 % (grunn +27.3), pos 100 %
+   h 60  foerste:  2 ep, med  +41.2 % (grunn +32.3), pos 100 %  andre:  2 ep, med  +65.8 % (grunn +65.5), pos 100 %
+         fra 1993:  2 ep, med  +65.8 % (grunn +56.3), pos 100 %  alle mnd paa:  44 mnd, med  +57.8 % (grunn +48.5), pos 100 %
+   K1 begge halvdeler, 12 og 24 mnd: for faa episoder    K2 fra 1993, 12 og 24 mnd: for faa episoder
+
+----------------------------------------------------------------------------------------------------------------
+S&P 500  D >= 80 og ikke dyrt:   38 maaneder paa, 4 episoder ['1970-05', '1974-07', '2002-07', '2008-10']
+----------------------------------------------------------------------------------------------------------------
+   h  1  foerste:  2 ep, med   -2.3 % (grunn  +0.7), pos  50 %  andre:  2 ep, med   -5.1 % (grunn  +1.2), pos  50 %
+         fra 1993:  2 ep, med   -5.1 % (grunn  +1.2), pos  50 %  alle mnd paa:  38 mnd, med   +2.8 % (grunn  +0.9), pos  71 %
+   h  3  foerste:  2 ep, med   +6.5 % (grunn  +2.1), pos  50 %  andre:  2 ep, med   -7.9 % (grunn  +3.0), pos  50 %
+         fra 1993:  2 ep, med   -7.9 % (grunn  +3.0), pos  50 %  alle mnd paa:  38 mnd, med   +6.9 % (grunn  +2.5), pos  84 %
+   h  6  foerste:  2 ep, med  +19.9 % (grunn  +3.9), pos 100 %  andre:  2 ep, med   -2.8 % (grunn  +5.5), pos  50 %
+         fra 1993:  2 ep, med   -2.8 % (grunn  +5.4), pos  50 %  alle mnd paa:  38 mnd, med  +14.2 % (grunn  +4.9), pos  95 %
+   h  9  foerste:  2 ep, med  +32.1 % (grunn  +5.4), pos 100 %  andre:  2 ep, med   +9.5 % (grunn  +8.7), pos 100 %
+         fra 1993:  2 ep, med   +9.5 % (grunn  +9.0), pos 100 %  alle mnd paa:  38 mnd, med  +19.2 % (grunn  +7.3), pos  95 %
+   h 12  foerste:  2 ep, med  +28.1 % (grunn  +6.8), pos 100 %  andre:  2 ep, med  +16.1 % (grunn +12.1), pos 100 %
+         fra 1993:  2 ep, med  +16.1 % (grunn +12.2), pos 100 %  alle mnd paa:  38 mnd, med  +21.5 % (grunn +10.1), pos 100 %
+   h 24  foerste:  2 ep, med  +45.0 % (grunn +12.5), pos 100 %  andre:  2 ep, med  +26.1 % (grunn +21.2), pos 100 %
+         fra 1993:  2 ep, med  +26.1 % (grunn +21.8), pos 100 %  alle mnd paa:  38 mnd, med  +34.6 % (grunn +17.7), pos 100 %
+   h 36  foerste:  2 ep, med  +38.7 % (grunn +18.4), pos 100 %  andre:  2 ep, med  +36.2 % (grunn +35.4), pos 100 %
+         fra 1993:  2 ep, med  +36.2 % (grunn +33.8), pos 100 %  alle mnd paa:  38 mnd, med  +38.2 % (grunn +27.3), pos 100 %
+   h 60  foerste:  2 ep, med  +41.2 % (grunn +32.3), pos 100 %  andre:  2 ep, med  +81.2 % (grunn +65.5), pos 100 %
+         fra 1993:  2 ep, med  +81.2 % (grunn +56.3), pos 100 %  alle mnd paa:  38 mnd, med  +59.5 % (grunn +48.5), pos 100 %
+   K1 begge halvdeler, 12 og 24 mnd: for faa episoder    K2 fra 1993, 12 og 24 mnd: for faa episoder
+
+----------------------------------------------------------------------------------------------------------------
+S&P 500  D >= 90:   21 maaneder paa, 3 episoder ['1974-12', '2001-09', '2008-10']
+----------------------------------------------------------------------------------------------------------------
+   h  1  foerste:  1 ep, med   +6.0 % (grunn  +0.7), pos 100 %  andre:  2 ep, med   +4.1 % (grunn  +1.2), pos 100 %
+         fra 1993:  2 ep, med   +4.1 % (grunn  +1.2), pos 100 %  alle mnd paa:  21 mnd, med   +3.4 % (grunn  +0.9), pos  76 %
+   h  3  foerste:  1 ep, med  +13.4 % (grunn  +2.1), pos 100 %  andre:  2 ep, med   -5.7 % (grunn  +3.0), pos  50 %
+         fra 1993:  2 ep, med   -5.7 % (grunn  +3.0), pos  50 %  alle mnd paa:  21 mnd, med   +7.2 % (grunn  +2.5), pos  76 %
+   h  6  foerste:  1 ep, med  +15.3 % (grunn  +3.9), pos 100 %  andre:  2 ep, med   +2.1 % (grunn  +5.5), pos 100 %
+         fra 1993:  2 ep, med   +2.1 % (grunn  +5.4), pos 100 %  alle mnd paa:  21 mnd, med  +14.6 % (grunn  +4.9), pos  90 %
+   h  9  foerste:  1 ep, med  +15.7 % (grunn  +5.4), pos 100 %  andre:  2 ep, med   -0.1 % (grunn  +8.7), pos  50 %
+         fra 1993:  2 ep, med   -0.1 % (grunn  +9.0), pos  50 %  alle mnd paa:  21 mnd, med  +20.2 % (grunn  +7.3), pos  90 %
+   h 12  foerste:  1 ep, med  +31.0 % (grunn  +6.8), pos 100 %  andre:  2 ep, med   +2.9 % (grunn +12.1), pos  50 %
+         fra 1993:  2 ep, med   +2.9 % (grunn +12.2), pos  50 %  alle mnd paa:  21 mnd, med  +22.2 % (grunn +10.1), pos  90 %
+   h 24  foerste:  1 ep, med  +32.5 % (grunn +12.5), pos 100 %  andre:  2 ep, med  +15.4 % (grunn +21.2), pos  50 %
+         fra 1993:  2 ep, med  +15.4 % (grunn +21.8), pos  50 %  alle mnd paa:  21 mnd, med  +36.7 % (grunn +17.7), pos  90 %
+   h 36  foerste:  1 ep, med  +15.9 % (grunn +18.4), pos 100 %  andre:  2 ep, med  +22.9 % (grunn +35.4), pos 100 %
+         fra 1993:  2 ep, med  +22.9 % (grunn +33.8), pos 100 %  alle mnd paa:  21 mnd, med  +42.6 % (grunn +27.3), pos 100 %
+   h 60  foerste:  1 ep, med  +48.3 % (grunn +32.3), pos 100 %  andre:  2 ep, med  +65.8 % (grunn +65.5), pos 100 %
+         fra 1993:  2 ep, med  +65.8 % (grunn +56.3), pos 100 %  alle mnd paa:  21 mnd, med  +74.9 % (grunn +48.5), pos 100 %
+   K1 begge halvdeler, 12 og 24 mnd: for faa episoder    K2 fra 1993, 12 og 24 mnd: for faa episoder
+
+----------------------------------------------------------------------------------------------------------------
+S&P 500  D >= 90 og ikke dyrt:   19 maaneder paa, 3 episoder ['1974-12', '2002-07', '2008-10']
+----------------------------------------------------------------------------------------------------------------
+   h  1  foerste:  1 ep, med   +6.0 % (grunn  +0.7), pos 100 %  andre:  2 ep, med   -5.1 % (grunn  +1.2), pos  50 %
+         fra 1993:  2 ep, med   -5.1 % (grunn  +1.2), pos  50 %  alle mnd paa:  19 mnd, med   +3.4 % (grunn  +0.9), pos  74 %
+   h  3  foerste:  1 ep, med  +13.4 % (grunn  +2.1), pos 100 %  andre:  2 ep, med   -7.9 % (grunn  +3.0), pos  50 %
+         fra 1993:  2 ep, med   -7.9 % (grunn  +3.0), pos  50 %  alle mnd paa:  19 mnd, med   +7.9 % (grunn  +2.5), pos  79 %
+   h  6  foerste:  1 ep, med  +15.3 % (grunn  +3.9), pos 100 %  andre:  2 ep, med   -2.8 % (grunn  +5.5), pos  50 %
+         fra 1993:  2 ep, med   -2.8 % (grunn  +5.4), pos  50 %  alle mnd paa:  19 mnd, med  +15.3 % (grunn  +4.9), pos  95 %
+   h  9  foerste:  1 ep, med  +15.7 % (grunn  +5.4), pos 100 %  andre:  2 ep, med   +9.5 % (grunn  +8.7), pos 100 %
+         fra 1993:  2 ep, med   +9.5 % (grunn  +9.0), pos 100 %  alle mnd paa:  19 mnd, med  +20.2 % (grunn  +7.3), pos 100 %
+   h 12  foerste:  1 ep, med  +31.0 % (grunn  +6.8), pos 100 %  andre:  2 ep, med  +16.1 % (grunn +12.1), pos 100 %
+         fra 1993:  2 ep, med  +16.1 % (grunn +12.2), pos 100 %  alle mnd paa:  19 mnd, med  +22.2 % (grunn +10.1), pos 100 %
+   h 24  foerste:  1 ep, med  +32.5 % (grunn +12.5), pos 100 %  andre:  2 ep, med  +26.1 % (grunn +21.2), pos 100 %
+         fra 1993:  2 ep, med  +26.1 % (grunn +21.8), pos 100 %  alle mnd paa:  19 mnd, med  +38.0 % (grunn +17.7), pos 100 %
+   h 36  foerste:  1 ep, med  +15.9 % (grunn +18.4), pos 100 %  andre:  2 ep, med  +36.2 % (grunn +35.4), pos 100 %
+         fra 1993:  2 ep, med  +36.2 % (grunn +33.8), pos 100 %  alle mnd paa:  19 mnd, med  +42.9 % (grunn +27.3), pos 100 %
+   h 60  foerste:  1 ep, med  +48.3 % (grunn +32.3), pos 100 %  andre:  2 ep, med  +81.2 % (grunn +65.5), pos 100 %
+         fra 1993:  2 ep, med  +81.2 % (grunn +56.3), pos 100 %  alle mnd paa:  19 mnd, med  +87.3 % (grunn +48.5), pos 100 %
+   K1 begge halvdeler, 12 og 24 mnd: for faa episoder    K2 fra 1993, 12 og 24 mnd: for faa episoder
+   K3 D >= T:  ingen bestaar   (K1/K2: 40: NEI/NEI, 50: NEI/NEI, 60: NEI/NEI, 70: for faa episoder/for faa episoder, 80: for faa episoder/for faa episoder, 90: for faa episoder/for faa episoder)
+   K3 D >= T og ikke dyrt:  ingen bestaar   (K1/K2: 40: NEI/NEI, 50: NEI/NEI, 60: NEI/NEI, 70: for faa episoder/for faa episoder, 80: for faa episoder/for faa episoder, 90: for faa episoder/for faa episoder)
+
+================================================================================================================
+NASDAQ-100 (^NDX fra 1985)
+================================================================================================================
+   D fra 1991-02 til 2026-11 (430 mnd), halvdelene deles ved 2009-01. I dag (2026-11): D 20.6
+
+----------------------------------------------------------------------------------------------------------------
+Nasdaq-100  D >= 40:   99 maaneder paa, 3 episoder ['2000-05', '2008-02', '2022-04']
+   P/E-skaaren A i episodene (WorldPERatio, der den finnes): {'2000-05': None, '2008-02': 99.1, '2022-04': 54.7}
+----------------------------------------------------------------------------------------------------------------
+   h  1  foerste:  2 ep, med   +1.8 % (grunn  +1.6), pos  50 %  andre:  2 ep, med   +1.9 % (grunn  +1.9), pos  50 %
+         fra 1993:  3 ep, med   -4.1 % (grunn  +1.7), pos  33 %  alle mnd paa:  99 mnd, med   +0.6 % (grunn  +1.8), pos  53 %
+   h  3  foerste:  2 ep, med   -1.0 % (grunn  +3.5), pos  50 %  andre:  2 ep, med   +8.2 % (grunn  +5.2), pos  50 %
+         fra 1993:  3 ep, med   -2.9 % (grunn  +4.4), pos  33 %  alle mnd paa:  99 mnd, med   +2.5 % (grunn  +4.2), pos  57 %
+   h  6  foerste:  2 ep, med  -24.1 % (grunn  +7.8), pos   0 %  andre:  2 ep, med  +17.1 % (grunn +10.5), pos  50 %
+         fra 1993:  3 ep, med  -10.5 % (grunn  +9.5), pos   0 %  alle mnd paa:  99 mnd, med   +5.6 % (grunn  +9.5), pos  58 %
+   h  9  foerste:  2 ep, med  -45.1 % (grunn +11.2), pos   0 %  andre:  2 ep, med  +22.8 % (grunn +16.0), pos  50 %
+         fra 1993:  3 ep, med  -32.0 % (grunn +14.7), pos   0 %  alle mnd paa:  99 mnd, med   +6.9 % (grunn +14.1), pos  62 %
+   h 12  foerste:  2 ep, med  -41.0 % (grunn +13.4), pos   0 %  andre:  2 ep, med  +35.5 % (grunn +20.4), pos 100 %
+         fra 1993:  3 ep, med  -30.6 % (grunn +19.3), pos  33 %  alle mnd paa:  99 mnd, med  +10.3 % (grunn +18.3), pos  72 %
+   h 24  foerste:  2 ep, med  -31.1 % (grunn +24.9), pos  50 %  andre:  2 ep, med  +67.9 % (grunn +40.9), pos 100 %
+         fra 1993:  3 ep, med   +9.9 % (grunn +36.4), pos  67 %  alle mnd paa:  99 mnd, med  +24.4 % (grunn +33.7), pos  83 %
+   h 36  foerste:  2 ep, med  -18.4 % (grunn +33.1), pos  50 %  andre:  2 ep, med  +95.8 % (grunn +61.2), pos 100 %
+         fra 1993:  3 ep, med  +31.3 % (grunn +54.3), pos  67 %  alle mnd paa:  99 mnd, med  +31.8 % (grunn +53.7), pos  81 %
+   h 60  foerste:  2 ep, med   -1.1 % (grunn +45.9), pos  50 %  andre:  1 ep, med +190.7 % (grunn +120.6), pos 100 %
+         fra 1993:  2 ep, med   -1.1 % (grunn +98.6), pos  50 %  alle mnd paa:  86 mnd, med  +32.7 % (grunn +103.7), pos  78 %
+   K1 begge halvdeler, 12 og 24 mnd: for faa episoder    K2 fra 1993, 12 og 24 mnd: NEI
+
+----------------------------------------------------------------------------------------------------------------
+Nasdaq-100  D >= 50:   89 maaneder paa, 3 episoder ['2000-05', '2008-09', '2022-05']
+   P/E-skaaren A i episodene (WorldPERatio, der den finnes): {'2000-05': None, '2008-09': 99.1, '2022-05': 56.6}
+----------------------------------------------------------------------------------------------------------------
+   h  1  foerste:  2 ep, med   -7.6 % (grunn  +1.6), pos   0 %  andre:  2 ep, med  +12.6 % (grunn  +1.9), pos 100 %
+         fra 1993:  3 ep, med   -4.1 % (grunn  +1.7), pos  33 %  alle mnd paa:  89 mnd, med   +0.5 % (grunn  +1.8), pos  52 %
+   h  3  foerste:  2 ep, med   -8.4 % (grunn  +3.5), pos   0 %  andre:  2 ep, med   +7.4 % (grunn  +5.2), pos  50 %
+         fra 1993:  3 ep, med   -5.1 % (grunn  +4.4), pos   0 %  alle mnd paa:  89 mnd, med   +3.2 % (grunn  +4.2), pos  61 %
+   h  6  foerste:  2 ep, med  -16.7 % (grunn  +7.8), pos  50 %  andre:  2 ep, med  +17.0 % (grunn +10.5), pos  50 %
+         fra 1993:  3 ep, med   -4.9 % (grunn  +9.5), pos  33 %  alle mnd paa:  89 mnd, med   +6.6 % (grunn  +9.5), pos  62 %
+   h  9  foerste:  2 ep, med  -19.0 % (grunn +11.2), pos  50 %  andre:  2 ep, med  +32.5 % (grunn +16.0), pos 100 %
+         fra 1993:  3 ep, med  +14.6 % (grunn +14.7), pos  67 %  alle mnd paa:  89 mnd, med   +8.3 % (grunn +14.1), pos  65 %
+   h 12  foerste:  2 ep, med  -13.2 % (grunn +13.4), pos  50 %  andre:  2 ep, med  +45.1 % (grunn +20.4), pos 100 %
+         fra 1993:  3 ep, med  +24.9 % (grunn +19.3), pos  67 %  alle mnd paa:  89 mnd, med  +12.6 % (grunn +18.3), pos  74 %
+   h 24  foerste:  2 ep, med   -6.5 % (grunn +24.9), pos  50 %  andre:  2 ep, med  +80.1 % (grunn +40.9), pos 100 %
+         fra 1993:  3 ep, med  +59.2 % (grunn +36.4), pos  67 %  alle mnd paa:  89 mnd, med  +25.0 % (grunn +33.7), pos  83 %
+   h 36  foerste:  2 ep, med   +4.4 % (grunn +33.1), pos  50 %  andre:  2 ep, med +109.9 % (grunn +61.2), pos 100 %
+         fra 1993:  3 ep, med  +76.8 % (grunn +54.3), pos  67 %  alle mnd paa:  89 mnd, med  +31.9 % (grunn +53.7), pos  80 %
+   h 60  foerste:  2 ep, med  +46.4 % (grunn +45.9), pos  50 %  andre:  1 ep, med +190.7 % (grunn +120.6), pos 100 %
+         fra 1993:  2 ep, med  +46.4 % (grunn +98.6), pos  50 %  alle mnd paa:  77 mnd, med  +29.6 % (grunn +103.7), pos  79 %
+   K1 begge halvdeler, 12 og 24 mnd: for faa episoder    K2 fra 1993, 12 og 24 mnd: ja
+
+----------------------------------------------------------------------------------------------------------------
+Nasdaq-100  D >= 60:   76 maaneder paa, 3 episoder ['2000-10', '2008-09', '2022-06']
+   P/E-skaaren A i episodene (WorldPERatio, der den finnes): {'2000-10': None, '2008-09': 99.1, '2022-06': 60.0}
+----------------------------------------------------------------------------------------------------------------
+   h  1  foerste:  2 ep, med   -8.9 % (grunn  +1.6), pos   0 %  andre:  2 ep, med   +3.7 % (grunn  +1.9), pos  50 %
+         fra 1993:  3 ep, med   -6.6 % (grunn  +1.7), pos   0 %  alle mnd paa:  76 mnd, med   +0.7 % (grunn  +1.8), pos  54 %
+   h  3  foerste:  2 ep, med  -17.7 % (grunn  +3.5), pos   0 %  andre:  2 ep, med   +3.8 % (grunn  +5.2), pos  50 %
+         fra 1993:  3 ep, med  -11.9 % (grunn  +4.4), pos   0 %  alle mnd paa:  76 mnd, med   +3.1 % (grunn  +4.2), pos  62 %
+   h  6  foerste:  2 ep, med  -11.9 % (grunn  +7.8), pos  50 %  andre:  2 ep, med  +16.2 % (grunn +10.5), pos  50 %
+         fra 1993:  3 ep, med   -6.5 % (grunn  +9.5), pos  33 %  alle mnd paa:  76 mnd, med   +7.2 % (grunn  +9.5), pos  66 %
+   h  9  foerste:  2 ep, med  -10.6 % (grunn +11.2), pos  50 %  andre:  2 ep, med  +26.3 % (grunn +16.0), pos 100 %
+         fra 1993:  3 ep, med   +2.3 % (grunn +14.7), pos  67 %  alle mnd paa:  76 mnd, med   +8.8 % (grunn +14.1), pos  63 %
+   h 12  foerste:  2 ep, med   -5.7 % (grunn +13.4), pos  50 %  andre:  2 ep, med  +40.0 % (grunn +20.4), pos 100 %
+         fra 1993:  3 ep, med  +21.7 % (grunn +19.3), pos  67 %  alle mnd paa:  76 mnd, med  +11.6 % (grunn +18.3), pos  72 %
+   h 24  foerste:  2 ep, med   +1.8 % (grunn +24.9), pos  50 %  andre:  2 ep, med  +69.3 % (grunn +40.9), pos 100 %
+         fra 1993:  3 ep, med  +49.5 % (grunn +36.4), pos  67 %  alle mnd paa:  76 mnd, med  +25.3 % (grunn +33.7), pos  82 %
+   h 36  foerste:  2 ep, med  +16.8 % (grunn +33.1), pos  50 %  andre:  2 ep, med +101.0 % (grunn +61.2), pos 100 %
+         fra 1993:  3 ep, med  +76.8 % (grunn +54.3), pos  67 %  alle mnd paa:  76 mnd, med  +31.8 % (grunn +53.7), pos  82 %
+   h 60  foerste:  2 ep, med  +59.9 % (grunn +45.9), pos  50 %  andre:  1 ep, med +190.7 % (grunn +120.6), pos 100 %
+         fra 1993:  2 ep, med  +59.9 % (grunn +98.6), pos  50 %  alle mnd paa:  68 mnd, med  +30.8 % (grunn +103.7), pos  81 %
+   K1 begge halvdeler, 12 og 24 mnd: for faa episoder    K2 fra 1993, 12 og 24 mnd: ja
+
+----------------------------------------------------------------------------------------------------------------
+Nasdaq-100  D >= 70:   69 maaneder paa, 3 episoder ['2000-11', '2008-09', '2022-06']
+   P/E-skaaren A i episodene (WorldPERatio, der den finnes): {'2000-11': None, '2008-09': 99.1, '2022-06': 60.0}
+----------------------------------------------------------------------------------------------------------------
+   h  1  foerste:  2 ep, med   -0.2 % (grunn  +1.6), pos  50 %  andre:  2 ep, med   +3.7 % (grunn  +1.9), pos  50 %
+         fra 1993:  3 ep, med   -5.2 % (grunn  +1.7), pos  33 %  alle mnd paa:  69 mnd, med   +0.9 % (grunn  +1.8), pos  55 %
+   h  3  foerste:  2 ep, med  -22.2 % (grunn  +3.5), pos   0 %  andre:  2 ep, med   +3.8 % (grunn  +5.2), pos  50 %
+         fra 1993:  3 ep, med  -11.9 % (grunn  +4.4), pos   0 %  alle mnd paa:  69 mnd, med   +3.5 % (grunn  +4.2), pos  62 %
+   h  6  foerste:  2 ep, med   -8.7 % (grunn  +7.8), pos  50 %  andre:  2 ep, med  +16.2 % (grunn +10.5), pos  50 %
+         fra 1993:  3 ep, med   -6.5 % (grunn  +9.5), pos  33 %  alle mnd paa:  69 mnd, med   +8.0 % (grunn  +9.5), pos  67 %
+   h  9  foerste:  2 ep, med  -15.0 % (grunn +11.2), pos  50 %  andre:  2 ep, med  +26.3 % (grunn +16.0), pos 100 %
+         fra 1993:  3 ep, med   +2.3 % (grunn +14.7), pos  67 %  alle mnd paa:  69 mnd, med  +10.7 % (grunn +14.1), pos  67 %
+   h 12  foerste:  2 ep, med   -3.9 % (grunn +13.4), pos  50 %  andre:  2 ep, med  +40.0 % (grunn +20.4), pos 100 %
+         fra 1993:  3 ep, med  +21.7 % (grunn +19.3), pos  67 %  alle mnd paa:  69 mnd, med  +13.4 % (grunn +18.3), pos  71 %
+   h 24  foerste:  2 ep, med   +0.6 % (grunn +24.9), pos  50 %  andre:  2 ep, med  +69.3 % (grunn +40.9), pos 100 %
+         fra 1993:  3 ep, med  +49.5 % (grunn +36.4), pos  67 %  alle mnd paa:  69 mnd, med  +25.7 % (grunn +33.7), pos  81 %
+   h 36  foerste:  2 ep, med  +19.8 % (grunn +33.1), pos  50 %  andre:  2 ep, med +101.0 % (grunn +61.2), pos 100 %
+         fra 1993:  3 ep, med  +76.8 % (grunn +54.3), pos  67 %  alle mnd paa:  69 mnd, med  +32.9 % (grunn +53.7), pos  84 %
+   h 60  foerste:  2 ep, med  +61.7 % (grunn +45.9), pos  50 %  andre:  1 ep, med +190.7 % (grunn +120.6), pos 100 %
+         fra 1993:  2 ep, med  +61.7 % (grunn +98.6), pos  50 %  alle mnd paa:  61 mnd, med  +39.6 % (grunn +103.7), pos  84 %
+   K1 begge halvdeler, 12 og 24 mnd: for faa episoder    K2 fra 1993, 12 og 24 mnd: ja
+
+----------------------------------------------------------------------------------------------------------------
+Nasdaq-100  D >= 80:   48 maaneder paa, 3 episoder ['2000-11', '2008-10', '2022-06']
+   P/E-skaaren A i episodene (WorldPERatio, der den finnes): {'2000-11': None, '2008-10': 99.1, '2022-06': 60.0}
+----------------------------------------------------------------------------------------------------------------
+   h  1  foerste:  2 ep, med   +6.5 % (grunn  +1.6), pos 100 %  andre:  2 ep, med   +3.7 % (grunn  +1.9), pos  50 %
+         fra 1993:  3 ep, med   +2.2 % (grunn  +1.7), pos  67 %  alle mnd paa:  48 mnd, med   +0.4 % (grunn  +1.8), pos  52 %
+   h  3  foerste:  2 ep, med  -19.3 % (grunn  +3.5), pos   0 %  andre:  2 ep, med   +3.8 % (grunn  +5.2), pos  50 %
+         fra 1993:  3 ep, med  -11.9 % (grunn  +4.4), pos   0 %  alle mnd paa:  48 mnd, med   +4.7 % (grunn  +4.2), pos  60 %
+   h  6  foerste:  2 ep, med   -0.4 % (grunn  +7.8), pos  50 %  andre:  2 ep, med  +16.2 % (grunn +10.5), pos  50 %
+         fra 1993:  3 ep, med   -6.5 % (grunn  +9.5), pos  33 %  alle mnd paa:  48 mnd, med   +9.1 % (grunn  +9.5), pos  58 %
+   h  9  foerste:  2 ep, med   -6.5 % (grunn +11.2), pos  50 %  andre:  2 ep, med  +26.3 % (grunn +16.0), pos 100 %
+         fra 1993:  3 ep, med   +2.3 % (grunn +14.7), pos  67 %  alle mnd paa:  48 mnd, med  +15.6 % (grunn +14.1), pos  60 %
+   h 12  foerste:  2 ep, med   +8.2 % (grunn +13.4), pos  50 %  andre:  2 ep, med  +40.0 % (grunn +20.4), pos 100 %
+         fra 1993:  3 ep, med  +21.7 % (grunn +19.3), pos  67 %  alle mnd paa:  48 mnd, med  +17.0 % (grunn +18.3), pos  62 %
+   h 24  foerste:  2 ep, med  +10.3 % (grunn +24.9), pos  50 %  andre:  2 ep, med  +69.3 % (grunn +40.9), pos 100 %
+         fra 1993:  3 ep, med  +49.5 % (grunn +36.4), pos  67 %  alle mnd paa:  48 mnd, med  +28.6 % (grunn +33.7), pos  73 %
+   h 36  foerste:  2 ep, med  +28.1 % (grunn +33.1), pos  50 %  andre:  2 ep, med +101.0 % (grunn +61.2), pos 100 %
+         fra 1993:  3 ep, med  +79.3 % (grunn +54.3), pos  67 %  alle mnd paa:  48 mnd, med  +37.0 % (grunn +53.7), pos  77 %
+   h 60  foerste:  2 ep, med  +82.2 % (grunn +45.9), pos  50 %  andre:  1 ep, med +190.7 % (grunn +120.6), pos 100 %
+         fra 1993:  2 ep, med  +82.2 % (grunn +98.6), pos  50 %  alle mnd paa:  44 mnd, med  +56.2 % (grunn +103.7), pos  82 %
+   K1 begge halvdeler, 12 og 24 mnd: for faa episoder    K2 fra 1993, 12 og 24 mnd: ja
+
+----------------------------------------------------------------------------------------------------------------
+Nasdaq-100  D >= 90:   30 maaneder paa, 2 episoder ['2001-01', '2022-12']
+   P/E-skaaren A i episodene (WorldPERatio, der den finnes): {'2001-01': None, '2022-12': 59.4}
+----------------------------------------------------------------------------------------------------------------
+   h  1  foerste:  1 ep, med  -17.6 % (grunn  +1.6), pos   0 %  andre:  1 ep, med   -0.5 % (grunn  +1.9), pos   0 %
+         fra 1993:  2 ep, med   -9.0 % (grunn  +1.7), pos   0 %  alle mnd paa:  30 mnd, med   -0.8 % (grunn  +1.8), pos  43 %
+   h  3  foerste:  1 ep, med   -5.7 % (grunn  +3.5), pos   0 %  andre:  1 ep, med   +9.5 % (grunn  +5.2), pos 100 %
+         fra 1993:  2 ep, med   +1.9 % (grunn  +4.4), pos  50 %  alle mnd paa:  30 mnd, med   +1.1 % (grunn  +4.2), pos  50 %
+   h  6  foerste:  1 ep, med  -23.0 % (grunn  +7.8), pos   0 %  andre:  1 ep, med  +30.2 % (grunn +10.5), pos 100 %
+         fra 1993:  2 ep, med   +3.6 % (grunn  +9.5), pos  50 %  alle mnd paa:  30 mnd, med   -6.4 % (grunn  +9.5), pos  47 %
+   h  9  foerste:  1 ep, med  -16.4 % (grunn +11.2), pos   0 %  andre:  1 ep, med  +19.1 % (grunn +16.0), pos 100 %
+         fra 1993:  2 ep, med   +1.4 % (grunn +14.7), pos  50 %  alle mnd paa:  30 mnd, med   -6.6 % (grunn +14.1), pos  47 %
+   h 12  foerste:  1 ep, med  -28.8 % (grunn +13.4), pos   0 %  andre:  1 ep, med  +41.6 % (grunn +20.4), pos 100 %
+         fra 1993:  2 ep, med   +6.4 % (grunn +19.3), pos  50 %  alle mnd paa:  30 mnd, med   -4.3 % (grunn +18.3), pos  47 %
+   h 24  foerste:  1 ep, med  -47.1 % (grunn +24.9), pos   0 %  andre:  1 ep, med  +77.5 % (grunn +40.9), pos 100 %
+         fra 1993:  2 ep, med  +15.2 % (grunn +36.4), pos  50 %  alle mnd paa:  30 mnd, med  +16.5 % (grunn +33.7), pos  63 %
+   h 36  foerste:  1 ep, med  -22.9 % (grunn +33.1), pos   0 %  andre:  1 ep, med +111.1 % (grunn +61.2), pos 100 %
+         fra 1993:  2 ep, med  +44.1 % (grunn +54.3), pos  50 %  alle mnd paa:  30 mnd, med  +24.3 % (grunn +53.7), pos  70 %
+   h 60  foerste:  1 ep, med  -12.5 % (grunn +45.9), pos   0 %  andre:   ingen episoder                           
+         fra 1993:  1 ep, med  -12.5 % (grunn +98.6), pos   0 %  alle mnd paa:  29 mnd, med  +46.3 % (grunn +103.7), pos  83 %
+   K1 begge halvdeler, 12 og 24 mnd: for faa episoder    K2 fra 1993, 12 og 24 mnd: for faa episoder
+   K3 D >= T:  ingen bestaar   (K1/K2: 40: for faa episoder/NEI, 50: for faa episoder/ja, 60: for faa episoder/ja, 70: for faa episoder/ja, 80: for faa episoder/ja, 90: for faa episoder/for faa episoder)
+
+================================================================================================================
+OSLO (Oedegaard VW fra 1980, OSEBX fra 2013-03-05)
+================================================================================================================
+   D fra 1985-05 til 2026-11 (499 mnd), halvdelene deles ved 2006-02. I dag (2026-11): D 1.8
+
+----------------------------------------------------------------------------------------------------------------
+Oslo  D >= 40:   140 maaneder paa, 6 episoder ['1987-10', '1990-10', '1998-08', '2001-07', '2008-01', '2020-03']
+   P/E-skaaren A i episodene (WorldPERatio, der den finnes): {'1987-10': None, '1990-10': None, '1998-08': None, '2001-07': None, '2008-01': None, '2020-03': 36.3}
+----------------------------------------------------------------------------------------------------------------
+   h  1  foerste:  4 ep, med   -4.7 % (grunn  +2.1), pos  25 %  andre:  2 ep, med   -0.7 % (grunn  +1.2), pos  50 %
+         fra 1993:  5 ep, med   +2.8 % (grunn  +1.4), pos  60 %  alle mnd paa: 140 mnd, med   +2.2 % (grunn  +1.6), pos  61 %
+   h  3  foerste:  4 ep, med   -1.1 % (grunn  +4.7), pos  50 %  andre:  2 ep, med   +9.8 % (grunn  +3.3), pos 100 %
+         fra 1993:  5 ep, med   +6.6 % (grunn  +3.8), pos  80 %  alle mnd paa: 140 mnd, med   +5.9 % (grunn  +3.8), pos  70 %
+   h  6  foerste:  4 ep, med   +7.4 % (grunn  +8.5), pos  75 %  andre:  2 ep, med   +0.9 % (grunn  +6.6), pos  50 %
+         fra 1993:  5 ep, med   +4.7 % (grunn  +7.3), pos  60 %  alle mnd paa: 140 mnd, med  +11.7 % (grunn  +7.1), pos  70 %
+   h  9  foerste:  4 ep, med   +6.5 % (grunn +13.2), pos  75 %  andre:  2 ep, med  -11.6 % (grunn  +9.7), pos  50 %
+         fra 1993:  5 ep, med  +22.9 % (grunn +12.0), pos  60 %  alle mnd paa: 140 mnd, med  +14.5 % (grunn +11.3), pos  74 %
+   h 12  foerste:  4 ep, med   +1.3 % (grunn +14.8), pos  50 %  andre:  2 ep, med   -5.9 % (grunn +11.4), pos  50 %
+         fra 1993:  5 ep, med  +27.9 % (grunn +14.3), pos  60 %  alle mnd paa: 140 mnd, med  +19.7 % (grunn +13.1), pos  74 %
+   h 24  foerste:  4 ep, med  +31.6 % (grunn +31.1), pos  50 %  andre:  2 ep, med  +18.6 % (grunn +19.5), pos  50 %
+         fra 1993:  5 ep, med  +58.3 % (grunn +23.3), pos  60 %  alle mnd paa: 140 mnd, med  +38.5 % (grunn +23.0), pos  89 %
+   h 36  foerste:  4 ep, med  +22.5 % (grunn +43.6), pos 100 %  andre:  2 ep, med  +28.1 % (grunn +30.3), pos  50 %
+         fra 1993:  5 ep, med  +29.1 % (grunn +32.1), pos  80 %  alle mnd paa: 140 mnd, med  +49.0 % (grunn +33.4), pos  94 %
+   h 60  foerste:  4 ep, med  +35.2 % (grunn +54.0), pos 100 %  andre:  2 ep, med  +45.5 % (grunn +59.5), pos  50 %
+         fra 1993:  5 ep, med  +91.9 % (grunn +59.7), pos  80 %  alle mnd paa: 140 mnd, med  +72.4 % (grunn +57.2), pos  99 %
+   K1 begge halvdeler, 12 og 24 mnd: NEI    K2 fra 1993, 12 og 24 mnd: ja
+
+----------------------------------------------------------------------------------------------------------------
+Oslo  D >= 50:   121 maaneder paa, 6 episoder ['1987-11', '1990-11', '1998-08', '2001-08', '2008-09', '2020-03']
+   P/E-skaaren A i episodene (WorldPERatio, der den finnes): {'1987-11': None, '1990-11': None, '1998-08': None, '2001-08': None, '2008-09': None, '2020-03': 36.3}
+----------------------------------------------------------------------------------------------------------------
+   h  1  foerste:  4 ep, med   +3.1 % (grunn  +2.1), pos  75 %  andre:  2 ep, med   -3.7 % (grunn  +1.2), pos  50 %
+         fra 1993:  5 ep, med   +2.9 % (grunn  +1.4), pos  80 %  alle mnd paa: 121 mnd, med   +2.8 % (grunn  +1.6), pos  66 %
+   h  3  foerste:  4 ep, med  +10.6 % (grunn  +4.7), pos 100 %  andre:  2 ep, med   -0.6 % (grunn  +3.3), pos  50 %
+         fra 1993:  5 ep, med   +6.6 % (grunn  +3.8), pos  80 %  alle mnd paa: 121 mnd, med   +6.2 % (grunn  +3.8), pos  71 %
+   h  6  foerste:  4 ep, med  +18.0 % (grunn  +8.5), pos 100 %  andre:  2 ep, med   +1.9 % (grunn  +6.6), pos  50 %
+         fra 1993:  5 ep, med  +16.0 % (grunn  +7.3), pos  80 %  alle mnd paa: 121 mnd, med  +12.2 % (grunn  +7.1), pos  71 %
+   h  9  foerste:  4 ep, med  +10.0 % (grunn +13.2), pos 100 %  andre:  2 ep, med  +19.5 % (grunn  +9.7), pos 100 %
+         fra 1993:  5 ep, med  +22.9 % (grunn +12.0), pos 100 %  alle mnd paa: 121 mnd, med  +15.6 % (grunn +11.3), pos  76 %
+   h 12  foerste:  4 ep, med   +6.0 % (grunn +14.8), pos  50 %  andre:  2 ep, med  +32.7 % (grunn +11.4), pos 100 %
+         fra 1993:  5 ep, med  +27.9 % (grunn +14.3), pos  80 %  alle mnd paa: 121 mnd, med  +21.5 % (grunn +13.1), pos  77 %
+   h 24  foerste:  4 ep, med  +36.5 % (grunn +31.1), pos  75 %  andre:  2 ep, med  +55.9 % (grunn +19.5), pos 100 %
+         fra 1993:  5 ep, med  +58.3 % (grunn +23.3), pos 100 %  alle mnd paa: 121 mnd, med  +43.9 % (grunn +23.0), pos  93 %
+   h 36  foerste:  4 ep, med  +43.2 % (grunn +43.6), pos 100 %  andre:  2 ep, med  +51.5 % (grunn +30.3), pos 100 %
+         fra 1993:  5 ep, med  +58.2 % (grunn +32.1), pos 100 %  alle mnd paa: 121 mnd, med  +52.8 % (grunn +33.4), pos  98 %
+   h 60  foerste:  4 ep, med  +44.9 % (grunn +54.0), pos 100 %  andre:  2 ep, med  +92.2 % (grunn +59.5), pos 100 %
+         fra 1993:  5 ep, med  +92.6 % (grunn +59.7), pos 100 %  alle mnd paa: 121 mnd, med  +80.1 % (grunn +57.2), pos 100 %
+   K1 begge halvdeler, 12 og 24 mnd: NEI    K2 fra 1993, 12 og 24 mnd: ja
+
+----------------------------------------------------------------------------------------------------------------
+Oslo  D >= 60:   105 maaneder paa, 5 episoder ['1987-11', '1990-12', '1998-08', '2001-08', '2008-09']
+   P/E-skaaren A i episodene (WorldPERatio, der den finnes): {'1987-11': None, '1990-12': None, '1998-08': None, '2001-08': None, '2008-09': None}
+----------------------------------------------------------------------------------------------------------------
+   h  1  foerste:  4 ep, med   +6.9 % (grunn  +2.1), pos 100 %  andre:  1 ep, med  -10.2 % (grunn  +1.2), pos   0 %
+         fra 1993:  4 ep, med   +6.5 % (grunn  +1.4), pos  75 %  alle mnd paa: 105 mnd, med   +3.1 % (grunn  +1.6), pos  69 %
+   h  3  foerste:  4 ep, med  +13.3 % (grunn  +4.7), pos 100 %  andre:  1 ep, med   -7.7 % (grunn  +3.3), pos   0 %
+         fra 1993:  4 ep, med   +7.3 % (grunn  +3.8), pos  75 %  alle mnd paa: 105 mnd, med   +7.2 % (grunn  +3.8), pos  72 %
+   h  6  foerste:  4 ep, med  +19.3 % (grunn  +8.5), pos 100 %  andre:  1 ep, med   -1.0 % (grunn  +6.6), pos   0 %
+         fra 1993:  4 ep, med  +19.4 % (grunn  +7.3), pos  75 %  alle mnd paa: 105 mnd, med  +15.0 % (grunn  +7.1), pos  70 %
+   h  9  foerste:  4 ep, med  +11.2 % (grunn +13.2), pos 100 %  andre:  1 ep, med  +14.2 % (grunn  +9.7), pos 100 %
+         fra 1993:  4 ep, med  +18.5 % (grunn +12.0), pos 100 %  alle mnd paa: 105 mnd, med  +18.5 % (grunn +11.3), pos  76 %
+   h 12  foerste:  4 ep, med  +13.4 % (grunn +14.8), pos  50 %  andre:  1 ep, med  +26.5 % (grunn +11.4), pos 100 %
+         fra 1993:  4 ep, med  +27.2 % (grunn +14.3), pos  75 %  alle mnd paa: 105 mnd, med  +24.6 % (grunn +13.1), pos  78 %
+   h 24  foerste:  4 ep, med  +36.5 % (grunn +31.1), pos  75 %  andre:  1 ep, med  +51.8 % (grunn +19.5), pos 100 %
+         fra 1993:  4 ep, med  +55.0 % (grunn +23.3), pos 100 %  alle mnd paa: 105 mnd, med  +47.3 % (grunn +23.0), pos  94 %
+   h 36  foerste:  4 ep, med  +57.7 % (grunn +43.6), pos 100 %  andre:  1 ep, med  +44.7 % (grunn +30.3), pos 100 %
+         fra 1993:  4 ep, med  +54.4 % (grunn +32.1), pos 100 %  alle mnd paa: 105 mnd, med  +58.0 % (grunn +33.4), pos 100 %
+   h 60  foerste:  4 ep, med  +53.1 % (grunn +54.0), pos 100 %  andre:  1 ep, med  +92.6 % (grunn +59.5), pos 100 %
+         fra 1993:  4 ep, med +140.2 % (grunn +59.7), pos 100 %  alle mnd paa: 105 mnd, med  +94.0 % (grunn +57.2), pos 100 %
+   K1 begge halvdeler, 12 og 24 mnd: NEI    K2 fra 1993, 12 og 24 mnd: ja
+
+----------------------------------------------------------------------------------------------------------------
+Oslo  D >= 70:   84 maaneder paa, 6 episoder ['1988-01', '1990-12', '1998-09', '2001-09', '2008-09', '2011-09']
+   P/E-skaaren A i episodene (WorldPERatio, der den finnes): {'1988-01': None, '1990-12': None, '1998-09': None, '2001-09': None, '2008-09': None, '2011-09': None}
+----------------------------------------------------------------------------------------------------------------
+   h  1  foerste:  4 ep, med   +6.1 % (grunn  +2.1), pos  75 %  andre:  2 ep, med   -5.6 % (grunn  +1.2), pos   0 %
+         fra 1993:  5 ep, med   -1.1 % (grunn  +1.4), pos  40 %  alle mnd paa:  84 mnd, med   +3.2 % (grunn  +1.6), pos  69 %
+   h  3  foerste:  4 ep, med   +5.6 % (grunn  +4.7), pos  75 %  andre:  2 ep, med   -2.3 % (grunn  +3.3), pos  50 %
+         fra 1993:  5 ep, med   +3.1 % (grunn  +3.8), pos  60 %  alle mnd paa:  84 mnd, med   +7.2 % (grunn  +3.8), pos  74 %
+   h  6  foerste:  4 ep, med  +13.5 % (grunn  +8.5), pos 100 %  andre:  2 ep, med   +3.5 % (grunn  +6.6), pos  50 %
+         fra 1993:  5 ep, med  +12.2 % (grunn  +7.3), pos  80 %  alle mnd paa:  84 mnd, med  +16.0 % (grunn  +7.1), pos  74 %
+   h  9  foerste:  4 ep, med   +9.8 % (grunn +13.2), pos  75 %  andre:  2 ep, med  +10.5 % (grunn  +9.7), pos 100 %
+         fra 1993:  5 ep, med  +14.2 % (grunn +12.0), pos  80 %  alle mnd paa:  84 mnd, med  +24.6 % (grunn +11.3), pos  77 %
+   h 12  foerste:  4 ep, med   +6.9 % (grunn +14.8), pos  50 %  andre:  2 ep, med  +18.5 % (grunn +11.4), pos 100 %
+         fra 1993:  5 ep, med  +14.8 % (grunn +14.3), pos  80 %  alle mnd paa:  84 mnd, med  +31.9 % (grunn +13.1), pos  83 %
+   h 24  foerste:  4 ep, med  +31.8 % (grunn +31.1), pos  75 %  andre:  2 ep, med  +42.4 % (grunn +19.5), pos 100 %
+         fra 1993:  5 ep, med  +49.7 % (grunn +23.3), pos 100 %  alle mnd paa:  84 mnd, med  +50.8 % (grunn +23.0), pos  95 %
+   h 36  foerste:  4 ep, med  +53.1 % (grunn +43.6), pos 100 %  andre:  2 ep, med  +45.5 % (grunn +30.3), pos 100 %
+         fra 1993:  5 ep, med  +46.3 % (grunn +32.1), pos 100 %  alle mnd paa:  84 mnd, med  +60.1 % (grunn +33.4), pos 100 %
+   h 60  foerste:  4 ep, med  +51.7 % (grunn +54.0), pos 100 %  andre:  2 ep, med  +76.1 % (grunn +59.5), pos 100 %
+         fra 1993:  5 ep, med  +92.6 % (grunn +59.7), pos 100 %  alle mnd paa:  84 mnd, med +116.8 % (grunn +57.2), pos 100 %
+   K1 begge halvdeler, 12 og 24 mnd: NEI    K2 fra 1993, 12 og 24 mnd: ja
+
+----------------------------------------------------------------------------------------------------------------
+Oslo  D >= 80:   59 maaneder paa, 6 episoder ['1988-04', '1991-10', '1998-12', '2001-09', '2008-09', '2012-05']
+   P/E-skaaren A i episodene (WorldPERatio, der den finnes): {'1988-04': None, '1991-10': None, '1998-12': None, '2001-09': None, '2008-09': None, '2012-05': None}
+----------------------------------------------------------------------------------------------------------------
+   h  1  foerste:  4 ep, med   +4.2 % (grunn  +2.1), pos  75 %  andre:  2 ep, med   -3.3 % (grunn  +1.2), pos  50 %
+         fra 1993:  5 ep, med   +3.6 % (grunn  +1.4), pos  60 %  alle mnd paa:  59 mnd, med   +3.5 % (grunn  +1.6), pos  71 %
+   h  3  foerste:  4 ep, med   +5.5 % (grunn  +4.7), pos  75 %  andre:  2 ep, med   +0.3 % (grunn  +3.3), pos  50 %
+         fra 1993:  5 ep, med   +8.3 % (grunn  +3.8), pos  80 %  alle mnd paa:  59 mnd, med   +8.4 % (grunn  +3.8), pos  73 %
+   h  6  foerste:  4 ep, med  +14.6 % (grunn  +8.5), pos 100 %  andre:  2 ep, med   +3.4 % (grunn  +6.6), pos  50 %
+         fra 1993:  5 ep, med  +14.5 % (grunn  +7.3), pos  80 %  alle mnd paa:  59 mnd, med  +20.3 % (grunn  +7.1), pos  76 %
+   h  9  foerste:  4 ep, med   +4.3 % (grunn +13.2), pos  50 %  andre:  2 ep, med  +14.2 % (grunn  +9.7), pos 100 %
+         fra 1993:  5 ep, med  +14.3 % (grunn +12.0), pos  80 %  alle mnd paa:  59 mnd, med  +30.9 % (grunn +11.3), pos  80 %
+   h 12  foerste:  4 ep, med  +12.5 % (grunn +14.8), pos  50 %  andre:  2 ep, med  +20.1 % (grunn +11.4), pos 100 %
+         fra 1993:  5 ep, med  +26.5 % (grunn +14.3), pos  80 %  alle mnd paa:  59 mnd, med  +42.1 % (grunn +13.1), pos  88 %
+   h 24  foerste:  4 ep, med  +41.8 % (grunn +31.1), pos 100 %  andre:  2 ep, med  +50.8 % (grunn +19.5), pos 100 %
+         fra 1993:  5 ep, med  +49.8 % (grunn +23.3), pos 100 %  alle mnd paa:  59 mnd, med  +68.4 % (grunn +23.0), pos 100 %
+   h 36  foerste:  4 ep, med  +57.1 % (grunn +43.6), pos 100 %  andre:  2 ep, med  +48.6 % (grunn +30.3), pos 100 %
+         fra 1993:  5 ep, med  +52.5 % (grunn +32.1), pos 100 %  alle mnd paa:  59 mnd, med  +64.0 % (grunn +33.4), pos 100 %
+   h 60  foerste:  4 ep, med  +96.2 % (grunn +54.0), pos 100 %  andre:  2 ep, med  +81.0 % (grunn +59.5), pos 100 %
+         fra 1993:  5 ep, med  +92.6 % (grunn +59.7), pos 100 %  alle mnd paa:  59 mnd, med +149.3 % (grunn +57.2), pos 100 %
+   K1 begge halvdeler, 12 og 24 mnd: NEI    K2 fra 1993, 12 og 24 mnd: ja
+
+----------------------------------------------------------------------------------------------------------------
+Oslo  D >= 90:   38 maaneder paa, 4 episoder ['1988-08', '1991-11', '2001-09', '2008-10']
+   P/E-skaaren A i episodene (WorldPERatio, der den finnes): {'1988-08': None, '1991-11': None, '2001-09': None, '2008-10': None}
+----------------------------------------------------------------------------------------------------------------
+   h  1  foerste:  3 ep, med   +5.0 % (grunn  +2.1), pos 100 %  andre:  1 ep, med   +2.8 % (grunn  +1.2), pos 100 %
+         fra 1993:  3 ep, med   +5.0 % (grunn  +1.4), pos 100 %  alle mnd paa:  38 mnd, med   +4.3 % (grunn  +1.6), pos  76 %
+   h  3  foerste:  3 ep, med   +8.0 % (grunn  +4.7), pos 100 %  andre:  1 ep, med   -5.0 % (grunn  +3.3), pos   0 %
+         fra 1993:  3 ep, med   +8.0 % (grunn  +3.8), pos  67 %  alle mnd paa:  38 mnd, med  +10.5 % (grunn  +3.8), pos  82 %
+   h  6  foerste:  3 ep, med  +14.7 % (grunn  +8.5), pos  67 %  andre:  1 ep, med  +25.5 % (grunn  +6.6), pos 100 %
+         fra 1993:  3 ep, med  +25.5 % (grunn  +7.3), pos 100 %  alle mnd paa:  38 mnd, med  +28.1 % (grunn  +7.1), pos  84 %
+   h  9  foerste:  3 ep, med   -6.2 % (grunn +13.2), pos  33 %  andre:  1 ep, med  +28.7 % (grunn  +9.7), pos 100 %
+         fra 1993:  3 ep, med  +28.7 % (grunn +12.0), pos  67 %  alle mnd paa:  38 mnd, med  +37.9 % (grunn +11.3), pos  87 %
+   h 12  foerste:  3 ep, med   -9.5 % (grunn +14.8), pos  33 %  andre:  1 ep, med  +47.4 % (grunn +11.4), pos 100 %
+         fra 1993:  3 ep, med  +47.4 % (grunn +14.3), pos  67 %  alle mnd paa:  38 mnd, med  +52.2 % (grunn +13.1), pos  89 %
+   h 24  foerste:  3 ep, med  +45.5 % (grunn +31.1), pos 100 %  andre:  1 ep, med  +67.2 % (grunn +19.5), pos 100 %
+         fra 1993:  3 ep, med  +58.3 % (grunn +23.3), pos 100 %  alle mnd paa:  38 mnd, med  +77.1 % (grunn +23.0), pos 100 %
+   h 36  foerste:  3 ep, med  +60.1 % (grunn +43.6), pos 100 %  andre:  1 ep, med  +59.4 % (grunn +30.3), pos 100 %
+         fra 1993:  3 ep, med  +59.4 % (grunn +32.1), pos 100 %  alle mnd paa:  38 mnd, med  +90.9 % (grunn +33.4), pos 100 %
+   h 60  foerste:  3 ep, med +136.2 % (grunn +54.0), pos 100 %  andre:  1 ep, med +118.6 % (grunn +59.5), pos 100 %
+         fra 1993:  3 ep, med +202.9 % (grunn +59.7), pos 100 %  alle mnd paa:  38 mnd, med +218.5 % (grunn +57.2), pos 100 %
+   K1 begge halvdeler, 12 og 24 mnd: for faa episoder    K2 fra 1993, 12 og 24 mnd: ja
+   K3 D >= T:  ingen bestaar   (K1/K2: 40: NEI/ja, 50: NEI/ja, 60: NEI/ja, 70: NEI/ja, 80: NEI/ja, 90: for faa episoder/ja)
+
+   Bestaatt betyr et forslag. Sonden endrer ingenting paa bordet.
+
+Lagret C:\Users\FrodeMidjo\kode\syklusbordet-data\sonder\indekser_d.json

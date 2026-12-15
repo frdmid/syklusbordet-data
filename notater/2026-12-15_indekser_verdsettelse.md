@@ -245,6 +245,69 @@ Kort sagt: med de gratis dataene som finnes, er P/E-historikken for Nasdaq
 og Norge for kort til bordets krav, og det som kan ses, gir ingen grunn til
 å lete videre etter et nivå.
 
+## Sonden: kapitulasjon D på indeksene, med verdsettelse som tilleggskrav
+
+Frode spurte om andre måter å få indekser inn på bordet. Forslaget var D på
+indeksen som signal og verdsettelse som tilleggskrav, og bestillingen var
+«Ja, kjør sonden med D og verdsettelse». Sonden er
+`sonde_kjor_indekser_d.py`, med utskrift i `sonder/indekser_d.txt` og
+`.json`.
+
+**Oppsett:**
+- **D er bordets egen formel.** `d_serie` gir hele serien, og kjøringen
+  stopper hvis siste verdi avviker fra `kontekst_miners._d`. Den gjorde ikke
+  det.
+- **Indeksene:**
+  - S&P 500: ^GSPC fra 1927.
+  - Nasdaq-100: ^NDX fra 1985.
+  - Oslo: Ødegaards verdivektede indeks fra 1980, lenket til OSEBX fra
+    05.03.2013. Overlappet 2013 til 2024 har korrelasjon 0,98 daglig og 0,97
+    månedlig.
+- **Verdsettelse for S&P 500:** Shillers Excess CAPE Yield (CAPE-avkastning
+  minus realrente) skal ikke ligge i den dyreste tredjedelen av egen
+  historikk. For Nasdaq og Oslo vises P/E-skåren bare som informasjon.
+- **Krav og tid:** de vanlige kravene, og signalet handles ved utgangen av
+  måneden etter.
+- **Nivåene T = 40 til 90 ble valgt etter at episodene var talt**, uten at
+  utfallene var sett. På 70 til 90 har S&P 500 bare 3 til 5 episoder.
+
+**Resultat: ingen nivåer anbefales, men mønsteret er det samme i alle tre.**
+
+| Regel | 12 mnd, 1. halvdel | 12 mnd, 2. halvdel | 24 mnd, 1. / 2. halvdel | Fra 1993, 12 / 24 mnd |
+|---|---|---|---|---|
+| S&P «D ≥ 60» | 6 ep +12,8 % (g +6,8) | 4 ep +7,6 % (g +12,1) | +19,7 / +31,4 % (g +12,5 / +21,2) | +7,0 / +22,1 % (g +12,2 / +21,8) |
+| S&P «D ≥ 60 og ikke dyrt» | 6 ep +12,8 % (g +6,8) | 4 ep +9,2 % (g +12,1), 100 % pos | +19,7 / +31,4 %, 100 % pos | +8,3 / +22,1 % |
+| Oslo «D ≥ 50» | 4 ep +6,0 % (g +14,8) | 2 ep +32,7 % (g +11,4) | +36,5 / +55,9 % (g +31,1 / +19,5) | 5 ep +27,9 / +58,3 % (g +14,3 / +23,3) |
+| Nasdaq «D ≥ 50» | 2 ep −13,2 % (g +13,4) | 2 ep +45,1 % (g +20,4) | −6,5 / +80,1 % | 3 ep +24,9 / +59,2 % (g +19,3 / +36,4) |
+
+(g er grunnraten: medianen over alle måneder med D i samme periode.)
+
+- **D kommer for tidlig for tolv måneder.** Der bunnen trakk ut, falt indeksen
+  videre etter signalet: S&P 500 i 1937 og 2001, Oslo i 1987 til 1991,
+  Nasdaq i 2000/01. Medianen på 12 måneder er da under grunnraten, og det er
+  der kravene stopper. På 3 måneder er medianen ofte negativ.
+- **På 24 til 36 måneder er signalet over grunnraten nesten overalt.** Det
+  gjelder også alle månedene signalet sto på. For S&P «D ≥ 60 og ikke dyrt»
+  gir de 84 månedene +26,9 prosent på 24 måneder mot +17,7. For Oslo
+  «D ≥ 80» gir 59 måneder +68,4 mot +23,0.
+- **Verdsettelseskravet hjelper S&P 500 litt.** Det flytter signalet fra
+  mars 2001 (fortsatt dyrt) til juli 2002 og fra januar til mai 1970, og
+  andelen positive i andre halvdel blir 100 prosent. Medianen på 12 måneder
+  er likevel under grunnraten (+9,2 mot +12,1).
+- **Oslo fra 1993 ser sterkt ut** (5 episoder: 1998, 2001, 2008, 2011 og
+  2020), men første halvdel med 1987 og bankkrisen trekker ned.
+- **I dag** er D 5,8 for S&P 500, 20,6 for Nasdaq og 1,8 for Oslo, altså
+  langt unna. ECY ligger i den dyreste femtedelen.
+
+**Hva dette betyr:** D på en aksjeindeks er et bedre utgangspunkt enn
+verdsettelse alene, fordi det finnes episoder også i nyere tid. Men det
+oppfyller ikke bordets krav på 12 måneder. Det som ser ut til å virke, er en
+lengre holdetid (24 måneder). Å gjøre det til en regel nå ville være å velge
+holdetiden etter å ha sett utfallene. Skal det prøves, må det være som en
+Challenger med egen startdato, eller som en ny forhåndsregistrert sonde på
+andre indekser (for eksempel Europa eller Japan) med 24 måneder som krav fra
+start.
+
 ## Hvis den skal på bordet
 
 1. Frode avgjør om den skal med, og med hvilke indekser.

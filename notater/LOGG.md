@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 15.12.2026 15:24.
+Sist oppdatert 15.12.2026 15:30.
 
 - **A, Ad OG Ar FOR AKSJEINDEKSER, 15.12.2026** (Frodes bestillinger om rå A
   for OSEBX, S&P og Nasdaq på P/E og P/B, «Søk bredere» og «Test S&P med
@@ -31,7 +31,12 @@ Sist oppdatert 15.12.2026 15:24.
   kan prøves, og signalet har nesten ikke slått til siden 1990. **SONDEN FOR
   NASDAQ OG OSLO (`sonde_kjor_indekser_ndx_oslo.py`) ANBEFALER HELLER INGEN
   NIVÅER:** 3 episoder for Nasdaq og 1 til 2 for Norge, og månedene signalet
-  sto på, ligger under grunnraten. Notat:
+  sto på, ligger under grunnraten. **D-SONDEN (`sonde_kjor_indekser_d.py`,
+  bordets kapitulasjon D på S&P fra 1927, Nasdaq fra 1985 og Oslo fra 1980,
+  med CAPE mot renta som tilleggskrav for S&P) ANBEFALER HELLER INGEN
+  NIVÅER:** D kommer for tidlig for kravet på 12 måneder, men ligger over
+  grunnraten på 24 til 36 måneder nesten overalt. En 24-månedersregel må
+  eventuelt prøves som Challenger eller ny sonde, ikke velges nå. Notat:
   `notater/2026-12-15_indekser_verdsettelse.md`.
 - **NATTSIGNALERS DOKUMENT ER UNDER DATABASEGRENSEN FRA 15.12.2026.**
   Dokumentet `data/dram` var 461 kB (307 kB kompakt) mot grensen på 256 KiB per
@@ -830,6 +835,36 @@ Sist oppdatert 15.12.2026 15:24.
 - **Eldre innslag:** `notater/logg/<år>-<mnd>.md`, en fil per måned.
 
 ---
+
+### 15.12.2026 15:30, Claude Code
+
+**D-SONDEN FOR AKSJEINDEKSER: INGEN NIVÅER, MEN ET TYDELIG MØNSTER.** Frode
+spurte om andre måter å få indekser inn på bordet. Forslaget var bordets
+kapitulasjon D på indeksen, med verdsettelse som tilleggskrav. Bestillingen
+var «Ja, kjør sonden med D og verdsettelse».
+- **Oppsett:** `sonde_kjor_indekser_d.py` (kriterier øverst, skrevet før
+  kjøring). `d_serie` kontrolleres mot `kontekst_miners._d`.
+- **Indeksene:** ^GSPC fra 1927 og ^NDX fra 1985. Oslo er Ødegaards
+  verdivektede indeks fra 1980, lenket til OSEBX fra 05.03.2013 (overlappet
+  har korrelasjon 0,98).
+- **Tilleggskravet for S&P:** Shillers Excess CAPE Yield utenfor den dyreste
+  tredjedelen.
+- **Nivåene T = 40 til 90 ble valgt etter at episodene var talt,** uten at
+  utfallene var sett. Vanlige krav, holdetider 1 til 60 måneder.
+- **Resultat:** ingen nivåer består. På 12 måneder ligger medianen under
+  grunnraten der bunnen trakk ut: S&P i andre halvdel (D ≥ 60: +7,6 mot
+  +12,1), Oslo 1987 til 1991, Nasdaq 2000/01. På 24 til 36 måneder er
+  signalet over grunnraten nesten overalt.
+- **Verdsettelseskravet** flytter S&P-signalet fra 2001 til juli 2002 og gir
+  100 prosent positive i andre halvdel, men 12 måneder er fortsatt under.
+- **Oslo fra 1993:** 5 episoder, +27,9 prosent på 12 måneder mot +14,3.
+- **I dag:** D 5,8 for S&P, 20,6 for Nasdaq og 1,8 for Oslo.
+**Den andre økten må vite:** ingenting er endret på bordet. En regel med 24
+måneders holdetid vil være valgt etter å ha sett utfallene; den må
+eventuelt prøves som Challenger eller som ny, forhåndsregistrert sonde.
+Filer: `sonde_kjor_indekser_d.py`, `sonder/indekser_d.txt`,
+`sonder/indekser_d.json`, `sonder_ferdige.txt`,
+`notater/2026-12-15_indekser_verdsettelse.md`.
 
 ### 15.12.2026 15:24, Claude Code
 

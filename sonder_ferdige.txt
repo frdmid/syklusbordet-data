@@ -125,3 +125,4 @@ sonde_kjor_23x5_etterkontroll
 sonde_kjor_alu_hverdag
 sonde_kjor_cape_spx
 sonde_kjor_indekser_ndx_oslo
+sonde_kjor_indekser_d
