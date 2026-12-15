@@ -15,18 +15,20 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 15.12.2026 15:16.
+Sist oppdatert 15.12.2026 15:18.
 
-- **A, Ad OG Ar FOR AKSJEINDEKSER: BARE S&P 500 HAR GRATIS HISTORIKK, 15.12.2026**
-  (Frodes bestilling: «Kan vi beregne en rå A for indekser som OSEBX, SP og
-  Nasdaq basert på P/E og P/B»). Ny modul `kontekst_indekser.py` skriver
-  `indekser.json` i roten med bordets egne formler (importert via
-  `kontekst_miners`) på log(P/E). **IKKE koblet inn på bordet; det er Frodes
-  valg.** S&P 500 fra Shillers fil: P/E 25,95 (09.2026), A 7,1, Ad 17,8,
-  Ar 39,2; CAPE 38,33 (12.2026), A 2,2, Ad 5,4, Ar 11,7. **Mangler:** S&P 500
-  P/B (multpl.com nekter tilkobling), Nasdaq (bare betalt hos Siblis) og
-  OSEBX (Börsdata krever konto). Etterfølgende P/E sier «dyrt» i bunnene
-  (2008: A 0), så CAPE er det brukbare målet. Notat:
+- **A, Ad OG Ar FOR AKSJEINDEKSER, 15.12.2026** (Frodes bestillinger om rå A
+  for OSEBX, S&P og Nasdaq på P/E og P/B, «Søk bredere» og «Test S&P med
+  cape som sonde»). `kontekst_indekser.py` skriver `indekser.json` i roten med
+  bordets egne formler (via `kontekst_miners`) på log(P/E), månedlig. **IKKE
+  koblet inn på bordet; det er Frodes valg.** I dag: S&P 500 P/E 25,95
+  (A 7,1, Ad 17,8, Ar 39,2) og CAPE 38,33 (A 2,2, Ad 5,4, Ar 11,7) fra
+  Shiller; Nasdaq-100 P/E 23,89 (A 54,8, Ad 39,2, Ar 66,7) fra 1999 og MSCI
+  Norway P/E 10,86 (A 64,4, Ad 76,3, Ar 75,8) fra 2010, begge fra
+  WorldPERatio og bare fra fondenes start. **Mangler gratis:** all P/B, og
+  OSEBX selv (Börsdata krever konto). **CAPE-SONDEN (`sonde_kjor_cape_spx.py`)
+  ANBEFALER INGEN NIVÅ:** for få episoder etter 1956 (1 til 3) til at kravene
+  kan prøves, og signalet har nesten ikke slått til siden 1990. Notat:
   `notater/2026-12-15_indekser_verdsettelse.md`.
 - **NATTSIGNALERS DOKUMENT ER UNDER DATABASEGRENSEN FRA 15.12.2026.**
   Dokumentet `data/dram` var 461 kB (307 kB kompakt) mot grensen på 256 KiB per
@@ -825,6 +827,40 @@ Sist oppdatert 15.12.2026 15:16.
 - **Eldre innslag:** `notater/logg/<år>-<mnd>.md`, en fil per måned.
 
 ---
+
+### 15.12.2026 15:18, Claude Code
+
+**NASDAQ-100 OG NORGE INN I `kontekst_indekser.py`, OG CAPE-SONDEN FOR S&P 500.**
+Frodes bestillinger: «Vi trenger vel ukentlige tall ... Søk bredere» og «Test
+S&P med cape som sonde. Vanlige krav: test ulike nivåer for signal og flere
+holdetider».
+- **Bordet regner månedlig** (60 måneders minimum, 120 måneders vindu), så
+  ukentlige tall trengs ikke; det som avgjør, er lengde og lik metode.
+- **WorldPERatio** legger hele månedsserien i sidekoden, med siste måned
+  oppdatert daglig. Nasdaq-100 (QQQ) brukes fra 1999-03 og MSCI Norway (NORW)
+  fra 2010-11, bare fra fondenes start. Grunnen er at nettstedets S&P 500 er
+  Shiller til 1992 og SPY fra 1993, med 23 prosent lavere nivå og helt feil i
+  2008/09, og kilden før fondene er ukjent. Nasdaq kontrollert mot Siblis
+  (november 28,53 mot 28,61) og ChartRow (23,89 mot 23,7). Samme nettsted
+  viser åpenbart feil P/E for Emerging Markets (4,2) og Brasil (0,25), så fila
+  har `hopp_siste_mnd_pst`. MSCI Norway er ikke OSEBX.
+- **Prøvd uten hell:** GuruFocus og Trendonify (403), S&P DJIs regneark (403),
+  multpl (nekter tilkobling) og VCP Scanner (fra 2021, avviker). Ingen gratis
+  P/B-historikk funnet for noen indeks.
+- **Sonden `sonde_kjor_cape_spx.py`** (kriterier øverst, skrevet før
+  kjøring): bordets A og Ad på CAPE punkt i tid, inntjening forskjøvet seks
+  måneder, T 70 til 90, holdetider 1 til 60 måneder, utfall real
+  totalavkastning. **Ingen nivå anbefales: alle regler har for få episoder.**
+  Før 1956 er det 4 til 11 episoder, etter 1956 bare 1 til 3 (1974, 1977,
+  1984, 2009), og fra 1993 nesten ingen. Beskrivende er det første halvdel
+  sterk: «A og Ad ≥ 80» ga +46,5 prosent på 24 måneder mot +15,3 for alle
+  måneder. Utskrift i `sonder/cape_spx.txt` og `.json`. Sonden står i
+  `sonder_ferdige.txt` fra start, fordi xlrd ikke finnes i Actions.
+**Den andre økten må vite:** modulen er fortsatt ikke koblet inn. Samme lærdom
+som for masse: kravet om episoder per halvdel ble ikke sjekket mot antall
+episoder før kjøring. Filer: `kontekst_indekser.py`, `indekser.json`,
+`sonde_kjor_cape_spx.py`, `sonder/cape_spx.txt`, `sonder/cape_spx.json`,
+`sonder_ferdige.txt`, `notater/2026-12-15_indekser_verdsettelse.md`.
 
 ### 15.12.2026 15:16, Claude Code
 

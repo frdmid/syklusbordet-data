@@ -123,3 +123,4 @@ sonde_kjor_simulering_200k
 sonde_kjor_23x5
 sonde_kjor_23x5_etterkontroll
 sonde_kjor_alu_hverdag
+sonde_kjor_cape_spx

@@ -23,6 +23,10 @@
 #       nominelle, så inflasjonen faller bort av seg selv.
 #   K5  Ingen flagg. Bunnregelen (A og Ad over 80) er testet på råvarepriser,
 #       ikke på verdsettelse av aksjeindekser.
+#   Tillegg 15.12.2026, etter Frodes «Søk bredere»: Nasdaq-100 og Norge fra
+#       WorldPERatio, bare fra fondenes start (se under). Samme K1 til K5.
+#       Sonden sonde_kjor_cape_spx.py prøvde CAPE som signal: ingen nivå kunne
+#       prøves, fordi det er for få episoder etter 1956.
 #
 # KILDER, kartlagt 15.12.2026:
 #   S&P 500 P/E   Robert Shillers ie_data.xls (shillerdata.com), månedlig fra
@@ -37,13 +41,28 @@
 #                 1999), og den nektet tilkobling (ECONNREFUSED) både herfra
 #                 og fra en annen maskin 15.12.2026. Andre: GuruFocus krever
 #                 innlogging, YCharts er betalt og har avsluttet serien.
-#   Nasdaq        Ingen gratis månedshistorikk funnet for verken Nasdaq-100
-#                 eller Composite. Siblis Research viser gratis bare ti
-#                 årsslutt-tall for Nasdaq-100 (P/E), resten er betalt.
-#                 ChartRow har bare dagens P/E og P/B (fra QQQ).
-#   OSEBX         Ingen gratis historikk funnet. Börsdata har ti år P/E og P/B,
-#                 men krever innlogging. Euronexts faktaark har bare dagens
-#                 tall.
+#   Nasdaq-100 P/E  WorldPERatio (worldperatio.com/index/nasdaq-100/) legger
+#                 hele serien i sidekoden, månedlig fra 1990-05, regnet på
+#                 QQQ-fondet med faktaarkmetoden (vektet harmonisk snitt, uten
+#                 tapsbedrifter). Siste punkt er dagens verdi (oppdateres
+#                 daglig). Kontrollert 15.12.2026: november 28,53 mot Siblis
+#                 28,61, desember 23,89 mot ChartRows faktaarkmetode 23,7.
+#                 BARE FRA 1999-03 BRUKES: QQQ startet da, og kilden for tallene
+#                 før er ukjent. Samme nettsted skjøter S&P 500 fra Shiller
+#                 (til 1992) med SPY (fra 1993), og SPY-delen ligger rundt 23
+#                 prosent lavere og bommer helt i 2008/09 (11 mot Shillers 59
+#                 til 124). En skjøt av to metoder gir feil A, derfor bare
+#                 fondsperioden. Composite finnes ikke der.
+#   Norge P/E     WorldPERatio (area/norway), MSCI Norway via NORW-fondet,
+#                 brukt fra 2010-11 (fondets start) av samme grunn. Det er
+#                 IKKE OSEBX: MSCI Norway har rundt et dusin store selskaper.
+#                 OSEBX selv har ingen gratis historikk: Börsdata krever
+#                 innlogging, Euronexts faktaark har bare dagens tall.
+#   VARSEL        WorldPERatio viser også P/E 4,2 for MSCI Emerging Markets og
+#                 0,25 for Brasil 14.12.2026, som er åpenbart feil. Feltet
+#                 hopp_siste_mnd_pst viser endringen siste måned, så et brudd
+#                 synes.
+#   P/B           Ingen gratis historikk for noen av de tre.
 #
 # Xls-fila leses med xlrd, som IKKE står i requirements.txt. Skal modulen
 # kjøres i Actions, må xlrd legges til der først.
@@ -77,25 +96,43 @@ MANGLER = {
         "alternativ": "CAPE fra samme Shiller-fil er tatt med som nærmeste gratis verdsettelsesmål. "
                       "Kommer multpl tilbake, kan P/B bygges som månedlig pris delt på siste kjente "
                       "bokførte verdi per aksje (kvartalsvis), med 27 års historikk."},
-    "ndx_pe": {
-        "grunn": "Ingen gratis månedshistorikk for Nasdaq-100 eller Composite. Siblis Research gir "
-                 "gratis bare ti årsslutt-tall (Nasdaq-100), som er for lite for A (minst 60 måneder).",
-        "alternativ": "Betalt: Siblis Research (månedlig fra 1995). Gratis: dagens P/E fra ChartRow "
-                      "(QQQ), uten historikk. Eller en serie vi bygger selv fra QQQ-beholdningene, "
-                      "som krever regnskapstall per selskap bakover."},
     "ndx_pb": {
-        "grunn": "Ingen gratis historikk for P/B på Nasdaq-100 eller Composite.",
-        "alternativ": "Samme som for P/E: betalt hos Siblis, eller bare dagens tall gratis."},
+        "grunn": "Ingen gratis historikk for P/B på Nasdaq-100 eller Composite. Siblis Research "
+                 "har den betalt; ChartRow viser bare dagens tall (7,3 den 14.12.2026).",
+        "alternativ": "Betalt hos Siblis, eller bare dagens tall gratis."},
     "osebx_pe": {
-        "grunn": "Ingen gratis historikk funnet. Börsdata har ti år, men krever innlogging; "
+        "grunn": "Ingen gratis historikk for OSEBX. Börsdata har ti år, men krever innlogging; "
                  "Euronexts faktaark har bare dagens tall.",
-        "alternativ": "Börsdata (konto, Frodes valg). Ødegaards «Empirics of the Oslo Stock "
-                      "Exchange» har årlige tall for hele børsen, men årlig gir under 60 "
-                      "observasjoner, så A kan ikke regnes med bordets definisjon."},
+        "alternativ": "MSCI Norway (P/E via NORW, WorldPERatio) står under Norge. For OSEBX selv: "
+                      "Börsdata (konto, Frodes valg)."},
     "osebx_pb": {
         "grunn": "Som for P/E: ingen gratis historikk funnet.",
         "alternativ": "Börsdata (konto, Frodes valg)."},
 }
+
+
+WPE = {"ndx": ("https://worldperatio.com/index/nasdaq-100/", "1999-03", "QQQ"),
+       "nor": ("https://worldperatio.com/area/norway/", "2010-11", "NORW")}
+MND = {m: i for i, m in enumerate(["January", "February", "March", "April", "May", "June", "July",
+                                    "August", "September", "October", "November", "December"], 1)}
+
+
+def hent_worldperatio(url):
+    """Månedlig P/E fra serien detailPE_data i sidekoden. Måned m er JavaScript-måned m-1."""
+    r = requests.get(url, headers=UA, timeout=60)
+    r.raise_for_status()
+    m = re.search(r"detailPE_data\s*=\s*\[(.*?)\];", r.text, re.S)
+    if not m:
+        raise ValueError(f"fant ikke detailPE_data på {url}")
+    pkt = re.findall(r"Date\.UTC\((\d+),\s*(\d+),\s*\d+\)\s*,\s*(-?[\d.]+)", m.group(1))
+    s = pd.Series([float(v) for *_, v in pkt],
+                  index=pd.PeriodIndex([f"{a}-{int(b) + 1:02d}" for a, b, _ in pkt], freq="M"))
+    if not s.index.is_unique or not s.index.is_monotonic_increasing:
+        raise ValueError(f"uventet rekkefølge i serien på {url}")
+    d = re.search(r"calculated on (\d{1,2}) ([A-Z][a-z]+) (\d{4})",
+                  re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", r.text)).replace(" ,", ","))
+    dato = f"{d.group(3)}-{MND[d.group(2)]:02d}-{int(d.group(1)):02d}" if d else None
+    return s, dato
 
 
 def _norsk_dato():
@@ -161,7 +198,22 @@ def mangler(id_, navn):
     return {"id": id_, "navn": navn, "status": "mangler", **MANGLER[id_]}
 
 
-def beregn(shiller_innhold, shiller_url, idag=None):
+def maal_wpe(id_, navn, nokkel, wpe):
+    url, fra, fond = WPE[nokkel]
+    serie, dato = wpe[nokkel]
+    hel = serie
+    serie = serie[serie.index >= pd.Period(fra, "M")]
+    ut = maal(id_, navn, serie, "WorldPERatio (worldperatio.com), fra fondet " + fond, url,
+              f"Regnet på {fond}-fondet med faktaarkmetoden (vektet harmonisk snitt, uten "
+              f"tapsbedrifter). Brukt fra {fra}, da fondet startet; WorldPERatio har tall fra "
+              f"{hel.index[0]}, men kilden for dem er ukjent. Siste måned er dagens verdi "
+              f"({dato}), ikke et månedssnitt.")
+    ut["siste_dato"] = dato
+    ut["hopp_siste_mnd_pst"] = _r(100 * (serie.iloc[-1] / serie.iloc[-2] - 1), 1)
+    return ut
+
+
+def beregn(shiller_innhold, shiller_url, wpe, idag=None):
     s = les_shiller(shiller_innhold)
     kilde = "Robert Shiller, ie_data.xls (shillerdata.com)"
     spx = [
@@ -183,17 +235,24 @@ def beregn(shiller_innhold, shiller_url, idag=None):
         "observasjon": True, "flagg": False,
         "indekser": [
             {"id": "spx", "navn": "S&P 500", "maal": spx},
-            {"id": "ndx", "navn": "Nasdaq-100 (ingen gratis historikk for Composite heller)",
-             "maal": [mangler("ndx_pe", "P/E"), mangler("ndx_pb", "P/B")]},
+            {"id": "ndx", "navn": "Nasdaq-100 (Composite finnes ikke gratis)",
+             "maal": [maal_wpe("ndx_pe", "P/E, siste tolv måneder (QQQ)", "ndx", wpe),
+                      mangler("ndx_pb", "P/B")]},
+            {"id": "nor", "navn": "Norge, MSCI Norway (ikke OSEBX)",
+             "maal": [maal_wpe("nor_pe", "P/E, siste tolv måneder (NORW)", "nor", wpe)]},
             {"id": "osebx", "navn": "OSEBX",
              "maal": [mangler("osebx_pe", "P/E"), mangler("osebx_pb", "P/B")]},
         ],
     }
 
 
+def hent_alt():
+    return (*hent_shiller(), {k: hent_worldperatio(v[0]) for k, v in WPE.items()})
+
+
 def kjor(lager, note=print):
     try:
-        tekst = json.dumps(beregn(*hent_shiller()), ensure_ascii=False, indent=1) + "\n"
+        tekst = json.dumps(beregn(*hent_alt()), ensure_ascii=False, indent=1) + "\n"
         t, sha = lager.les(FIL)
         if t is None:
             lager.opprett(FIL, tekst)
@@ -205,7 +264,7 @@ def kjor(lager, note=print):
 
 
 if __name__ == "__main__":
-    ut = beregn(*hent_shiller())
+    ut = beregn(*hent_alt())
     with open(FIL, "w", encoding="utf-8", newline="\n") as f:
         f.write(json.dumps(ut, ensure_ascii=False, indent=1) + "\n")
     for ind in ut["indekser"]:

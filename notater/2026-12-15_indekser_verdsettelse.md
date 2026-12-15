@@ -1,67 +1,116 @@
 # Verdsettelse av aksjeindekser med bordets A, Ad og Ar
 
-Skrevet 15.12.2026 av Claude Code. Frodes bestilling: «Kan vi beregne en rå A
-for indekser som OSEBX, SP og Nasdaq basert på P/E og P/B. Og så hente ut
-detrendet a og rullende a fra denne?»
+Skrevet 15.12.2026 av Claude Code, utvidet samme dag. Frodes bestillinger:
+- «Kan vi beregne en rå A for indekser som OSEBX, SP og Nasdaq basert på P/E
+  og P/B. Og så hente ut detrendet a og rullende a fra denne?»
+- «Vi trenger vel ukentlige tall for å bruke syklusbord metodikken. Det er
+  rart om det ikke finnes gratis oversikter med daglige eller ukentlige tall
+  for dette. Søk bredere»
+- «Test S&P med cape som sonde. Vanlige krav: test ulike nivåer for signal og
+  flere holdetider»
 
 Modul: `kontekst_indekser.py`, som skriver `indekser.json` i roten. Den er
 IKKE koblet inn i kontekstlista i `shadow_challenger.py` og kommer ikke på
-bordet før Frode sier ja. Ingen frosne filer er endret (`test_shadow_oos.py`
-0 feil).
+bordet før Frode sier ja. Sonde: `sonde_kjor_cape_spx.py`, med utskrift i
+`sonder/cape_spx.txt` og `sonder/cape_spx.json`. Ingen frosne filer er endret
+(`test_shadow_oos.py` 0 feil).
 
-## Definisjonen er bordets egen
+## Definisjonen er bordets egen, og den er månedlig
 
 A, Ad og Ar er de frosne formlene i `priser.py` (`expanding_pct`,
 `expanding_pct_detrend`, `rolling_pct`), importert gjennom `kontekst_miners`,
-akkurat som masse gjør. De brukes på log(P/E) per måned:
+akkurat som for masse. De brukes på log(P/E) per måned:
 
-- **A (rå):** andelen av hele historikken opp til denne måneden som lå
+- **A (rå):** andelen av hele historikken fram til denne måneden som lå
   høyere, ganger 100. Høy A betyr billig.
-- **Ad (detrendet):** samme persentil, men på avviket fra en lineær trend som
+- **Ad (detrendet):** samme persentil, men av avviket fra en lineær trend som
   er tilpasset bare på det som var kjent da.
 - **Ar (rullende):** persentilen mot de siste 120 månedene.
-- Minst 60 måneder kreves. Ingen deflatering, fordi P/E er et forholdstall
-  mellom to nominelle størrelser.
+- Det kreves minst 60 måneder. Tallene deflateres ikke, fordi P/E er et
+  forholdstall mellom to nominelle størrelser.
 
-## Dekning: bare S&P 500 har gratis historikk
+**Bordet trenger ikke ukentlige tall.** Alle segmentene regnes på
+månedsserier (MIN_HIST 60 måneder, rullende vindu 120 måneder). Det som
+avgjør, er hvor langt tilbake serien går og at metoden er den samme hele
+veien, ikke hvor ofte den oppdateres. WorldPERatio oppdaterer siste måned
+daglig, så dagens verdi er alltid fersk.
 
-| Indeks | Mål | Kilde | Frekvens | Periode | Status |
+## Dekning etter det bredere søket
+
+| Indeks | Mål | Kilde | Frekvens | Brukt periode | Status |
 |---|---|---|---|---|---|
-| S&P 500 | P/E (siste 12 mnd) | Shiller, ie_data.xls | månedlig | 1871-01 til 2026-09 (1869 mnd) | med |
-| S&P 500 | CAPE (P/E10) | samme fil | månedlig | 1881-01 til 2026-12 (1752 mnd) | med, som alternativ til P/B |
-| S&P 500 | P/B | multpl.com (kvartalsvis fra 1999) | | | mangler: nektet tilkobling 15.12.2026 |
-| Nasdaq-100 / Composite | P/E og P/B | Siblis (betalt), ChartRow (bare i dag) | | | mangler |
-| OSEBX | P/E og P/B | Börsdata (krever innlogging) | | | mangler |
+| S&P 500 | P/E (12 mnd) | Shiller, ie_data.xls | månedlig | 1871-01 til 2026-09 (1869 mnd) | med |
+| S&P 500 | CAPE (P/E10) | samme fil | månedlig | 1881-01 til 2026-12 (1752 mnd) | med |
+| S&P 500 | P/B | multpl.com | kvartalsvis fra 1999 | | mangler: nekter tilkobling |
+| Nasdaq-100 | P/E (12 mnd) | WorldPERatio, QQQ-fondet | månedlig, siste daglig | 1999-03 til 2026-12 (334 mnd) | med |
+| Nasdaq-100 | P/B | Siblis (betalt), ChartRow (bare dagens 7,3) | | | mangler |
+| Norge, MSCI Norway | P/E (12 mnd) | WorldPERatio, NORW-fondet | månedlig, siste daglig | 2010-11 til 2026-12 (194 mnd) | med |
+| OSEBX | P/E og P/B | Börsdata (krever konto) | | | mangler |
 
-- **S&P 500 P/B:** multpl.com er den eneste gratis kilden, og den nektet
-  tilkobling (ECONNREFUSED) både fra denne maskinen og fra en annen.
-  GuruFocus krever innlogging, og YCharts er betalt og har avsluttet serien.
-  Kommer multpl tilbake, kan P/B bygges som månedlig kurs delt på siste
-  kjente bokførte verdi per aksje, med 27 års historikk.
-- **Nasdaq:** ingen gratis månedshistorikk, verken for Nasdaq-100 eller for
-  Composite. Siblis Research viser gratis bare ti årsslutt-tall (Nasdaq-100
-  P/E 28,61 ved utgangen av november 2026), og det er for lite for A. Månedlig
-  fra 1995 er betalt. ChartRow viser bare dagens tall (P/E 26,4 og P/B 7,3
-  via QQQ, 14.12.2026).
-- **OSEBX:** ingen gratis historikk. Börsdata har ti år med P/E og P/B, men
-  krever konto. Det er Frodes valg, og ingen økt oppretter kontoer. Ødegaards
-  «Empirics of the Oslo Stock Exchange» har årlige tall for hele børsen, men
-  årlige tall gir under 60 observasjoner, så A kan ikke regnes med bordets
-  definisjon. Tallene der er ikke kontrollert.
+Kilder som ble prøvd og ikke holdt:
+- **GuruFocus** (Nasdaq-100 P/E, S&P 500 P/B) og **Trendonify** (P/E per land)
+  svarer 403 på henting.
+- **S&P Dow Jones' eget regneark** (`sp-500-eps-est.xlsx`, med bokført verdi
+  per aksje) svarer også 403.
+- **multpl.com** nekter tilkobling både herfra og fra en annen maskin.
+- **Siblis Research** gir gratis bare ti årsslutt-tall. Månedlige tall er
+  betalt.
+- **VCP Scanner** har ukentlig P/E for Nasdaq-100, men bare fra 2021. Serien
+  går motsatt vei av alle de andre i 2026 (38 til 41 mot 32 til 34).
+- **Börsdata** krever konto.
+- **MSCIs egne verktøy** har nivåer, men ingen gratis historikk for P/E eller
+  P/B funnet.
+- **Ødegaards data for Oslo Børs** har avkastninger og faktorer, men ikke P/E
+  eller P/B per måned.
 
-## Dagens verdier, S&P 500
+**Hvorfor WorldPERatio bare brukes fra fondenes start.** WorldPERatio har
+Nasdaq-100 fra 1990 og Norge fra 1994, men fondene startet i 1999 og 2010, og
+de oppgir ikke hvor tallene før kommer fra. For S&P 500 kunne skjøten
+kontrolleres:
+- Til 1992 er serien Shillers tall for tall.
+- Fra 1993 bygger den på SPY, og den delen ligger rundt 23 prosent lavere.
+- I 2008/09 bommer den helt: 11 til 14 mot Shillers 59 til 124.
 
-| Mål | Måned | Verdi | A | Ad | Ar | Median hele historikken |
+En skjøt av to metoder gir feil A, fordi den nye delen ser billigere ut mot
+den gamle. Derfor brukes bare fondsperioden.
+
+**Kontroll av Nasdaq-100 mot andre kilder.** Seriene stemmer der de kan
+sammenlignes:
+- November 2026: 28,53 mot Siblis 28,61.
+- 14.12.2026: 23,89 mot ChartRows faktaarkmetode 23,7.
+
+Årsslutt-tallene ligger 5 til 25 prosent under Siblis. WorldPERatio holder
+tapsbedriftene utenfor, og det trekker tallet ned.
+
+**Varsel om WorldPERatio:** samme nettsted viser P/E 4,2 for MSCI Emerging
+Markets og 0,25 for Brasil, og det er åpenbart feil. Fila har derfor feltet
+`hopp_siste_mnd_pst`. Siste måned har Nasdaq-100 falt 16,3 prosent og Norge
+15,4 prosent i P/E. For Nasdaq stemmer fallet med ChartRow og med sterk
+inntjeningsvekst (Siblis: +49 prosent på et år), men det bør følges.
+
+**MSCI Norway er ikke OSEBX.** MSCI Norway har rundt et dusin store selskaper
+og domineres av Equinor og DNB.
+
+## Dagens verdier
+
+| Indeks og mål | Måned | Verdi | A | Ad | Ar | Median i brukt periode |
 |---|---|---|---|---|---|---|
-| P/E | 2026-09 | 25,95 | 7,1 | 17,8 | 39,2 | 15,08 |
-| CAPE | 2026-12 | 38,33 | 2,2 | 5,4 | 11,7 | 16,62 |
+| S&P 500 P/E | 2026-09 | 25,95 | 7,1 | 17,8 | 39,2 | 15,08 |
+| S&P 500 CAPE | 2026-12 | 38,33 | 2,2 | 5,4 | 11,7 | 16,62 |
+| Nasdaq-100 P/E | 14.12.2026 | 23,89 | 54,8 | 39,2 | 66,7 | 25,19 |
+| MSCI Norway P/E | 14.12.2026 | 10,86 | 64,4 | 76,3 | 75,8 | 12,04 |
 
-S&P 500 er dyr mot hele egen historikk (A 7 og 2), fortsatt dyr når trenden
-er trukket ut (Ad 18 og 5), og middels til dyr mot de siste ti årene (Ar 39
-og 12). P/E slutter i september fordi inntjeningen kommer med etterslep. CAPE
-går til desember, der Shiller bruker kursen 3. desember og en anslått KPI.
+Lest slik:
+- **S&P 500 er dyr på alle tre målene.**
+- **Nasdaq-100 er midt på treet.** Rå A 54,8 er pumpet opp av at historikken
+  starter på toppen av IT-boblen (P/E 45 til 80 i 1999 til 2002), mens Ad
+  39,2 trekker trenden bort.
+- **Norge er rimelig, men ikke i bunnsonen.** Ad 76,3 er nær bordets grense
+  på 80.
 
 ## Historikk (desember hvert år)
+
+S&P 500, Shiller:
 
 | År | P/E | A | Ad | Ar | CAPE | A | Ad | Ar |
 |---|---|---|---|---|---|---|---|---|
@@ -79,25 +128,77 @@ går til desember, der Shiller bruker kursen 3. desember og en anslått KPI.
 | 2024 | 28,60 | 3,3 | 9,3 | 10,0 | 37,71 | 1,6 | 4,2 | 2,5 |
 | 2025 | 29,06 | 3,1 | 8,9 | 9,2 | 39,59 | 1,2 | 3,1 | 0,0 |
 
+Nasdaq-100 (QQQ) og MSCI Norway (NORW), P/E:
+
+| År | NDX P/E | A | Ad | Ar | Norge P/E | A | Ad | Ar |
+|---|---|---|---|---|---|---|---|---|
+| 2008 | 18,48 | 97,5 | 65,3 | 97,5 | | | | |
+| 2011 | 12,69 | 98,1 | 69,5 | 97,5 | | | | |
+| 2016 | 22,39 | 53,7 | 0,9 | 18,3 | 14,60 | 4,1 | 20,3 | 4,1 |
+| 2018 | 17,50 | 72,3 | 23,9 | 46,7 | 12,08 | 43,9 | 98,0 | 43,9 |
+| 2020 | 32,90 | 25,2 | 0,4 | 1,7 | 15,80 | 4,1 | 45,1 | 4,2 |
+| 2021 | 28,76 | 33,2 | 7,3 | 12,5 | 11,84 | 61,2 | 99,3 | 68,3 |
+| 2022 | 22,19 | 59,4 | 22,7 | 46,7 | 8,25 | 96,6 | 97,3 | 96,7 |
+| 2024 | 34,94 | 18,7 | 3,5 | 1,7 | 10,08 | 72,9 | 74,1 | 79,2 |
+| 2025 | 33,62 | 23,6 | 8,7 | 10,8 | 13,97 | 19,2 | 22,0 | 29,2 |
+
 Alle år står i `indekser.json` under `aarlig`, og de siste 180 månedene under
 `serie`.
 
-## Det viktigste forbeholdet
-
 **Etterfølgende P/E sier «dyrt» akkurat i bunnene.** I 1932 og 2008 falt
-inntjeningen raskere enn kursen, så P/E steg: desember 2008 har P/E 59 og A 0,
-altså den dyreste måneden i historikken, midt i krakket. CAPE har ikke den
-feilen (2008: Ad 67, Ar 98). For en indeks er derfor CAPE det mest brukbare
-målet av de to, og P/E bør ikke leses alene.
+inntjeningen raskere enn kursen. Desember 2008 har P/E 59 og A 0, altså den
+dyreste måneden i historikken, midt i krakket. CAPE har ikke den feilen. Det
+samme gjelder Nasdaq og Norge, der bare etterfølgende P/E finnes gratis.
 
-Det er ikke testet om høy A for en aksjeindeks gir høyere avkastning senere.
-Bunnregelen (A og Ad over 80) er testet på råvarer, og modulen setter ingen
-flagg.
+## Sonden: CAPE som signal for S&P 500
+
+`sonde_kjor_cape_spx.py` har kriteriene øverst, skrevet før kjøring, etter
+mønsteret til masse-sonden:
+- **Signal:** bordets A og Ad på log(CAPE), i formene «A og Ad ≥ T» og
+  «Ad ≥ T», for T = 70, 75, 80, 85 og 90.
+- **Utfall:** S&P 500 realt med reinvestert utbytte, over 1, 3, 6, 9, 12,
+  24, 36 og 60 måneder.
+- **CAPE punkt i tid:** inntjeningen er forskjøvet seks måneder, så den var
+  kjent da signalet kom.
+- **Handel:** signalet handles måneden etter.
+- **Episoder:** en ny episode krever minst 12 måneder uten signal.
+- **K1:** median over grunnraten og minst 60 prosent positive på 12 og 24
+  måneder, i begge halvdeler av historikken (delt i 1956), med minst 4
+  episoder per halvdel.
+- **K2:** median over grunnraten fra 1993, med minst 3 episoder.
+
+**Resultat: ingen nivåer anbefales, fordi ingen regel har nok episoder til at
+kravene kan prøves.** Ingen regel falt heller. Hver regel har 4 til 11
+episoder før 1956, men bare 1 til 3 etter, og fra 1993 har nesten ingen regel
+noen episode. Den eneste er «Ad ≥ 70», med én episode i februar 2009.
+Episodene etter 1956 er juli 1974, 1977, juni 1984 og februar 2009. Shillers
+egen CAPE-kolonne gir det samme.
+
+Beskrivende, uten at det er bestått:
+
+| Regel | Episoder før / etter 1956 | 12 mnd, første halvdel | 24 mnd, første halvdel | 24 mnd, andre halvdel |
+|---|---|---|---|---|
+| A og Ad ≥ 75 | 7 / 1 | +29,1 % (alle mnd +7,7), 86 % pos | +55,8 % (+15,3), 100 % | +28,8 % (+16,3) |
+| A og Ad ≥ 80 | 6 / 2 | +37,4 % (+7,7), 83 % | +46,5 % (+15,3), 100 % | +11,2 % (+16,3), 50 % |
+| A og Ad ≥ 85 | 4 / 3 | +22,0 % (+7,7), 75 % | +28,2 % (+15,3), 100 % | +28,8 % (+16,3), 100 % |
+| Ad ≥ 70 | 11 / 2 | +12,5 % (+7,7), 82 % | +33,9 % (+15,3), 91 % | +38,5 % (+16,3), 100 % |
+
+Det kortsiktige er svakt: på 1 til 3 måneder er medianen ofte under
+grunnraten. Det lange er sterkt der det finnes data. **Det viktigste funnet er
+at signalet nesten aldri har slått til siden 1990.** CAPE har ligget høyt i
+over 30 år. Selv i 2008/09 nådde Shillers CAPE bare Ad 67 (desember 2008), og
+CAPE-en punkt i tid kom så vidt over 70 i februar 2009. Hvis S&P 500
+kommer på bordet, vil den i praksis stå uten signal.
+
+Samme lærdom som i masse-sonden: kravet om fire episoder i hver halvdel ble
+ikke prøvd mot antall episoder før kjøring. Sonden skiller nå «for få
+episoder» fra «prøvd og falt». En ny test med andre krav er en ny,
+forhåndsregistrert sonde, ikke en ny kjøring av denne.
 
 ## Hvis den skal på bordet
 
-1. Frode avgjør om den skal med.
-2. `xlrd` må legges til i `requirements.txt` (Shiller-fila er .xls).
+1. Frode avgjør om den skal med, og med hvilke indekser.
+2. `xlrd` må legges til i `requirements.txt`, fordi Shiller-fila er .xls.
 3. Én linje i kontekstlista i `shadow_challenger.py`, etter `kontekst_masse`.
 4. `dashbord/bygg.py` og dashbordet må få et sted å vise den. Formatet er
    ikke et segment, fordi én indeks har flere mål.

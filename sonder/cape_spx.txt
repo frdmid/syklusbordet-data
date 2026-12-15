@@ -1,0 +1,231 @@
+================================================================================================================
+S&P 500 CAPE: GIR BORDETS A OG Ad ET SIGNAL, OG HVA SKJER ETTER 1 TIL 60 MAANEDER?
+================================================================================================================
+   kilde https://img1.wsimg.com/blobby/go/e5e77e0b-59d1-44d9-ab25-4763ac982e53/downloads/0d0587e6-7cac-4f90-aca1-314aab25f4ae/ie_data.xls, data til 2026-11 (inneverende maaned 2026-12 kuttet)
+   utfall: real totalavkastning, 1871-01 til 2026-11
+
+HOVEDTEST, CAPE PUNKT-I-TID (inntjening forskjoevet 6 maaneder)
+   egen CAPE: 1881-06 til 2026-11, skaar fra 1886-05, halvdelene deles ved 1956-08. I dag (2026-11): CAPE 39.57, A 1.9, Ad 5.3
+
+----------------------------------------------------------------------------------------------------------------
+A og Ad >= 70:   381 maaneder paa, 10 episoder totalt, paa i dag: nei
+----------------------------------------------------------------------------------------------------------------
+   h  1  foerste:  9 ep, med   +3.0 % (grunn  +1.0), pos  78 %  andre:  1 ep, med  -12.1 % (grunn  +0.9), pos   0 %
+         fra 1993:   ingen episoder                           
+   h  3  foerste:  9 ep, med   +4.5 % (grunn  +2.0), pos  67 %  andre:  1 ep, med  -25.6 % (grunn  +2.5), pos   0 %
+         fra 1993:   ingen episoder                           
+   h  6  foerste:  9 ep, med   +7.6 % (grunn  +4.3), pos  67 %  andre:  1 ep, med  -27.7 % (grunn  +4.6), pos   0 %
+         fra 1993:   ingen episoder                           
+   h  9  foerste:  9 ep, med   +8.8 % (grunn  +6.1), pos  78 %  andre:  1 ep, med  -10.0 % (grunn  +7.1), pos   0 %
+         fra 1993:   ingen episoder                           
+   h 12  foerste:  9 ep, med  +13.0 % (grunn  +7.7), pos  89 %  andre:  1 ep, med   -1.4 % (grunn  +9.4), pos   0 %
+         fra 1993:   ingen episoder                           
+   h 24  foerste:  9 ep, med  +35.6 % (grunn +15.3), pos 100 %  andre:  1 ep, med   +6.6 % (grunn +16.3), pos 100 %
+         fra 1993:   ingen episoder                           
+   h 36  foerste:  9 ep, med  +42.2 % (grunn +20.5), pos 100 %  andre:  1 ep, med   +1.3 % (grunn +26.8), pos 100 %
+         fra 1993:   ingen episoder                           
+   h 60  foerste:  9 ep, med  +61.1 % (grunn +35.6), pos 100 %  andre:  1 ep, med   -3.7 % (grunn +45.9), pos   0 %
+         fra 1993:   ingen episoder                           
+   K1 begge halvdeler, 12 og 24 mnd: for faa episoder    K2 fra 1993, 12 og 24 mnd: for faa episoder
+
+----------------------------------------------------------------------------------------------------------------
+Ad >= 70:   436 maaneder paa, 13 episoder totalt, paa i dag: nei
+----------------------------------------------------------------------------------------------------------------
+   h  1  foerste: 11 ep, med   +1.0 % (grunn  +1.0), pos  55 %  andre:  2 ep, med   +5.8 % (grunn  +0.9), pos  50 %
+         fra 1993:  1 ep, med  +12.0 % (grunn  +1.1), pos 100 %
+   h  3  foerste: 11 ep, med   -0.1 % (grunn  +2.0), pos  45 %  andre:  2 ep, med   +2.4 % (grunn  +2.5), pos  50 %
+         fra 1993:  1 ep, med  +21.5 % (grunn  +3.0), pos 100 %
+   h  6  foerste: 11 ep, med   +3.3 % (grunn  +4.3), pos  73 %  andre:  2 ep, med   +7.5 % (grunn  +4.6), pos  50 %
+         fra 1993:  1 ep, med  +37.7 % (grunn  +5.6), pos 100 %
+   h  9  foerste: 11 ep, med   +6.7 % (grunn  +6.1), pos  73 %  andre:  2 ep, med  +16.5 % (grunn  +7.1), pos  50 %
+         fra 1993:  1 ep, med  +47.2 % (grunn  +8.6), pos 100 %
+   h 12  foerste: 11 ep, med  +12.5 % (grunn  +7.7), pos  82 %  andre:  2 ep, med  +24.2 % (grunn  +9.4), pos  50 %
+         fra 1993:  1 ep, med  +52.3 % (grunn +12.1), pos 100 %
+   h 24  foerste: 11 ep, med  +33.9 % (grunn +15.3), pos  91 %  andre:  2 ep, med  +38.5 % (grunn +16.3), pos 100 %
+         fra 1993:  1 ep, med  +71.2 % (grunn +20.7), pos 100 %
+   h 36  foerste: 11 ep, med  +31.2 % (grunn +20.5), pos 100 %  andre:  2 ep, med  +40.9 % (grunn +26.8), pos 100 %
+         fra 1993:  1 ep, med  +81.1 % (grunn +31.7), pos 100 %
+   h 60  foerste: 11 ep, med  +61.1 % (grunn +35.6), pos 100 %  andre:  2 ep, med  +70.3 % (grunn +45.9), pos  50 %
+         fra 1993:  1 ep, med +145.8 % (grunn +52.6), pos 100 %
+   K1 begge halvdeler, 12 og 24 mnd: for faa episoder    K2 fra 1993, 12 og 24 mnd: for faa episoder
+
+----------------------------------------------------------------------------------------------------------------
+A og Ad >= 75:   343 maaneder paa, 8 episoder totalt, paa i dag: nei
+----------------------------------------------------------------------------------------------------------------
+   h  1  foerste:  7 ep, med   +3.4 % (grunn  +1.0), pos  71 %  andre:  1 ep, med  -11.1 % (grunn  +0.9), pos   0 %
+         fra 1993:   ingen episoder                           
+   h  3  foerste:  7 ep, med   +9.5 % (grunn  +2.0), pos  86 %  andre:  1 ep, med   -7.2 % (grunn  +2.5), pos   0 %
+         fra 1993:   ingen episoder                           
+   h  6  foerste:  7 ep, med  +13.5 % (grunn  +4.3), pos  86 %  andre:  1 ep, med   +2.9 % (grunn  +4.6), pos 100 %
+         fra 1993:   ingen episoder                           
+   h  9  foerste:  7 ep, med  +24.3 % (grunn  +6.1), pos  86 %  andre:  1 ep, med  +15.5 % (grunn  +7.1), pos 100 %
+         fra 1993:   ingen episoder                           
+   h 12  foerste:  7 ep, med  +29.1 % (grunn  +7.7), pos  86 %  andre:  1 ep, med   +8.7 % (grunn  +9.4), pos 100 %
+         fra 1993:   ingen episoder                           
+   h 24  foerste:  7 ep, med  +55.8 % (grunn +15.3), pos 100 %  andre:  1 ep, med  +28.8 % (grunn +16.3), pos 100 %
+         fra 1993:   ingen episoder                           
+   h 36  foerste:  7 ep, med  +63.3 % (grunn +20.5), pos 100 %  andre:  1 ep, med  +19.1 % (grunn +26.8), pos 100 %
+         fra 1993:   ingen episoder                           
+   h 60  foerste:  7 ep, med  +68.6 % (grunn +35.6), pos 100 %  andre:  1 ep, med  +20.2 % (grunn +45.9), pos 100 %
+         fra 1993:   ingen episoder                           
+   K1 begge halvdeler, 12 og 24 mnd: for faa episoder    K2 fra 1993, 12 og 24 mnd: for faa episoder
+
+----------------------------------------------------------------------------------------------------------------
+Ad >= 75:   391 maaneder paa, 11 episoder totalt, paa i dag: nei
+----------------------------------------------------------------------------------------------------------------
+   h  1  foerste:  9 ep, med   -1.9 % (grunn  +1.0), pos  33 %  andre:  2 ep, med   -0.0 % (grunn  +0.9), pos  50 %
+         fra 1993:  1 ep, med  +12.0 % (grunn  +1.1), pos 100 %
+   h  3  foerste:  9 ep, med   +5.2 % (grunn  +2.0), pos  78 %  andre:  2 ep, med   -2.1 % (grunn  +2.5), pos  50 %
+         fra 1993:  1 ep, med  +21.5 % (grunn  +3.0), pos 100 %
+   h  6  foerste:  9 ep, med   +4.2 % (grunn  +4.3), pos  89 %  andre:  2 ep, med   +5.0 % (grunn  +4.6), pos  50 %
+         fra 1993:  1 ep, med  +37.7 % (grunn  +5.6), pos 100 %
+   h  9  foerste:  9 ep, med  +11.0 % (grunn  +6.1), pos  78 %  andre:  2 ep, med  +18.6 % (grunn  +7.1), pos  50 %
+         fra 1993:  1 ep, med  +47.2 % (grunn  +8.6), pos 100 %
+   h 12  foerste:  9 ep, med  +20.4 % (grunn  +7.7), pos  89 %  andre:  2 ep, med  +25.4 % (grunn  +9.4), pos  50 %
+         fra 1993:  1 ep, med  +52.3 % (grunn +12.1), pos 100 %
+   h 24  foerste:  9 ep, med  +35.4 % (grunn +15.3), pos  89 %  andre:  2 ep, med  +38.9 % (grunn +16.3), pos 100 %
+         fra 1993:  1 ep, med  +71.2 % (grunn +20.7), pos 100 %
+   h 36  foerste:  9 ep, med  +46.8 % (grunn +20.5), pos 100 %  andre:  2 ep, med  +41.2 % (grunn +26.8), pos 100 %
+         fra 1993:  1 ep, med  +81.1 % (grunn +31.7), pos 100 %
+   h 60  foerste:  9 ep, med  +51.5 % (grunn +35.6), pos 100 %  andre:  2 ep, med  +71.0 % (grunn +45.9), pos  50 %
+         fra 1993:  1 ep, med +145.8 % (grunn +52.6), pos 100 %
+   K1 begge halvdeler, 12 og 24 mnd: for faa episoder    K2 fra 1993, 12 og 24 mnd: for faa episoder
+
+----------------------------------------------------------------------------------------------------------------
+A og Ad >= 80:   303 maaneder paa, 8 episoder totalt, paa i dag: nei
+----------------------------------------------------------------------------------------------------------------
+   h  1  foerste:  6 ep, med   +3.7 % (grunn  +1.0), pos  67 %  andre:  2 ep, med   -6.5 % (grunn  +0.9), pos   0 %
+         fra 1993:   ingen episoder                           
+   h  3  foerste:  6 ep, med   +7.2 % (grunn  +2.0), pos  83 %  andre:  2 ep, med   -4.7 % (grunn  +2.5), pos   0 %
+         fra 1993:   ingen episoder                           
+   h  6  foerste:  6 ep, med  +15.3 % (grunn  +4.3), pos  83 %  andre:  2 ep, med   -1.2 % (grunn  +4.6), pos  50 %
+         fra 1993:   ingen episoder                           
+   h  9  foerste:  6 ep, med  +27.3 % (grunn  +6.1), pos  83 %  andre:  2 ep, med   +4.0 % (grunn  +7.1), pos  50 %
+         fra 1993:   ingen episoder                           
+   h 12  foerste:  6 ep, med  +37.4 % (grunn  +7.7), pos  83 %  andre:  2 ep, med   -2.2 % (grunn  +9.4), pos  50 %
+         fra 1993:   ingen episoder                           
+   h 24  foerste:  6 ep, med  +46.5 % (grunn +15.3), pos 100 %  andre:  2 ep, med  +11.2 % (grunn +16.3), pos  50 %
+         fra 1993:   ingen episoder                           
+   h 36  foerste:  6 ep, med  +29.6 % (grunn +20.5), pos 100 %  andre:  2 ep, med   +4.5 % (grunn +26.8), pos  50 %
+         fra 1993:   ingen episoder                           
+   h 60  foerste:  6 ep, med  +64.4 % (grunn +35.6), pos 100 %  andre:  2 ep, med   +4.7 % (grunn +45.9), pos  50 %
+         fra 1993:   ingen episoder                           
+   K1 begge halvdeler, 12 og 24 mnd: for faa episoder    K2 fra 1993, 12 og 24 mnd: for faa episoder
+
+----------------------------------------------------------------------------------------------------------------
+Ad >= 80:   342 maaneder paa, 9 episoder totalt, paa i dag: nei
+----------------------------------------------------------------------------------------------------------------
+   h  1  foerste:  8 ep, med   -1.2 % (grunn  +1.0), pos  38 %  andre:  1 ep, med  -11.1 % (grunn  +0.9), pos   0 %
+         fra 1993:   ingen episoder                           
+   h  3  foerste:  8 ep, med   +4.2 % (grunn  +2.0), pos  75 %  andre:  1 ep, med   -7.2 % (grunn  +2.5), pos   0 %
+         fra 1993:   ingen episoder                           
+   h  6  foerste:  8 ep, med   +5.0 % (grunn  +4.3), pos  88 %  andre:  1 ep, med   +2.9 % (grunn  +4.6), pos 100 %
+         fra 1993:   ingen episoder                           
+   h  9  foerste:  8 ep, med  +10.5 % (grunn  +6.1), pos  75 %  andre:  1 ep, med  +15.5 % (grunn  +7.1), pos 100 %
+         fra 1993:   ingen episoder                           
+   h 12  foerste:  8 ep, med  +16.4 % (grunn  +7.7), pos  88 %  andre:  1 ep, med   +8.7 % (grunn  +9.4), pos 100 %
+         fra 1993:   ingen episoder                           
+   h 24  foerste:  8 ep, med  +34.7 % (grunn +15.3), pos  88 %  andre:  1 ep, med  +28.8 % (grunn +16.3), pos 100 %
+         fra 1993:   ingen episoder                           
+   h 36  foerste:  8 ep, med  +37.5 % (grunn +20.5), pos 100 %  andre:  1 ep, med  +19.1 % (grunn +26.8), pos 100 %
+         fra 1993:   ingen episoder                           
+   h 60  foerste:  8 ep, med  +46.7 % (grunn +35.6), pos 100 %  andre:  1 ep, med  +20.2 % (grunn +45.9), pos 100 %
+         fra 1993:   ingen episoder                           
+   K1 begge halvdeler, 12 og 24 mnd: for faa episoder    K2 fra 1993, 12 og 24 mnd: for faa episoder
+
+----------------------------------------------------------------------------------------------------------------
+A og Ad >= 85:   254 maaneder paa, 7 episoder totalt, paa i dag: nei
+----------------------------------------------------------------------------------------------------------------
+   h  1  foerste:  4 ep, med   -2.3 % (grunn  +1.0), pos  50 %  andre:  3 ep, med   -2.5 % (grunn  +0.9), pos  33 %
+         fra 1993:   ingen episoder                           
+   h  3  foerste:  4 ep, med   +5.4 % (grunn  +2.0), pos  75 %  andre:  3 ep, med   -2.4 % (grunn  +2.5), pos  33 %
+         fra 1993:   ingen episoder                           
+   h  6  foerste:  4 ep, med   +7.8 % (grunn  +4.3), pos  75 %  andre:  3 ep, med   +2.9 % (grunn  +4.6), pos  67 %
+         fra 1993:   ingen episoder                           
+   h  9  foerste:  4 ep, med  +17.8 % (grunn  +6.1), pos  75 %  andre:  3 ep, med  +15.5 % (grunn  +7.1), pos  67 %
+         fra 1993:   ingen episoder                           
+   h 12  foerste:  4 ep, med  +22.0 % (grunn  +7.7), pos  75 %  andre:  3 ep, med   +8.7 % (grunn  +9.4), pos 100 %
+         fra 1993:   ingen episoder                           
+   h 24  foerste:  4 ep, med  +28.2 % (grunn +15.3), pos 100 %  andre:  3 ep, med  +28.8 % (grunn +16.3), pos 100 %
+         fra 1993:   ingen episoder                           
+   h 36  foerste:  4 ep, med  +18.9 % (grunn +20.5), pos 100 %  andre:  3 ep, med  +19.1 % (grunn +26.8), pos 100 %
+         fra 1993:   ingen episoder                           
+   h 60  foerste:  4 ep, med  +52.2 % (grunn +35.6), pos 100 %  andre:  3 ep, med  +20.2 % (grunn +45.9), pos 100 %
+         fra 1993:   ingen episoder                           
+   K1 begge halvdeler, 12 og 24 mnd: for faa episoder    K2 fra 1993, 12 og 24 mnd: for faa episoder
+
+----------------------------------------------------------------------------------------------------------------
+Ad >= 85:   287 maaneder paa, 9 episoder totalt, paa i dag: nei
+----------------------------------------------------------------------------------------------------------------
+   h  1  foerste:  6 ep, med   -1.6 % (grunn  +1.0), pos  33 %  andre:  3 ep, med   -2.5 % (grunn  +0.9), pos  33 %
+         fra 1993:   ingen episoder                           
+   h  3  foerste:  6 ep, med   +2.4 % (grunn  +2.0), pos  67 %  andre:  3 ep, med   -2.4 % (grunn  +2.5), pos  33 %
+         fra 1993:   ingen episoder                           
+   h  6  foerste:  6 ep, med   +6.4 % (grunn  +4.3), pos  67 %  andre:  3 ep, med   +2.9 % (grunn  +4.6), pos  67 %
+         fra 1993:   ingen episoder                           
+   h  9  foerste:  6 ep, med  +17.1 % (grunn  +6.1), pos  67 %  andre:  3 ep, med  +15.5 % (grunn  +7.1), pos  67 %
+         fra 1993:   ingen episoder                           
+   h 12  foerste:  6 ep, med  +19.3 % (grunn  +7.7), pos  83 %  andre:  3 ep, med   +8.7 % (grunn  +9.4), pos 100 %
+         fra 1993:   ingen episoder                           
+   h 24  foerste:  6 ep, med  +34.6 % (grunn +15.3), pos 100 %  andre:  3 ep, med  +28.8 % (grunn +16.3), pos 100 %
+         fra 1993:   ingen episoder                           
+   h 36  foerste:  6 ep, med  +37.7 % (grunn +20.5), pos 100 %  andre:  3 ep, med  +19.1 % (grunn +26.8), pos 100 %
+         fra 1993:   ingen episoder                           
+   h 60  foerste:  6 ep, med  +52.0 % (grunn +35.6), pos 100 %  andre:  3 ep, med  +20.2 % (grunn +45.9), pos 100 %
+         fra 1993:   ingen episoder                           
+   K1 begge halvdeler, 12 og 24 mnd: for faa episoder    K2 fra 1993, 12 og 24 mnd: for faa episoder
+
+----------------------------------------------------------------------------------------------------------------
+A og Ad >= 90:   170 maaneder paa, 7 episoder totalt, paa i dag: nei
+----------------------------------------------------------------------------------------------------------------
+   h  1  foerste:  4 ep, med   +4.0 % (grunn  +1.0), pos  75 %  andre:  3 ep, med   +2.9 % (grunn  +0.9), pos  67 %
+         fra 1993:   ingen episoder                           
+   h  3  foerste:  4 ep, med   -4.7 % (grunn  +2.0), pos  25 %  andre:  3 ep, med   +3.8 % (grunn  +2.5), pos  67 %
+         fra 1993:   ingen episoder                           
+   h  6  foerste:  4 ep, med   -6.8 % (grunn  +4.3), pos  25 %  andre:  3 ep, med  +14.3 % (grunn  +4.6), pos  67 %
+         fra 1993:   ingen episoder                           
+   h  9  foerste:  4 ep, med   +1.0 % (grunn  +6.1), pos  50 %  andre:  3 ep, med   +5.2 % (grunn  +7.1), pos  67 %
+         fra 1993:   ingen episoder                           
+   h 12  foerste:  4 ep, med  +10.1 % (grunn  +7.7), pos  75 %  andre:  3 ep, med   +7.7 % (grunn  +9.4), pos  67 %
+         fra 1993:   ingen episoder                           
+   h 24  foerste:  4 ep, med  +23.5 % (grunn +15.3), pos  75 %  andre:  3 ep, med  +28.1 % (grunn +16.3), pos 100 %
+         fra 1993:   ingen episoder                           
+   h 36  foerste:  4 ep, med  +15.9 % (grunn +20.5), pos  75 %  andre:  3 ep, med  +26.9 % (grunn +26.8), pos 100 %
+         fra 1993:   ingen episoder                           
+   h 60  foerste:  4 ep, med  +26.0 % (grunn +35.6), pos  75 %  andre:  3 ep, med  +43.5 % (grunn +45.9), pos 100 %
+         fra 1993:   ingen episoder                           
+   K1 begge halvdeler, 12 og 24 mnd: for faa episoder    K2 fra 1993, 12 og 24 mnd: for faa episoder
+
+----------------------------------------------------------------------------------------------------------------
+Ad >= 90:   210 maaneder paa, 9 episoder totalt, paa i dag: nei
+----------------------------------------------------------------------------------------------------------------
+   h  1  foerste:  6 ep, med   +2.1 % (grunn  +1.0), pos  83 %  andre:  3 ep, med   +2.9 % (grunn  +0.9), pos  67 %
+         fra 1993:   ingen episoder                           
+   h  3  foerste:  6 ep, med   -3.2 % (grunn  +2.0), pos  50 %  andre:  3 ep, med   +3.8 % (grunn  +2.5), pos  67 %
+         fra 1993:   ingen episoder                           
+   h  6  foerste:  6 ep, med   +0.5 % (grunn  +4.3), pos  50 %  andre:  3 ep, med  +14.3 % (grunn  +4.6), pos  67 %
+         fra 1993:   ingen episoder                           
+   h  9  foerste:  6 ep, med   +8.2 % (grunn  +6.1), pos  50 %  andre:  3 ep, med   +5.2 % (grunn  +7.1), pos  67 %
+         fra 1993:   ingen episoder                           
+   h 12  foerste:  6 ep, med  +11.4 % (grunn  +7.7), pos  67 %  andre:  3 ep, med   +7.7 % (grunn  +9.4), pos  67 %
+         fra 1993:   ingen episoder                           
+   h 24  foerste:  6 ep, med  +28.2 % (grunn +15.3), pos  83 %  andre:  3 ep, med  +28.1 % (grunn +16.3), pos 100 %
+         fra 1993:   ingen episoder                           
+   h 36  foerste:  6 ep, med  +21.2 % (grunn +20.5), pos  83 %  andre:  3 ep, med  +26.9 % (grunn +26.8), pos 100 %
+         fra 1993:   ingen episoder                           
+   h 60  foerste:  6 ep, med  +36.3 % (grunn +35.6), pos  83 %  andre:  3 ep, med  +43.5 % (grunn +45.9), pos 100 %
+         fra 1993:   ingen episoder                           
+   K1 begge halvdeler, 12 og 24 mnd: for faa episoder    K2 fra 1993, 12 og 24 mnd: for faa episoder
+   K3 A og Ad >= T:  ingen bestaar   (K1/K2 per T: 70: for faa episoder/for faa episoder, 75: for faa episoder/for faa episoder, 80: for faa episoder/for faa episoder, 85: for faa episoder/for faa episoder, 90: for faa episoder/for faa episoder)
+   K3 Ad >= T:  ingen bestaar   (K1/K2 per T: 70: for faa episoder/for faa episoder, 75: for faa episoder/for faa episoder, 80: for faa episoder/for faa episoder, 85: for faa episoder/for faa episoder, 90: for faa episoder/for faa episoder)
+
+================================================================================================================
+KONTROLL, SHILLERS EGEN CAPE-KOLONNE (avgjoer ingenting)
+================================================================================================================
+   Shiller CAPE: 1881-01 til 2026-11, skaar fra 1885-12, halvdelene deles ved 1956-06. I dag (2026-11): CAPE 38.37, A 2.1, Ad 5.1
+   K3 A og Ad >= T:  ingen bestaar   (K1/K2 per T: 70: for faa episoder/for faa episoder, 75: for faa episoder/for faa episoder, 80: for faa episoder/for faa episoder, 85: for faa episoder/for faa episoder, 90: for faa episoder/for faa episoder)
+   K3 Ad >= T:  ingen bestaar   (K1/K2 per T: 70: for faa episoder/for faa episoder, 75: for faa episoder/for faa episoder, 80: for faa episoder/for faa episoder, 85: for faa episoder/for faa episoder, 90: NEI/for faa episoder)
+
+   Bestaatt betyr et forslag. Sonden endrer ingenting paa bordet.
+
+Lagret C:\Users\FrodeMidjo\kode\syklusbordet-data\sonder\cape_spx.json
