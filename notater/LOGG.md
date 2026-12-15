@@ -15,8 +15,19 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 15.12.2026 15:09.
+Sist oppdatert 15.12.2026 15:16.
 
+- **A, Ad OG Ar FOR AKSJEINDEKSER: BARE S&P 500 HAR GRATIS HISTORIKK, 15.12.2026**
+  (Frodes bestilling: «Kan vi beregne en rå A for indekser som OSEBX, SP og
+  Nasdaq basert på P/E og P/B»). Ny modul `kontekst_indekser.py` skriver
+  `indekser.json` i roten med bordets egne formler (importert via
+  `kontekst_miners`) på log(P/E). **IKKE koblet inn på bordet; det er Frodes
+  valg.** S&P 500 fra Shillers fil: P/E 25,95 (09.2026), A 7,1, Ad 17,8,
+  Ar 39,2; CAPE 38,33 (12.2026), A 2,2, Ad 5,4, Ar 11,7. **Mangler:** S&P 500
+  P/B (multpl.com nekter tilkobling), Nasdaq (bare betalt hos Siblis) og
+  OSEBX (Börsdata krever konto). Etterfølgende P/E sier «dyrt» i bunnene
+  (2008: A 0), så CAPE er det brukbare målet. Notat:
+  `notater/2026-12-15_indekser_verdsettelse.md`.
 - **NATTSIGNALERS DOKUMENT ER UNDER DATABASEGRENSEN FRA 15.12.2026.**
   Dokumentet `data/dram` var 461 kB (307 kB kompakt) mot grensen på 256 KiB per
   dokument. Dagradene lå både i hver blokk og i `dager` på toppnivået, og
@@ -814,6 +825,31 @@ Sist oppdatert 15.12.2026 15:09.
 - **Eldre innslag:** `notater/logg/<år>-<mnd>.md`, en fil per måned.
 
 ---
+
+### 15.12.2026 15:16, Claude Code
+
+**VERDSETTELSE AV AKSJEINDEKSER MED A, Ad OG Ar, BARE S&P 500 HAR DATA.**
+Frodes bestilling: «Kan vi beregne en rå A for indekser som OSEBX, SP og
+Nasdaq basert på P/E og P/B. Og så hente ut detrendet a og rullende a fra
+denne?» Ny `kontekst_indekser.py` (kriteriene K1 til K5 øverst, skrevet før
+kjøring) skriver `indekser.json` i roten. A, Ad og Ar er importert fra
+`kontekst_miners` (kopi av de frosne formlene i `priser.py`) og brukt på
+log(P/E) per måned, uten deflatering. Kilder kartlagt:
+- S&P 500 P/E: Shillers ie_data.xls, månedlig 1871-01 til 2026-09. P/E
+  25,95, A 7,1, Ad 17,8, Ar 39,2, median 15,08.
+- S&P 500 CAPE fra samme fil, 1881-01 til 2026-12, som nærmeste alternativ
+  til P/B: 38,33, A 2,2, Ad 5,4, Ar 11,7.
+- S&P 500 P/B: multpl.com (eneste gratis kilde) nektet tilkobling herfra og
+  fra en annen maskin. Nasdaq-100 og Composite: ingen gratis månedshistorikk
+  (Siblis betalt, ChartRow bare dagens tall). OSEBX: Börsdata krever konto.
+  Alle fem står som «mangler» i fila med grunn og alternativ, uten tall.
+Forbehold: etterfølgende P/E er høyest i krakkene (desember 2008 P/E 59, A 0),
+fordi inntjeningen faller raskere enn kursen. CAPE har ikke den feilen.
+**Den andre økten må vite:** modulen er IKKE i kontekstlista i
+`shadow_challenger.py` og ikke i `dashbord/bygg.py`. Skal den inn, må `xlrd`
+først legges til i `requirements.txt`. Ingen frosne filer endret,
+`test_shadow_oos.py` 0 feil. Filer: `kontekst_indekser.py`, `indekser.json`,
+`notater/2026-12-15_indekser_verdsettelse.md`.
 
 ### 15.12.2026 15:09, Claude Code
 
