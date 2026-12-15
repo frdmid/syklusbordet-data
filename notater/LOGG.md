@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 15.12.2026 15:06.
+Sist oppdatert 15.12.2026 15:09.
 
 - **NATTSIGNALERS DOKUMENT ER UNDER DATABASEGRENSEN FRA 15.12.2026.**
   Dokumentet `data/dram` var 461 kB (307 kB kompakt) mot grensen på 256 KiB per
@@ -32,7 +32,9 @@ Sist oppdatert 15.12.2026 15:06.
   siste kurs i vinduet uansett alder gjenvinner 48 hverdager (sluttkursen
   median 6 timer gammel), men regelen går fra 16 handler, 56,2 %, +0,20 % til
   17 handler, 52,9 %, +0,17 %, mot kravet 55 % og +0,20 %. Samleren er IKKE
-  endret. Frode avgjør.
+  endret. **Frodes valg 15.12.2026: «Rett bare teksten».** Hydro-fanen sier
+  nå på slike hverdager at ALI=F ikke ble handlet nær 09:00, viser tallet fra
+  signalkortet, og at samleren IKKE skal kjøres på nytt. Regelen er uendret.
 - **TGS MOT BRENT-NATTEN ER SJETTE REGEL PÅ NATTSIGNALER, 15.12.2026**
   (Frodes bestilling: «Legg inn TGS mot Brent i varselet og legg inn egen fane
   for TGS ... Bruk samme mal og forutsetninger som for de andre»). Nytt signal
@@ -812,6 +814,18 @@ Sist oppdatert 15.12.2026 15:06.
 - **Eldre innslag:** `notater/logg/<år>-<mnd>.md`, en fil per måned.
 
 ---
+
+### 15.12.2026 15:09, Claude Code
+
+**HYDRO-FANEN FORKLARER HVERDAGER UTEN NATTKURS, REGELEN ER UENDRET.** Frodes
+valg etter aluminiumssonden: «Rett bare teksten og push». `dram_dashbord.py`:
+`instrument()` regner tallet signalkortet ville vist for dagens ferdige vindu
+(siste kurs i vinduet uansett alder) når regelen mangler nattall, og
+`kommando()` sier da «Ingen ordre i dag» med forklaringen at kontrakten ikke ble
+handlet nær åpning, og at samleren ikke skal kjøres på nytt. «Kjør samleren på
+nytt» står bare igjen når også kortets tall mangler. Mandagsteksten går foran.
+Kjørt lokalt 15:08: Hydro får den nye teksten med -0,14 prosent, de fem andre
+blokkene er uendret, dokumentet 219 kB. `tidskontroll.py` 0 feil.
 
 ### 15.12.2026 15:06, Claude Code
 

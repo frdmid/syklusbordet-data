@@ -841,7 +841,7 @@ def _n(x, d=2):
     return s.replace(".", ",")
 
 
-def kommando(natt, regel=None, grense=None, sig=None, naa=None):
+def kommando(natt, regel=None, grense=None, sig=None, naa=None, kort_pst=None):
     """Frodes bestilling 30.11.2026: en skriftlig ordre, ikke bare et tall.
     Bare den LANGE halvdelen er en kjoepsordre. Et signal NED er ikke et
     kjoep: der sier regelen shorting, som krever marginkonto og laan, og
@@ -856,6 +856,20 @@ def kommando(natt, regel=None, grense=None, sig=None, naa=None):
         fast = ((sig or {}).get("ingen_dag") or {}).get(naa.weekday()) if naa else None
         if fast:
             return {"farge": "grå", "ordre": "Ingen ordre i dag", "hvorfor": fast}
+        # Tynn nattehandel, funnet 15.12.2026: signalkortet har et tall (siste
+        # kurs i vinduet), men regelen krever en sluttkurs hoeyst tre timer
+        # foer 09:00 og fant ingen. Det er ikke en feil i samleren, og en ny
+        # kjoering hjelper ikke. sonde_kjor_alu_hverdag.py viste at aa godta
+        # eldre kurser svekker regelen, saa Frode valgte aa rette bare teksten.
+        if kort_pst is not None:
+            return {"farge": "grå", "ordre": "Ingen ordre i dag",
+                    "hvorfor": (f"{(sig or {}).get('navn', 'Signalet')} ({(sig or {}).get('marked', '')}) ble ikke handlet nær "
+                                f"{r['aapner']}, så regelen har ingen gyldig sluttkurs i dag. "
+                                f"Signalkortet viser {'+' if kort_pst > 0 else ''}{_n(kort_pst)} "
+                                "prosent, men det tallet bygger på en eldre kurs, og regelen "
+                                "handler bare når siste kurs er fra de tre siste timene før "
+                                "åpning. Det skjer når handelen er tynn om natten. Det er ikke en "
+                                "feil, og samleren skal IKKE kjøres på nytt.")}
         return {"farge": "grå", "ordre": "Ingen ordre",
                 "hvorfor": "Nattbevegelsen mangler. Kjør samleren på nytt."}
     if abs(natt) < grense:
@@ -983,6 +997,20 @@ def instrument(regel, sig, kilde, naa, n_dato, forrige, kurs_nok):
     kost_eur = round(kurtasje(regel, SIM_BELOP, kurs_nok), 1)
     natt_n = n_dato.get(naa.date().isoformat())
     ut_t, inn_t, grense = sig["ut_t"], sig["inn_t"], sig["grense_pst"]
+    # Tallet paa signalkortet, brukt bare for aa forklare en dag uten ordre.
+    kort_pst = None
+    if natt_n is None and sig["kilde_type"] != "sina":
+        # Dagens vindu, ogsaa naar kveldsrutinen kjoerer 17:45. Startkursen som
+        # i natt_per_dato(), sluttkursen er siste kurs i vinduet uansett alder,
+        # som paa signalkortet. Bare naar vinduet er ferdig.
+        k_start, k_slutt = nattvindu(naa.date(), ut_t, inn_t)
+        if naa >= k_slutt:
+            sortert = sorted(kilde.items())
+            a0 = _naermeste(sortert, k_start.astimezone(dt.timezone.utc))
+            inne = [v for t_utc, v in sortert
+                    if k_start.astimezone(dt.timezone.utc) < t_utc <= k_slutt.astimezone(dt.timezone.utc)]
+            if a0 and inne:
+                kort_pst = 100 * (inne[-1] / a0 - 1)
     return {
         **{k: regel[k] for k in ("id", "papir", "navn", "boers", "valuta", "isin",
                                  "start", "maalt_med_kost_pst", "krav", "kost_kilde",
@@ -1004,7 +1032,7 @@ def instrument(regel, sig, kilde, naa, n_dato, forrige, kurs_nok):
                                                   if dagens["aapen"] else None),
                               "lukker": regel["lukker"] + " norsk tid"})},
         "signal": sig["id"], "signal_navn": sig["navn"], "grense_pst": grense,
-        "kommando": kommando(natt_n, regel, grense, sig, naa),
+        "kommando": kommando(natt_n, regel, grense, sig, naa, kort_pst),
         "trend": trendregime(hele),
         "graf": graf_med_signal(kilde, regel["papir"], ut_t, inn_t, sig, n_dato),
         "simulering": simuler(n_dato, hele, dagens, kost_eur, grense),
