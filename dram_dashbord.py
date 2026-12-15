@@ -1014,7 +1014,12 @@ def instrument(regel, sig, kilde, naa, n_dato, forrige, kurs_nok):
         # kurshistorikk tilbake til nittitallet, og uten denne kappingen ble
         # dokumentet 952 kB. Perpens timescandles rekker rundt 145 dager, saa
         # ingenting eldre kan brukes til noe uansett.
-        "dager": hele[-400:],
+        # Avrundet til fire desimaler 15.12.2026: Yahoo leverer kurser som
+        # 3.635999917984009, og med seks papirer x 400 dager var desimalene
+        # alene titalls kB. Fire desimaler er langt under kursenes tick.
+        # Feltet flyttes til toppnivaaet i bygg() og ligger IKKE i blokken.
+        "dager": [{"dato": r["dato"], "aapen": round(r["aapen"], 4), "lukk": round(r["lukk"], 4)}
+                  for r in hele[-400:]],
         "dager_fra_hukommelsen": hentet,
     }
 
@@ -1073,6 +1078,16 @@ def bygg():
             blokker.append({**{x: regel[x] for x in ("id", "papir", "navn", "boers",
                                                      "start", "krav", "i_utvalget")},
                             "feil": type(e).__name__})
+    # DAGRADENE LAGRES EN GANG, 15.12.2026. Foer sto de baade i hver blokk og
+    # i dager paa toppnivaaet, og dokumentet var 461 kB mot databasens grense
+    # paa 256 KiB per dokument. Siden bruker ikke radene i blokkene, bare
+    # tallene som er regnet ut av dem. Hukommelsen (les_forrige og husk) og
+    # rutinenes sjekk bruker toppnivaaet. NHY.OL har to blokker, men samme rader.
+    dager = {}
+    for x in blokker:
+        rader = x.pop("dager", None)
+        if rader is not None:
+            dager[x["papir"]] = rader
     return {
         "id": "dram",
         "laget": naa.strftime("%Y-%m-%d %H:%M"),
@@ -1095,7 +1110,7 @@ def bygg():
                        "retning": s["retning"]} for s in signaler if s["id"] == "perp"), {}),
         "instrumenter": blokker,
         "nye_handler": [x.get("teller") or {**x, "handler": 0} for x in blokker],
-        "dager": {x["papir"]: x.get("dager", []) for x in blokker},
+        "dager": dager,
         "sim_forutsetninger": {
             "belop_eur": SIM_BELOP, "spread_pst": SIM_SPREAD_PST,
             "om": ("Like for alle: 10 000 euro, bare lange handler, kjoep i "

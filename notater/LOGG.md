@@ -15,8 +15,19 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 15.12.2026 13:50.
+Sist oppdatert 15.12.2026 14:38.
 
+- **NATTSIGNALERS DOKUMENT ER UNDER DATABASEGRENSEN FRA 15.12.2026.**
+  Dokumentet `data/dram` var 461 kB (307 kB kompakt) mot grensen på 256 KiB per
+  dokument. Dagradene lå både i hver blokk og i `dager` på toppnivået, og
+  siden bruker bare toppnivået. Nå lagres de én gang, avrundet til fire
+  desimaler: 218 kB, 131 kB kompakt. Alle seks blokkene og tallene er uendret.
+- **CME-ALUMINIUM MANGLER OGSÅ PÅ HVERDAGER I DESEMBER.** Funnet 15.12.2026:
+  ALI=F hadde siste timesbar før 09:00 kl. 03:00 i dag, og `_naermeste` godtar
+  bare tre timer. Siden 08.12 har signalet tall på bare 2 av 6 dager (08.12 og
+  10.12). Hydro-fanen sier da «Ingen ordre ... Kjør samleren på nytt», mens
+  signalkortet viser et tall fra `natt_saa_langt`. Ikke rettet: toleransen er en
+  del av hvordan regelen ble målt, så en endring er en regelendring.
 - **TGS MOT BRENT-NATTEN ER SJETTE REGEL PÅ NATTSIGNALER, 15.12.2026**
   (Frodes bestilling: «Legg inn TGS mot Brent i varselet og legg inn egen fane
   for TGS ... Bruk samme mal og forutsetninger som for de andre»). Nytt signal
@@ -796,6 +807,28 @@ Sist oppdatert 15.12.2026 13:50.
 - **Eldre innslag:** `notater/logg/<år>-<mnd>.md`, en fil per måned.
 
 ---
+
+### 15.12.2026 14:38, Claude Code
+
+**DOKUMENTET TIL NATTSIGNALER ER KRYMPET FRA 461 TIL 218 kB.** Frode spurte
+hvilket dokument som var for stort, og sa «Ja, gjør det». Databasebeskrivelsen
+sier at et dokument kan være høyst 256 KiB, og `data/dram` var 307 kB kompakt.
+Skrivingen har gått likevel, men det er ikke sjekket om siden leser det.
+
+- `dram_dashbord.py`: `instrument()` runder `aapen` og `lukk` til fire
+  desimaler, og `bygg()` flytter dagradene fra hver blokk til `dager` på
+  toppnivået, der hukommelsen og rutinenes sjekk alltid har lest dem. Siden
+  brukte aldri radene i blokkene. NHY.OL lagres én gang, ikke to.
+- Kjørt lokalt 14:3x: 218 288 byte med innrykk, 130 859 kompakt. Alle seks
+  blokkene bygges uten feil, og simuleringen og renters rente er like som før
+  (TGS 53 handler, +2 340 euro, 12 493 euro).
+- Funnet underveis og IKKE rettet: CME-aluminium har tall på bare 2 av 6 dager
+  siden 08.12, også på hverdager, fordi ALI=F mangler timesbarer om natten og
+  `_naermeste` bare godtar tre timer. Se «Status nå».
+
+**Den andre økten må vite:** første skriving med det nye formatet er 08:45
+16.12, når dette er på main. Det gamle dokumentet i databasen har fortsatt
+dager i blokkene; det gjør ingenting, for samleren leser bare toppnivået.
 
 ### 15.12.2026 13:50, Claude Code
 
