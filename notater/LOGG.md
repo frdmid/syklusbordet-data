@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 15.12.2026 14:38.
+Sist oppdatert 15.12.2026 15:06.
 
 - **NATTSIGNALERS DOKUMENT ER UNDER DATABASEGRENSEN FRA 15.12.2026.**
   Dokumentet `data/dram` var 461 kB (307 kB kompakt) mot grensen på 256 KiB per
@@ -28,6 +28,11 @@ Sist oppdatert 15.12.2026 14:38.
   10.12). Hydro-fanen sier da «Ingen ordre ... Kjør samleren på nytt», mens
   signalkortet viser et tall fra `natt_saa_langt`. Ikke rettet: toleransen er en
   del av hvordan regelen ble målt, så en endring er en regelendring.
+  **Sonden 15.12.2026 15:06 (`sonde_kjor_alu_hverdag.py`) BESTOD IKKE K2:**
+  siste kurs i vinduet uansett alder gjenvinner 48 hverdager (sluttkursen
+  median 6 timer gammel), men regelen går fra 16 handler, 56,2 %, +0,20 % til
+  17 handler, 52,9 %, +0,17 %, mot kravet 55 % og +0,20 %. Samleren er IKKE
+  endret. Frode avgjør.
 - **TGS MOT BRENT-NATTEN ER SJETTE REGEL PÅ NATTSIGNALER, 15.12.2026**
   (Frodes bestilling: «Legg inn TGS mot Brent i varselet og legg inn egen fane
   for TGS ... Bruk samme mal og forutsetninger som for de andre»). Nytt signal
@@ -807,6 +812,21 @@ Sist oppdatert 15.12.2026 14:38.
 - **Eldre innslag:** `notater/logg/<år>-<mnd>.md`, en fil per måned.
 
 ---
+
+### 15.12.2026 15:06, Claude Code
+
+**ALUMINIUMSHULLENE: SONDEN BESTOD IKKE, SAMLEREN ER IKKE ENDRET.** Frode ba
+om å rette hullene på hverdager. `sonde_kjor_alu_hverdag.py` (kriteriene K1 til
+K4 øverst, skrevet før kjøring, `tidskontroll.py` kjørt først) prøvde å bruke
+siste kurs inne i vinduet uansett alder, slik signalkortet alt gjør, med
+startkursens tretimersgrense uendret. K1: mandager fortsatt 0, tirsdag til
+fredag fra 412 til 460 dager av 479. K2 nei: 17 handler, 52,9 %, +0,17 % mot
+kravet 55 % og +0,20 % (gammel utregning 16, 56,2 %, +0,20 %). K3: 48
+gjenvunne dager, én handel blant dem, tap. K4: ingen nye handler etter
+01.12.2026. Utskrift: `sonder/sonde_kjor_alu_hverdag.txt`.
+
+**Den andre økten må vite:** kortet og ordren regner fortsatt ulikt på
+hverdager uten nattkurs nær 09:00. Hva som gjøres, er Frodes avgjørelse.
 
 ### 15.12.2026 14:38, Claude Code
 

@@ -1,0 +1,27 @@
+ALI=F timesbarer 10036 fra 25.07.2024, NHY-dager 600 fra 2024-07-26 til 2026-12-14
+
+K1 dager med tall per ukedag (Oslo-dager, gammel, ny):
+   man: 121 dager, gammel   0, ny   0
+   tir: 122 dager, gammel 100, ny 111
+   ons: 120 dager, gammel 104, ny 119
+   tor: 116 dager, gammel 103, ny 115
+   fre: 121 dager, gammel 105, ny 115
+   dager der begge har tall men ulikt tall: 0
+
+K2 regelen, grense 1,6, bare lange, kostnad 0,073 %:
+   gammel utregning: 16 handler, treff 56.2 %, netto snitt +0.20 %, sum +3.3 %, p 0.402
+   ny utregning:     17 handler, treff 52.9 %, netto snitt +0.17 %, sum +2.9 %, p 0.500
+
+K3 gjenvunne dager: 48
+   sluttkursens alder ved 09:00: median 6 t, maks 15 t
+   regelen paa dem alene: 1 handler, treff 0.0 %, netto snitt -0.38 %, sum -0.4 %, p 1.000
+   per maaned: 2025-11 1, 2026-06 2, 2026-07 8, 2026-08 11, 2026-09 5, 2026-10 7, 2026-11 8, 2026-12 3
+
+K4 handler etter 01.12.2026 med ny utregning:
+   2026-12-02: natt +0.47 %, oekt +0.27 %
+   2026-12-03: natt -0.25 %, oekt -0.84 %
+   2026-12-04: natt +0.64 %, oekt +0.31 %  (gjenvunnet)
+   2026-12-08: natt -0.36 %, oekt -1.15 %
+   2026-12-09: natt -0.04 %, oekt +0.89 %  (gjenvunnet)
+   2026-12-10: natt -0.41 %, oekt -0.58 %
+   2026-12-11: natt -1.03 %, oekt -1.81 %  (gjenvunnet)
