@@ -1,10 +1,10 @@
 {
  "id": "regime",
- "laget": "2026-12-09",
+ "laget": "2026-12-16",
  "mnd": "2026-11",
  "vekst": {
   "ord": "bred oppgang",
-  "bredde": 0.65,
+  "bredde": 0.61,
   "kobber_gull_12m": 26.0,
   "nedgang_siden": null
  },
@@ -33,21 +33,21 @@
  },
  "boom": {
   "ord": "nei",
-  "median_A": 25.9,
+  "median_A": 30.7,
   "grense": 17.1
  },
  "kreditt": 1.55,
  "kreditt_pct": 10.0,
  "rentekurve": 0.29,
  "likviditet": {
-  "dato": "2026-12-09",
-  "fed_netto_mrd": 5775.0,
-  "fed_netto_13u_pst": -1.4,
+  "dato": "2026-12-16",
+  "fed_netto_mrd": 5875.0,
+  "fed_netto_13u_pst": 0.2,
   "rrp_mrd": 0.0,
   "rrp_topp_mrd": 2367.0,
   "rrp_topp_dato": "2022-09-28",
-  "tga_mrd": 963.0,
-  "fed_balanse_mrd": 6738.0,
+  "tga_mrd": 868.0,
+  "fed_balanse_mrd": 6743.0,
   "sb_mnd": "2026-11",
   "sb_sum_mrd": 17221.0,
   "sb_6m_pst": -5.0,
@@ -349,36 +349,36 @@
    },
    {
     "t": "2026-12",
-    "netto": 5775.0,
-    "n13": -1.4
+    "netto": 5875.0,
+    "n13": 0.2
    }
   ]
  },
  "analoger": [
   {
-   "t": "2022-01",
-   "avstand": 1.12,
-   "naer": "gjenåpningen"
+   "t": "2024-10",
+   "avstand": 1.15,
+   "naer": "tollsjokket"
   },
   {
    "t": "2018-02",
-   "avstand": 1.35,
+   "avstand": 1.19,
    "naer": null
   },
   {
-   "t": "2024-08",
-   "avstand": 1.43,
-   "naer": null
+   "t": "2021-12",
+   "avstand": 1.3,
+   "naer": "gjenåpningen"
   },
   {
    "t": "2018-10",
-   "avstand": 1.53,
+   "avstand": 1.31,
    "naer": "renter og handelskrig"
   },
   {
-   "t": "2021-07",
-   "avstand": 1.75,
-   "naer": "gjenåpningen"
+   "t": "2022-06",
+   "avstand": 1.47,
+   "naer": "inflasjonstoppen"
   }
  ],
  "analog_dim": [
@@ -1100,8 +1100,8 @@
   },
   {
    "t": "2026-11",
-   "bredde": 0.65,
-   "median_A": 25.9,
+   "bredde": 0.61,
+   "median_A": 30.7,
    "vix_pct": 79.0,
    "korr_pct": 70.0,
    "nivaa": 23.73,
