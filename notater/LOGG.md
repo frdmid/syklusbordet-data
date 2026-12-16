@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 15.12.2026 15:42.
+Sist oppdatert 16.12.2026 08:46.
 
 - **CHALLENGER FOR INDEKSENES D OG NY GRAF I DASHBORDET, 15.12.2026.**
   (Frodes bestillinger: «Lag en Challenger for D med 24 måneders holdetid»
@@ -29,9 +29,11 @@ Sist oppdatert 15.12.2026 15:42.
   - **Bygg:** `dashbord/bygg.py` har det nye markedsdokumentet `indekser_d`.
   - **Dashbordet versjon 92** viser grafen, med tallene fra i dag innbakt.
   - **xlrd er lagt i `requirements.txt`.**
-  - **Må pushes før 23.12.** Pushes det før kjøringen 16.12 (start 06:45), får
-    datamodulen og dashborddokumentet en prøvekjøring i Actions uken før
-    Challengeren begynner å skrive.
+  - **Pushet 16.12.2026 08:44 (aaa9a32), etter ukens kjøring.** Det ble altså
+    ingen prøvekjøring 16.12. Første kjøring i Actions er 23.12, samme dag som
+    Challengeren starter, og også første gang xlrd installeres der. Feiler
+    Shiller-fila, får bare indeks_spx tom bunnsone; feiler hele modulen, får
+    alle tre det. Til da viser grafen tallene fra 15.12 (innbakt).
 - **A, Ad OG Ar FOR AKSJEINDEKSER, 15.12.2026** (Frodes bestillinger om rå A
   for OSEBX, S&P og Nasdaq på P/E og P/B, «Søk bredere» og «Test S&P med
   cape som sonde»). `kontekst_indekser.py` skriver `indekser.json` i roten med
@@ -850,6 +852,20 @@ Sist oppdatert 15.12.2026 15:42.
 - **Eldre innslag:** `notater/logg/<år>-<mnd>.md`, en fil per måned.
 
 ---
+
+### 16.12.2026 08:46, Claude Code
+
+**CHALLENGER_INDEKSER_D_V1 OG D-GRAFEN ER PUSHET (aaa9a32), MEN ETTER UKENS
+KJØRING.** Frodes «Ja, push» kom etter at kjøringen i morges hadde gått, så
+prøvekjøringen 16.12 ble det ikke noe av. Commiten ble lagt oppå
+morgenens automatiske commits uten konflikt, og `test_shadow_oos.py` ga 0
+feil. Kontrollen av challenger_indekser_d_v1 fant ingen avvik.
+**Den andre økten må vite:** første kjøring av `kontekst_indekser_d.py` i
+Actions er 23.12, samme dag som Challengeren starter, og også første gang
+xlrd installeres. Se ukerapporten 23.12 for linjene «kontekst
+serier/indekser_d.json: skrevet» og «challenger challenger_indekser_d_v1».
+Grafen i dashbordet viser tallene fra 15.12 fram til da. Filer:
+`notater/LOGG.md`.
 
 ### 15.12.2026 15:42, Claude Code
 
