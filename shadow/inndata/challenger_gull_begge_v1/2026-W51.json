@@ -1,0 +1,10 @@
+{
+ "run_id": "challenger_gull_begge_v1|2026-W51|2026-12-16 05:51:50",
+ "filer_git_blob_sha": {
+  "serier/priser_mnd.csv": "9be3289ce8fa7b81ac9c291f4293aff227e1031f",
+  "shadow/snapshots/champion_v1_1/2026-W51.csv": "f2ed4c8f5d634cf8f6d62149f95b50c7d5f21a62"
+ },
+ "kodefiler_sha256": {
+  "challengers/gull_begge.py": "eab461c58ae75f931f857ca4dcb4c910fbf284ec6deb93eb1ec9f71dbb6bb6ec"
+ }
+}
