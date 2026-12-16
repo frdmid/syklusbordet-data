@@ -1,6 +1,6 @@
 {
  "id": "handel",
- "oppdatert": "2026-12-09",
+ "oppdatert": "2026-12-16",
  "mnd": "2026-11",
  "evidens": {
   "nivaa": {
@@ -60,10 +60,10 @@
   {
    "id": "jernmalm",
    "navn": "Jernmalm 62% Fe",
-   "A": 84.7,
+   "A": 84.2,
    "Ad": 70.4,
-   "Ar": 91.7,
-   "D": 76.2,
+   "Ar": 90.8,
+   "D": 77.1,
    "gate": "aapen",
    "trend": "nei",
    "observasjon": false,
@@ -82,16 +82,16 @@
   {
    "id": "henryhub",
    "navn": "Naturgass US (Henry Hub)",
-   "A": 85.5,
-   "Ad": 51.5,
-   "Ar": 63.3,
-   "D": 27.0,
+   "A": 85.2,
+   "Ad": 51.0,
+   "Ar": 62.5,
+   "D": 35.4,
    "gate": "aapen",
    "trend": "begynnende",
    "observasjon": false,
-   "avstand": 28.5,
+   "avstand": 29.0,
    "mangler": [
-    "A detrendet 51,5 (mangler 28,5)"
+    "A detrendet 51,0 (mangler 29,0)"
    ],
    "merknad": [],
    "signaler": [
@@ -104,17 +104,17 @@
   {
    "id": "nikkel",
    "navn": "Nikkel",
-   "A": 69.1,
-   "Ad": 79.4,
-   "Ar": 82.5,
-   "D": 29.9,
+   "A": 67.7,
+   "Ad": 79.2,
+   "Ar": 79.2,
+   "D": 34.8,
    "gate": "aapen",
    "trend": "begynnende",
    "observasjon": false,
-   "avstand": 11.5,
+   "avstand": 13.1,
    "mangler": [
-    "A rå 69,1 (mangler 10,9)",
-    "A detrendet 79,4 (mangler 0,6)"
+    "A rå 67,7 (mangler 12,3)",
+    "A detrendet 79,2 (mangler 0,8)"
    ],
    "merknad": [],
    "signaler": []
@@ -122,16 +122,16 @@
   {
    "id": "bly",
    "navn": "Bly",
-   "A": 66.6,
+   "A": 66.4,
    "Ad": 63.8,
    "Ar": 99.2,
-   "D": 29.9,
+   "D": 34.8,
    "gate": "aapen",
    "trend": "nei",
    "observasjon": false,
-   "avstand": 29.6,
+   "avstand": 29.8,
    "mangler": [
-    "A rå 66,6 (mangler 13,4)",
+    "A rå 66,4 (mangler 13,6)",
     "A detrendet 63,8 (mangler 16,2)"
    ],
    "merknad": [],
@@ -140,17 +140,17 @@
   {
    "id": "wti",
    "navn": "Råolje (WTI)",
-   "A": 35.8,
-   "Ad": 75.2,
-   "Ar": 45.0,
-   "D": 11.3,
+   "A": 35.6,
+   "Ad": 74.7,
+   "Ar": 44.2,
+   "D": 22.5,
    "gate": "aapen",
    "trend": "begynnende",
    "observasjon": false,
-   "avstand": 49.0,
+   "avstand": 49.7,
    "mangler": [
-    "A rå 35,8 (mangler 44,2)",
-    "A detrendet 75,2 (mangler 4,8)"
+    "A rå 35,6 (mangler 44,4)",
+    "A detrendet 74,7 (mangler 5,3)"
    ],
    "merknad": [],
    "signaler": []
@@ -158,17 +158,17 @@
   {
    "id": "kull",
    "navn": "Termisk kull (Australia)",
-   "A": 24.5,
-   "Ad": 66.9,
+   "A": 23.2,
+   "Ad": 66.6,
    "Ar": 35.0,
-   "D": 25.6,
+   "D": 22.9,
    "gate": "aapen",
    "trend": "bekreftet",
    "observasjon": false,
-   "avstand": 68.6,
+   "avstand": 70.2,
    "mangler": [
-    "A rå 24,5 (mangler 55,5)",
-    "A detrendet 66,9 (mangler 13,1)"
+    "A rå 23,2 (mangler 56,8)",
+    "A detrendet 66,6 (mangler 13,4)"
    ],
    "merknad": [],
    "signaler": []
@@ -176,17 +176,17 @@
   {
    "id": "brent",
    "navn": "Råolje (Brent)",
-   "A": 25.9,
-   "Ad": 60.8,
-   "Ar": 19.2,
-   "D": 13.5,
+   "A": 25.7,
+   "Ad": 60.2,
+   "Ar": 18.3,
+   "D": 22.8,
    "gate": "aapen",
    "trend": "begynnende",
    "observasjon": false,
-   "avstand": 73.3,
+   "avstand": 74.1,
    "mangler": [
-    "A rå 25,9 (mangler 54,1)",
-    "A detrendet 60,8 (mangler 19,2)"
+    "A rå 25,7 (mangler 54,3)",
+    "A detrendet 60,2 (mangler 19,8)"
    ],
    "merknad": [],
    "signaler": []
@@ -194,17 +194,17 @@
   {
    "id": "palmeolje",
    "navn": "Palmeolje",
-   "A": 63.9,
-   "Ad": 20.2,
-   "Ar": 35.0,
-   "D": 16.6,
+   "A": 63.5,
+   "Ad": 19.7,
+   "Ar": 34.2,
+   "D": 23.4,
    "gate": "aapen",
    "trend": "begynnende",
    "observasjon": false,
-   "avstand": 75.9,
+   "avstand": 76.8,
    "mangler": [
-    "A rå 63,9 (mangler 16,1)",
-    "A detrendet 20,2 (mangler 59,8)"
+    "A rå 63,5 (mangler 16,5)",
+    "A detrendet 19,7 (mangler 60,3)"
    ],
    "merknad": [],
    "signaler": []
@@ -212,17 +212,17 @@
   {
    "id": "aluminium",
    "navn": "Aluminium",
-   "A": 49.7,
-   "Ad": 16.5,
+   "A": 48.8,
+   "Ad": 15.8,
    "Ar": 15.8,
-   "D": 60.0,
+   "D": 62.0,
    "gate": "aapen",
    "trend": "begynnende",
    "observasjon": false,
-   "avstand": 93.8,
+   "avstand": 95.4,
    "mangler": [
-    "A rå 49,7 (mangler 30,3)",
-    "A detrendet 16,5 (mangler 63,5)"
+    "A rå 48,8 (mangler 31,2)",
+    "A detrendet 15,8 (mangler 64,2)"
    ],
    "merknad": [],
    "signaler": []
@@ -230,35 +230,17 @@
   {
    "id": "uran",
    "navn": "Uran",
-   "A": 9.0,
-   "Ad": 28.5,
-   "Ar": 10.8,
+   "A": 8.6,
+   "Ad": 28.1,
+   "Ar": 9.2,
    "D": 42.1,
    "gate": "aapen",
    "trend": "bekreftet",
    "observasjon": false,
-   "avstand": 122.5,
+   "avstand": 123.3,
    "mangler": [
-    "A rå 9,0 (mangler 71,0)",
-    "A detrendet 28,5 (mangler 51,5)"
-   ],
-   "merknad": [],
-   "signaler": []
-  },
-  {
-   "id": "sink",
-   "navn": "Sink",
-   "A": 16.9,
-   "Ad": 17.7,
-   "Ar": 25.8,
-   "D": 38.4,
-   "gate": "aapen",
-   "trend": "bekreftet",
-   "observasjon": false,
-   "avstand": 125.4,
-   "mangler": [
-    "A rå 16,9 (mangler 63,1)",
-    "A detrendet 17,7 (mangler 62,3)"
+    "A rå 8,6 (mangler 71,4)",
+    "A detrendet 28,1 (mangler 51,9)"
    ],
    "merknad": [],
    "signaler": []
@@ -266,17 +248,35 @@
   {
    "id": "kakao",
    "navn": "Kakao",
-   "A": 22.2,
+   "A": 22.0,
    "Ad": 11.4,
    "Ar": 22.5,
-   "D": 69.2,
+   "D": 76.0,
    "gate": "aapen",
    "trend": "begynnende",
    "observasjon": false,
-   "avstand": 126.4,
+   "avstand": 126.6,
    "mangler": [
-    "A rå 22,2 (mangler 57,8)",
+    "A rå 22,0 (mangler 58,0)",
     "A detrendet 11,4 (mangler 68,6)"
+   ],
+   "merknad": [],
+   "signaler": []
+  },
+  {
+   "id": "sink",
+   "navn": "Sink",
+   "A": 16.4,
+   "Ad": 16.8,
+   "Ar": 25.0,
+   "D": 42.1,
+   "gate": "aapen",
+   "trend": "bekreftet",
+   "observasjon": false,
+   "avstand": 126.8,
+   "mangler": [
+    "A rå 16,4 (mangler 63,6)",
+    "A detrendet 16,8 (mangler 63,2)"
    ],
    "merknad": [],
    "signaler": []
@@ -287,7 +287,7 @@
    "A": 14.9,
    "Ad": 6.7,
    "Ar": 14.2,
-   "D": 29.1,
+   "D": 33.3,
    "gate": "aapen",
    "trend": "begynnende",
    "observasjon": false,
@@ -302,17 +302,17 @@
   {
    "id": "kobber",
    "navn": "Kobber",
-   "A": 8.8,
-   "Ad": 7.8,
-   "Ar": 7.5,
-   "D": 36.7,
+   "A": 8.6,
+   "Ad": 7.6,
+   "Ar": 6.7,
+   "D": 39.3,
    "gate": "aapen",
    "trend": "begynnende",
    "observasjon": false,
-   "avstand": 143.4,
+   "avstand": 143.8,
    "mangler": [
-    "A rå 8,8 (mangler 71,2)",
-    "A detrendet 7,8 (mangler 72,2)"
+    "A rå 8,6 (mangler 71,4)",
+    "A detrendet 7,6 (mangler 72,4)"
    ],
    "merknad": [],
    "signaler": []
@@ -323,7 +323,7 @@
    "A": 5.0,
    "Ad": 7.4,
    "Ar": 13.3,
-   "D": 12.9,
+   "D": 23.8,
    "gate": "aapen",
    "trend": "bekreftet",
    "observasjon": false,
@@ -341,7 +341,7 @@
    "A": 2.0,
    "Ad": 5.6,
    "Ar": 10.8,
-   "D": 56.8,
+   "D": 63.7,
    "gate": "uaktuell",
    "trend": "nei",
    "observasjon": false,
@@ -356,16 +356,16 @@
   {
    "id": "oljeservice",
    "navn": "Oljeservice (boring)",
-   "A": 47.3,
-   "Ad": 98.8,
-   "Ar": 79.2,
-   "D": 20.6,
+   "A": 46.3,
+   "Ad": 98.4,
+   "Ar": 75.0,
+   "D": 30.6,
    "gate": "aapen",
    "trend": "begynnende",
    "observasjon": true,
-   "avstand": 32.7,
+   "avstand": 33.7,
    "mangler": [
-    "A rå 47,3 (mangler 32,7)"
+    "A rå 46,3 (mangler 33,7)"
    ],
    "merknad": [
     "observasjon, Championen har ikke flagg her"
@@ -375,17 +375,17 @@
   {
    "id": "laks",
    "navn": "Laks (sesongjustert)",
-   "A": 51.4,
-   "Ad": 67.3,
-   "Ar": 65.0,
-   "D": 46.1,
+   "A": 50.2,
+   "Ad": 64.5,
+   "Ar": 62.5,
+   "D": 49.0,
    "gate": "ukjent",
    "trend": "begynnende",
    "observasjon": true,
-   "avstand": 41.3,
+   "avstand": 45.3,
    "mangler": [
-    "A rå 51,4 (mangler 28,6)",
-    "A detrendet 67,3 (mangler 12,7)"
+    "A rå 50,2 (mangler 29,8)",
+    "A detrendet 64,5 (mangler 15,5)"
    ],
    "merknad": [
     "observasjon, Championen har ikke flagg her"
@@ -1720,11 +1720,11 @@
    },
    {
     "t": "2026-12",
-    "flagg": 4058.59,
-    "bred": 2785.22,
+    "flagg": 4004.96,
+    "bred": 2748.42,
     "n": 0,
-    "world": 700.34,
-    "osebx": 455.33
+    "world": 691.09,
+    "osebx": 443.81
    }
   ],
   "posisjoner": [
@@ -2122,10 +2122,10 @@
    }
   ],
   "aarlig": {
-   "flagg": 30.9,
-   "bred": 27.4,
-   "world": 15.2,
-   "osebx": 11.7
+   "flagg": 30.8,
+   "bred": 27.3,
+   "world": 15.1,
+   "osebx": 11.4
   },
   "uten_2020": {
    "aar": "2020",
