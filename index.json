@@ -1,5 +1,5 @@
 {
- "oppdatert": "2026-12-16 05:49:47",
+ "oppdatert": "2026-12-23 05:50:47",
  "segmenter": [
   "brent",
   "wti",
@@ -79,7 +79,7 @@
   {
    "kilde": "laks",
    "status": "OK",
-   "detalj": "margin 1.391 (A 89.3), kostnad 2025 56.96 kr/kg, uke 2026-12-03 78.88 kr/kg"
+   "detalj": "margin 1.439 (A 86.5), kostnad 2025 56.96 kr/kg, uke 2026-12-10 84.34 kr/kg"
   },
   {
    "kilde": "segment oljeservice",
@@ -89,7 +89,7 @@
   {
    "kilde": "oljeservice",
    "status": "OK",
-   "detalj": "observasjon, A 46.3 detr 98.4, aktivitet 111.1 per 2026-10 (persentil 61.7)"
+   "detalj": "observasjon, A 46.3 detr 98.4, aktivitet 112.4 per 2026-11 (persentil 62.8)"
   },
   {
    "kilde": "Verdensbanken Pink Sheet",
@@ -224,37 +224,37 @@
   {
    "kilde": "COT brent",
    "status": "OK",
-   "detalj": "2026-12-08, forvaltere +0.8 % av OI, persentil 16.0 (3 aar) / 54.5 (fra 2011), 780 uker"
+   "detalj": "2026-12-16, forvaltere +0.5 % av OI, persentil 14.7 (3 aar) / 51.4 (fra 2011), 782 uker"
   },
   {
    "kilde": "COT wti",
    "status": "OK",
-   "detalj": "2026-12-08, forvaltere -0.3 % av OI, persentil 5.8 (3 aar) / 1.5 (fra 2006), 1070 uker"
+   "detalj": "2026-12-16, forvaltere -0.0 % av OI, persentil 7.1 (3 aar) / 1.7 (fra 2006), 1072 uker"
   },
   {
    "kilde": "COT henryhub",
    "status": "OK",
-   "detalj": "2026-12-08, forvaltere -16.5 % av OI, persentil 0.6 (3 aar) / 9.7 (fra 2006), 1070 uker"
+   "detalj": "2026-12-16, forvaltere -15.8 % av OI, persentil 1.9 (3 aar) / 11.2 (fra 2006), 1072 uker"
   },
   {
    "kilde": "COT gold",
    "status": "OK",
-   "detalj": "2026-12-08, forvaltere +28.0 % av OI, persentil 44.2 (3 aar) / 61.2 (fra 2006), 1070 uker"
+   "detalj": "2026-12-16, forvaltere +29.3 % av OI, persentil 48.7 (3 aar) / 65.0 (fra 2006), 1072 uker"
   },
   {
    "kilde": "COT kobber",
    "status": "OK",
-   "detalj": "2026-12-08, forvaltere +8.1 % av OI, persentil 27.6 (3 aar) / 55.9 (fra 2006), 1070 uker"
+   "detalj": "2026-12-16, forvaltere +7.3 % av OI, persentil 23.1 (3 aar) / 54.5 (fra 2006), 1072 uker"
   },
   {
    "kilde": "COT kakao",
    "status": "OK",
-   "detalj": "2026-12-08, forvaltere -9.6 % av OI, persentil 5.8 (3 aar) / 7.6 (fra 2006), 1070 uker"
+   "detalj": "2026-12-16, forvaltere -10.9 % av OI, persentil 1.9 (3 aar) / 5.7 (fra 2006), 1072 uker"
   },
   {
    "kilde": "COT palmeolje",
    "status": "OK",
-   "detalj": "2026-12-08, forvaltere -6.4 % av OI, persentil 20.5 (3 aar) / 12.5 (fra 2021), 256 uker"
+   "detalj": "2026-12-16, forvaltere -6.8 % av OI, persentil 14.1 (3 aar) / 8.5 (fra 2021), 258 uker"
   },
   {
    "kilde": "COT totalt",
@@ -264,32 +264,32 @@
   {
    "kilde": "fersk pris jernmalm",
    "status": "OK",
-   "detalj": "89.83 per 2026-12-15"
+   "detalj": "89.00 per 2026-12-22"
   },
   {
    "kilde": "kurveform",
    "status": "OK",
-   "detalj": "6 segmenter, rente 4.272000312805176, historikk brent 4 mnd, wti 4 mnd, henryhub 4 mnd, gold 4 mnd, kobber 4 mnd, kakao 4 mnd"
+   "detalj": "6 segmenter, rente 4.329999923706055, historikk brent 4 mnd, wti 4 mnd, henryhub 4 mnd, gold 4 mnd, kobber 4 mnd, kakao 4 mnd"
   },
   {
    "kilde": "VIX",
    "status": "OK",
-   "detalj": "25.4 per 2026-12-15, persentil 83.3 (fra 1990-01) / 84.2 (10 aar)"
+   "detalj": "17.35 per 2026-12-22, persentil 49.0 (fra 1990-01) / 54.2 (10 aar)"
   },
   {
    "kilde": "DXY",
    "status": "OK",
-   "detalj": "106.027 per 2026-12-16, persentil 87.5 (fra 1985-01), 12 mnd 7.9 %"
+   "detalj": "106.289 per 2026-12-23, persentil 88.1 (fra 1985-01), 12 mnd 8.1 %"
   },
   {
    "kilde": "USD/NOK",
    "status": "OK",
-   "detalj": "10.1044 per 2026-12-15, persentil 94.5 (fra 1971-01), 12 mnd -0.2 %"
+   "detalj": "9.9242 per 2026-12-22, persentil 93.4 (fra 1971-01), 12 mnd -1.9 %"
   },
   {
    "kilde": "flagglogg",
    "status": "OK",
-   "detalj": "uke 2026-W51: 18 segmenter, 51 kurser, 0 hendelser, hypotese 3 mnd: 0 ferdige av 0, 60/40: 0 ferdige av 0; dom hypotese_3mnd venter, regel_6040 venter"
+   "detalj": "uke 2026-W52: 18 segmenter, 51 kurser, 0 hendelser, hypotese 3 mnd: 0 ferdige av 0, 60/40: 0 ferdige av 0; dom hypotese_3mnd venter, regel_6040 venter"
   }
  ]
 }
