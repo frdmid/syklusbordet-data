@@ -1,6 +1,6 @@
 {
  "id": "regime",
- "laget": "2026-12-16",
+ "laget": "2026-12-23",
  "mnd": "2026-11",
  "vekst": {
   "ord": "bred oppgang",
@@ -40,14 +40,14 @@
  "kreditt_pct": 10.0,
  "rentekurve": 0.29,
  "likviditet": {
-  "dato": "2026-12-16",
-  "fed_netto_mrd": 5875.0,
-  "fed_netto_13u_pst": 0.2,
+  "dato": "2026-12-23",
+  "fed_netto_mrd": 5900.0,
+  "fed_netto_13u_pst": 2.2,
   "rrp_mrd": 0.0,
   "rrp_topp_mrd": 2367.0,
   "rrp_topp_dato": "2022-09-28",
-  "tga_mrd": 868.0,
-  "fed_balanse_mrd": 6743.0,
+  "tga_mrd": 850.0,
+  "fed_balanse_mrd": 6750.0,
   "sb_mnd": "2026-11",
   "sb_sum_mrd": 17221.0,
   "sb_6m_pst": -5.0,
@@ -349,8 +349,8 @@
    },
    {
     "t": "2026-12",
-    "netto": 5875.0,
-    "n13": 0.2
+    "netto": 5900.0,
+    "n13": 2.2
    }
   ]
  },
