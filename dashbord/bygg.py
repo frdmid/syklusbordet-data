@@ -49,7 +49,10 @@ SKIP = ("ship_vlcc", "ship_suezmax", "ship_aframax", "ship_kamsarmax",
 # Dokumenter i samlingen marked som hentes fra repoet. alu_tilbud staar med
 # vilje IKKE her, se toppen av fila.
 MARKED = ("vix", "dollar", "endringer", "helse", "gass_b", "laks_biomasse",
-          "regime", "uran_kontrakt", "handel", "indekser_d")
+          "regime", "uran_kontrakt", "handel", "indekser_d", "tilstand")
+# tilstand (23.12.2026, Frodes bestilling «Legg inn tilstandsindikatoren oeverst
+# i dashbordet som kontekstfelt»): hvilket bein S&P, Oslo og gull staar i, paa to
+# skalaer, fra kontekst_tilstand.py. Kontekst, ikke en skaar og ikke et signal.
 # indekser_d (15.12.2026, Frodes bestilling «Lag en egen graf for indeksenes D i
 # dashbordet. Historikk fra 1990»): D for S&P 500, Nasdaq-100 og Oslo fra
 # kontekst_indekser_d.py, samme D som challenger_indekser_d_v1 bruker.
@@ -150,7 +153,7 @@ def krav_marked(mid, d, idag, idag_idx):
     # de ferske kontekstfilene: samme dato som index.json
     datokrav = {"gass_b": ("endring_12m_logpst",), "laks_biomasse": ("dB",),
                 "regime": (), "uran_kontrakt": ("kontrakt", "spot"), "handel": (),
-                "indekser_d": ()}
+                "indekser_d": (), "tilstand": ()}
     if mid in datokrav:
         for f in datokrav[mid]:
             if not _tall(d.get(f)):
@@ -176,9 +179,19 @@ def krav_marked(mid, d, idag, idag_idx):
                 return "liste har under 10 rader"
             if not d.get("evidens"):
                 return "evidens mangler"
-        stempel = d.get("oppdatert") if mid == "handel" else d.get("laget")
+        if mid == "tilstand":
+            mk = d.get("markeder")
+            if not (isinstance(mk, list) and mk):
+                return "markeder mangler eller er tom"
+            for x in mk:
+                for skala in ("syklus", "kort"):
+                    if not isinstance(x.get(skala), dict) or not x[skala].get("retning"):
+                        return f"{x.get('marked')} mangler {skala}"
+        # kontekst_tilstand og handel stempler med «oppdatert», de andre med «laget».
+        stempel = d.get("oppdatert") if mid in ("handel", "tilstand") else d.get("laget")
+        navn = "oppdatert" if mid in ("handel", "tilstand") else "laget"
         if str(stempel or "")[:10] != idag_idx:
-            return f"{'oppdatert' if mid == 'handel' else 'laget'} {stempel} er ikke samme dato som index.json"
+            return f"{navn} {stempel} er ikke samme dato som index.json"
     return None
 
 
@@ -252,7 +265,7 @@ def bygg(lager, naa=None, note=print):
               "helse": "helse.json", "gass_b": "gass_b.json",
               "laks_biomasse": "laks_biomasse.json", "regime": "regime.json",
               "uran_kontrakt": "uran_kontrakt.json", "handel": "handel.json",
-              "indekser_d": "indekser_d.json"}
+              "indekser_d": "indekser_d.json", "tilstand": "tilstand.json"}
     for mid in MARKED:
         d = _les(lager, kilder[mid])
         grunn = "filen mangler" if d is None else krav_marked(mid, d, idag, idag_idx)

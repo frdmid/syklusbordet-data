@@ -350,6 +350,23 @@ footer.foot p{margin:0 0 6px; max-width:70ch}
 .test .varsel{font-size:13px; color:var(--ink); margin-top:4px; padding:8px 10px; border-left:3px solid var(--good); background:color-mix(in srgb,var(--good) 8%,var(--surface))}
 .test .varsel b{color:var(--good)}
 .test .rolig{font-size:12.5px; color:var(--ink-2); margin-top:3px}
+/* Tilstandsfeltet (23.12.2026): hvilket bein de store markedene staar i. */
+.tilst{margin:0 0 14px; border:1px solid var(--rule-strong); background:var(--surface); padding:12px 16px 13px; box-shadow:var(--shadow)}
+.tilst h3{margin:0 0 2px; font-size:15px; letter-spacing:-.01em; display:flex; flex-wrap:wrap; gap:6px 10px; align-items:baseline}
+.tilst h3 .utestet{font-size:11px; font-weight:500; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); border:1px solid var(--rule-strong); border-radius:3px; padding:1px 6px}
+.tilst .ts-sub{margin:0 0 10px; color:var(--ink-2); font-size:12.5px; max-width:90ch}
+.tilst .ts-rad{display:grid; grid-template-columns:minmax(96px,1.1fr) 1.5fr 1.5fr; gap:4px 14px; align-items:baseline; padding:7px 0; border-top:1px solid var(--rule)}
+.tilst .ts-rad:first-of-type{border-top:1px solid var(--rule-strong)}
+.tilst .ts-mk{font-weight:600; font-size:13.5px}
+.tilst .ts-mk span{display:block; font-weight:400; font-size:11.5px; color:var(--muted)}
+.tilst .ts-sk .l{font-size:11px; letter-spacing:.05em; text-transform:uppercase; color:var(--muted)}
+.tilst .ts-sk .v{font-size:13.5px; color:var(--ink)}
+.tilst .ts-sk .v.ned{color:var(--warn)}
+.tilst .ts-sk .d{font-size:11.5px; color:var(--ink-2)}
+.tilst details{margin-top:9px} .tilst details summary{cursor:pointer; color:var(--muted); font-size:12.5px}
+.tilst details p{font-size:12.5px; color:var(--ink-2); max-width:90ch; margin:6px 0}
+@media (max-width:640px){.tilst .ts-rad{grid-template-columns:1fr; gap:2px}
+  .tilst .ts-rad{padding:9px 0}}
 .regime{margin:18px 0 6px; border:1px solid var(--rule-strong); background:var(--surface); padding:14px 16px; box-shadow:var(--shadow)}
 .regime h3{margin:0 0 2px; font-size:15px; letter-spacing:-.01em; display:flex; flex-wrap:wrap; gap:6px 10px; align-items:baseline}
 .regime h3 .utestet{font-size:11px; font-weight:500; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); border:1px solid var(--rule-strong); border-radius:3px; padding:1px 6px}
@@ -405,6 +422,10 @@ footer.foot p{margin:0 0 6px; max-width:70ch}
 <div class="wrap">
 
   <section class="helse-varsel" id="helse-varsel" hidden aria-live="polite"></section>
+  <!-- Tilstandsfeltet (23.12.2026, Frodes bestilling). Oeverst, men UNDER
+       helse-varselet: et varsel om at data mangler skal ikke gjemmes bak
+       kontekst. -->
+  <section class="tilst" id="tilstand" hidden aria-live="polite"></section>
   <section class="endr" id="endr-uke" hidden aria-live="polite"></section>
   <section class="endr" id="endr-kvartal" hidden aria-live="polite"></section>
   <section class="handel" id="handel" hidden aria-live="polite"></section>
@@ -1171,6 +1192,35 @@ function regimeGjor(g){
       <li><b>Når et sjokk starter, kan det lønne seg å vente omtrent en måned.</b> Det slo inngang med en gang i nesten alle sjokkene, med mindre fall underveis, men besto ikke kravet og er ikke en testet regel. Når sjokket eller nedgangen er over, var det ingen fordel i å vente.</li>
     </ol>
     <div class="demp">Dette er hva historikken viser, ikke råd. Få hendelser (9 til 27 per type) og mange sammenligninger. Bordet foreslår ingen størrelser.</div></div>`;
+}
+// Tilstandsfeltet (23.12.2026, Frodes bestilling): hvilket bein S&P, Oslo og
+// gull staar i, fra marked/tilstand (kontekst_tilstand.py). KONTEKST, ikke en
+// skaar, ikke i flagget, og BEVISST UTEN VEKT: moensteret bak vektene i
+// tilstand.py besto bare for S&P av ni markeder i fire aktivaklasser, og for
+// raavarer er fortegnet motsatt (olje gir +41 % etter et langt fall). En vekt
+// her ville sett ut som et raad uten aa ha belegg.
+function visTilstand(t){
+  const el = document.getElementById("tilstand");
+  if (!el || !t || !Array.isArray(t.markeder) || !t.markeder.length) return;
+  const stor = s => !s ? "–" : s.charAt(0).toUpperCase() + s.slice(1);
+  const celle = (v, navn) => {
+    if (!v || !v.retning || v.alder == null) return `<div class="ts-sk"><div class="l">${navn}</div><div class="v">–</div></div>`;
+    const ned = v.retning === "NED";
+    const rel = v.median_bein ? `, typisk ${v.median_bein}` : "";
+    return `<div class="ts-sk"><div class="l">${navn}</div>`
+      + `<div class="v${ned ? " ned" : ""}">${stor(v.ord)}</div>`
+      + `<div class="d">${v.alder} mnd${rel}, ${v.endring >= 0 ? "+" : ""}${fmt(v.endring, 0)} %`
+      + (v.skifte == null ? "" : `. Snur ved ${fmt(v.skifte, 0)}`) + `</div></div>`;
+  };
+  el.innerHTML = `<h3>Hvor står de store markedene<span class="utestet">kontekst, ikke signal</span></h3>
+    <p class="ts-sub">${t.hva || ""}</p>`
+    + t.markeder.map(m => `<div class="ts-rad">
+        <div class="ts-mk">${m.marked}<span>${fmt(m.kurs, 0)} · ${monthLbl(m.siste)}</span></div>
+        ${celle(m.syklus, "Syklus")}${celle(m.kort, "Kort sikt")}</div>`).join("")
+    + `<details><summary>Hvordan feltet er laget</summary><p>${t.merknad || ""}</p>
+        <p>${t.kilder || ""}</p>
+        <p>Oppdatert ${t.oppdatert_norsk || t.oppdatert || "–"} norsk tid.</p></details>`;
+  el.hidden = false;
 }
 function visRegime(g){
   const el = document.getElementById("regime");
@@ -2379,6 +2429,7 @@ const LASTER_VERSJON = "2026-11-18d";
     visGassB(md.find(x => x && x.id === "gass_b"));
     visLaksBio(md.find(x => x && x.id === "laks_biomasse"));
     visAlu(alu);
+    visTilstand(md.find(x => x && x.id === "tilstand"));
     visRegime(md.find(x => x && x.id === "regime"));
     visUranK(md.find(x => x && x.id === "uran_kontrakt"));
     visHandel(md.find(x => x && x.id === "handel"));

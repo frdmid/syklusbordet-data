@@ -1,0 +1,63 @@
+SONDE: RYTMEANALYSEN AV S&P PAA NYTT, 23.12.2026 16:14 norsk tid
+Kriteriene sto i filen foer kjoering.
+
+MERK: terskelen er i LOGPOENG. 0,30 logpoeng = 35 % prisbevegelse.
+En terskel med faerre enn 8 vendepunkter regnes IKKE som tolkbar.
+
+^GSPC: 504 maanedsbarer, 1985-01 til 2026-12
+Drift 0,74 %/mnd, volatilitet 4,39 %
+
+============================================================================================
+1. HVA ER TERSKELAVHENGIG? Samme serie, seks terskler
+============================================================================================
+    terskel   = pris  vend   puls   opp   ned   asym  synkop  dynamikk   pause   tolkbar
+       0,08      8 %    38      9    16     3    5,3    1,06       25 %     56m   ja
+       0,15     16 %    20     21    30     5    6,1    1,00       46 %     92m   ja
+       0,20     22 %    12     25    54     9    6,0    1,07       62 %    153m   ja
+       0,30     35 %     8     31   107    16    6,7    1,03       64 %    210m   ja
+       0,40     49 %     6     61   187    20    9,1    0,82       75 %    210m   NEI
+       0,50     65 %     6     61   187    20    9,1    0,82       75 %    210m   NEI
+
+   Morgenens tall sto paa 0,08: puls 6 mnd, asymmetri 5,3.
+   Pulsen er aapenbart terskelavhengig. Spoersmaalet er om asymmetrien er det.
+
+============================================================================================
+2. VENDEPUNKTENE VED 0,30 LOGPOENG (35 % pris)
+============================================================================================
+   Er dette gjenkjennelige hendelser, eller stoey?
+
+         fra      til   mnd   bevegelse   retning
+     1985-01  1987-08    31        61 %   OPP
+     1987-08  1987-11     3       -36 %   NED
+     1987-11  2000-08   153       189 %   OPP
+     2000-08  2002-09    25       -62 %   NED
+     2002-09  2007-10    61        64 %   OPP
+     2007-10  2009-02    16       -75 %   NED
+     2009-02  2026-08   210       235 %   OPP
+
+   Staaende bein fra 2026-08: 4 maaneder, -5 %
+
+============================================================================================
+3. KRITERIENE, med 300 blokk-bootstrap
+============================================================================================
+   A1  Raa S&P ved 0,30: asymmetri 6,7, bootstrap 2,2 til 26,2 (n=178)
+       IKKE OPPFYLT
+
+   A2  Tolkbare terskler fra 0,20 til 0,50: 2 av 4
+       0,20: asymmetri 6,0, bootstrap 2,3 til 16,2   innenfor
+       0,30: asymmetri 6,7, bootstrap 1,8 til 21,9   innenfor
+       0 av 2 utenfor baandet   IKKE OPPFYLT
+
+   A3  Lineaert detrendet ved 0,30: 8 vendepunkter, asymmetri 10,7, bootstrap 0,7 til 7,1
+       OPPFYLT
+
+============================================================================================
+4. DOM
+============================================================================================
+   A1 raa ved 0,30 utenfor baandet:        NEI
+   A2 holder i flertall av 0,20 til 0,50:  NEI
+   A3 detrendet avdekker den, som ved 0,08:JA
+
+   DOM: ASYMMETRIEN HOLDER IKKE PAA DENNE SKALAEN. Da var morgenens
+   funn knyttet til 8-prosentterskelen, og rytmeanalysen beskriver
+   kortsiktig svingning og ikke markedets sykluser.

@@ -145,9 +145,15 @@ def kjor(lager, rot, naa, note=print):
     # Fra 09.12.2026 ogsaa kontekst_masse (Frodes bestilling): segmentet masse,
     # bygget her og ikke i Championens frosne filer, etter moensteret til
     # kontekst_miners. Den maa gaa foer dashbord/bygg, som tar masse.json med.
+    #
+    # Fra 23.12.2026 ogsaa kontekst_tilstand (Frodes bestilling «Legg inn
+    # tilstandsindikatoren oeverst i dashbordet som kontekstfelt»): hvilket bein
+    # S&P, Oslo og gull staar i, paa to skalaer. Den maa gaa FOER dashbord/bygg,
+    # som tar tilstand.json med i data.json. Feiler den, baerer bygg forrige ukes
+    # felt videre, slik den gjoer for de andre kontekstfilene.
     for navn in ("kontekst_laks", "kontekst_regime", "kontekst_uran", "kontekst_miners",
-                 "kontekst_masse", "kontekst_handel", "shadow_utfall", "miljo_logg",
-                 "dashbord/bygg", "ukerapport"):
+                 "kontekst_masse", "kontekst_tilstand", "kontekst_handel",
+                 "shadow_utfall", "miljo_logg", "dashbord/bygg", "ukerapport"):
         try:
             p = os.path.join(rot, f"{navn}.py")
             if os.path.exists(p) and not os.environ.get("KONTEKST_AV"):

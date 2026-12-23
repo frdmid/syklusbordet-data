@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 23.12.2026 16:08.
+Sist oppdatert 23.12.2026 16:24.
 
 - **CHALLENGER FOR INDEKSENES D OG NY GRAF I DASHBORDET, 15.12.2026.**
   (Frodes bestillinger: «Lag en Challenger for D med 24 måneders holdetid»
@@ -1008,6 +1008,86 @@ For Cowork: ingenting å gjøre. Indikatoren er ikke koblet til ukentlig kjørin
 eller dashbordet; Frode avgjør om den skal dit.
 
 ---
+### 23.12.2026 16:24, Claude Code (Syklusbord-økten)
+
+**TILSTANDSFELTET ØVERST I DASHBORDET, OG RYTMEANALYSEN PÅ 30 PROSENT.** To
+bestillinger fra Frode.
+
+**1. Rytmeanalysen på 30 prosent. Dette retter min egen rettelse 16:08.**
+`sonde_kjor_rytme_terskel.py`. Jeg skrev 16:08 at musikkanalogien var målt på
+feil skala. Det var delvis feil, og nyansen er viktig:
+
+| Terskel | 0,08 | 0,15 | 0,20 | 0,30 | 0,40 |
+|---|---|---|---|---|---|
+| Puls | 9 m | 21 m | 25 m | 31 m | 61 m |
+| **Asymmetri** | **5,3** | **6,1** | **6,0** | **6,7** | 9,1 |
+
+**Pulsen er terskelavhengig. Asymmetrien er det ikke.** Den ligger på 5 til 7
+uansett skala. Hovedfunnet fra i morges, at oppturer varer mange ganger lengre
+enn nedturer, var altså ikke et artefakt.
+
+Vendepunktene ved 0,30 er gjenkjennelige: 1987 (−36 % på 3 mnd), dotcom (−62 %
+på 25) og finanskrisen (−75 % på 16). 2022 regnes som en dupp i oksemarkedet på
+denne skalaen, ikke en egen nedtur.
+
+Kriteriene: **A1 nei** (rå 6,7 ligger innenfor 2,2 til 26,2; båndet blir svært
+vidt med bare 8 vendepunkter), **A2 nei** (0 av 2 tolkbare terskler utenfor),
+**A3 ja** (lineært detrendet gir 10,7 mot bånd 0,7 til 7,1). Altså det samme
+som i morges: rå pris skjuler asymmetrien, detrending avdekker den.
+
+Jeg fant også en feil i min egen sonde: A2 var hardkodet til `False` i stedet
+for å regnes ut. Rettet og kjørt på nytt. Dommen var uendret, men koden var feil.
+
+**2. Tilstandsfeltet i dashbordet.** Ny `kontekst_tilstand.py`, etter mønsteret
+til `kontekst_regime`. Skriver `tilstand.json`, kobles inn i
+`shadow_challenger.py` før `dashbord/bygg`, tas med i `data.json` og tegnes
+øverst i `index.html`, rett under helsevarselet (et varsel om manglende data
+skal ikke gjemmes bak kontekst).
+
+**To skalaer**, fordi sonden over viser at én terskel alene er misvisende:
+syklus på 0,30 og kort sikt på 0,08. I dag: S&P og Oslo i langvarig opptur på
+begge skalaer, gull i moden opptur strukturelt men **ung nedtur** taktisk.
+
+**Ingen vekter i feltet**, selv om `tilstand.py` regner dem ut.
+`sonde_kjor_varighet_marked` viste at mønsteret bak vektene bare besto for S&P.
+En vekt for gull eller Oslo ville sett ut som et råd uten å ha belegg.
+
+**To rettelser underveis:**
+- Alderbøttene 3 og 12 måneder er laget for 0,08. På 0,30 ble **alt** «moden».
+  Alderen måles nå mot seriens **egen medianbeinlengde** på samme terskel, så
+  «moden» betyr det samme på begge skalaer.
+- Feltet het `fra`, men var måneden vendingen ble **bekreftet**, ikke da beinet
+  startet. På 0,30 er forskjellen et halvt år: bunnen i februar 2009 ble først
+  bekreftet i august. Heter nå `bekreftet`.
+
+**En tidsfelle som ville slått ut i praksis.** `index.json` stemples i UTC
+(`pd.Timestamp.utcnow()` i priser.py), og `bygg.py` sammenligner
+kontekstfilenes dato mot den. Første ukentlige kjøring går **00:48 UTC, altså
+01:48 norsk tid**. Et norsk stempel ville lest en dag fram og blitt avvist
+nettopp i den kjøringen som oftest kommer gjennom. Dokumentet har derfor to
+stempler fra samme øyeblikk: `oppdatert` i UTC til sammenligningen og
+`oppdatert_norsk` til visning.
+
+**Ukentlig oppdatering er verifisert, ikke antatt.** Siden leser databasen, ikke
+`data.json`, og onsdagsrutinens prompt fra 18.11 navngir bare ni
+markedsdokumenter. Men `indekser_d`, lagt til 15.12 uten at prompten ble endret,
+**ligger i databasen oppdatert i dag 06:02**. Rutinen kopierer altså alle nøkler
+i `data.json`, så tilstand blir med uten at prompten må røres. Verifisert med
+`db_list` mot artifacten. Prompten har et foreldet antall («ni markedsposter»,
+nå elleve), men det er beskrivelse og ikke et filter.
+
+Testet: modulen kjører, `krav_marked` godkjenner dokumentet og avviser tomt og
+mangelfullt, kontrolløren er grønn, og feltet tegnes i både lys og mørk modus
+uten sidefeil.
+
+Filer: `kontekst_tilstand.py` (ny), `sonde_kjor_rytme_terskel.py` (ny),
+`sonder/sonde_kjor_rytme_terskel.txt` (ny), `shadow_challenger.py`,
+`dashbord/bygg.py`, `dashbord/index.html`, `sonder_ferdige.txt`,
+`notater/LOGG.md`.
+For Cowork: feltet kommer av seg selv på onsdag. Championen er uberørt.
+
+---
+
 ### 23.12.2026 16:08, Claude Code (Syklusbord-økten)
 
 **EGNE VARIGHETSINDIKATORER PER RÅVARE: NEI. OG TO RETTELSER AV MINE EGNE
