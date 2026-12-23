@@ -1,0 +1,96 @@
+SONDE: RAAVARENES EGEN RYTME, kjoert 23.12.2026 16:03 norsk tid
+Del 1 og 2 BESKRIVER. Bare del 3 tester en hypotese, og den er EN, ikke atten.
+
+==================================================================================================
+1. RYTMEN I HVERT SEGMENT (beskrivelse, ingen paastand om framtiden)
+==================================================================================================
+   segment         mnd  vend   puls   opp   ned  synkop  dynamikk  lengste pause
+   aluminium       563    58      8     8     9    0,78       23 %           31 mnd
+   bly             803   100      5     5     5    0,98       23 %           47 mnd
+   brent           475   116      3     4     2    0,94       22 %           21 mnd
+   gold            664    47      8    12     8    0,93       26 %           72 mnd
+   henryhub        359   117      2     2     2    0,78       34 %           10 mnd
+   jernmalm        203    37      4     4     4    0,79       31 %           20 mnd
+   kakao           563    86      5     5     6    0,81       21 %           24 mnd
+   kobber          803    94      7     7     7    0,90       27 %           46 mnd
+   kull            323    46      6     5     6    0,83       25 %           25 mnd
+   laks            251    52      4     4     4    0,64       24 %           13 mnd
+   nikkel          563    78      6     5     6    0,74       30 %           21 mnd
+   oljeservice     492    16     23    23    25    0,63       24 %           80 mnd
+   palmeolje       803    98      6     6     6    0,90       26 %           41 mnd
+   sink            803    99      6     7     6    0,86       22 %           39 mnd
+   tinn            803    77      6     6     8    0,84       23 %           39 mnd
+   ttf             323    40      6     6     6    1,13       42 %           55 mnd
+   uran            467    56      4     3     5    1,45       22 %           78 mnd
+   wti             491   108      4     4     2    0,77       23 %           19 mnd
+
+==================================================================================================
+2. PASSER BORDETS HOLDETID PAA 24 MAANEDER TIL RYTMEN?
+==================================================================================================
+   Sammenligner medianen for et OPPBEIN med holdetiden. Er oppbeinet mye
+   kortere, slipper man toppen og sitter inn i neste nedtur. Er det mye
+   lengre, gaar man ut midt i oppturen.
+
+   segment        opp-bein  holdetid   forhold   vurdering
+   henryhub            2 m      24 m     0,08   MYE KORTERE enn holdetiden
+   uran                3 m      24 m     0,12   MYE KORTERE enn holdetiden
+   brent               4 m      24 m     0,17   MYE KORTERE enn holdetiden
+   wti                 4 m      24 m     0,17   MYE KORTERE enn holdetiden
+   jernmalm            4 m      24 m     0,19   MYE KORTERE enn holdetiden
+   laks                4 m      24 m     0,19   MYE KORTERE enn holdetiden
+   bly                 5 m      24 m     0,21   MYE KORTERE enn holdetiden
+   kakao               5 m      24 m     0,21   MYE KORTERE enn holdetiden
+   kull                5 m      24 m     0,21   MYE KORTERE enn holdetiden
+   nikkel              5 m      24 m     0,21   MYE KORTERE enn holdetiden
+   palmeolje           6 m      24 m     0,25   MYE KORTERE enn holdetiden
+   tinn                6 m      24 m     0,25   MYE KORTERE enn holdetiden
+   ttf                 6 m      24 m     0,25   MYE KORTERE enn holdetiden
+   kobber              7 m      24 m     0,29   MYE KORTERE enn holdetiden
+   sink                7 m      24 m     0,29   MYE KORTERE enn holdetiden
+   aluminium           8 m      24 m     0,31   MYE KORTERE enn holdetiden
+   gold               12 m      24 m     0,50   MYE KORTERE enn holdetiden
+   oljeservice        23 m      24 m     0,96   omtrent som holdetiden
+
+==================================================================================================
+3. HYPOTESEN: har raavarer MOTSATT varighetsfortegn av aksjer?
+==================================================================================================
+/home/user/syklusbordet-data/sonde_kjor_rytme_raavarer.py:116: RuntimeWarning: Mean of empty slice
+  kurv = np.nanmean(fram, axis=1)
+   NED 4-12 minus oevrige botter, per segment (positiv = raavarelogikk):
+      henryhub         +32,0 pp
+      laks             +30,5 pp
+      palmeolje        +12,7 pp
+      wti               +9,2 pp
+      aluminium         +8,5 pp
+      bly               +7,4 pp
+      sink              +5,8 pp
+      gold              +5,5 pp
+      kobber            +4,3 pp
+      tinn              +4,2 pp
+      jernmalm          +3,6 pp
+      nikkel            +3,3 pp
+      uran              +1,8 pp
+      brent             +0,1 pp
+      kakao             -2,5 pp
+      ttf               -2,6 pp
+      kull              -4,2 pp
+      oljeservice       -5,1 pp
+
+   Grupper med positivt fortegn: 11 av 15 (kravet er 10)
+   Gruppesnitt: +6,5 pp
+      bootstrap 100 av 300
+      bootstrap 200 av 300
+      bootstrap 300 av 300
+
+   Bootstrap: median -0,4 pp, 5 til 95 % -6,2 til +5,4  (n=300)
+
+==================================================================================================
+4. DOM for del 3, etter kriteriene som sto foer kjoering
+==================================================================================================
+   K1  minst 10 grupper positive: 11   OPPFYLT
+   K2  utenfor bootstrapen: OPPFYLT
+
+   DOM: HYPOTESEN STAAR. Raavarer har motsatt varighetsfortegn av
+   aksjer, og mekanismen er bordets egen premiss: et langt prisfall
+   oedelegger tilbud. Det er EN hypotese paa 15 grupper, ikke 18
+   tilpassede regler, og den maa registreres som Challenger.

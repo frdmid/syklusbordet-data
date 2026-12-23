@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 23.12.2026 16:01.
+Sist oppdatert 23.12.2026 16:08.
 
 - **CHALLENGER FOR INDEKSENES D OG NY GRAF I DASHBORDET, 15.12.2026.**
   (Frodes bestillinger: «Lag en Challenger for D med 24 måneders holdetid»
@@ -1008,6 +1008,59 @@ For Cowork: ingenting å gjøre. Indikatoren er ikke koblet til ukentlig kjørin
 eller dashbordet; Frode avgjør om den skal dit.
 
 ---
+### 23.12.2026 16:08, Claude Code (Syklusbord-økten)
+
+**EGNE VARIGHETSINDIKATORER PER RÅVARE: NEI. OG TO RETTELSER AV MINE EGNE
+KONKLUSJONER.** Frodes spørsmål: kan vi finne egne varighetsindikatorer for
+hver råvare, basert på musikkanalogien?
+
+`sonde_kjor_rytme_raavarer.py`. Sonden gjorde bevisst IKKE 18 egne regler: det
+er 18 modeller på 20 til 60 effektive observasjoner hver, med seks bøtter og et
+terskelvalg i hver. Den testet i stedet **én** hypotese på 15 grupper.
+
+**Hypotesen besto mine registrerte kriterier, men faller på prosjektets eget.**
+11 av 15 grupper positive (kravet var 10), gruppesnitt **+6,5 pp** mot bootstrap
+−6,2 til +5,4. Men Championens beslutningsregel krever at et funn «holder også
+uten den beste klyngen», og det kriteriet registrerte jeg ikke:
+
+| Utelatt | Grupper | Snitt | Dom |
+|---|---|---|---|
+| ingenting | 15 | +6,5 pp | står |
+| henryhub | 14 | **+4,7 pp** | **faller** |
+| henryhub, laks | 13 | +2,7 pp | faller |
+
+**Det holder ikke å fjerne én gruppe.** Funnet hviler på henryhub og laks.
+Jeg registrerte svakere kriterier enn prosjektet krever, og det er min feil, ikke
+dataenes.
+
+**RETTELSE AV DEL 2, OG AV HELE RYTMEANALYSEN FRA I MORGES.** Sonden konkluderte
+først at bordets holdetid på 24 måneder er 3 til 12 ganger lengre enn oppbeinene.
+Det var feil, og feilen er terskelen. Median oppbein per terskel:
+
+| Terskel | 8 % | 20 % | 30 % | 50 % |
+|---|---|---|---|---|
+| Median over alle | 5 m | 14 m | **19 m** | **30 m** |
+
+**En 8-prosentsikksakk måler kortsiktig svingning, ikke sykluslengde.** En råvare
+kan stige 200 % over fem år gjennom mange 8-prosentbein. Ved terskler som matcher
+amplituden i ekte råvaresykluser, 30 til 50 %, er medianoppbeinet 19 til 30
+måneder, og **bordets 24 måneder ligger midt mellom.** Holdetiden er godt valgt.
+
+Dette rammer også rytmeanalysen av S&P i formiddag: «pulsen er 6 måneder» var en
+egenskap ved 8-prosentterskelen, ikke ved markedet.
+
+**Det som står:** oljeservice beveger seg genuint på en annen tidsskala, 23 mnd
+ved 8 % og 110 mnd ved 30 %. Gull er tregest av de ekte råvarene, henryhub
+raskest og mest synkopert (uran har høyest synkopering, 1,45).
+
+**Svaret til Frode: nei.** Verken 18 egne regler eller den ene klasseregelen
+holder. Filer: `sonde_kjor_rytme_raavarer.py` (ny),
+`sonder/sonde_kjor_rytme_raavarer.txt` (ny), `sonder_ferdige.txt`,
+`notater/LOGG.md`. For Cowork: ingenting å gjøre. Championen er uberørt, og
+holdetiden på 24 måneder er nå bekreftet som rimelig.
+
+---
+
 ### 23.12.2026 16:01, Claude Code (Syklusbord-økten)
 
 **GULLKILDEN FIKSET, OG VARIGHETSINDIKATOREN REPLIKERER IKKE.** To bestillinger
