@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 23.12.2026 15:44.
+Sist oppdatert 23.12.2026 15:52.
 
 - **CHALLENGER FOR INDEKSENES D OG NY GRAF I DASHBORDET, 15.12.2026.**
   (Frodes bestillinger: «Lag en Challenger for D med 24 måneders holdetid»
@@ -1008,6 +1008,55 @@ For Cowork: ingenting å gjøre. Indikatoren er ikke koblet til ukentlig kjørin
 eller dashbordet; Frode avgjør om den skal dit.
 
 ---
+### 23.12.2026 15:52, Claude Code (Syklusbord-økten)
+
+**RETTELSE AV INNSLAGET 15:44. CHALLENGEREN BLE IKKE LAGET, OG SKAL IKKE
+LAGES.** Frode ba om den, jeg begynte, og stoppet da jeg leste Championens egen
+begrunnelse i `priser.py` linje 237 til 254.
+
+**Championen har allerede testet nøyaktig dette**, på 24 segmenter 2011 til
+2026, der hver makrohendelse telles én gang og ikke én gang per segment:
+
+| Regel | Klynger | Klyngemedian 24 mnd | p |
+|---|---|---|---|
+| Rå A over 80 alene | 4 | +8 % | 0,27 |
+| Rå OG detrendet | 7 | +37 % | 0,014 |
+
+Rå A alene lot seg ikke skille fra tilfeldige kjøpsdatoer.
+
+**Min portsonde brukte feil enhet.** Den telte episoder per segment. Når
+aluminium, kobber og sink flagger samme kvartal, er det én makrohendelse, ikke
+tre. Jeg målte om igjen med makroklynge som enhet:
+
+| Port | Segmentepisoder | Makroklynger | Klyngemedian | Andel over 0 |
+|---|---|---|---|---|
+| Rå A alene | 165 | 56 | +6,5 % | 59 % |
+| Konjunksjonen | 123 | 48 | **+10,3 %** | 67 % |
+
+Differansen blir **+3,8 pp**, som ville **bestått** P1-kravet på 3 pp som
+månedsmedianen feilet med +1,3. Klyngekorreksjonen flytter altså resultatet i
+Championens favør, ikke mot den.
+
+**Og Championens frekvensinnvending holder:** rå A alene står åpen 44 % av
+månedene for aluminium, 42 % for palmeolje og 40 % for henryhub. Med
+konjunksjonen faller det til 6, 23 og 18 %. En port som står åpen 44 % av tiden
+er en tilstand, ikke et signal.
+
+**Konklusjon: innslaget 15:44 sin setning om at det er «grunnlag for å teste en
+Challenger uten Ad-porten» er trukket tilbake.** Ad-porten har bedre
+begrunnelse enn sonden min antydet, og sonden var dårligere konstruert enn
+Championens egen test. Championen står uendret, og Ad-porten skal ikke røres.
+
+Lærdommen for senere sonder i dette repoet: **enheten er makroklyngen, ikke
+segmentmåneden.** Championens test fra 2026 gjorde det riktig; min gjorde det
+ikke. Protokollen `protokoll_ad_regimer.md` har samme svakhet i §4, der
+aggregeringen er per segment og per gruppe, men ikke per makrohendelse.
+
+Filer: `notater/LOGG.md`.
+For Cowork: ingenting å gjøre. Ingen Challenger ble registrert.
+
+---
+
 ### 23.12.2026 15:44, Claude Code (Syklusbord-økten)
 
 **AD-PORTENS BIDRAG ER IKKE PÅVIST.** `sonde_kjor_ad_port.py`. Kriteriene sto
