@@ -133,3 +133,4 @@ sonde_kjor_regimeforankret_ad
 sonde_kjor_ad_regimer (test null)
 sonde_kjor_ad_regimer_fase2 (regelfamilien)
 sonde_kjor_ad_regimer_c1ra (B4 for RA)
+sonde_kjor_ad_port

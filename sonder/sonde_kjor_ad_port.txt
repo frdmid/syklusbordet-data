@@ -1,0 +1,52 @@
+SONDE: AD SOM PORT, kjoert 23.12.2026 15:41 norsk tid
+Kriteriene sto i filen foer kjoering. Championen endres ikke.
+
+/home/user/syklusbordet-data/sonde_kjor_ad_port.py:95: RuntimeWarning: Mean of empty slice
+  kurv = np.nanmean(fram, axis=1)
+==========================================================================================
+1. PORTENE, hele panelet
+==========================================================================================
+   port    maaneder  episoder   median mer   snitt mer  andel over 0
+   PA          2108       165        +7,6 %       +9,8 %          63 %
+   PAD         2185       185        +4,7 %       +6,6 %          58 %
+   PK          1136       123        +8,9 %      +13,0 %          66 %
+
+   Konjunksjonen beholder 54 % av PA sine maaneder og 75 % av episodene
+
+==========================================================================================
+2. SEGMENTSPLITTEN
+==========================================================================================
+
+   sett A (11 segmenter):
+      port    maaneder  episoder   median mer
+      PA          1334       116        +5,8 %
+      PAD         1331       126        +2,2 %
+      PK           647        78        +5,7 %
+
+   sett B (7 segmenter):
+      port    maaneder  episoder   median mer
+      PA           774        49       +10,9 %
+      PAD          854        59       +11,2 %
+      PK           489        45       +15,8 %
+
+==========================================================================================
+3. KONTROLL P3: 400 blokk-bootstrap paa differansen PK minus PA
+==========================================================================================
+      100 av 400 ferdig
+      200 av 400 ferdig
+      300 av 400 ferdig
+      400 av 400 ferdig
+
+   Ekte differanse PK minus PA: +1,3 pp
+   Bootstrap: median +0,1 pp, 5 til 95 % -5,2 til +5,5  (n=400)
+
+==========================================================================================
+4. DOM, etter kriteriene som sto foer kjoering
+==========================================================================================
+   P1  minst 3 pp bedre enn PA: +1,3 pp   IKKE OPPFYLT
+   P2  begge halvdeler: A -0,1 pp, B +4,9 pp   IKKE OPPFYLT
+   P3  utenfor bootstrapen: IKKE OPPFYLT
+
+   DOM: KONJUNKSJONEN TILFOERER IKKE NOK etter kriteriene over.
+   Det er ikke det samme som at bunnsonen er verdiloes: denne sonden
+   maaler bare Ad-leddet, med C, B og D holdt utenfor.

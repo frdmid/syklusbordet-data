@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 23.12.2026 15:38.
+Sist oppdatert 23.12.2026 15:44.
 
 - **CHALLENGER FOR INDEKSENES D OG NY GRAF I DASHBORDET, 15.12.2026.**
   (Frodes bestillinger: «Lag en Challenger for D med 24 måneders holdetid»
@@ -1008,6 +1008,55 @@ For Cowork: ingenting å gjøre. Indikatoren er ikke koblet til ukentlig kjørin
 eller dashbordet; Frode avgjør om den skal dit.
 
 ---
+### 23.12.2026 15:44, Claude Code (Syklusbord-økten)
+
+**AD-PORTENS BIDRAG ER IKKE PÅVIST.** `sonde_kjor_ad_port.py`. Kriteriene sto
+i filen før kjøring. Championen er uberørt.
+
+Spørsmålet: tilfører Ad-leddet i bunnsonen noe rå A ikke har alene? Målt som
+meravkastning 24 måneder fram, mot kurven som starter samme kalendermåned.
+
+| Port | Måneder | Episoder | Median mer | Snitt mer | Andel over 0 |
+|---|---|---|---|---|---|
+| PA, rå A over 80 | 2108 | 165 | +7,6 % | +9,8 % | 63 % |
+| PAD, Ad over 80 | 2185 | 185 | +4,7 % | +6,6 % | 58 % |
+| PK, konjunksjonen | 1136 | 123 | **+8,9 %** | +13,0 % | 66 % |
+
+| Kriterium | Resultat | Dom |
+|---|---|---|
+| P1, minst 3 pp bedre enn PA | **+1,3 pp** | ikke oppfylt |
+| P2, begge halvdeler | A **−0,1 pp**, B +4,9 pp | ikke oppfylt |
+| P3, utenfor bootstrapen | bånd −5,2 til +5,5 pp | ikke oppfylt |
+
+**Konjunksjonen kaster 46 % av månedene og 25 % av episodene for å vinne 1,3
+prosentpoeng som ikke kan skilles fra støy.** Og i sett A tilfører den
+ingenting i det hele tatt, −0,1 pp. Hele gevinsten ligger i sett B.
+
+**Snittet er fristende og ble holdt utenfor med vilje:** PK gir +13,0 % mot PA
+sine +9,8 %, altså +3,2 pp, som ville passert P1. Medianen ble registrert som
+avgjørende FØR kjøring nettopp fordi snittet i et kraftig overlappende utvalg
+med 24 gangers overlapp domineres av noen få ekstreme episoder. Snittet
+redder ikke funnet, og skal ikke få lov til det i ettertid.
+
+Merk også: **PAD alene er svakere enn PA alene**, +4,7 mot +7,6 %. Det stemmer
+med skårmålingen samme dag, der rå A var den sterkeste av de to.
+
+**Hva dette IKKE sier.** Sonden isolerer Ad-leddet med C, B og D holdt utenfor,
+og 123 episoder klumper seg i makroklynger, så det effektive antallet er lite.
+«Ikke påvist» er ikke «påvist verdiløs».
+
+**Hva det samlet peker mot.** Tre uavhengige målinger samme dag peker samme
+vei: ingen detrendingsvariant slår R0 som skår, rå A sitt fortrinn som skår er
+mekanisk, og Ad-porten tilfører ikke noe målbart. Det er nå grunnlag for å
+TESTE en Challenger uten Ad-porten, med egen startdato. Det er ikke grunnlag
+for å endre Championen, og Frode avgjør om Challengeren skal lages.
+
+Filer: `sonde_kjor_ad_port.py` (ny), `sonder/sonde_kjor_ad_port.txt` (ny),
+`sonder_ferdige.txt`, `notater/LOGG.md`.
+For Cowork: ingenting å gjøre.
+
+---
+
 ### 23.12.2026 15:38, Claude Code (Syklusbord-økten)
 
 **REGELFAMILIEN KJØRT: INGEN REGEL FORETREKKES. R0 STÅR.**
