@@ -1,0 +1,51 @@
+SONDE: VARIGHETSINDIKATOREN PAA ANDRE MARKEDER, 23.12.2026 15:58 norsk tid
+Kriteriene sto i filen foer kjoering. Treff telles per aktivaklasse.
+
+================================================================================================
+1. AVHENGIGHETEN MELLOM MARKEDENE (maales foer noe annet)
+================================================================================================
+   9 markeder, median parvis korrelasjon 0,04
+   Effektivt antall uavhengige: 4,8
+
+================================================================================================
+2. AVKASTNING 12 MAANEDER FRAM PER BOTTE, PER MARKED
+================================================================================================
+   marked          mnd    NED 0-3   NED 4-12    NED 13+    OPP 0-3   OPP 4-12    OPP 13+
+   S&P 500         504    +17,3 %    -11,6 %          -    +16,3 %    +14,0 %     +8,5 %
+   Nikkei 225      504     +3,5 %    +12,6 %          -    +13,3 %     +7,1 %     -3,1 %
+   Oslo OBX        268    +11,5 %          -          -    +14,9 %    +18,1 %     +9,8 %
+   Sensex          354    +11,1 %     +6,8 %          -    +14,4 %    +17,0 %     +5,8 %
+   Lange stats     294     -0,2 %     +0,2 %     +6,6 %     -2,5 %     -3,2 %     +3,1 %
+   Gull            664     -0,8 %     -3,8 %     +5,1 %     +3,9 %    +13,8 %    +17,7 %
+   Olje WTI        270     +7,5 %    +41,1 %          -    +10,6 %     +3,7 %          -
+   Kobber          270    +11,9 %    +13,7 %          -     +9,5 %    +10,3 %     +3,5 %
+   Dollarindeks    504     -1,1 %     +2,4 %     +2,1 %     -0,9 %     -3,9 %     -0,0 %
+
+================================================================================================
+3. KRITERIENE, med 300 blokk-bootstrap per marked
+================================================================================================
+   marked        klasse      NED 4-12   oevrige    spenn    bootstrap 5-95   V1   V2
+   S&P 500       Aksjer        -11,6 %    +14,0 %    28.9      3,8 til 21,8   ja   ja
+   Nikkei 225    Aksjer        +12,6 %     +5,2 %    16.4      6,7 til 37,0  nei  nei
+   Oslo OBX      Aksjer       for faa observasjoner i NED 4-12
+   Sensex        Aksjer         +6,8 %    +12,1 %    11.1      6,2 til 33,1   ja  nei
+   Lange stats   Renter         +0,2 %     +0,8 %     9.8      4,8 til 20,7   ja  nei
+   Gull          Raavarer       -3,8 %     +7,9 %    21.5      6,7 til 24,8   ja  nei
+   Olje WTI      Raavarer      +41,1 %     +7,2 %    37.4      8,1 til 58,4  nei  nei
+   Kobber        Raavarer      +13,7 %     +8,8 %    10.1      7,2 til 48,4  nei  nei
+   Dollarindeks  Valuta         +2,4 %     -0,8 %     6.3      3,0 til 10,6  nei  nei
+
+================================================================================================
+4. DOM, etter kriteriene som sto foer kjoering
+================================================================================================
+   aktivaklasse  markeder   replikerer
+   Aksjer               3            1
+   Renter               1            0
+   Raavarer             3            0
+   Valuta               1            0
+
+   Aktivaklasser der minst ett marked replikerer: 1 (Aksjer)
+
+   DOM: REPLIKERER IKKE. Moensteret staar ikke i minst to aktivaklasser.
+   Da er funnet fra S&P sannsynligvis saeregent for S&P, eller for
+   svakt til aa maales med denne mengden data.

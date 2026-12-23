@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 23.12.2026 15:52.
+Sist oppdatert 23.12.2026 16:01.
 
 - **CHALLENGER FOR INDEKSENES D OG NY GRAF I DASHBORDET, 15.12.2026.**
   (Frodes bestillinger: «Lag en Challenger for D med 24 måneders holdetid»
@@ -1008,6 +1008,68 @@ For Cowork: ingenting å gjøre. Indikatoren er ikke koblet til ukentlig kjørin
 eller dashbordet; Frode avgjør om den skal dit.
 
 ---
+### 23.12.2026 16:01, Claude Code (Syklusbord-økten)
+
+**GULLKILDEN FIKSET, OG VARIGHETSINDIKATOREN REPLIKERER IKKE.** To bestillinger
+fra Frode 23.12.2026.
+
+**1. Gullkilden.** `tilstand.py` brukte `GC=F` med 44 hull. Kilder prøvd:
+
+| Kilde | Barer | Fra | Hull | Merknad |
+|---|---|---|---|---|
+| GC=F | 270 | 2000-08 | **44** | futures, 5 % fra spot |
+| GLD, IAU, SGOL | 208-266 | 2004+ | 0 | ETF-kurs, ikke pris per unse |
+| **Bordets egen serie** | **664** | **1971-08** | **0** | spot USD/unse |
+
+Bordets serie vant på alle tre: lengst, hullfri og riktig vare. `tilstand.py`
+leser nå `serier/priser_mnd.csv` for gull, og forlenger inneværende måned med
+GLD sin bevegelse siden siste hele måned, der GLD bare brukes som forholdstall
+og aldri som nivå.
+
+**Fiksen endret svaret fullstendig.** Før: NED 0-3, friskt fall, 2 måneder,
+full vekt. Etter: **NED 4-12, malende bjørn, 7 måneder, null vekt.** Den
+hullete serien skjulte at gull toppet i mai 2026 på 4 587 og har falt 17,7 %
+siden. Det er den verste bøtta, ikke den beste.
+
+**2. Varighetsindikatoren på ni markeder.**
+`sonde_kjor_varighet_marked.py`. Ni markeder i fire aktivaklasser, median
+parvis korrelasjon 0,04 og effektivt 4,8 uavhengige, så de er genuint spredte.
+
+**Bare S&P 500 består begge kriteriene. Åtte markeder faller.**
+
+| Marked | NED 4-12 | Øvrige | V1 | V2 |
+|---|---|---|---|---|
+| S&P 500 | −11,6 % | +14,0 % | ja | **ja** |
+| Nikkei 225 | **+12,6 %** | +5,2 % | nei | nei |
+| Olje WTI | **+41,1 %** | +7,2 % | nei | nei |
+| Kobber | +13,7 % | +8,8 % | nei | nei |
+| Gull | −3,8 % | +7,9 % | ja | nei |
+| Sensex | +6,8 % | +12,1 % | ja | nei |
+| Lange stats | +0,2 % | +0,8 % | ja | nei |
+| Dollarindeks | +2,4 % | −0,8 % | nei | nei |
+
+**For råvarer er fortegnet motsatt, og det gir mening.** Olje gir +41,1 % etter
+et langt fall. Et langvarig prisfall i en råvare ødelegger tilbud og setter opp
+den neste oppturen. Det er jo nøyaktig Syklusbordets egen premiss. For aksjer
+betyr et langt fall at noe er galt. To forskjellige mekanismer, og dataene
+skiller dem.
+
+Gull har også omvendt alderseffekt: OPP 13+ gir **+17,7 %**, den høyeste bøtta,
+mot S&P der OPP 13+ er den laveste. Modne gulloppturer fortsetter. Momentum,
+ikke tilbakevending, som passer et monetært aktivum.
+
+**Konsekvens for `tilstand.py`:** vektene der er utledet av S&P og har nå ingen
+støtte utenfor S&P. De bør leses som S&P-spesifikke i beste fall. Jeg bygget
+indikatoren, og beviset undergraver den. Vektene er ikke endret, men dette står
+nå i filhodet.
+
+Filer: `tilstand.py`, `sonde_kjor_varighet_marked.py` (ny),
+`sonder/sonde_kjor_varighet_marked.txt` (ny), `sonder_ferdige.txt`,
+`notater/LOGG.md`.
+For Cowork: ingenting å gjøre. Championen er uberørt.
+
+---
+
 ### 23.12.2026 15:52, Claude Code (Syklusbord-økten)
 
 **RETTELSE AV INNSLAGET 15:44. CHALLENGEREN BLE IKKE LAGET, OG SKAL IKKE

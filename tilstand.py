@@ -30,6 +30,15 @@
 # Det er en vektingsregel. Den fanger ikke et langsomt sig nedover som aldri
 # utloeser bekreftelsen paa 8 prosent.
 #
+# VIKTIG, lagt til 23.12.2026 etter sonde_kjor_varighet_marked:
+# VEKTENE GJELDER BARE S&P. Moensteret ble testet paa ni markeder i fire
+# aktivaklasser, og BARE S&P bestod begge kriteriene. For raavarer er
+# fortegnet MOTSATT: olje gir +41,1 % etter et langt fall, fordi et langvarig
+# prisfall oedelegger tilbud og setter opp neste opptur. Gull har omvendt
+# alderseffekt: modne oppturer gir mest, ikke minst. Vektene under er derfor
+# S&P-spesifikke, og vekten som vises for gull og Oslo er IKKE belagt. Bruk
+# tilstanden og alderen for de to, ikke vekten.
+#
 # TIDSFORUTSETNINGER (skillen tid-i-finans):
 #   Yahoo interval=1mo med period1/period2. range=max er IKKE brukt: det gir
 #   kvartalsbarer, maalt 23.12.2026. Dato leses i boersens egen tidssone.
@@ -59,15 +68,50 @@ LOGG = Path("serier/tilstand_logg.csv")
 # symbol -> (navn, boersens tidssone)
 # Oslo: ^OSEBX og ^OSEAX gir begge HTTP 404 hos Yahoo, maalt 23.12.2026.
 # OBX.OL virker og har lengst historikk (269 mnd mot OSEBX.OL sine 167).
+#
+# GULL: symbolet GULL leser BORDETS EGEN serie, ikke Yahoo. Maalt 23.12.2026:
+#   GC=F      270 mnd fra 2000-08, 44 HULL, og 5 % fra spot (futures)
+#   GLD/IAU   0 hull, men ETF-kurs og ikke pris per unse
+#   bordet    664 mnd fra 1971-08, 0 hull, spot USD per unse
+# Bordets serie er lengre, hullfri og riktig vare. Den holdes ved like av den
+# ukentlige kjoeringen og er avkortet ved gullvinduets lukking i august 1971,
+# som priser.py AVKORT forklarer. Den har bare hele maaneder, saa inneverende
+# maaned forlenges med GLD sin bevegelse siden siste hele maaned.
 STANDARD = {
     "^GSPC": ("S&P 500", "America/New_York"),
     "OBX.OL": ("Oslo OBX", "Europe/Oslo"),
-    "GC=F": ("Gull", "America/New_York"),
+    "GULL": ("Gull", "America/New_York"),
 }
 
 
-def hent(sym, tz):
-    boers = ZoneInfo(tz)
+def hent_gull():
+    """Bordets egen gullserie, forlenget med GLD for inneverende maaned.
+
+    Bordets serie har bare hele maaneder. GLD er brukt BARE som forholdstall
+    mellom siste hele maaned og naa, aldri som nivaa, saa ETF-ens
+    kostnadsbelastning paavirker ikke historikken. Virker ikke GLD, returneres
+    serien uten inneverende maaned, og det staar i utskriften."""
+    d = pd.read_csv("serier/priser_mnd.csv")
+    g = d[d["segment"] == "gold"].sort_values("t")
+    s = pd.Series(g["nom"].astype(float).values,
+                  index=[pd.Period(x, freq="M") for x in g["t"]])
+    forlenget = None
+    try:
+        gld, _ = _yahoo("GLD", ZoneInfo("America/New_York"))
+        felles = s.index.intersection(gld.index)
+        if len(felles):
+            m = felles[-1]
+            naa_p = pd.Period(dt.datetime.now(ZoneInfo("America/New_York")).date(), freq="M")
+            if gld.index[-1] > m and gld.index[-1] == naa_p:
+                s = pd.concat([s, pd.Series([s[m] * gld.iloc[-1] / gld[m]],
+                                            index=[gld.index[-1]])])
+                forlenget = f"{gld.index[-1]} forlenget med GLD"
+    except Exception:                                            # noqa: BLE001
+        pass
+    return s.sort_index(), forlenget
+
+
+def _yahoo(sym, boers):
     p2 = int(dt.datetime.now(dt.timezone.utc).timestamp()) + 86400
     feil = None
     for i in range(4):
@@ -87,6 +131,12 @@ def hent(sym, tz):
             feil = type(e).__name__
         time.sleep(1.5 * (i + 1))
     raise RuntimeError(f"{sym}: {feil}")
+
+
+def hent(sym, tz):
+    if sym == "GULL":
+        return hent_gull()
+    return _yahoo(sym, ZoneInfo(tz))
 
 
 def tilstand(lp, mnd, terskel=TERSKEL):

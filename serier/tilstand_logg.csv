@@ -1,4 +1,5 @@
 symbol,navn,dato,kurs,retning,alder,botte,vekt,utloeser,kjort
-^GSPC,S&P 500,2026-12,7318.07,1,18,"OPP 13+, modent oksemarked",0.5,7095.2,2026-12-23
-OBX.OL,Oslo OBX,2026-12,2057.44,1,4,"OPP 4-12, ungt oksemarked",1.0,1901.29,2026-12-23
 GC=F,Gull,2026-12,3592.6,-1,2,"NED 0-3, friskt fall",1.0,3891.82,2026-12-23
+^GSPC,S&P 500,2026-12,7338.53,1,18,"OPP 13+, modent oksemarked",0.5,7095.2,2026-12-23
+OBX.OL,Oslo OBX,2026-12,2064.82,1,4,"OPP 4-12, ungt oksemarked",1.0,1906.07,2026-12-23
+GULL,Gull,2026-12,3773.37,-1,7,"NED 4-12, malende bjoern",0.0,4087.65,2026-12-23
