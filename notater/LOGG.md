@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 23.12.2026 15:15.
+Sist oppdatert 23.12.2026 15:23.
 
 - **CHALLENGER FOR INDEKSENES D OG NY GRAF I DASHBORDET, 15.12.2026.**
   (Frodes bestillinger: «Lag en Challenger for D med 24 måneders holdetid»
@@ -1006,6 +1006,43 @@ Skillen tid-i-finans advarer bare mot `range=max` med `1d`; regelen er bredere.
 Filer: `tilstand.py` (ny), `serier/tilstand_logg.csv` (ny), `notater/LOGG.md`.
 For Cowork: ingenting å gjøre. Indikatoren er ikke koblet til ukentlig kjøring
 eller dashbordet; Frode avgjør om den skal dit.
+
+---
+### 23.12.2026 15:23, Claude Code (Syklusbord-økten)
+
+**PROTOKOLL REGISTRERT: `notater/protokoll_ad_regimer.md`.** Kriteriene for
+Ad-undersøkelsen står skrevet FØR første kjøring. Championens 16 fryste filer
+endres ikke av protokollen, uansett utfall.
+
+**Test null først, alene:** predikerer Ad noe som helst som kontinuerlig skår?
+Bordets bevisgrunnlag er flaggbasert med sju makroklynger, men som skår har Ad
+rundt 8 700 segmentmåneder. Faller test null, stopper undersøkelsen, og det er
+i seg selv et resultat.
+
+**Fem regler, lukket familie:** R0 dagens metode, RA ingen detrending (gulvet),
+R1 rullende 20 år, R2 regimeforankret med K 3,0, R3 BOCPD med λ 120. Vinner RA,
+er detrendingen pynt som skår, og det skal rapporteres like tydelig.
+
+**Primærmålet er MERavkastning**, ikke råavkastning: differanse mot den
+likevektede kurven av alle segmenter som starter samme kalendermåned. Det er
+definisjonen, ikke et tillegg, og grunnen er midtgruppesonden samme dag, der
+hele fortrinnet var kalenderklynging.
+
+**Gruppestrukturen, målt i dag:** median parvis korrelasjon mellom segmentenes
+realprisendringer er bare **0,12**, og effektivt antall uavhengige er **10,3**
+av 18. Bare to reelle klynger: brent/wti på 0,91 og aluminium/kobber/sink på
+rundt 0,50. Segmentene er altså mer uavhengige enn jeg antok. 15 grupper, og
+treff telles per gruppe, aldri per segment.
+
+Segmentsplitten er hovedsplitten og er skrevet ut i protokollen: sett A har 8
+grupper (11 segmenter), sett B har 7. Tidssplitt ved 2000-01 er sjekk nummer
+to.
+
+Protokollen sier også hva den **ikke** kan svare på: forskjellen mellom R2 og
+R3 vil sannsynligvis drukne i støy.
+
+Filer: `notater/protokoll_ad_regimer.md` (ny), `notater/LOGG.md`.
+For Cowork: ingenting å gjøre. Ingen kjøring er gjort ennå.
 
 ---
 
