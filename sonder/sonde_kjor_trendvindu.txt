@@ -1,0 +1,116 @@
+SONDE: TRENDVINDUET I DETRENDET A, kjoert 23.12.2026 07:46 norsk tid
+Kriteriene sto i filen foer kjoering. Championen endres ikke av denne sonden.
+
+Segmenter i serier/priser_mnd.csv: 18
+Utenfor sonden (ingen realprisserie der): tremasse, gullgruver, skip
+
+====================================================================================================
+1. ANDEL MAANEDER MED DETRENDET A PAA 80 ELLER MER
+====================================================================================================
+   segment          n   VOKSENDE    RULL20    RULL10   mettet?   fragil?
+   tinn           803        41 %       32 %       28 %   METTET    JA
+   henryhub       359        38 %       35 %       28 %             
+   gold           664        38 %       38 %       24 %             
+   ttf            323        36 %       34 %       30 %             
+   kull           323        35 %       32 %       33 %             
+   sink           803        32 %       22 %       24 %             
+   oljeservice    492        31 %       19 %       24 %             
+   wti            491        30 %       26 %       28 %             
+   brent          475        29 %       22 %       24 %             
+   laks           251        27 %       27 %       24 %             
+   bly            803        25 %       33 %       30 %             
+   palmeolje      803        24 %       25 %       26 %             
+   kobber         803        23 %       30 %       26 %             
+   uran           467        17 %       22 %       27 %             
+   nikkel         563        15 %       21 %       27 %             
+   jernmalm       203        10 %       10 %       33 %             
+   kakao          563         7 %       18 %       20 %             
+   aluminium      563         6 %       14 %       20 %             
+
+   median                   28 %       26 %       26 %
+
+====================================================================================================
+2. LENGSTE SAMMENHENGENDE REKKE OVER 80, I MAANEDER
+====================================================================================================
+   segment        VOKSENDE   RULL20   RULL10    paagaar naa (vok)
+   tinn                159       83       41                 0
+   oljeservice         135       83       29               135
+   gold                 89       58       43                 0
+   bly                  72       72       46                 0
+   kull                 54       54       52                 0
+   henryhub             54       54       15                 0
+   ttf                  46       46       22                 0
+   palmeolje            42       42       42                 0
+   sink                 39       29       29                 0
+   wti                  38       42       24                 0
+   brent                37       42       28                 0
+   uran                 35       43       42                 0
+   kobber               32       32       26                 0
+   nikkel               27       39       26                 0
+   kakao                26       36       26                 0
+   laks                 15       15       15                 0
+   jernmalm             15       15       26                 0
+   aluminium             9       20       31                 0
+
+====================================================================================================
+3. HVOR OFTE BUNNSONEN VILLE STAATT PAA (raa OG detrendet over 80)
+====================================================================================================
+   segment         VOKSENDE    RULL20    RULL10
+   tinn                 26 %        9 %        6 %
+   palmeolje            23 %       21 %       17 %
+   sink                 20 %        9 %        9 %
+   henryhub             18 %       15 %       14 %
+   bly                  18 %       10 %       11 %
+   ttf                  14 %       13 %        9 %
+   gold                 13 %        7 %        6 %
+   kobber               12 %       12 %        9 %
+   laks                 11 %       11 %       11 %
+   jernmalm             10 %       10 %       14 %
+   nikkel               10 %       11 %        8 %
+   wti                   8 %        8 %        8 %
+   brent                 7 %        7 %        7 %
+   kakao                 7 %       10 %       13 %
+   aluminium             6 %       14 %       16 %
+   uran                  4 %        4 %        7 %
+   kull                  0 %        0 %        0 %
+   oljeservice           0 %        0 %        0 %
+
+   median              11 %       10 %        9 %
+
+====================================================================================================
+4. STATUS I DAG, SISTE MAANED I SERIEN
+====================================================================================================
+   segment         raa A   VOKSENDE   RULL20   RULL10   endrer metoden dagens dom?
+   oljeservice        46         98       30       64   
+   nikkel             68         79       47       93   
+   wti                36         75       27       57   
+   jernmalm           84         70       70       92   
+   kull               23         67       43       59   
+   laks               50         65       68       37   
+   bly                66         64       89       79   
+   brent              26         60       21       32   
+   henryhub           85         51       24       46   
+   uran                9         28        7       80   
+   palmeolje          64         20       29       62   
+   sink               16         17       19        9   
+   aluminium          49         16       14       30   
+   kakao              22         11       20       70   
+   kobber              9          8        7       25   
+   ttf                 5          7        6       17   
+   tinn               15          7       16       36   
+   gold                2          6       17       39   
+
+====================================================================================================
+5. DOM, etter kriteriene som sto foer kjoering
+====================================================================================================
+   Fragile segmenter: 1 (tinn)
+   Kriterium 1, minst 3 fragile: ikke oppfylt
+   Medianandel over 80: VOKSENDE 28 %, RULL20 26 %
+   Kriterium 2, median over 40 % som faller under: ikke oppfylt
+
+   DOM: FUNNET I OLJESERVICE STAAR SOM ET ENKELTTILFELLE.
+   Metoden er ikke vist fragil paa tvers av segmentene. Championen staar,
+   og oljeservice er uansett merket 'observasjon, ikke flagg' i bordet.
+
+   Sonden maaler hvor ofte en komponent staar paa, ikke om signalet tjener
+   penger. Et mettet maal kan i prinsippet vaere riktig; det er ikke testet her.

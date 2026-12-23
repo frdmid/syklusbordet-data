@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 16.12.2026 08:46.
+Sist oppdatert 23.12.2026 07:47.
 
 - **CHALLENGER FOR INDEKSENES D OG NY GRAF I DASHBORDET, 15.12.2026.**
   (Frodes bestillinger: «Lag en Challenger for D med 24 måneders holdetid»
@@ -850,6 +850,50 @@ Sist oppdatert 16.12.2026 08:46.
   skrevet (`notater/champion_evaluering.md`, 12.11.2026) og kjørbar fra
   02.12.2026 (`shadow_protokoll.py`). Se `notater/2026-11-11_prompt_forbedringer.md`.
 - **Eldre innslag:** `notater/logg/<år>-<mnd>.md`, en fil per måned.
+
+---
+### 23.12.2026 07:47, Claude Code (Syklusbord-økten)
+
+**TRENDVINDUET I DETRENDET A: MÅLT, OG METODEN STÅR.**
+`sonde_kjor_trendvindu.py`, Frodes bestilling 23.12.2026 etter at oljeservice
+viste detrendet A på 98 med rå A på 46. Forslaget sto i gjennomgangen
+11.11.2026 punkt 11. Kriteriene sto i filen før kjøring.
+
+**Dommen er at dagens voksende trendvindu IKKE er vist fragilt.** Kravet var
+minst tre fragile segmenter, altså mettet under voksende vindu og ikke under
+rullende tjueårsvindu. Bare ett ble det: tinn. Medianandelen måneder med Ad
+på 80 eller mer er 28 prosent under dagens metode og 26 under rullende, altså
+begge godt under grensen på 40 som var satt på forhånd. Funnet i oljeservice
+står som et enkelttilfelle.
+
+**Det viktigste funnet er likevel beroligende, og det gjelder tokomponentkravet
+fra 11.11.2026:** for oljeservice ville bunnsonen stått på i 0,0 prosent av
+månedene under ALLE tre metodene, fordi rå A aldri kommer over 80. Det samme
+gjelder kull. Kravet om at BÅDE rå og detrendet A skal over 80 fanger altså
+nøyaktig denne feilmåten. En mettet Ad alene gjør ingen skade.
+
+**Ingen segmenter endrer dagens dom** ved bytte av vindu. Men enkelttallene
+flytter seg mye: oljeservice fra 98 til 30, nikkel 79 til 47, WTI 75 til 27,
+og uran fra 28 til 80 med tiårsvindu. Målet er altså følsomt for vindusvalget
+selv når den binære dommen ikke endres. Det bør stå i metodeteksten.
+
+**Én ting kriteriene IKKE fanget, og som ikke skal brukes til å flytte dem
+etterpå:** oljeservice er det eneste segmentet med en PÅGÅENDE rekke over 80,
+135 måneder og fortsatt løpende. Alle de sytten andre står på 0. Tinn hadde en
+lengre rekke, 159 måneder, men den er avsluttet. Vedvarenhet, ikke andel, er
+altså det som skiller oljeservice ut. En senere sonde kan forhåndsregistrere
+på vedvarenhet i stedet. Denne sonden gjorde det ikke, og dommen står som den
+ble satt.
+
+**Tinn er den ene oppfølgingen:** andel over 80 faller fra 41 til 32 prosent,
+og bunnsonen fra 26 til 9 prosent med rullende vindu. Det er en stor endring
+for ett segment.
+
+Championen er uendret, slik sonden sa på forhånd at den ville være.
+
+Filer: `sonde_kjor_trendvindu.py` (ny), `sonder/sonde_kjor_trendvindu.txt`
+(ny), `sonder_ferdige.txt`, `notater/LOGG.md`.
+For Cowork: ingenting å gjøre. Ingen skår, regel eller rutine er endret.
 
 ---
 
