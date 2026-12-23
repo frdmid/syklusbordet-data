@@ -1,0 +1,56 @@
+TEST NULL, protokoll_ad_regimer.md §2, kjoert 23.12.2026 15:27 norsk tid
+Predikerer Ad noe som helst som kontinuerlig skaar?
+Kriteriene sto i protokollen foer denne kjoeringen.
+
+Panel: 803 maaneder x 18 segmenter, 9752 segmentmaaneder
+
+============================================================================================
+0. KONTROLL AV IMPLEMENTASJONEN: er rask R0 identisk med priser.py?
+============================================================================================
+   uran          408 maaneder, stoerste avvik 0.00e+00
+   kobber        744 maaneder, stoerste avvik 0.00e+00
+   laks          192 maaneder, stoerste avvik 0.00e+00
+/home/user/syklusbordet-data/sonde_kjor_ad_regimer.py:104: RuntimeWarning: Mean of empty slice
+  kurv = np.nanmean(fram, axis=1)
+
+============================================================================================
+1. RANGKORRELASJON PER SEGMENT: R0-skaar mot MERavkastning 24 mnd fram
+============================================================================================
+   segment             rho    segment             rho
+   aluminium        +0,459    bly              +0,165
+   brent            +0,201    gold             -0,096
+   henryhub         +0,528    jernmalm         +0,166
+   kakao            +0,254    kobber           +0,026
+   kull             +0,543    laks             +0,250
+   nikkel           +0,417    oljeservice      -0,037
+   palmeolje        +0,350    sink             +0,220
+   tinn             -0,243    ttf              +0,324
+   uran             +0,065    wti              +0,182
+
+============================================================================================
+2. AGGREGERT PAA GRUPPENIVAA
+============================================================================================
+   Alle grupper (15):  +0,208
+   Sett A (8 grupper):     +0,156
+   Sett B (7 grupper):     +0,267
+
+============================================================================================
+3. KONTROLL C1: 400 blokk-bootstrap, blokker paa 12 maaneder
+============================================================================================
+   Hele regelen og hele maalet regnes paa nytt paa hver replikat.
+      100 av 400 ferdig
+      200 av 400 ferdig
+      300 av 400 ferdig
+      400 av 400 ferdig
+
+   Bootstrap: median +0,068, 5 til 95 % -0,024 til +0,153  (n=400)
+
+============================================================================================
+4. DOM, etter kriteriene som sto i protokollen foer kjoering
+============================================================================================
+   T0a  snitt minst +0,100 paa gruppenivaa: +0,208   OPPFYLT
+   T0b  holder i begge halvdeler: A +0,156, B +0,267   OPPFYLT
+   T0c  utenfor bootstrapen: OPPFYLT
+
+   TEST NULL BESTAATT. Ad har prediktiv kraft som kontinuerlig skaar.
+   Undersoekelsen gaar videre til regelfamilien i protokollen §3.

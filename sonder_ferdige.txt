@@ -130,3 +130,4 @@ sonde_kjor_trendvindu
 sonde_kjor_vedvarenhet
 sonde_kjor_midtgruppen
 sonde_kjor_regimeforankret_ad
+sonde_kjor_ad_regimer (test null)

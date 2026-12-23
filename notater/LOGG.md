@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 23.12.2026 15:23.
+Sist oppdatert 23.12.2026 15:31.
 
 - **CHALLENGER FOR INDEKSENES D OG NY GRAF I DASHBORDET, 15.12.2026.**
   (Frodes bestillinger: «Lag en Challenger for D med 24 måneders holdetid»
@@ -1008,6 +1008,52 @@ For Cowork: ingenting å gjøre. Indikatoren er ikke koblet til ukentlig kjørin
 eller dashbordet; Frode avgjør om den skal dit.
 
 ---
+### 23.12.2026 15:31, Claude Code (Syklusbord-økten)
+
+**TEST NULL BESTÅTT: Ad predikerer som kontinuerlig skår.**
+`sonde_kjor_ad_regimer.py`, etter `notater/protokoll_ad_regimer.md` §2.
+Kriteriene sto registrert før kjøringen.
+
+Rangkorrelasjon mellom R0-skåren og **meravkastningen** 24 måneder fram, altså
+mot den likevektede kurven som starter samme kalendermåned, aggregert per
+segment, så per gruppe, så på tvers av grupper:
+
+| Kriterium | Resultat | Dom |
+|---|---|---|
+| T0a, snitt minst +0,10 | **+0,208** | oppfylt |
+| T0b, begge halvdeler | A +0,156, B +0,267 | oppfylt |
+| T0c, utenfor C1 | bootstrap −0,024 til +0,153 | oppfylt |
+
+**Tre ting som må leses sammen med tallet:**
+
+1. **Bootstrapens median er +0,068, ikke null.** Skåren og avkastningen kommer
+   fra samme prisbane, så nullhypotesen er positiv i utgangspunktet. Den ekte
+   effekten over nullen er derfor **+0,14**, ikke +0,21. Uten C1 ville tallet
+   sett dobbelt så sterkt ut.
+2. **Sett A klarer så vidt kontrollen** (+0,156 mot 95-persentilen +0,153),
+   mens sett B klarer den godt (+0,267). Aggregatet bæres av sett B. Det er
+   motsatt av det vanlige overtilpasningsmønsteret, men verdt å vite.
+3. **Tre segmenter er negative:** tinn −0,243, gull −0,096, oljeservice −0,037.
+   Tinn var også det eneste skjøre segmentet i trendvindusonden samme dag, så
+   det er andre gang tinn skiller seg ut. Oljeservice nær null stemmer med at
+   Ad der er mettet og dermed uinformativ. Gull negativt er rimelig: det er et
+   monetært aktivum, ikke en forbruksråvare med tilbudsrespons.
+
+Sterkest: kull +0,543, henryhub +0,528, aluminium +0,459, nikkel +0,417.
+
+**Implementasjonen er verifisert:** den raske lukkede OLS-formen er bit for bit
+identisk med `priser.py` sin `expanding_pct_detrend`, største avvik 0,00e+00 på
+uran, kobber og laks. Nødvendig fordi C1 krever 400 replikater.
+
+Neste steg etter protokollen er §3, regelfamilien RA, R1, R2, R3 mot R0. Ikke
+kjørt ennå.
+
+Filer: `sonde_kjor_ad_regimer.py` (ny), `sonder/sonde_kjor_ad_regimer.txt`
+(ny), `sonder_ferdige.txt`, `notater/LOGG.md`.
+For Cowork: ingenting å gjøre. Championen er uberørt.
+
+---
+
 ### 23.12.2026 15:23, Claude Code (Syklusbord-økten)
 
 **PROTOKOLL REGISTRERT: `notater/protokoll_ad_regimer.md`.** Kriteriene for
