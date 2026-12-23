@@ -16,12 +16,21 @@
 # Feltet viser SYKLUS (0,30) foerst, fordi bordets horisont er 24 maaneder, og
 # KORT (0,08) som tilleggstall. Ett tall alene ville vaert misvisende.
 #
-# INGEN VEKTER. tilstand.py regner ogsaa ut en allokeringsvekt. Den staar IKKE
-# her. sonde_kjor_varighet_marked (23.12.2026) testet moensteret bak vektene
-# paa ni markeder i fire aktivaklasser, og bare S&P bestod. For raavarer er
-# fortegnet MOTSATT: olje gir +41 % etter et langt fall. En vekt for gull eller
-# Oslo ville vaert et tall uten belegg, og feltet ville sett ut som et raad.
-# Det er en beskrivelse av hvor vi staar, ikke et raad.
+# INGEN VEKTER, HELLER IKKE FOR S&P. tilstand.py regner ogsaa ut en
+# allokeringsvekt. Den staar IKKE her, og det er maalt, ikke antatt.
+#   1) sonde_kjor_varighet_marked (23.12.2026): moensteret bak vektene bestod
+#      bare for S&P av ni markeder i fire aktivaklasser. For raavarer er
+#      fortegnet MOTSATT, olje gir +41 % etter et langt fall.
+#   2) Og S&P bestaar ikke den kontrollen som teller. Vektregelen ser ut til aa
+#      kutte stoerste fall fra 53 % til 41 %. Men trekker man vektene om paa
+#      slump, saa eksponeringen er den samme og bare TIMINGEN oedelegges, gir
+#      2000 trekk median 41... 44 % med baand 36 til 54. De ekte 41 % ligger
+#      INNENFOR. Fallet blir mindre fordi regelen holder mindre aksjer, ikke
+#      fordi den treffer: full vekt bare 54 % av maanedene, halv vekt 42 %.
+#      Den er ogsaa ustabil: 1985-2005 gir 41 % mot 46 % og KOSTER avkastning
+#      (8,1 mot 9,7 % i aaret), mens 2006-2026 gir 28 % mot 53 %.
+# Et tall paa et dashbord blir brukt. Derfor staar det ingen vekt her for noe
+# marked. Feltet beskriver hvor vi staar, det gir ikke et raad.
 #
 # GULL leses fra bordets egen serie (serier/priser_mnd.csv), ikke fra Yahoo:
 # GC=F har 44 hull, og hullene snudde gulltilstanden fra frisk nedtur til
@@ -212,9 +221,17 @@ def beregn(priser_tekst, note=print):
                    "egen medianbeinlengde på samme terskel, så «moden» betyr "
                    "det samme på begge skalaer. Beinet regnes fra måneden "
                    "vendingen ble bekreftet, ikke fra ytterpunktet selv: det "
-                   "er det et kausalt mål kan vite. Ingen av dem er testet som "
-                   "signal, og feltet gir ingen vekt: mønsteret bak vektene "
-                   "besto bare for S&P av ni markeder (23.12.2026).",
+                   "er det et kausalt mål kan vite.",
+        "ingen_vekt": "Det er målt, ikke antatt. "
+                      "Mønsteret bak en vektregel besto bare for S&P av ni "
+                      "markeder i fire aktivaklasser; for råvarer er fortegnet "
+                      "motsatt, olje gir +41 % etter et langt fall. Og S&P "
+                      "består ikke den avgjørende kontrollen: trekker man "
+                      "vektene om på slump, så eksponeringen er den samme og "
+                      "bare timingen ødelegges, ligger det ekte største fallet "
+                      "på 41 % inne i slumpens eget bånd på 36 til 54 %. "
+                      "Fallet blir mindre fordi regelen holder mindre aksjer, "
+                      "ikke fordi den treffer.",
         "kilder": "S&P 500 og Oslo OBX: Yahoo. Gull: bordets egen serie "
                   "priser_mnd.csv, fordi GC=F har 44 hull.",
     }
