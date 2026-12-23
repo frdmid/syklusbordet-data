@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 23.12.2026 10:32.
+Sist oppdatert 23.12.2026 10:36.
 
 - **CHALLENGER FOR INDEKSENES D OG NY GRAF I DASHBORDET, 15.12.2026.**
   (Frodes bestillinger: «Lag en Challenger for D med 24 måneders holdetid»
@@ -940,7 +940,42 @@ Filer: `sonde_kjor_vedvarenhet.py` (ny), `sonder/sonde_kjor_vedvarenhet.txt`
 (ny), `sonder_ferdige.txt`, `notater/LOGG.md`.
 For Cowork: ingenting å gjøre. Championen er uendret.
 
+---### 23.12.2026 10:36, Claude Code (Syklusbord-økten)
+
+**FRODES BESLUTNING: OLJESERVICE STÅR SOM OBSERVASJON.** Han spurte
+23.12.2026 om segmentet burde få egne signalkriterier, med mindre vekt på A
+og mer på B og D, etter at detrendet A viste seg mettet. Svaret er nei, og
+beslutningen er hans.
+
+Grunnlaget som ble lagt fram:
+
+- **A:** bordet var allerede enig. Feltet `observasjon_grunn` sier at
+  produsentprisen for boring har hatt ETT innslag i bunnsone siden 1985, og
+  at en sonde ikke fant noe mønster etter aktivitetsbunnene. «Mindre A» var
+  derfor ikke et forslag, men status quo.
+- **B:** `rigg_b` finnes, men dens eget svakhetsfelt sier at avskrivningene
+  etter 2021 er erstattet med anslått slitasje som bommet 17 prosent i
+  median, og at offshore hviler på to selskaper per segment. Metoden er
+  merket «Informasjon, ikke flagg» av gode grunner.
+- **D:** `sonde_kjor_d_dekomponering` fant at de to største utslagene i hele
+  sonden var oljeservicepapirene: SLB fra D 75,9 til 16,4 og Halliburton fra
+  73,6 til 22,6 avhengig av Yahoos granularitet. De to navnene en omvekting
+  ville lent seg på, er de to sonden fant mest ustabile.
+- **Strukturelt:** egne vekter per segment betyr atten parametersett på et
+  utvalg som knapt bærer ett. Evalueringsprotokollen sier alt at en
+  bekreftende test ligger tiår unna for én regel.
+
+**Konsekvens for senere økter: ikke ta opp igjen spørsmålet om egne kriterier
+for oljeservice uten at Frode gjør det selv.** Det er vurdert og avgjort
+23.12.2026. En eventuell ny regel ville uansett vært en Challenger med egen
+startdato, ikke en omvekting av Championen, og det opplagte kandidatsignalet
+(aktivitetsbunner) er allerede testet uten funn.
+
+Filer: `notater/LOGG.md`. Ingenting annet er endret.
+For Cowork: ingenting å gjøre.
+
 ---
+
 ### 23.12.2026 10:32, Claude Code (Syklusbord-økten)
 
 **MIDTGRUPPEN ER FORKASTET, OG DET VAR KALENDEREN.**
