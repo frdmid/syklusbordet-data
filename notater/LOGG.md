@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 23.12.2026 15:07.
+Sist oppdatert 23.12.2026 15:15.
 
 - **CHALLENGER FOR INDEKSENES D OG NY GRAF I DASHBORDET, 15.12.2026.**
   (Frodes bestillinger: «Lag en Challenger for D med 24 måneders holdetid»
@@ -974,7 +974,41 @@ startdato, ikke en omvekting av Championen, og det opplagte kandidatsignalet
 Filer: `notater/LOGG.md`. Ingenting annet er endret.
 For Cowork: ingenting å gjøre.
 
+---### 23.12.2026 15:15, Claude Code (Syklusbord-økten)
+
+**NY: TILSTANDSINDIKATOR, EGEN MODELL UTENFOR SYKLUSBORDET.** `tilstand.py`
+(ny), bestilt av Frode 23.12.2026. Championens 16 fryste filer er uberørt.
+Ingen A, B, C, D, ingen bunnsone, ingen 24-måneders horisont.
+
+Regelen er kausal: et bein har retning og alder, og snur først når kursen har
+beveget seg 8 logpoeng mot løpende ytterpunkt. Tilstanden ved t bruker bare
+data til og med t. Vektene er målt på S&P 1985 til 2026 og er **in-sample**:
+full vekt i friske bein, halv i modne, ute i NED 4-12. Historisk ga det samme
+CAGR som kjøp og hold, 9,2 %, med maks fall 41 % mot 53 %, på tre fjerdedeler
+eksponering. NED 4-12 hviler på tre episoder: 2001, 2008 og 2022.
+
+Utskriften gir tilstand, alder, vekt og **hvilket kursnivå som utløser neste
+skifte**. Logger til `serier/tilstand_logg.csv`.
+
+Status 23.12.2026: S&P 500 OPP 13+ (18 mnd, halv vekt, skifter under 7 095),
+Oslo OBX OPP 4-12 (4 mnd, full vekt), gull NED 0-3 (2 mnd, full vekt).
+
+**To datafunn som andre økter må kjenne til:**
+1. `^OSEBX` og `^OSEAX` gir begge HTTP 404 hos Yahoo. `OBX.OL` virker og har
+   lengst historikk, 268 barer mot OSEBX.OL sine 167.
+2. **`GC=F` har 44 hull** i månedsserien. Alder må derfor regnes i
+   kalendermåneder, ikke barnummer. Med barnummer ble gullets alder talt feil.
+   Gullets tilstand bør behandles med forbehold til en bedre kilde er på plass.
+
+Også: `range=max` grovkorner til kvartalsbarer selv når man ber om `1mo`.
+Skillen tid-i-finans advarer bare mot `range=max` med `1d`; regelen er bredere.
+
+Filer: `tilstand.py` (ny), `serier/tilstand_logg.csv` (ny), `notater/LOGG.md`.
+For Cowork: ingenting å gjøre. Indikatoren er ikke koblet til ukentlig kjøring
+eller dashbordet; Frode avgjør om den skal dit.
+
 ---
+
 ### 23.12.2026 15:07, Claude Code (Syklusbord-økten)
 
 **REGIMEFORANKRET DETRENDING MÅLT: VESENTLIG HISTORISK, NULL I DAG.**
