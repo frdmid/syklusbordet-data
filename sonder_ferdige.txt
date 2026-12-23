@@ -128,3 +128,4 @@ sonde_kjor_indekser_ndx_oslo
 sonde_kjor_indekser_d
 sonde_kjor_trendvindu
 sonde_kjor_vedvarenhet
+sonde_kjor_midtgruppen

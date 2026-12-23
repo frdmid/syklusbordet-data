@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 23.12.2026 10:27.
+Sist oppdatert 23.12.2026 10:32.
 
 - **CHALLENGER FOR INDEKSENES D OG NY GRAF I DASHBORDET, 15.12.2026.**
   (Frodes bestillinger: «Lag en Challenger for D med 24 måneders holdetid»
@@ -939,6 +939,46 @@ regnet, med vilje. Sonden måler råvaren, ikke papirene.
 Filer: `sonde_kjor_vedvarenhet.py` (ny), `sonder/sonde_kjor_vedvarenhet.txt`
 (ny), `sonder_ferdige.txt`, `notater/LOGG.md`.
 For Cowork: ingenting å gjøre. Championen er uendret.
+
+---
+### 23.12.2026 10:32, Claude Code (Syklusbord-økten)
+
+**MIDTGRUPPEN ER FORKASTET, OG DET VAR KALENDEREN.**
+`sonde_kjor_midtgruppen.py`, Frodes bestilling 23.12.2026. Kriteriene sto i
+filen før kjøring. Tre av fire falt.
+
+Vedvarenhetssonden hadde funnet at måned 7 til 24 i en rekke over 80 ga median
++5,4 prosent over 12 måneder. Sonden ble bygget med én kontroll som kunne
+avlive den: meravkastning mot kurven, altså mot det likevektede snittet av
+ALLE atten segmentene som starter i nøyaktig samme kalendermåned.
+
+**Resultatet er så rent som det blir:** midtgruppens råtall er +5,4 prosent,
+men kurven i de samme månedene ga +7,5. Meravkastningen er **−0,0 prosent**.
+Hele fortrinnet var at midtgruppens måneder klumper seg i perioder der alle
+råvarer steg. Signalet målte epoken, ikke tilstanden.
+
+Og den gamle gruppen, som jeg i går trodde var den svakeste, kommer best ut
+på meravkastning: +2,7 prosent, over kurven i 54 prosent av tilfellene.
+
+Kriteriene: K1 falt (−0,0 mot kravet +3,0), K3 falt (−0,6 før 1996 og +3,1
+etter, altså bare i den ene halvdelen), K4 falt (+2,7 i den ene
+segmenthalvdelen og −1,1 i den andre). Bare K2 besto, 9 segmenter mot 7, og
+det er for tynt til å bære noe alene.
+
+**Saken er slutt. Funnet fra vedvarenhetssonden skal ikke brukes til noe.**
+
+Lærdommen er verdt å ta vare på, for den gjelder flere av sondene i dette
+prosjektet: et råtall som ser sterkt ut, må sammenlignes med hva alt annet
+gjorde i de samme månedene. Uten den kontrollen måler man kalenderen. De to
+foregående sondene i dag sammenlignet bare grupper med hverandre, aldri med
+noe utenfor.
+
+Tre sonder på en dag, alle med kriterier satt før kjøring, og alle tre felte
+dom mot hypotesen som utløste dem. Championen er uendret etter alle tre.
+
+Filer: `sonde_kjor_midtgruppen.py` (ny), `sonder/sonde_kjor_midtgruppen.txt`
+(ny), `sonder_ferdige.txt`, `notater/LOGG.md`.
+For Cowork: ingenting å gjøre.
 
 ---
 

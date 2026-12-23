@@ -1,0 +1,72 @@
+SONDE: MIDTGRUPPEN, kjoert 23.12.2026 10:31 norsk tid
+Kriteriene sto i filen foer kjoering. Hypotesen er foedt i disse dataene,
+saa sonden kan bare FORKASTE, aldri bekrefte. Championen endres ikke.
+
+Observasjoner: 4431. Segmenter: 18
+
+==============================================================================================
+1. RAA AVKASTNING MOT MERAVKASTNING MOT KURVEN
+==============================================================================================
+
+   12 maaneder fram:
+      gruppe         n   raa median     kurven   MERAVK median   andel over kurven
+      FERSK        744        -3,0 %      -1,1 %           -3,4 %                +44 %
+      MIDT         867        +5,4 %      +7,5 %           -0,0 %                +50 %
+      GAMMEL       635        +1,8 %      +1,9 %           +2,7 %                +54 %
+
+   24 maaneder fram:
+      gruppe         n   raa median     kurven   MERAVK median   andel over kurven
+      FERSK        722        +3,3 %      +8,0 %           +1,1 %                +51 %
+      MIDT         840       +12,3 %     +10,2 %           +1,4 %                +52 %
+      GAMMEL       623        +0,6 %      +0,6 %           -0,4 %                +50 %
+
+==============================================================================================
+2. K2, FORTEGN PER SEGMENT (12 mnd, MIDT, meravkastning mot kurven)
+==============================================================================================
+   segment           n   meravk median
+   bly              71           +7,8 %
+   brent            59           +8,0 %
+   gold             63           -3,1 %
+   henryhub         32           +1,8 %
+   kakao            18           -4,0 %
+   kobber           84           +2,4 %
+   kull             37           -5,0 %
+   laks             12          +36,8 %
+   nikkel           40          +19,0 %
+   oljeservice      18           -7,0 %
+   palmeolje        81           +1,7 %
+   sink            118           -5,7 %
+   tinn             82           -1,4 %
+   ttf              49           -6,0 %
+   uran             31           +8,3 %
+   wti              60           +4,4 %
+
+   Positiv i 9 segmenter, negativ i 7
+
+==============================================================================================
+3. K3, DELT PAA MEDIANDATOEN
+==============================================================================================
+   Skille: 1996-01
+   Foer og med: n  434, median -0,6 %
+   Etter:       n  433, median +3,1 %
+
+==============================================================================================
+4. K4, SEGMENTENE DELT ALFABETISK I TO
+==============================================================================================
+   Gruppe A (aluminium, bly, brent, gold, henryhub, jernmalm, kakao, kobber, kull): n 376, median +2,7 %
+   Gruppe B (resten): n 491, median -1,1 %
+
+==============================================================================================
+5. DOM, etter kriteriene som sto foer kjoering
+==============================================================================================
+   K1  IKKE OPPFYLT  samlet meravkastning minst +3 pp: -0,0 pp
+   K2  OPPFYLT      flertall av segmentene positive: 9 mot 7
+   K3  IKKE OPPFYLT  positiv i begge tidshalvdeler: -0,6 og +3,1
+   K4  IKKE OPPFYLT  positiv i begge segmenthalvdeler: +2,7 og -1,1
+
+   DOM: FORKASTET.
+   Midtgruppens fortrinn overlever ikke kontrollen. Saken er slutt, og
+   funnet fra vedvarenhetssonden skal ikke brukes til noe.
+
+   Framoverkastene overlapper, saa observasjonene er ikke uavhengige.
+   Ingen p-verdi er regnet, med vilje. Sonden maaler raavaren, ikke papirene.
