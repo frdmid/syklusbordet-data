@@ -1,0 +1,48 @@
+REGELFAMILIEN, protokoll_ad_regimer.md §3 til §7, kjoert 23.12.2026 15:34 norsk tid
+Kriteriene og parametrene sto i protokollen foer kjoeringen.
+Championens fryste filer er uberoert.
+
+/home/user/syklusbordet-data/sonde_kjor_ad_regimer_fase2.py:197: RuntimeWarning: Mean of empty slice
+  kurv = np.nanmean(fram, axis=1)
+Panel: 803 maaneder x 18 segmenter
+Tidssplitt ved 2000-01: 480 tidlige, 323 sene maaneder
+   R0 ferdig
+   RA ferdig
+   R1 ferdig
+   R2 ferdig
+   R3 ferdig
+
+==============================================================================================
+1. HOVEDTABELL: rangkorrelasjon mot meravkastning 24 mnd fram
+==============================================================================================
+   regel      alle   sett A   sett B  foer 2000   fra 2000
+   R0       +0,208   +0,156   +0,267     +0,218     +0,228
+   RA       +0,298   +0,243   +0,361     +0,290     +0,315
+   R1       +0,215   +0,156   +0,281     +0,211     +0,211
+   R2       +0,180   +0,150   +0,214     +0,182     +0,180
+   R3       +0,151   +0,103   +0,207     +0,138     +0,180
+
+==============================================================================================
+2. DIFFERANSE MOT R0 (positiv betyr bedre enn dagens metode)
+==============================================================================================
+   regel    sett A   sett B  foer 2000   fra 2000   B1-B3
+   RA       +0,087   +0,094     +0,073     +0,087   KLARTE
+   R1       +0,001   +0,014     -0,007     -0,017   B1 B2 B3
+   R2       -0,006   -0,053     -0,036     -0,048   B1 B2 B3
+   R3       -0,053   -0,060     -0,080     -0,048   B1 B2 B3
+
+==============================================================================================
+3. METNINGSDIAGNOSE (sekundaer, avgjoer ingenting)
+==============================================================================================
+   regel    andel over 95    lengste strekk over 95
+   R0              11,5 %                    73 mnd
+   RA              11,0 %                    43 mnd
+   R1              11,5 %                    50 mnd
+   R2               6,3 %                    28 mnd
+   R3               7,8 %                    24 mnd
+
+==============================================================================================
+4. DOM, etter beslutningsreglene i protokollen §7
+==============================================================================================
+   KLARTE B1 til B3: RA. C1 maa kjoeres for disse
+   foer noen konklusjon. Det gjoeres i en egen kjoering.

@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 23.12.2026 15:31.
+Sist oppdatert 23.12.2026 15:38.
 
 - **CHALLENGER FOR INDEKSENES D OG NY GRAF I DASHBORDET, 15.12.2026.**
   (Frodes bestillinger: «Lag en Challenger for D med 24 måneders holdetid»
@@ -1008,6 +1008,55 @@ For Cowork: ingenting å gjøre. Indikatoren er ikke koblet til ukentlig kjørin
 eller dashbordet; Frode avgjør om den skal dit.
 
 ---
+### 23.12.2026 15:38, Claude Code (Syklusbord-økten)
+
+**REGELFAMILIEN KJØRT: INGEN REGEL FORETREKKES. R0 STÅR.**
+`sonde_kjor_ad_regimer_fase2.py`, protokoll §3 til §7. Både Frodes idé om
+regimeforankring og min BOCPD-variant er forkastet av egne kriterier.
+
+| Regel | Alle | Sett A | Sett B | Før 2000 | Fra 2000 |
+|---|---|---|---|---|---|
+| R0, dagens | +0,208 | +0,156 | +0,267 | +0,218 | +0,228 |
+| **RA, ingen detrending** | **+0,298** | +0,243 | +0,361 | +0,290 | +0,315 |
+| R1, rullende 20 år | +0,215 | +0,156 | +0,281 | +0,211 | +0,211 |
+| R2, regimeforankret K 3,0 | +0,180 | +0,150 | +0,214 | +0,182 | +0,180 |
+| R3, BOCPD λ 120 | +0,151 | +0,103 | +0,207 | +0,138 | +0,180 |
+
+**R2 og R3 er DÅRLIGERE enn dagens metode** på primærmålet, R3 dårligst av
+alle fem. Men metningsdiagnosen viser at de gjør jobben de ble foreslått for:
+andel over 95 faller fra 11,5 % til 6,3 og 7,8 %, og lengste sammenhengende
+strekk fra 73 måneder til 28 og 24. **Å fjerne metningen koster prediktiv
+kraft.** Det er funnets mest nyttige setning.
+
+**RA klarte B1 til B3** og slo R0 med +0,087 til +0,094 i begge sett og begge
+tidshalvdeler. Det så ut som at detrendingen er aktivt skadelig.
+
+**Men B4 falt, og kontrollen snudde konklusjonen.** Blokk-bootstrapen gir RA
+minus R0 på **median +0,114**, med 5 til 95 % fra +0,058 til +0,174. Den ekte
+differansen er **+0,090**, altså innenfor båndet og under medianen. Fortrinnet
+rå A har over detrendet A er **mekanisk**: det er hva en hvilken som helst
+serie med samme volatilitetsklynging gir, og de ekte dataene viser litt
+mindre av det enn tilfeldigheten. Uten C1 ville konklusjonen blitt «dropp
+detrendingen», som er en stor, dyr og gal beslutning.
+
+**Viktig begrensning:** protokollen målte Ad som kontinuerlig skår, ikke som
+porten bordet faktisk bruker (rå A over 80 OG Ad over 80). Dette sier derfor
+ikke at bordets Ad-port er verdiløs. Det sier at ingen detrendingsvariant slår
+dagens som skår, og at rå A sitt tilsynelatende fortrinn er mekanisk.
+
+BOCPD-implementasjonen er testet på syntetisk serie med kjente brudd: fant
+bruddet ved t=200 nøyaktig, og et middelskift mindre enn ett standardavvik ved
+t=400 med 13 observasjoners forsinkelse. Gamma-konstantene i Student-t måtte
+med; de kanselerer ikke på tvers av løpelengder.
+
+Filer: `sonde_kjor_ad_regimer_fase2.py` (ny),
+`sonder/sonde_kjor_ad_regimer_fase2.txt` (ny), `sonder_ferdige.txt`,
+`notater/LOGG.md`.
+For Cowork: ingenting å gjøre. Championen er uberørt, og skal forbli det:
+undersøkelsen ga ingen grunn til å endre noe.
+
+---
+
 ### 23.12.2026 15:31, Claude Code (Syklusbord-økten)
 
 **TEST NULL BESTÅTT: Ad predikerer som kontinuerlig skår.**
