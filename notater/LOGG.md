@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 23.12.2026 16:24.
+Sist oppdatert 23.12.2026 16:29.
 
 - **CHALLENGER FOR INDEKSENES D OG NY GRAF I DASHBORDET, 15.12.2026.**
   (Frodes bestillinger: «Lag en Challenger for D med 24 måneders holdetid»
@@ -1008,6 +1008,45 @@ For Cowork: ingenting å gjøre. Indikatoren er ikke koblet til ukentlig kjørin
 eller dashbordet; Frode avgjør om den skal dit.
 
 ---
+### 23.12.2026 16:29, Claude Code (Syklusbord-økten)
+
+**DASHBORDET OPPDATERT (VERSJON 93). INGEN ANBEFALT VEKT, OG DET ER MÅLT.**
+Frodes bestilling: «Publiser nå. Legg til anbefaling om vekt der det er
+forsvarlig.»
+
+**Svaret er at det ikke er forsvarlig noe sted, heller ikke for S&P.** Jeg kjørte
+kontrollen jeg burde kjørt i morges: trekk vektene om på slump, så
+eksponeringen er den samme og bare **timingen** ødelegges.
+
+| | Vektet | Kjøp og hold | Slump (2000 trekk) |
+|---|---|---|---|
+| Største fall | **41 %** | 53 % | median 44 %, bånd **36 til 54** |
+| Avkastning per år | 9,3 % | 9,2 % | |
+
+**De ekte 41 % ligger inne i slumpens eget bånd.** Fallet blir mindre fordi
+regelen holder mindre aksjer, full vekt bare 54 % av månedene og halv vekt
+42 %, ikke fordi den treffer. Den er også ustabil: 1985-2005 gir 41 mot 46 % og
+**koster** avkastning (8,1 mot 9,7 % i året), mens 2006-2026 gir 28 mot 53 %.
+
+Det var mitt eget forslag fra i formiddag som falt. Feltet viser derfor ingen
+vekt for noe marked, og begrunnelsen står synlig på dashbordet under tabellen,
+ikke bare i koden.
+
+**Publisering.** Kontrollerte først at repoet var foran artifacten: live versjon
+var fra 15.12. kl. 15:42, og eneste endring på `dashbord/index.html` siden er
+min i dag, så ingenting fra Cowork gikk tapt. Kontrolløren grønn før
+publisering. Dashbordet er nå **versjon 93**.
+
+Siden leser databasen, ikke `data.json`, så feltet ville stått skjult til
+onsdag. `marked/tilstand` er derfor skrevet til databasen nå (versjon 1), og
+feltet står på bordet med en gang. Onsdagsrutinen overskriver det med ferske
+tall av seg selv.
+
+Filer: `kontekst_tilstand.py`, `dashbord/index.html`, `notater/LOGG.md`.
+For Cowork: dashbordet er på versjon 93. Hent den før du endrer noe der.
+
+---
+
 ### 23.12.2026 16:24, Claude Code (Syklusbord-økten)
 
 **TILSTANDSFELTET ØVERST I DASHBORDET, OG RYTMEANALYSEN PÅ 30 PROSENT.** To
