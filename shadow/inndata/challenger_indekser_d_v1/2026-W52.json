@@ -1,0 +1,10 @@
+{
+ "run_id": "challenger_indekser_d_v1|2026-W52|2026-12-23 05:53:18",
+ "filer_git_blob_sha": {
+  "serier/indekser_d.json": "26ac0d6efb71a7ffea3f751e29fe188e8358e968",
+  "shadow/snapshots/champion_v1_1/2026-W52.csv": "f6b1dfd346cbad7efc7d66e9c792aa588f471a60"
+ },
+ "kodefiler_sha256": {
+  "challengers/indekser_d.py": "63c9d1ba2f490d53302abfec204e1e3719c9dda9bbee3a0bc5244a4048ac1c4a"
+ }
+}
