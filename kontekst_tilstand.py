@@ -222,16 +222,10 @@ def beregn(priser_tekst, note=print):
                    "det samme på begge skalaer. Beinet regnes fra måneden "
                    "vendingen ble bekreftet, ikke fra ytterpunktet selv: det "
                    "er det et kausalt mål kan vite.",
-        "ingen_vekt": "Det er målt, ikke antatt. "
-                      "Mønsteret bak en vektregel besto bare for S&P av ni "
-                      "markeder i fire aktivaklasser; for råvarer er fortegnet "
-                      "motsatt, olje gir +41 % etter et langt fall. Og S&P "
-                      "består ikke den avgjørende kontrollen: trekker man "
-                      "vektene om på slump, så eksponeringen er den samme og "
-                      "bare timingen ødelegges, ligger det ekte største fallet "
-                      "på 41 % inne i slumpens eget bånd på 36 til 54 %. "
-                      "Fallet blir mindre fordi regelen holder mindre aksjer, "
-                      "ikke fordi den treffer.",
+        # Feltet hadde 23.12.2026 en lang begrunnelse for hvorfor det ikke gir
+        # noen vekt. Frode ba om at den ble tatt ut samme dag. Begrunnelsen og
+        # tallene staar i filhodet over og i notater/LOGG.md; de er ikke borte,
+        # de staar bare ikke paa bordet.
         "kilder": "S&P 500 og Oslo OBX: Yahoo. Gull: bordets egen serie "
                   "priser_mnd.csv, fordi GC=F har 44 hull.",
     }

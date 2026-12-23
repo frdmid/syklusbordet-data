@@ -1217,7 +1217,6 @@ function visTilstand(t){
     + t.markeder.map(m => `<div class="ts-rad">
         <div class="ts-mk">${m.marked}<span>${fmt(m.kurs, 0)} · ${monthLbl(m.siste)}</span></div>
         ${celle(m.syklus, "Syklus")}${celle(m.kort, "Kort sikt")}</div>`).join("")
-    + (t.ingen_vekt ? `<p class="ts-sub" style="margin:10px 0 0"><b>Ingen anbefalt vekt.</b> ${t.ingen_vekt}</p>` : "")
     + `<details><summary>Hvordan feltet er laget</summary><p>${t.merknad || ""}</p>
         <p>${t.kilder || ""}</p>
         <p>Oppdatert ${t.oppdatert_norsk || t.oppdatert || "–"} norsk tid.</p></details>`;

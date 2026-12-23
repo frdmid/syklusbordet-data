@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 23.12.2026 16:29.
+Sist oppdatert 23.12.2026 16:33.
 
 - **CHALLENGER FOR INDEKSENES D OG NY GRAF I DASHBORDET, 15.12.2026.**
   (Frodes bestillinger: «Lag en Challenger for D med 24 måneders holdetid»
@@ -1008,6 +1008,28 @@ For Cowork: ingenting å gjøre. Indikatoren er ikke koblet til ukentlig kjørin
 eller dashbordet; Frode avgjør om den skal dit.
 
 ---
+### 23.12.2026 16:33, Claude Code (Syklusbord-økten)
+
+**VEKTTEKSTEN TATT UT AV FELTET (VERSJON 94).** Frodes bestilling: «Slett den
+lange teksten om vektene du la inn nå.»
+
+Den lange begrunnelsen for hvorfor feltet ikke gir noen vekt, lagt inn 16:29,
+er fjernet fra dashbordet. Feltet viser nå bare tabellen og «Hvordan feltet er
+laget».
+
+Begrunnelsen og tallene er ikke borte, de står bare ikke på bordet: de ligger i
+filhodet til `kontekst_tilstand.py` og i innslaget 16:29 under. Feltet gir
+fortsatt ingen vekt for noe marked, og merkelappen «kontekst, ikke signal» står
+i overskriften som før.
+
+`ingen_vekt` er tatt ut av både modulen og dokumentet i databasen
+(`marked/tilstand` versjon 2). Dashbordet er **versjon 94**.
+
+Filer: `kontekst_tilstand.py`, `dashbord/index.html`, `notater/LOGG.md`.
+For Cowork: dashbordet er på versjon 94.
+
+---
+
 ### 23.12.2026 16:29, Claude Code (Syklusbord-økten)
 
 **DASHBORDET OPPDATERT (VERSJON 93). INGEN ANBEFALT VEKT, OG DET ER MÅLT.**
