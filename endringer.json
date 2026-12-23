@@ -1,100 +1,100 @@
 {
  "id": "endringer",
  "uke": {
-  "forrige_dato": "2026-12-09 08:17",
-  "ny_dato": "2026-12-16 05:51",
-  "forrige": "2026-W50",
-  "ny": "2026-W51",
+  "forrige_dato": "2026-12-16 05:51",
+  "ny_dato": "2026-12-23 05:53",
+  "forrige": "2026-W51",
+  "ny": "2026-W52",
   "topp": [
    {
     "segment": "Marked",
     "felt": "VIX",
-    "gammel": 21.83,
-    "ny": 25.4,
-    "endring_pst": 16.4,
+    "gammel": 25.4,
+    "ny": 17.35,
+    "endring_pst": -31.7,
     "poeng": null,
-    "vekt": 16.4
-   },
-   {
-    "segment": "Råolje (WTI)",
-    "felt": "Kapitulasjon D",
-    "gammel": 11.3,
-    "ny": 22.5,
-    "endring_pst": 99.1,
-    "poeng": 11.2,
-    "vekt": 11.2
-   },
-   {
-    "segment": "Naturgass Europa",
-    "felt": "Kapitulasjon D",
-    "gammel": 12.9,
-    "ny": 23.8,
-    "endring_pst": 84.5,
-    "poeng": 10.9,
-    "vekt": 10.9
-   },
-   {
-    "segment": "Oljeservice (boring)",
-    "felt": "Kapitulasjon D",
-    "gammel": 20.6,
-    "ny": 30.6,
-    "endring_pst": 48.5,
-    "poeng": 10.0,
-    "vekt": 10.0
-   },
-   {
-    "segment": "Råolje (Brent)",
-    "felt": "Kapitulasjon D",
-    "gammel": 13.5,
-    "ny": 22.8,
-    "endring_pst": 68.9,
-    "poeng": 9.3,
-    "vekt": 9.3
-   },
-   {
-    "segment": "Gull",
-    "felt": "COT-persentil",
-    "gammel": 35.3,
-    "ny": 44.2,
-    "endring_pst": 25.2,
-    "poeng": 8.9,
-    "vekt": 8.9
+    "vekt": 31.7
    },
    {
     "segment": "Suezmax (5 år)",
     "felt": "Kapitulasjon D",
-    "gammel": 2.5,
-    "ny": 11.3,
-    "endring_pst": 352.0,
-    "poeng": 8.8,
-    "vekt": 8.8
+    "gammel": 11.3,
+    "ny": 3.0,
+    "endring_pst": -73.5,
+    "poeng": -8.3,
+    "vekt": 8.3
    },
    {
-    "segment": "Naturgass US (Henry Hub)",
+    "segment": "Oljeservice (boring)",
     "felt": "Kapitulasjon D",
-    "gammel": 27.0,
-    "ny": 35.4,
-    "endring_pst": 31.1,
-    "poeng": 8.4,
-    "vekt": 8.4
+    "gammel": 30.6,
+    "ny": 23.2,
+    "endring_pst": -24.2,
+    "poeng": -7.4,
+    "vekt": 7.4
+   },
+   {
+    "segment": "VLCC (5 år)",
+    "felt": "Kapitulasjon D",
+    "gammel": 8.0,
+    "ny": 1.2,
+    "endring_pst": -85.0,
+    "poeng": -6.8,
+    "vekt": 6.8
+   },
+   {
+    "segment": "Palmeolje",
+    "felt": "COT-persentil",
+    "gammel": 20.5,
+    "ny": 14.1,
+    "endring_pst": -31.2,
+    "poeng": -6.4,
+    "vekt": 6.4
+   },
+   {
+    "segment": "Naturgass Europa",
+    "felt": "Kapitulasjon D",
+    "gammel": 23.8,
+    "ny": 18.3,
+    "endring_pst": -23.1,
+    "poeng": -5.5,
+    "vekt": 5.5
+   },
+   {
+    "segment": "Laks (sesongjustert)",
+    "felt": "Kapitulasjon D",
+    "gammel": 49.0,
+    "ny": 53.6,
+    "endring_pst": 9.4,
+    "poeng": 4.6,
+    "vekt": 4.6
+   },
+   {
+    "segment": "Gull",
+    "felt": "COT-persentil",
+    "gammel": 44.2,
+    "ny": 48.7,
+    "endring_pst": 10.2,
+    "poeng": 4.5,
+    "vekt": 4.5
    },
    {
     "segment": "Kobber",
     "felt": "COT-persentil",
-    "gammel": 19.2,
-    "ny": 27.6,
-    "endring_pst": 43.8,
-    "poeng": 8.4,
-    "vekt": 8.4
+    "gammel": 27.6,
+    "ny": 23.1,
+    "endring_pst": -16.3,
+    "poeng": -4.5,
+    "vekt": 4.5
    },
    {
-    "segment": "Gull",
-    "felt": "Kapitulasjon D",
-    "gammel": 56.8,
-    "ny": 63.7,
-    "endring_pst": 12.1,
-    "poeng": 6.9,
-    "vekt": 6.9
+    "segment": "Kakao",
+    "felt": "COT-persentil",
+    "gammel": 5.8,
+    "ny": 1.9,
+    "endring_pst": -67.2,
+    "poeng": -3.9,
+    "vekt": 3.9
    }
   ],
   "skifter": []
