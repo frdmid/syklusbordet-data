@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 23.12.2026 10:25.
+Sist oppdatert 23.12.2026 10:27.
 
 - **CHALLENGER FOR INDEKSENES D OG NY GRAF I DASHBORDET, 15.12.2026.**
   (Frodes bestillinger: «Lag en Challenger for D med 24 måneders holdetid»
@@ -894,7 +894,54 @@ bør rettes før noen kjører en sonde på uranprisen.
 Filer: `notater/2026-12-23_uran_vurdert.md` (ny), `notater/LOGG.md`.
 For Cowork: ingenting å gjøre.
 
+---### 23.12.2026 10:27, Claude Code (Syklusbord-økten)
+
+**VEDVARENHET I DETRENDET A: MÅLT, OG HYPOTESEN MIN ER FORKASTET.**
+`sonde_kjor_vedvarenhet.py`, Frodes bestilling 23.12.2026. Kriteriene sto i
+filen før kjøring.
+
+Bakgrunnen var at `sonde_kjor_trendvindu` samme dag felte dom etter ANDEL
+måneder og frikjente metoden, mens oljeservice skilte seg ut på noe
+kriteriene ikke målte: en pågående rekke på 135 måneder over 80. Jeg skrev da
+at vedvarenhet, ikke andel, trolig er det som skiller, og at en senere sonde
+burde forhåndsregistrere på det. Denne sonden gjorde det, og **svaret er nei.**
+
+**Begge kriteriene falt, og det ene med motsatt fortegn.** Over 12 måneder er
+medianavkastningen etter en FERSK kryssing −3,0 prosent, etter en GAMMEL
+rekke +1,8. Fersk er altså 4,8 prosentpoeng DÅRLIGERE, ikke bedre. Per segment
+er fersk bedre i bare 2 av 10. Over 24 måneder snur fortegnet til +2,7
+prosentpoeng i ferskens favør, men det er under kravet på 5 som sto på
+forhånd.
+
+**Konsekvens: oljeservice sin 135-månedersrekke er ikke bevis for at målet har
+blitt dårligere.** Lengden på en rekke varsler ikke noe om råvarens egen
+avkastning. Min formulering 23.12 om at vedvarenhet var «det som skiller
+oljeservice ut», var en observasjon om fordelingen, ikke om prediksjon, og den
+holder ikke som argument for at målet er ødelagt.
+
+Men merk skillet: trendvindusonden viste at Ad er METTET for oljeservice,
+altså at målet ikke skiller innenfor sin egen fordeling. Denne sonden viser at
+metningen ikke varsler dårligere avkastning. Begge kan være sanne. Et mål kan
+slutte å skille uten at det koster penger, fordi tokomponentkravet fanger det
+uansett: bunnsonen for oljeservice har aldri stått på.
+
+**ET FUNN SOM IKKE VAR FORHÅNDSREGISTRERT, og som derfor ikke teller:** den
+midterste gruppen, måned 7 til 24 i en rekke, er best på begge horisonter,
+med median +5,4 og +12,3 prosent og 61 prosent opp. Både ferske og gamle
+rekker er svakere. Det er ikke testet, det er sett i de samme dataene som
+produserte det, og det skal ikke brukes før en egen sonde har
+forhåndsregistrert på det.
+
+Grunnlaget er tynt og overlappende: framoverkastene fra nabomåneder deler
+perioder, og flere segmenter har få uavhengige rekker. Ingen p-verdi er
+regnet, med vilje. Sonden måler råvaren, ikke papirene.
+
+Filer: `sonde_kjor_vedvarenhet.py` (ny), `sonder/sonde_kjor_vedvarenhet.txt`
+(ny), `sonder_ferdige.txt`, `notater/LOGG.md`.
+For Cowork: ingenting å gjøre. Championen er uendret.
+
 ---
+
 ### 23.12.2026 10:25, Claude Code (Syklusbord-økten)
 
 **KILDEKOLONNEN I `uran_futures_uke.csv` ER PÅ PLASS.** Gjennomgangen
