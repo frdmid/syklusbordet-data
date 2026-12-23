@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 23.12.2026 10:36.
+Sist oppdatert 23.12.2026 15:07.
 
 - **CHALLENGER FOR INDEKSENES D OG NY GRAF I DASHBORDET, 15.12.2026.**
   (Frodes bestillinger: «Lag en Challenger for D med 24 måneders holdetid»
@@ -972,6 +972,44 @@ startdato, ikke en omvekting av Championen, og det opplagte kandidatsignalet
 (aktivitetsbunner) er allerede testet uten funn.
 
 Filer: `notater/LOGG.md`. Ingenting annet er endret.
+For Cowork: ingenting å gjøre.
+
+---
+### 23.12.2026 15:07, Claude Code (Syklusbord-økten)
+
+**REGIMEFORANKRET DETRENDING MÅLT: VESENTLIG HISTORISK, NULL I DAG.**
+`sonde_kjor_regimeforankret_ad.py`, Frodes idé 23.12.2026: la detrendingen
+nullstilles ved hvert brudd og bygge historikk så lenge regimet varer, i
+stedet for én rett linje gjennom hele historien. Kausal bruddregel: brudd når
+residualet overstiger K ganger regimets egen spredning. Kaldstart under 36
+måneder faller tilbake på dagens metode.
+
+| K | Bunnsone ulik | Segmenter som endrer dom i dag |
+|---|---|---|
+| 2,5 | 8,46 % | 0 |
+| 3,0 | 6,97 % | 0 |
+| 4,0 | 4,33 % | 0 |
+
+Kriteriet V1 (minst 5 prosent) er oppfylt ved K 2,5 og 3,0, så **historisk
+ville det endret beslutninger**. Men ingen segmenters dom endrer seg i dag, på
+noen K, akkurat som i trendvindusonden samme dag.
+
+**Den gjør jobben den ble foreslått for:** oljeservice går fra Ad 98 til 30
+ved K 2,5 og 34 ved K 3,0. Metningen forsvinner, fordi regimet nullstilles
+etter bruddet i 2014 i stedet for å måle mot en linje trukket gjennom det.
+Men segmentet får fortsatt ingen bunnsone, siden rå A aldri når 80.
+
+**Knotten er farlig følsom, og det er hovedinnvendingen.** Antall brudd
+svinger voldsomt med K: gull 8 brudd ved 2,5 og 0 ved 3,0, uran 12 ved 2,5 og
+0 ved 4,0. En modell bygget på dette trenger en prinsipiell bruddregel, for
+eksempel bayesiansk online changepoint med prior på regimelengde, ikke en
+terskel valgt i ettertid.
+
+Championen er uendret.
+
+Filer: `sonde_kjor_regimeforankret_ad.py` (ny),
+`sonder/sonde_kjor_regimeforankret_ad.txt` (ny), `sonder_ferdige.txt`,
+`notater/LOGG.md`.
 For Cowork: ingenting å gjøre.
 
 ---

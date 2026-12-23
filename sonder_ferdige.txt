@@ -129,3 +129,4 @@ sonde_kjor_indekser_d
 sonde_kjor_trendvindu
 sonde_kjor_vedvarenhet
 sonde_kjor_midtgruppen
+sonde_kjor_regimeforankret_ad

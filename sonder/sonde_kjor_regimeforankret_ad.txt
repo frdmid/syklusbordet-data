@@ -1,0 +1,86 @@
+SONDE: REGIMEFORANKRET DETRENDING, kjoert 23.12.2026 15:06 norsk tid
+Maaler om metoden endrer en BESLUTNING, ikke om den er bedre.
+Kriteriene sto i filen foer kjoering. Championen endres ikke.
+
+==================================================================================================
+1. HVOR OFTE NULLSTILLES REGIMET, OG HVOR LANGE BLIR DE?
+==================================================================================================
+   segment         mnd   K=2.5: brudd / median alder   K=3.0: brudd / median alder   K=4.0: brudd / median alder
+   aluminium       563                    8 / 34 mnd                    6 / 48 mnd                   0 / 282 mnd
+   bly             803                   5 / 107 mnd                   4 / 120 mnd                   1 / 201 mnd
+   brent           475                    7 / 35 mnd                    4 / 74 mnd                   1 / 157 mnd
+   gold            664                    8 / 48 mnd                   0 / 332 mnd                   0 / 332 mnd
+   henryhub        359                    5 / 36 mnd                   1 / 133 mnd                   0 / 180 mnd
+   jernmalm        203                    2 / 34 mnd                   0 / 102 mnd                   0 / 102 mnd
+   kakao           563                    9 / 31 mnd                   2 / 125 mnd                   0 / 282 mnd
+   kobber          803                   10 / 47 mnd                    6 / 76 mnd                   2 / 176 mnd
+   kull            323                    6 / 31 mnd                    3 / 41 mnd                   0 / 162 mnd
+   laks            251                    2 / 49 mnd                   0 / 126 mnd                   0 / 126 mnd
+   nikkel          563                   10 / 31 mnd                    6 / 42 mnd                   1 / 187 mnd
+   oljeservice     492                    7 / 49 mnd                    2 / 82 mnd                   1 / 123 mnd
+   palmeolje       803                   17 / 24 mnd                    6 / 82 mnd                   1 / 240 mnd
+   sink            803                    8 / 64 mnd                    5 / 73 mnd                   2 / 134 mnd
+   tinn            803                    9 / 68 mnd                    5 / 78 mnd                   2 / 134 mnd
+   ttf             323                    5 / 29 mnd                    2 / 62 mnd                   0 / 162 mnd
+   uran            467                   12 / 19 mnd                    6 / 50 mnd                   0 / 234 mnd
+   wti             491                    5 / 41 mnd                    4 / 70 mnd                   0 / 246 mnd
+
+==================================================================================================
+2. ENDRER BUNNSONEN SEG? (raa A >= 80 OG detrendet A >= 80)
+==================================================================================================
+   segment        maalte mnd    K=2.5 ulik    K=3.0 ulik    K=4.0 ulik
+   aluminium             504            48            50             0
+   bly                   744            91            89             0
+   brent                 416            13            11             0
+   gold                  605            71             0             0
+   henryhub              300            37             6             0
+   jernmalm              144             0             0             0
+   kakao                 504            22            16             0
+   kobber                744            94            50            34
+   kull                  264             0             0             0
+   laks                  192             2             0             0
+   nikkel                504            26            32            28
+   oljeservice           433             0             0             0
+   palmeolje             744            74           101            82
+   sink                  744           117           121           126
+   tinn                  744           114           105           106
+   ttf                   264             0             0             0
+   uran                  408             9             8             0
+   wti                   432            17            17             0
+
+   SUM                  8690           735           606           376
+   andel                            8,46 %        6,97 %        4,33 %
+
+==================================================================================================
+3. ENDRER DOMMEN I DAG SEG? (siste maaned i serien)
+==================================================================================================
+   segment         raa A  Ad i dag    K=2.5    K=3.0    K=4.0   endring i dom?
+   aluminium          49        16       29       28       16
+   bly                66        64       95       90       91
+   brent              26        60       51       51       51
+   gold                2         6        6        6        6
+   henryhub           85        51       51       32       51
+   jernmalm           84        70       41       70       70
+   kakao              22        11       66       11       11
+   kobber              9         8       10       10        6
+   kull               23        67       67       16       67
+   laks               50        65       27       65       65
+   nikkel             68        79       79       26       75
+   oljeservice        46        98       30       34       30
+   palmeolje          64        20       31       25       25
+   sink               16        17       17       17       17
+   tinn               15         7       33       33       32
+   ttf                 5         7       22       23        7
+   uran                9        28       21       28       28
+   wti                36        75       62       62       75
+
+==================================================================================================
+4. DOM, etter kriteriene som sto foer kjoering
+==================================================================================================
+   K=2,5:  V1 bunnsone ulik i 8,46 % (OPPFYLT),  V2 0 segmenter endrer dom i dag (under 2)
+   K=3,0:  V1 bunnsone ulik i 6,97 % (OPPFYLT),  V2 0 segmenter endrer dom i dag (under 2)
+   K=4,0:  V1 bunnsone ulik i 4,33 % (under 5 %),  V2 0 segmenter endrer dom i dag (under 2)
+
+   DOM: ENDRINGEN ER VESENTLIG. Regimeforankret detrending ville faktisk
+   endret beslutninger. Det betyr IKKE at den er bedre. Neste steg maatte
+   vaere en Challenger med egen startdato, ikke en endring av Championen.
