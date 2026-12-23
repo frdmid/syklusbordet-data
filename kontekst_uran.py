@@ -27,6 +27,23 @@
 # spot, ikke futures; kontrollen i uran_kilde.py sammenligner med Camecos spot
 # og blir ikke daarligere av det.
 #
+# KILDEKOLONNE FRA 23.12.2026 (gjennomgangen 11.11.2026, punkt 11: bruddet
+# boer staa som en kolonne, saa en senere sonde ikke blander de to). Fila har
+# naa tre kolonner: dato, uxc2, kilde. Kilden er fylt bakover etter de
+# dokumenterte grensene over:
+#   uxc_fut2   til og med 2026-09-20: UxC-futures, NEST naermeste kontrakt,
+#              lastet opp for haand 24.09.2026.                  946 rader
+#   uxf_fut1   2026-10-11 og 2026-10-18: Yahoo UX=F, NAERMESTE
+#              kontrakt. Uken 2026-10-25 mangler: UX=F sto stille.  2 rader
+#   sprott     fra 2026-11-01: Sprott Physical Uranium Trust,
+#              sammensatt SPOT (TradeTech, UxC, Platts, Numerco).  8 rader
+# Merk at de to ytterpunktene ikke maaler det samme: uxc_fut2 er en
+# futureskontrakt, sprott er spot. Det er nettopp derfor kolonnen finnes.
+#
+# KOLONNEN SKAL ALLTID STAA SIST. uran_kilde.py (hashet av Championen) leser
+# fila med iloc[:, :2] og helse.py med split(",")[0]. Begge taaler en kolonne
+# bakerst og ingen av dem taaler en ny kolonne foran verdien.
+#
 # I tillegg (19.10.2026) skrives uran_kontrakt.json: spot og langsiktig
 # kontraktspris fra Camecos side, forskjellen (spot / kontrakt - 1) med
 # persentil mot egen historikk fra 1996, og de siste 60 maanedene til
@@ -41,8 +58,11 @@
 import datetime as dt
 import json
 import time
+from zoneinfo import ZoneInfo
+
 import requests
 
+OSLO = ZoneInfo("Europe/Oslo")
 FIL = "uran_futures_uke.csv"
 SYM = "UX=F"
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
@@ -82,14 +102,19 @@ def sprott_spot(forrige=None):
 
 
 def siste_notering(forrige=None):
-    """Sprott foerst, Yahoo (UX=F) hvis Sprott ikke svarer eller er eldre."""
+    """Sprott foerst, Yahoo (UX=F) hvis Sprott ikke svarer eller er eldre.
+    Returnerer (pris, dato, kilde), der kilde er "sprott" eller "uxf_fut1".
+    Kilden foelger med fordi de to ikke maaler det samme: Sprott er en
+    sammensatt SPOT, UX=F er en FUTURESKONTRAKT. Se kildekolonnen under."""
     kand = []
     try:
-        kand.append(sprott_spot(forrige))
+        p, d = sprott_spot(forrige)
+        kand.append((p, d, "sprott"))
     except Exception:
         pass
     try:
-        kand.append(yahoo_notering())
+        p, d = yahoo_notering()
+        kand.append((p, d, "uxf_fut1"))
     except Exception:
         pass
     if not kand:
@@ -112,12 +137,21 @@ def yahoo_notering():
     raise RuntimeError(f"Yahoo ga ingen notering for {SYM}")
 
 
-def oppdater(tekst, pris, dato):
-    """Ren funksjon: returnerer ny filtekst med raden for uken til dato."""
+def oppdater(tekst, pris, dato, kilde):
+    """Ren funksjon: returnerer ny filtekst med raden for uken til dato.
+
+    KILDEKOLONNEN STAAR SIST, OG DET ER ET KRAV, IKKE EN SMAKSSAK.
+    uran_kilde.py (en av Championens 16 hashede filer) leser fila med
+    pd.read_csv(...).iloc[:, :2], og helse.py med l.split(",")[0]. Begge
+    taaler en kolonne lagt til BAKERST og ingen av dem taaler en kolonne satt
+    inn foer verdien. Flytt den aldri, og sett aldri inn en ny kolonne foran
+    den."""
     sondag = dato - dt.timedelta(days=(dato.weekday() + 1) % 7)
     linjer = tekst.strip().splitlines()
     hode, rader = linjer[0], linjer[1:]
-    ny = f"{sondag.isoformat()},{round(pris, 2)}"
+    if hode.count(",") < 2:                   # fil fra foer 23.12.2026
+        hode = hode + ",kilde"
+    ny = f"{sondag.isoformat()},{round(pris, 2)},{kilde}"
     if rader and rader[-1].split(",")[0] == sondag.isoformat():
         rader[-1] = ny
     elif rader and rader[-1].split(",")[0] > sondag.isoformat():
@@ -158,7 +192,9 @@ def kontrakt(html=None, idag=None):
         s = df.spread
         siste = df.index[-1]
         k12 = df.kontrakt.get(siste - 12)
-        return {"id": "uran_kontrakt", "laget": str(idag or dt.date.today()), "mnd": str(siste),
+        # Norsk dato, ikke maskinens (prosjektets tidsregel).
+        return {"id": "uran_kontrakt", "laget": str(idag or dt.datetime.now(OSLO).date()),
+                "mnd": str(siste),
                 "spot": round(float(df.spot.iloc[-1]), 2), "kontrakt": round(float(df.kontrakt.iloc[-1]), 2),
                 "spread_pst": round(float(s.iloc[-1]), 1),
                 "spread_pctl": round(float((s <= s.iloc[-1]).mean() * 100), 0),
@@ -190,18 +226,19 @@ def kjor(lager, note=print):
             forrige = float(t.strip().splitlines()[-1].split(",")[1])
         except Exception:
             forrige = None
-        pris, dato = siste_notering(forrige)
-        if (dt.date.today() - dato).days > 10:
+        pris, dato, kilde = siste_notering(forrige)
+        # Norsk dato, ikke maskinens: date.today() er forbudt i prosjektet.
+        if (dt.datetime.now(OSLO).date() - dato).days > 10:
             raise RuntimeError(f"notering fra {dato} er for gammel")
-        ny = oppdater(t, pris, dato)
+        ny = oppdater(t, pris, dato, kilde)
         if ny != t:
             lager.erstatt(FIL, ny, sha)
-        note(f"   kontekst {FIL}: {dato} {pris}")
+        note(f"   kontekst {FIL}: {dato} {pris} ({kilde})")
     except Exception as e:
         note(f"   kontekst {FIL} feilet: {type(e).__name__}: {str(e)[:80]}")
 
 
 if __name__ == "__main__":
-    p, d = siste_notering()
-    print(p, d)
-    print(oppdater(open(FIL, encoding="utf-8").read(), p, d).strip().splitlines()[-3:])
+    p, d, k = siste_notering()
+    print(p, d, k)
+    print(oppdater(open(FIL, encoding="utf-8").read(), p, d, k).strip().splitlines()[-3:])

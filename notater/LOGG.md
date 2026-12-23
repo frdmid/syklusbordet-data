@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 23.12.2026 10:19.
+Sist oppdatert 23.12.2026 10:25.
 
 - **CHALLENGER FOR INDEKSENES D OG NY GRAF I DASHBORDET, 15.12.2026.**
   (Frodes bestillinger: «Lag en Challenger for D med 24 måneders holdetid»
@@ -893,6 +893,50 @@ bør rettes før noen kjører en sonde på uranprisen.
 
 Filer: `notater/2026-12-23_uran_vurdert.md` (ny), `notater/LOGG.md`.
 For Cowork: ingenting å gjøre.
+
+---
+### 23.12.2026 10:25, Claude Code (Syklusbord-økten)
+
+**KILDEKOLONNEN I `uran_futures_uke.csv` ER PÅ PLASS.** Gjennomgangen
+11.11.2026 punkt 11 ba om den, og den manglet fortsatt. Fila har nå tre
+kolonner: `dato,uxc2,kilde`. De 956 radene er fylt bakover etter grensene som
+alt sto dokumentert i toppen av `kontekst_uran.py` og i loggen 04.11.2026:
+
+- `uxc_fut2`, 946 rader, til og med 2026-09-20: UxC-futures, NEST nærmeste
+  kontrakt, lastet opp for hånd 24.09.2026.
+- `uxf_fut1`, 2 rader, 2026-10-11 og 2026-10-18: Yahoo UX=F, NÆRMESTE
+  kontrakt. Uken 2026-10-25 mangler fordi UX=F sto stille.
+- `sprott`, 8 rader, fra 2026-11-01: Sprott Physical Uranium Trust,
+  sammensatt spot.
+
+Altså tre regimer, ikke to som gjennomgangen antydet. De to ytterpunktene
+måler heller ikke det samme: `uxc_fut2` er en futureskontrakt, `sprott` er
+spot.
+
+**DET KRITISKE: KOLONNEN MÅ ALLTID STÅ SIST.** `uran_kilde.py`, som er en av
+Championens 16 hashede filer, leser fila med `pd.read_csv(...).iloc[:, :2]`,
+og `helse.py` med `l.split(",")[0]`. Begge tåler en kolonne lagt til bakerst,
+og ingen av dem tåler en ny kolonne satt inn foran verdien. Dette står nå både
+i filhodet og i docstringen til `oppdater()`. **Sett aldri inn en kolonne
+foran `uxc2`.**
+
+Kontrollert før og etter: den fryste leseren gir 224 måneder og siste verdi
+89,8533 i begge tilfeller, og `pandas.Series.equals` er sann. `helse.py` gir
+samme siste dato. Ingen av de fryste filene er endret, og Championens hash er
+uberørt, slik filhodet alltid har sagt at den ville være.
+
+**`kontekst_uran.py` skriver kolonnen framover.** `siste_notering()` gir nå
+(pris, dato, kilde), så det logges hvilken kilde som faktisk svarte, ikke
+hvilken som skulle ha svart. `oppdater()` oppgraderer også en gammel
+tokolonners header automatisk.
+
+**To brudd på tidsregelen rettet i samme fil, begge forhåndseksisterende:**
+`dt.date.today()` i aldersvakten for noteringen og i feltet `laget` i
+`uran_kontrakt.json` er byttet til `dt.datetime.now(OSLO).date()`. Datoen
+dashbordet viser er dermed norsk, ikke maskinens.
+
+Filer: `uran_futures_uke.csv`, `kontekst_uran.py`, `notater/LOGG.md`.
+For Cowork: ingenting å gjøre. Ingen skår eller regel er endret.
 
 ---
 
