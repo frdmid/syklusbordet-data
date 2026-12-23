@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 23.12.2026 07:47.
+Sist oppdatert 23.12.2026 10:19.
 
 - **CHALLENGER FOR INDEKSENES D OG NY GRAF I DASHBORDET, 15.12.2026.**
   (Frodes bestillinger: «Lag en Challenger for D med 24 måneders holdetid»
@@ -851,7 +851,51 @@ Sist oppdatert 23.12.2026 07:47.
   02.12.2026 (`shadow_protokoll.py`). Se `notater/2026-11-11_prompt_forbedringer.md`.
 - **Eldre innslag:** `notater/logg/<år>-<mnd>.md`, en fil per måned.
 
+---### 23.12.2026 10:19, Claude Code (Syklusbord-økten)
+
+**URAN VURDERT MOT BORDET, nytt notat `notater/2026-12-23_uran_vurdert.md`.**
+Frode leste Goehring & Rozencwajg sitt kvartalsbrev for Q3 2026 (datert
+21.12.2026), der uran er den sterkeste anbefalingen, og ba om en vurdering
+mot bordet. Ingen skår, regel eller rutine er endret, og ingen beslutning er
+tatt.
+
+**Hovedfunn: begge har rett om hver sin ting, og det lar seg tallfeste.**
+Bordet har rett i at uran er historisk dyrt, 91. persentil av 467 måneder
+siden 1988, og det tallet er robust fordi det er rå A. Brevet har rett i at
+prisen ligger under insentivprisen, 98,50 i kontraktpris mot deres 112 til
+144. Bordet har ingen skår for insentivpris, og det er hele forskjellen
+mellom de to verktøyene.
+
+**Ett av brevets argumenter faller på bordets egne data.** De kaller
+spotrabatten mot kontraktprisen «considerable 10%». Bordet måler −8,9 prosent
+mot en historisk median på −11,2 siden 1996, altså 57. persentil. Rabatten er
+smalere enn normal. Det virkelig unormale var utgangen av 2023, da spot sto
+33,8 prosent OVER kontraktprisen.
+
+**Påstanden om billige aksjer er delt.** Forholdet aksje mot uranpris: de
+brede gruvene (URNM) i 13. persentil, altså billig, men Cameco i 89., altså
+dyr. Cameco har falt fra 1,42 i april til 0,73, men snittet 2016 til 2020 var
+0,33 til 0,42.
+
+**Der bordet er ENIG med brevet: tilbudssiden.** B2 er 73 med capex delt på
+avskrivninger på 1,18, en av de bedre tilbudsskårene på bordet, mot 0 for
+kobber og jernmalm.
+
+**Og uran er det mest vindusfølsomme segmentet i trendsonden fra i går:**
+detrendet A er 28 med voksende vindu, 7 med tjueårsvindu og 80 med
+tiårsvindu, største spredning av alle 18. Enhver påstand om at uran er billig
+mot trenden er et valg av periode. Rå A har ikke det problemet.
+
+**Kjent svakhet notert:** uranraden i `uran_futures_uke.csv` byttet fra
+futures til Sprott-spot 04.11, og kildekolonnen som gjennomgangen 11.11 ba om,
+er fortsatt ikke lagt inn. Gjelder ukesfila, ikke månedsserien brukt her, men
+bør rettes før noen kjører en sonde på uranprisen.
+
+Filer: `notater/2026-12-23_uran_vurdert.md` (ny), `notater/LOGG.md`.
+For Cowork: ingenting å gjøre.
+
 ---
+
 ### 23.12.2026 07:47, Claude Code (Syklusbord-økten)
 
 **TRENDVINDUET I DETRENDET A: MÅLT, OG METODEN STÅR.**
