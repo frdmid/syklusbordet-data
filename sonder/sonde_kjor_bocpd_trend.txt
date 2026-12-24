@@ -1,0 +1,121 @@
+SONDE: BOCPD PAA TRENDSKIFTER I KRYPTOVALUTA, 25.12.2026 00:28 norsk tid
+Kriteriene sto i filen foer kjoering. Dette hoerer ikke til Syklusbordet.
+Observabel: avkastning standardisert med KAUSAL etterslepende volatilitet,
+saa BOCPD ser drift per risikoenhet og ikke haler eller volatilitet.
+
+================================================================================================
+1. DATAGRUNNLAG
+================================================================================================
+   mynt      opploesning   barer          fra          til  kalenderdoegn
+   Bitcoin   1 time          7202026-11-24:>132026-12-24:>13            30
+   Bitcoin   4 timer         7202026-08-26:>132026-12-24:>13           120
+   Bitcoin   1 doegn         7202025-01-03:>132026-12-23:>13           719
+   Bitcoin   1 uke           6902013-10-03:>132026-12-17:>13          4823
+   Ethereum  1 time          7202026-11-24:>132026-12-24:>13            30
+   Ethereum  4 timer         7202026-08-26:>132026-12-24:>13           120
+   Ethereum  1 doegn         7202025-01-03:>132026-12-23:>13           719
+   Ethereum  1 uke           5942015-08-06:>132026-12-17:>13          4151
+   Solana    1 time          7202026-11-24:>132026-12-24:>13            30
+   Solana    4 timer         7202026-08-26:>132026-12-24:>13           120
+   Solana    1 doegn         7202025-01-03:>132026-12-23:>13           719
+   Solana    1 uke           2882021-06-17:>132026-12-17:>13          2009
+
+================================================================================================
+2. BESKRIVENDE: hvor mange trendskifter, og hvor lange regimer?
+================================================================================================
+   mynt      opploesning  signaler   ett per   i kalendertid
+   Bitcoin   1 time             30       24b       1.0 doegn
+   Bitcoin   4 timer            32       22b       3.7 doegn
+   Bitcoin   1 doegn            21       34b      34.2 doegn
+   Bitcoin   1 uke              24       29b         6.7 mnd
+   Ethereum  1 time             43       17b       0.7 doegn
+   Ethereum  4 timer            32       22b       3.7 doegn
+   Ethereum  1 doegn            40       18b      18.0 doegn
+   Ethereum  1 uke              24       25b         5.8 mnd
+   Solana    1 time             32       22b       0.9 doegn
+   Solana    4 timer            18       40b       6.7 doegn
+   Solana    1 doegn            32       22b      22.5 doegn
+   Solana    1 uke               4       72b        16.7 mnd
+
+================================================================================================
+3. FALLER SKIFTENE SAMMEN PAA TVERS AV MYNTER?
+================================================================================================
+   Andel av BTCs signaler der ETH eller SOL ogsaa fyrer innenfor 3 barer.
+   opploesning   BTC-signaler  ogsaa ETH  ogsaa SOL   begge
+   1 time                  30        60 %        53 %     40 %
+   4 timer                 32        50 %        38 %     28 %
+   1 doegn                 21        43 %        43 %     29 %
+   1 uke                   24        29 %         0 %      0 %
+
+================================================================================================
+4. K1: ser BOCPD skiftet RASKERE enn et SMA-kryss med SAMME antall signaler?
+================================================================================================
+   SMA-lengden kalibreres per serie til samme antall signaler som BOCPD.
+   Positivt forsprang = BOCPD foerst.
+
+   mynt      opploesning   fasit   SMA   BOCPD   SMA b  forsprang
+/home/user/syklusbordet-data/sonde_kjor_bocpd_trend.py:168: RuntimeWarning: Mean of empty slice
+  if (p[i - 1] > p[i - 1 - n: i - 1].mean()) != (p[i - 2] > p[i - 2 - n: i - 2].mean()):
+/usr/local/lib/python3.13/site-packages/numpy/_core/_methods.py:142: RuntimeWarning: invalid value encountered in scalar divide
+  ret = ret.dtype.type(ret / rcount)
+   Bitcoin   1 time           13   142    11.0    10.0       +1,0
+   Bitcoin   4 timer          19    72    10.0     9.0       +0,0
+   Bitcoin   1 doegn          14    72    11.5     6.0       -4,0
+   Bitcoin   1 uke            14    42    13.0     9.0       -3,0
+   Ethereum  1 time           15    49    13.5    12.0       -2,0
+   Ethereum  4 timer          18    74    12.0     6.0       -1,0
+   Ethereum  1 doegn          12    30     6.0     4.0       +0,0
+   Ethereum  1 uke            14    79    12.0    10.0       -5,0
+   Solana    1 time           12    96     5.0     4.0       +1,0
+   Solana    4 timer          16    86    15.0    10.0       -2,0
+   Solana    1 doegn          11    74     8.0    12.0      +10,5
+   Solana    1 uke             5    62   for faa felles treff
+
+================================================================================================
+5. K2: holder fortegnet i begge halvdeler?
+================================================================================================
+   mynt      opploesning   foerste   andre  dom
+   Bitcoin   1 time            n/a    +1,0  holder ikke
+   Bitcoin   4 timer          -1,0    +1,0  holder ikke
+   Bitcoin   1 doegn          -1,0     n/a  holder ikke
+   Bitcoin   1 uke            -2,0   -12,0  holder ikke
+   Ethereum  1 time           -6,0    +0,0  holder ikke
+   Ethereum  4 timer           n/a    +4,0  holder ikke
+   Ethereum  1 doegn          -4,5   +10,0  holder ikke
+   Ethereum  1 uke            +9,0    -7,5  holder ikke
+   Solana    1 time            n/a    +3,0  holder ikke
+   Solana    4 timer           n/a     n/a  holder ikke
+   Solana    1 doegn           n/a   +12,5  holder ikke
+
+================================================================================================
+6. K3: snur fortegnet med lambda?
+================================================================================================
+   mynt      opploesning     l=90   l=180   l=365  dom
+   Bitcoin   1 time          +1,0    +1,0    +4,0  stabilt
+   Bitcoin   4 timer         +0,5    +0,0    -0,5  SNUR
+   Bitcoin   1 doegn         -1,0    -4,0   -15,0  stabilt
+   Bitcoin   1 uke           -1,0    -3,0    +6,5  SNUR
+   Ethereum  1 time          -1,0    -2,0    +1,0  SNUR
+   Ethereum  4 timer         -1,0    -1,0     n/a  SNUR
+   Ethereum  1 doegn         -1,5    +0,0    -8,5  SNUR
+   Ethereum  1 uke           +0,0    -5,0    -1,5  SNUR
+   Solana    1 time          +2,0    +1,0     n/a  SNUR
+   Solana    4 timer         -3,0    -2,0     n/a  SNUR
+   Solana    1 doegn         +4,0   +10,5   -23,0  SNUR
+
+================================================================================================
+7. DOM
+================================================================================================
+   Serier med positivt forsprang: 3 av 11
+   Mynter: Bitcoin, Solana
+   Opploesninger: 1 doegn, 1 time
+
+   K1 (minst to mynter OG to opploesninger): OPPFYLT
+
+   FORBEHOLD:
+   - Kraken gir cirka 720 barer uansett intervall, saa timesbarene
+     daekker bare rundt 30 doegn. De korte opploesningene er tynne.
+   - Fasiten bruker innsikt framover med vilje. Den maaler hvor raskt
+     en regel SER et skifte, ikke om den tjener penger.
+   - Dette er fjerde gang BOCPD proeves paa krypto. De tre foerste
+     feilet, og det skal telles med.

@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 24.12.2026 22:40.
+Sist oppdatert 25.12.2026 00:45.
 
 - **CHALLENGER FOR INDEKSENES D OG NY GRAF I DASHBORDET, 15.12.2026.**
   (Frodes bestillinger: «Lag en Challenger for D med 24 måneders holdetid»
@@ -1008,6 +1008,72 @@ For Cowork: ingenting å gjøre. Indikatoren er ikke koblet til ukentlig kjørin
 eller dashbordet; Frode avgjør om den skal dit.
 
 ---
+### 25.12.2026 00:45, Claude Code (Syklusbord-økten)
+
+**NY MODELL: BOCPD PÅ TRENDSKIFTER I KRYPTO. ETT FUNN, OG EN VIKTIG ADVARSEL
+OM METODEN.** Frodes bestilling: «Bruk heller BOCPD på å analysere
+trendskifter i ulike kryptovaluta på ulike timeframes ... vi jobber nå med en
+ny modell.» Dette hører IKKE til Syklusbordet og rører ikke Championen.
+
+Observablen følger av de tre foregående feilene: avkastning standardisert med
+en KAUSAL etterslepende volatilitet. Da ser BOCPD drift per risikoenhet, ikke
+haler (feilen 24.12) og ikke volatilitet (den andre feilen 24.12). BTC, ETH og
+SOL på 1 time, 4 timer, døgn og uke, fra Kraken.
+
+**Hastighetspåstanden feilet.** BOCPD ser ikke et trendskifte raskere enn et
+SMA-kryss kalibrert til samme antall signaler: 3 av 11 serier positive, K2
+feiler overalt, fortegnet snur med λ i 8 av 11. **Fjerde negative test på
+BOCPD.**
+
+**Mitt eget K1 var dårlig formulert** og ble «oppfylt» med 3 av 11 positive,
+fordi det bare spurte om det fantes to mynter og to oppløsninger blant de
+positive. Kriteriet er ikke endret, bare kommentert i filen, slik regelen
+krever.
+
+**ADVARSELEN, og den er den viktigste linjen her.** Kontrollen stokket
+avkastningene, altså fjernet all tidsstruktur og beholdt fordelingen.
+**11 av 12 serier gir like mange BOCPD-brudd på stokkede data som på ekte.**
+
+| Serie | Ekte brudd | Stokket, 5 til 95 % |
+| --- | --- | --- |
+| BTC 1 døgn | 21 | 13 til 39 |
+| BTC 1 uke | 24 | 14 til 39 |
+| SOL 1 døgn | 32 | 10 til 34 |
+| ETH 1 døgn | **40** | **14 til 37** (eneste utenfor) |
+
+**Antall BOCPD-brudd bærer nesten ingen informasjon om at det finnes ekte
+regimer.** Det forklarer alle fire feilede testene i ett slag, og det er en
+generell advarsel som gjelder all videre bruk av metoden her.
+
+**FUNNET, og det består kontrollen.** Sammenfall mellom myntene, mot en
+eksakt sjanseandel og 200 permutasjoner:
+
+| Oppløsning | Par | Observert | Sjanse | 95-pst | Dom |
+| --- | --- | --- | --- | --- | --- |
+| 1 time | BTC mot ETH | 60 % | 34 % | 50 % | **utenfor** |
+| 1 time | BTC mot SOL | 53 % | 27 % | 37 % | **utenfor** |
+| 4 timer | BTC mot ETH | 50 % | 27 % | 44 % | **utenfor** |
+| 4 timer | BTC mot SOL | 38 % | 16 % | 28 % | **utenfor** |
+| 1 døgn | BTC mot ETH | 43 % | 32 % | 52 % | innenfor |
+| 1 døgn | BTC mot SOL | 43 % | 27 % | 43 % | innenfor |
+| 1 uke | BTC mot ETH | 29 % | 22 % | 38 % | innenfor |
+| 1 uke | BTC mot SOL | 0 % | 4 % | 9 % | innenfor |
+
+Alle fire korte utenfor, alle fire lange innenfor. **Korte trendskifter i
+krypto er en markedshendelse, lange er myntspesifikke.** Forbehold: de to
+parene deler BTC, så det er to oppløsninger med delvis avhengige par, ikke
+fire uavhengige bekreftelser. De korte seriene dekker bare 30 og 120 døgn.
+
+Peker mot at en modell bør aggregere på tvers av mynter på korte horisonter,
+ikke bruke BOCPD på én mynt av gangen.
+
+Filer: `sonde_kjor_bocpd_trend.py` (ny), `sonde_kjor_bocpd_trend_kontroll.py`
+(ny), `sonder/sonde_kjor_bocpd_trend.txt` (ny),
+`sonder/sonde_kjor_bocpd_trend_kontroll.txt` (ny), `sonder_ferdige.txt`,
+`notater/LOGG.md`. For Cowork: ingenting å gjøre.
+
+---
+
 ### 24.12.2026 22:40, Claude Code (Syklusbord-økten)
 
 **PRIVATE DATA LÅ I DETTE OFFENTLIGE REPOET I TRE TIMER. RETTET.**

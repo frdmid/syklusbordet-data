@@ -1,0 +1,37 @@
+KONTROLL AV TRENDSONDENS BESKRIVENDE FUNN
+24.12.2026 23:35 UTC. Kriteriene sto i filen foer kjoering.
+
+==========================================================================================
+A. ER REGIMETETTHETEN EN EGENSKAP VED KRYPTO ELLER VED METODEN?
+==========================================================================================
+   200 stokkinger per serie. Stokking beholder fordelingen og fjerner
+   rekkefoelgen. Lambda ber om ett skifte per 180 barer.
+
+   mynt      opploesning    ekte      stokket 5-95 %  dom
+   Bitcoin   1 time           30           20 til 43  innenfor, altsaa metoden
+   Bitcoin   4 timer          32           27 til 49  innenfor, altsaa metoden
+   Bitcoin   1 doegn          21           13 til 39  innenfor, altsaa metoden
+   Bitcoin   1 uke            24           14 til 39  innenfor, altsaa metoden
+   Ethereum  1 time           43           21 til 46  innenfor, altsaa metoden
+   Ethereum  4 timer          32           23 til 45  innenfor, altsaa metoden
+   Ethereum  1 doegn          40           14 til 37  UTENFOR
+   Ethereum  1 uke            24           11 til 32  innenfor, altsaa metoden
+   Solana    1 time           32           13 til 38  innenfor, altsaa metoden
+   Solana    4 timer          18           10 til 38  innenfor, altsaa metoden
+   Solana    1 doegn          32           10 til 34  innenfor, altsaa metoden
+   Solana    1 uke             4            4 til 17  innenfor, altsaa metoden
+
+==========================================================================================
+B. SAMMENFALL MELLOM MYNTER, MOT SJANSE
+==========================================================================================
+   Vindu +/- 3 barer. Sjanse regnes av antall signaler og seriens lengde.
+
+   opploesning par                     observert   sjanse   95-pst  dom
+   1 time      BTC mot Ethereum              60 %      34 %      50 %  UTENFOR
+   1 time      BTC mot Solana                53 %      27 %      37 %  UTENFOR
+   4 timer     BTC mot Ethereum              50 %      27 %      44 %  UTENFOR
+   4 timer     BTC mot Solana                38 %      16 %      28 %  UTENFOR
+   1 doegn     BTC mot Ethereum              43 %      32 %      52 %  innenfor
+   1 doegn     BTC mot Solana                43 %      27 %      43 %  innenfor
+   1 uke       BTC mot Ethereum              29 %      22 %      38 %  innenfor
+   1 uke       BTC mot Solana                 0 %       4 %       9 %  innenfor
