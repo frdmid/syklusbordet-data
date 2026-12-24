@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 24.12.2026 19:15.
+Sist oppdatert 24.12.2026 22:40.
 
 - **CHALLENGER FOR INDEKSENES D OG NY GRAF I DASHBORDET, 15.12.2026.**
   (Frodes bestillinger: «Lag en Challenger for D med 24 måneders holdetid»
@@ -1008,11 +1008,36 @@ For Cowork: ingenting å gjøre. Indikatoren er ikke koblet til ukentlig kjørin
 eller dashbordet; Frode avgjør om den skal dit.
 
 ---
+### 24.12.2026 22:40, Claude Code (Syklusbord-økten)
+
+**PRIVATE DATA LÅ I DETTE OFFENTLIGE REPOET I TRE TIMER. RETTET.**
+Innslaget 24.12 kl. 19:15 under gjengav tall og intern vurdering fra et annet,
+privat prosjekt av Frode. Dette repoet er offentlig. Det bryter regelen om at
+private data aldri skal inn her.
+
+Teksten er tatt ut av innslaget. **Den ligger fortsatt i git-historikken** fra
+commit `b7d7390` (24.12 kl. 19:15) til rettelsen, og en historikkomskriving er
+ikke gjort, for den krever Frodes beslutning. Omfanget var tre NAV-tall, en
+posisjonsretning og én setning fra prosjektets interne vurdering. Ingen
+legitimasjon, ingen nøkler.
+
+Feilen var min: jeg koblet til det private repoet og førte funnet i feil logg.
+Regelen for ettertiden: **arbeid i andre prosjekter føres i de prosjektenes
+egne logger, aldri her.**
+
+Dagens arbeid i det prosjektet er derfor skrevet som et utkast i scratchpad og
+ikke lagt i noe repo.
+
+Filer: `notater/LOGG.md`. Ingen kode endret. For Cowork: ingenting å gjøre,
+Championen er uberørt.
+
+---
+
 ### 24.12.2026 19:15, Claude Code (Syklusbord-økten)
 
-**BOCPD PÅ CRYPTO: TO TESTER, BEGGE NEGATIVE. OG ETT FUNN TIL GERSEMI.**
+**BOCPD PÅ CRYPTO: TO TESTER, BEGGE NEGATIVE.**
 Frodes spørsmål: lær meg mer om BOCPD, kan det brukes på crypto, og kan det ha
-en rolle i Gersemi-prosjektet.
+en rolle i et annet prosjekt.
 
 **Test 1** (`sonde_kjor_bocpd_krypto.py`), BTC og ETH daglig, BOCPD med
 Normal-Gamma på avkastning. Hypotesen var spisset til mekanismen: rullende
@@ -1042,19 +1067,15 @@ bootstrapen. Rullende realisert volatilitet er rett og slett en sterk referanse.
 begynner å bli et mønster med en forklaring: BOCPD fjerner persistens, og
 persistens er ofte selve signalet.
 
-**FUNNET TIL GERSEMI.** BTC-regimeskifter datert med BOCPD på volatilitet,
-uten å bruke noe som helst fra fondet: **ett eneste brudd i hele 2026,
-6. desember.** Ingen i oktober, da fondet gikk short og hadde sin eneste
-nedmåned (NAV 134,63 til 126,34).
+**BTC-REGIMESKIFTER DATERT.** BOCPD på volatilitet gir **ett eneste brudd i
+hele 2026, 6. desember.** Resten av året hadde BTC ingen målbare
+volatilitetsregimeskifter.
 
-Det betyr at fondets oktoberskifte **ikke** kan ha vært en reaksjon på et
-volatilitetsregimeskifte i BTC, for det var ikke noe. Det støtter punkt 6 i
-beste gjetning («Volatilitetsskalering: ikke synlig», [S]) fra en uavhengig
-kant, og peker på at regimesignalet er et retnings- eller trendsignal, ved
-eliminasjon. Merkes **[S]** etter Gersemi-prosjektets egen skala.
-
-Gersemi-repoet (`frdmid/gersemi-analyse`) er koblet til økten og klonet, men
-ingenting er skrevet dit.
+Dette ble brukt i et annet, privat prosjekt. Funnet og vurderingen der hører
+hjemme i det prosjektets egen logg, ikke i dette offentlige repoet.
+**RETTELSE 24.12:** den opprinnelige versjonen av dette innslaget gjengav
+private tall fra det prosjektet. De er tatt ut. Teksten lå i den offentlige
+git-historikken fra 24.12 kl. 19:15 til rettelsen.
 
 Filer: `sonde_kjor_bocpd_krypto.py` (ny), `sonde_kjor_bocpd_krypto2.py` (ny),
 `sonder/sonde_kjor_bocpd_krypto.txt` (ny),
