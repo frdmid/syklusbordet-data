@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 23.12.2026 16:33.
+Sist oppdatert 24.12.2026 19:15.
 
 - **CHALLENGER FOR INDEKSENES D OG NY GRAF I DASHBORDET, 15.12.2026.**
   (Frodes bestillinger: «Lag en Challenger for D med 24 måneders holdetid»
@@ -1008,6 +1008,61 @@ For Cowork: ingenting å gjøre. Indikatoren er ikke koblet til ukentlig kjørin
 eller dashbordet; Frode avgjør om den skal dit.
 
 ---
+### 24.12.2026 19:15, Claude Code (Syklusbord-økten)
+
+**BOCPD PÅ CRYPTO: TO TESTER, BEGGE NEGATIVE. OG ETT FUNN TIL GERSEMI.**
+Frodes spørsmål: lær meg mer om BOCPD, kan det brukes på crypto, og kan det ha
+en rolle i Gersemi-prosjektet.
+
+**Test 1** (`sonde_kjor_bocpd_krypto.py`), BTC og ETH daglig, BOCPD med
+Normal-Gamma på avkastning. Hypotesen var spisset til mekanismen: rullende
+20-dagers volatilitet er forurenset av det gamle regimet rett etter et brudd,
+mens BOCPD bruker bare data etter bruddet. **Alle tre kriteriene feilet**, og
+λ-følsomheten snudde fortegnet.
+
+Men den feilet med en **identifisert årsak**, og det er lærdommen:
+
+| | Test 1 (Gaussisk på avkastning) | Test 2 (på log r²) |
+|---|---|---|
+| Brudd, BTC | 270, ett hvert 17. døgn | **67, ett hvert 67.** |
+| Dekning «etter brudd» | **65 %** | **21 %** |
+| P(brudd) i topp ti | 0,01, altså hazard-prioren | meningsfull |
+
+En gaussisk modell på et av de mest haletunge aktivaene som finnes leser hver
+−15 %-dag som et regimeskifte. **BOCPD fant haler, ikke regimer.** Det er ikke
+en svakhet ved BOCPD, det er feil observasjonsmodell. Dokumentasjonen Frode
+sendte (fast-bocpd) peker på samme fiks: bruk en robust modell.
+
+**Test 2** (`sonde_kjor_bocpd_krypto2.py`) kjørte BOCPD på log(r²) i stedet.
+Arkontrollen besto, så testen var tolkbar. **Alle tre kriteriene feilet
+likevel.** BTC −0,043, ETH +0,046, motsatt fortegn og begge innenfor
+bootstrapen. Rullende realisert volatilitet er rett og slett en sterk referanse.
+
+**Dette er tredje gang BOCPD feiler som modellkomponent**, etter Ad 23.12. Det
+begynner å bli et mønster med en forklaring: BOCPD fjerner persistens, og
+persistens er ofte selve signalet.
+
+**FUNNET TIL GERSEMI.** BTC-regimeskifter datert med BOCPD på volatilitet,
+uten å bruke noe som helst fra fondet: **ett eneste brudd i hele 2026,
+6. desember.** Ingen i oktober, da fondet gikk short og hadde sin eneste
+nedmåned (NAV 134,63 til 126,34).
+
+Det betyr at fondets oktoberskifte **ikke** kan ha vært en reaksjon på et
+volatilitetsregimeskifte i BTC, for det var ikke noe. Det støtter punkt 6 i
+beste gjetning («Volatilitetsskalering: ikke synlig», [S]) fra en uavhengig
+kant, og peker på at regimesignalet er et retnings- eller trendsignal, ved
+eliminasjon. Merkes **[S]** etter Gersemi-prosjektets egen skala.
+
+Gersemi-repoet (`frdmid/gersemi-analyse`) er koblet til økten og klonet, men
+ingenting er skrevet dit.
+
+Filer: `sonde_kjor_bocpd_krypto.py` (ny), `sonde_kjor_bocpd_krypto2.py` (ny),
+`sonder/sonde_kjor_bocpd_krypto.txt` (ny),
+`sonder/sonde_kjor_bocpd_krypto2.txt` (ny), `sonder_ferdige.txt`,
+`notater/LOGG.md`. For Cowork: ingenting å gjøre, Championen er uberørt.
+
+---
+
 ### 23.12.2026 16:33, Claude Code (Syklusbord-økten)
 
 **VEKTTEKSTEN TATT UT AV FELTET (VERSJON 94).** Frodes bestilling: «Slett den

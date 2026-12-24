@@ -1,0 +1,95 @@
+SONDE: BOCPD PAA CRYPTO, kjoert 24.12.2026 18:49 norsk tid
+Kriteriene sto i filen foer kjoering. Lambda er satt a priori, ikke tilpasset.
+
+   Bitcoin    4482 dagsbarer, 2014-09-17 til 2026-12-24
+   Ethereum   3333 dagsbarer, 2017-11-09 til 2026-12-24
+
+==============================================================================================
+1. FINNER DEN KJENTE REGIMESKIFTER? (lambda 180 dager)
+==============================================================================================
+
+   Bitcoin: 270 brudd oppdaget, altsaa ett per 17, dag
+   De ti bruddene med hoeyest bruddsannsynlighet:
+      2015-08-18  P(brudd) 0,01   vol foer    34 %  etter   103 %
+      2017-07-20  P(brudd) 0,01   vol foer    93 %  etter   120 %
+      2017-12-07  P(brudd) 0,01   vol foer    84 %  etter   164 %
+      2018-06-25  P(brudd) 0,01   vol foer    73 %  etter    50 %
+      2018-10-11  P(brudd) 0,01   vol foer    24 %  etter    32 %
+      2020-09-03  P(brudd) 0,01   vol foer    38 %  etter    58 %
+      2020-10-21  P(brudd) 0,01   vol foer    24 %  etter    61 %
+      2022-11-08  P(brudd) 0,01   vol foer    35 %  etter    94 %
+      2024-03-16  P(brudd) 0,01   vol foer    70 %  etter    80 %
+      2025-03-03  P(brudd) 0,01   vol foer    56 %  etter    68 %
+
+   Ethereum: 171 brudd oppdaget, altsaa ett per 19, dag
+   De ti bruddene med hoeyest bruddsannsynlighet:
+      2018-10-29  P(brudd) 0,01   vol foer    83 %  etter    65 %
+      2018-11-14  P(brudd) 0,01   vol foer    34 %  etter   127 %
+      2019-04-02  P(brudd) 0,01   vol foer    32 %  etter    82 %
+      2022-10-25  P(brudd) 0,01   vol foer    30 %  etter   145 %
+      2023-11-09  P(brudd) 0,01   vol foer    31 %  etter    69 %
+      2024-07-04  P(brudd) 0,01   vol foer    34 %  etter    58 %
+      2025-03-03  P(brudd) 0,01   vol foer    90 %  etter    95 %
+      2026-03-14  P(brudd) 0,01   vol foer    72 %  etter    63 %
+      2026-06-02  P(brudd) 0,01   vol foer    27 %  etter    74 %
+      2026-12-04  P(brudd) 0,01   vol foer    57 %  etter    91 %
+
+==============================================================================================
+2. HOVEDKRITERIET: slaar BOCPD rullende vol RETT ETTER et brudd?
+==============================================================================================
+   Rangkorrelasjon mot faktisk volatilitet 20 dager fram.
+
+   marked    utvalg                  dager    BOCPD  rullende     diff
+   Bitcoin   etter brudd              2903   +0,396    +0,369   +0,027
+   Bitcoin   ellers                   1578   +0,586    +0,584   +0,002
+   Ethereum  etter brudd              1956   +0,364    +0,391   -0,026
+   Ethereum  ellers                   1376   +0,522    +0,496   +0,026
+
+   K1 (BOCPD best etter brudd i BEGGE markeder): IKKE OPPFYLT
+
+==============================================================================================
+3. K2: staar det i begge halvdeler?
+==============================================================================================
+   marked    halvdel         dager    BOCPD  rullende     diff
+   Bitcoin   foerste          1472   +0,404    +0,364   +0,040
+   Bitcoin   andre            1431   +0,383    +0,391   -0,008
+   Ethereum  foerste          1027   +0,257    +0,308   -0,051
+   Ethereum  andre             929   +0,353    +0,368   -0,016
+
+   K2: IKKE OPPFYLT
+
+==============================================================================================
+4. K3: blokk-bootstrap, 300 trekk med 60-dagers blokker
+==============================================================================================
+   Bitcoin    ekte +0,027, bootstrap -0,017 til +0,097 (median +0,033, n=300)   innenfor
+   Ethereum   ekte -0,026, bootstrap -0,067 til +0,092 (median +0,010, n=300)   innenfor
+
+   K3: IKKE OPPFYLT
+
+==============================================================================================
+5. ER SVARET AVHENGIG AV LAMBDA?
+==============================================================================================
+   marked      lambda   brudd    diff etter brudd
+   Bitcoin         90     339              -0,004
+   Bitcoin        180     270              +0,027
+   Bitcoin        365     198              +0,017
+   Ethereum        90     203              -0,053
+   Ethereum       180     171              -0,026
+   Ethereum       365     149              -0,004
+
+==============================================================================================
+6. SEKUNDAERT, med forventning om at det feiler: predikerer den RETNING?
+==============================================================================================
+   marked    loeplengde mot avkastning 20 d fram      korrelasjon
+   Bitcoin   MAP-loeplengde                                -0,091
+   Ethereum  MAP-loeplengde                                -0,143
+
+==============================================================================================
+7. DOM
+==============================================================================================
+   K1 BOCPD best etter brudd, begge markeder : NEI
+   K2 staar i begge halvdeler                : NEI
+   K3 utenfor bootstrapen                    : NEI
+
+   DOM: IKKE BELAGT etter kriteriene som sto foer kjoering. Se
+   tallene over for hvilket ledd som sviktet.

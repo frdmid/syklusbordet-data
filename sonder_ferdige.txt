@@ -138,3 +138,5 @@ sonde_kjor_ad_port_klynge (rettelse: makroklynge som enhet)
 sonde_kjor_varighet_marked
 sonde_kjor_rytme_raavarer
 sonde_kjor_rytme_terskel
+sonde_kjor_bocpd_krypto
+sonde_kjor_bocpd_krypto2

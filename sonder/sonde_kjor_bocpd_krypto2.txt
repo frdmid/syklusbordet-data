@@ -1,0 +1,71 @@
+SONDE 2: BOCPD PAA VOLATILITET, crypto, 24.12.2026 19:00 norsk tid
+TEST NUMMER TO paa samme spoersmaal. Test 1 feilet alle tre kriteriene.
+At to tester er kjoert staar i dommen uansett utfall.
+
+   Bitcoin    4482 dagsbarer
+   Ethereum   3333 dagsbarer
+
+==============================================================================================
+1. ARKONTROLL FOERST: er haleproblemet fra test 1 loest?
+==============================================================================================
+   Test 1 hadde 65 % av dagene innenfor «etter brudd», som gjorde
+   kontrasten meningsloes.
+
+   marked       brudd   ett per   daekning   dom
+   Bitcoin         67       67d        21 %   bedre
+   Ethereum        39       85d        15 %   bedre
+
+   Arkontroll: bestaatt
+
+==============================================================================================
+2. K1: slaar BOCPD rullende vol rett etter et brudd?
+==============================================================================================
+   marked    utvalg            dager    BOCPD  rullende     diff
+   Bitcoin   etter brudd         940   +0,415    +0,458   -0,043
+   Bitcoin   ellers             3541   +0,354    +0,438   -0,084
+   Ethereum  etter brudd         493   +0,554    +0,508   +0,046
+   Ethereum  ellers             2839   +0,502    +0,417   +0,085
+
+   K1: IKKE OPPFYLT
+
+==============================================================================================
+3. K2: begge halvdeler?
+==============================================================================================
+   marked    halvdel       dager     diff
+   Bitcoin   foerste         572   +0,003
+   Bitcoin   andre           368   -0,109
+   Ethereum  foerste         208   -0,156
+   Ethereum  andre           285   -0,099
+
+   K2: IKKE OPPFYLT
+
+==============================================================================================
+4. K3: blokk-bootstrap, 300 trekk
+==============================================================================================
+   Bitcoin    ekte -0,043, bootstrap -0,227 til +0,112 (median -0,058)   innenfor
+   Ethereum   ekte +0,046, bootstrap -0,337 til +0,211 (median -0,071)   innenfor
+
+   K3: IKKE OPPFYLT
+
+==============================================================================================
+5. LAMBDA-FOELSOMHET
+==============================================================================================
+   marked      lambda   brudd   daekning      diff
+   Bitcoin         90      87        25 %    -0,036
+   Bitcoin        180      67        21 %    -0,043
+   Bitcoin        365      59        17 %    -0,068
+   Ethereum        90      39        15 %    +0,059
+   Ethereum       180      39        15 %    +0,046
+   Ethereum       365      29        12 %    +0,167
+
+==============================================================================================
+6. DOM
+==============================================================================================
+   Arkontroll (haleproblemet loest) : JA
+   K1 BOCPD best etter brudd        : NEI
+   K2 begge halvdeler               : NEI
+   K3 utenfor bootstrapen           : NEI
+
+   DOM: IKKE BELAGT. Haleproblemet ble loest, saa testen var til aa
+   tolke, og svaret er likevel nei. To tester er kjoert, begge
+   feilet, og da er det et reelt negativt svar og ikke en tabbe.
