@@ -185,6 +185,55 @@ def _tilstand(fryst, billig):
 
 
 # ------------------------------------------------------------------- skip
+# ---------------------------------------------------------------- BDI-foten
+# Lagt til 26.12.2026 paa Frodes «let videre». PROBLEMET den loeser: toerrbulk
+# har frys-foten fersk til 2026-12, men TC-ratene i shipping.json STOPPER
+# 2023-04. Kamsarmax og Ultramax sto derfor som «ufullstendig» og ble aldri
+# vurdert, nettopp de segmentene Frode tjente pengene paa i 2021.
+#
+# BDI ligger i repoet med 501 maanedsobservasjoner fra 1985-01. Den er NOMINELL,
+# og det er ingen liten sak: nominelt gir dagens niva raa persentil 10,2, mens
+# deflatert gir 30,3. Forskjellen er 20 persentilpoeng, altsaa forskjellen
+# mellom «svaert dyrt» og «oevre middel». Serien MAA deflateres.
+#
+# DEFLATOREN er bordets egen, utledet av serier/priser_mnd.csv som real delt paa
+# nominell. Den er kontrollert til aa vaere IDENTISK paa tvers av kobber,
+# aluminium, tinn og gull til seks desimaler, altsaa én felles KPI-serie, 803
+# punkter fra 1960-01. Ingen ny kilde innfoeres.
+#
+# FORBEHOLD SOM MAA STAA: BDI er en INDEKS for toerrbulk som helhet, ikke raten
+# for det enkelte skipet. Den er en stedfortreder. For juli 2020 gir BDI raa
+# persentil 71,7, mens Kamsarmax sin egen ettaars-TC ga 100. De to maalene er
+# altsaa uenige om hvor billig 2020 var, og BDI er det mildeste av dem. Begge
+# passerer likevel terskelen paa 60, saa foten virker, men tallet er ikke
+# skipets eget.
+def _bdi_fot():
+    """(raa, detrendert, billig, kilde) for toerrbulk, fra deflatert BDI."""
+    try:
+        with open(os.path.join(ROT, "bdi.json"), encoding="utf-8") as f:
+            b = json.load(f)
+        defl = {}
+        with open(os.path.join(ROT, "serier", "priser_mnd.csv"),
+                  encoding="utf-8") as f:
+            for r in csv.DictReader(f):
+                try:
+                    n, re_ = float(r["nom"]), float(r["real"])
+                except (TypeError, ValueError):
+                    continue
+                if n > 0:
+                    defl[r["t"]] = re_ / n
+        par = [(k, v * defl[k]) for k, v in zip(b["t"], b["nom"]) if k in defl]
+        if len(par) < MIN_HIST:
+            return None
+        raa, det, bil, kilde = _billig([v for _, v in par])
+        return {"billig_raa": raa, "billig_detrendert": det, "billig": bil,
+                "billig_kilde": kilde, "pris": round(par[-1][1], 1),
+                "pris_maaned": par[-1][0],
+                "pris_enhet": "BDI, realindeks (stedfortreder, ikke skipets egen rate)"}
+    except Exception:                                             # noqa: BLE001
+        return None
+
+
 def _skip():
     with open(os.path.join(ROT, "shipping.json"), encoding="utf-8") as f:
         rader = json.load(f)["rader"]
@@ -227,7 +276,22 @@ def _skip():
                             "billig_raa": raa, "billig_detrendert": det,
                             "billig": b, "billig_kilde": kilde})
             else:
-                rad["pris_merknad"] = f"ratene slutter {k_t}, forholdstallet er fra {k_f}"
+                rad["pris_merknad"] = (f"ratene slutter {k_t}, forholdstallet er "
+                                       f"fra {k_f}")
+                # BDI tar over for toerrbulk, der TC-ratene stopper 2023-04.
+                # IKKE for tank: VLCC og Suezmax har ferske egne rater, og en
+                # toerrbulkindeks sier ingenting om tankrater.
+                if rad["familie"] == "tørrbulk":
+                    bdi = _bdi_fot()
+                    if bdi:
+                        rad.update(bdi)
+                        rad["pris_stedfortreder"] = True
+        elif rad["familie"] == "tørrbulk":
+            bdi = _bdi_fot()
+            if bdi:
+                rad.update(bdi)
+                rad["pris_stedfortreder"] = True
+                rad["pris_merknad"] = "ingen egen rateserie, BDI brukt"
         rad["tilstand"] = _tilstand(rad.get("fryst"), rad.get("billig"))
         ut.append(rad)
     return ut

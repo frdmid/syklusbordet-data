@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 26.12.2026 10:40.
+Sist oppdatert 26.12.2026 12:10.
 
 - **CHALLENGER FOR INDEKSENES D OG NY GRAF I DASHBORDET, 15.12.2026.**
   (Frodes bestillinger: «Lag en Challenger for D med 24 måneders holdetid»
@@ -1008,6 +1008,85 @@ For Cowork: ingenting å gjøre. Indikatoren er ikke koblet til ukentlig kjørin
 eller dashbordet; Frode avgjør om den skal dit.
 
 ---
+### 26.12.2026 12:10, Claude Code (Syklusbord-økten)
+
+**SØKET ETTER SEGMENTER MED BEGGE FØTTER ER NÅ KOMPLETT. SVARET ER DYPT VANN,
+OG BARE DET.** Frodes bestilling: «Ja let videre».
+
+## BDI LAGT INN SOM PRISFOT FOR TØRRBULK
+
+Kamsarmax og Ultramax sto som **«ufullstendig»** og ble aldri vurdert, nettopp
+segmentene Frode tjente pengene på i 2021. Årsaken: frys-foten er fersk til
+2026-12, men TC-ratene i `shipping.json` **stopper 2023-04**.
+
+BDI ligger i repoet med 501 månedsobservasjoner fra 1985-01. Den er NOMINELL, og
+det var ingen liten sak: **nominelt gir dagens nivå rå persentil 10,2, deflatert
+30,3.** Tjue persentilpoeng, altså forskjellen på «svært dyrt» og «øvre middel».
+
+**Deflatoren er bordets egen**, utledet av `serier/priser_mnd.csv` som real delt
+på nominell, og kontrollert til å være **identisk på tvers av kobber, aluminium,
+tinn og gull til seks desimaler**. Én felles KPI, 803 punkter fra 1960. Ingen ny
+kilde innført.
+
+**Forbehold som står:** BDI er en indeks for tørrbulk som helhet, ikke det
+enkelte skipets rate. For juli 2020 gir BDI rå persentil 71,7, mens Kamsarmax sin
+egen ettårs-TC ga 100. Målene er uenige om hvor billig 2020 var, og BDI er det
+mildeste. Begge passerer likevel 60, så foten virker.
+
+## TØRRBULK I DAG ER DEN KOMPLETTE INVERSEN AV 2020
+
+| Skip | Nå 2026-12 | 2020-snitt |
+| --- | --- | --- |
+| Kamsarmax | **1,077** | 0,798 |
+| Ultramax | **1,096** | 0,788 |
+| Suezmax | **1,609** | 0,840 |
+| VLCC | **1,654** | 0,811 |
+
+**Brukt tonnasje koster nå MER enn nybygg.** Det er det motsatte av en frys: ingen
+får leveringsplass, så kjøpere byr opp eksisterende skip. Og prisfoten: BDI rå
+30,3, detrendert 12,0, mot 71,7 og 37,5 i juli 2020. **Begge føttene har snudd.**
+Handelen fra 2021 kan ikke gjentas i tørrbulk nå.
+
+## SYSTEMATISK SØK: TI UDEKKEDE SEGMENTER PASSERTE PRISFOTEN
+
+Jeg sjekket prisfoten for alle 34 segmenter først, siden bare de billige
+fortjener en frysmåling. Ti udekkede passerte 60: oljeservice (98,4, men det ER
+riggsegmentene), te 90,9, gass US 85,2, nikkel 79,2, WTI 74,7, urea 68,8, bly
+66,4, laks 64,5, palmeolje 63,5, Brent 60,2.
+
+Frysen ble målt for de tre med SEC-kurver:
+
+| Segment | capex/avskr. | frys | prisfot | begge? |
+| --- | --- | --- | --- | --- |
+| **Dypt vann** | **0,54** | **100** | **98,4** | **JA** |
+| Olje (WTI) | 0,97 | 53,7 | 74,7 | nei |
+| Urea | 1,02 | 47,5 | 68,8 | nei |
+| Gass US | 1,09 | 38,3 | 85,2 | nei |
+| Uran | 0,82 | 72,5 | 28,1 | nei |
+
+## TO FEIL I MINE EGNE MÅLINGER, BEGGE FANGET
+
+**1. Oljefunnet var en artefakt.** Første kjøring ga olje 0,81, altså frysskår 74,
+som ville passert. Men kurven manglet COP, EOG og DVN, **nettopp skiferselskapene
+der investeringsdisiplinen er hele poenget**. Med EOG (1,30) og DVN (1,14) inne
+blir kurven 0,97 og skåren 54. **Funnet forsvant.** Tallet målte bare de tre store
+integrerte.
+
+**2. Antero på 0,19 var galt.** Jeg valgte tagg etter flest år, og ved uavgjort
+vant den som sto først i lista, som var den smaleste. For et skiferselskap er
+`PaymentsToExploreAndDevelopOilAndGasProperties` (boring) det riktige målet, ikke
+`PaymentsToAcquireOilAndGasProperty` (oppkjøp av eiendom). Rettet for hånd mot
+SEC: capex 601, 781, 964, 615, 685 mot avskrivninger 742, 715, 747, 762, 750,
+altså **0,98, ikke 0,19**. Gass-kurven går da fra 0,90 til 1,09 og skåren fra 62
+til 38. **Også dette funnet forsvant.**
+
+**IKKE MÅLBART:** nikkel og sink/bly. Vale fører capex under
+`PaymentsForDevelopmentProjectExpenditure`, som stopper i 2021, og Teck har ingen
+capex-tagg i det hele tatt. Begge er IFRS-rapportører. Laks, te, palmeolje og bly
+har ingen SEC-kurv. Disse står altså umålt, ikke avkreftet.
+
+Filer: `kontekst_tilbudsfrys.py` (`_bdi_fot`, BDI-fallback for tørrbulk).
+
 ### 26.12.2026 10:40, Claude Code (Syklusbord-økten)
 
 **TO TESTER PÅ FRODES BESTILLING: «Test riggverdiene. Og test andre råvareaksjer
