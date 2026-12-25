@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 26.12.2026 02:10.
+Sist oppdatert 26.12.2026 02:45.
 
 - **CHALLENGER FOR INDEKSENES D OG NY GRAF I DASHBORDET, 15.12.2026.**
   (Frodes bestillinger: «Lag en Challenger for D med 24 måneders holdetid»
@@ -1008,6 +1008,59 @@ For Cowork: ingenting å gjøre. Indikatoren er ikke koblet til ukentlig kjørin
 eller dashbordet; Frode avgjør om den skal dit.
 
 ---
+### 26.12.2026 02:45, Claude Code (Syklusbord-økten)
+
+**DETRENDERT PRISFOT LAGT INN I TILBUDSFRYS, OG DEN SNUDDE SVARET.** Frodes
+beslutning: «Legg inn detrendert.» Prisfoten måles nå både rått, som bordets A,
+og detrendert, som bordets Ad. Den høyeste av de to bærer, og `billig_kilde`
+sier hvilken.
+
+**DET ENDRET HVEM SOM VARSLES. Fra null treff til tre:**
+
+| Linje | Fryst | Rå | Detr | Tilstand |
+| --- | --- | --- | --- | --- |
+| **Dypt vann (flytere)** | **100** | 46 | **98** | **begge føtter** |
+| **Land** | 82 | 46 | **98** | **begge føtter** |
+| **Grunt vann (jackups)** | 80 | 46 | **98** | **begge føtter** |
+| Uran | 73 | 9 | 28 | fryst, men ikke billig |
+| Aluminium | 63 | 49 | 16 | fryst, men ikke billig |
+| Kull | 49 | 23 | 67 | billig, men tilbudet svarer |
+| Jernmalm | 0 | 84 | 70 | billig, men tilbudet svarer |
+
+Alle tre riggsegmentene bæres av den detrenderte foten alene. Årsaken er at
+oljeservice-realprisen har steget 2,2 prosent i året siden 1985, så den rå
+persentilen straffer serien for å ha vokst. Uten detrendering ble segmentet med
+den dypeste tilbudsfrysen i hele utvalget, 0,54 i capex mot avskrivninger, ikke
+varslet i det hele tatt.
+
+**VERIFISERT MOT BORDET PÅ DESIMALEN.** Formelen er gjenskapt i ren Python,
+siden feltet bare bruker standardbiblioteket, og kontrollert mot
+`dashbord/data.json` for alle sju segmenter som har begge tall:
+
+| Segment | Feltets rå | Bordets A | Feltets detr | Bordets Ad |
+| --- | --- | --- | --- | --- |
+| Uran | 8,6 | 8,6 | 28,1 | 28,1 |
+| Aluminium | 48,8 | 48,8 | 15,8 | 15,8 |
+| Kull | 23,2 | 23,2 | 66,6 | 66,6 |
+| Gull | 2,0 | 2,0 | 5,6 | 5,6 |
+| Jernmalm | 84,2 | 84,2 | 70,4 | 70,4 |
+| Kobber | 8,6 | 8,6 | 7,6 | 7,6 |
+| Oljeservice | 46,3 | 46,3 | 98,4 | 98,4 |
+
+Det var ikke gratis. Første forsøk ga 0,2 poeng for høyt overalt, fordi
+`expanding_pct` i `priser.py` teller **med punktet selv** (`<=`, ikke `<`).
+Rettet, og da stemte alle fjorten tallene.
+
+**ET BEVISST AVVIK FRA BORDET:** bunnsonen krever at BEGGE prisføtter er over
+80. Feltet bruker den høyeste. Begrunnelsen står i filhodet: her er prisfoten
+bare «står prisen lavt», mens tilbudsfoten gjør jobben med å skille en syklisk
+bunn fra en varig billig råvare. Det står eksplisitt i `om`-teksten, så ingen
+leser tallet som bordets flagg.
+
+Filer: `kontekst_tilbudsfrys.py`.
+**For Cowork: feltet varsler nå tre riggsegmenter. Det er kontekst, ikke et
+flagg, og bæres av den detrenderte foten alene.**
+
 ### 26.12.2026 02:10, Claude Code (Syklusbord-økten)
 
 **TILBUDSFRYS LAGT INN SOM KONTEKSTFELT I BORDET.** Frodes bestilling: «Legg

@@ -12,6 +12,21 @@
 #   BILLIG  prisen eller raten lavt i sin egen historikk.
 #   FRYST   ingen bygger ny kapasitet, saa tilbudet ikke kan svare paa to til
 #           tre aar.
+#
+# PRISFOTEN MAALES PAA TO MAATER, etter Frodes beslutning 26.12.2026 («Legg inn
+# detrendert»): raa persentil som bordets A, og detrendert som bordets Ad.
+# Tilstanden avgjoeres av den HOEYESTE, og billig_kilde sier hvilken som baerer.
+# Det er loesere enn bordets bunnsone, som krever at BEGGE er over 80, og det er
+# med vilje: her er prisfoten bare «staar prisen lavt», mens tilbudsfoten gjoer
+# jobben med aa skille en syklisk bunn fra en varig billig raavare.
+# Hvorfor det betyr noe: oljeservice staar 46,3 raa, men 98,4 detrendert, fordi
+# realprisen har steget 2,2 prosent i aaret siden 1985. Uten den detrenderte
+# foten ville de tre riggsegmentene, som har den dypeste tilbudsfrysen i hele
+# utvalget, ikke blitt varslet i det hele tatt.
+# Begge er kontrollert mot bordet 26.12.2026 og stemmer paa desimalen for alle
+# sju segmenter som har begge tall: uran, aluminium, kull, gull, jernmalm,
+# kobber og oljeservice. Det var ikke gratis: bordet teller med punktet selv
+# (<=, ikke <), og med streng < laa feltet 0,2 poeng feil.
 # Det er den andre foten som er aarsaken. Billig alene er ikke nok, og det er
 # maalt: sonde_kjor_taalmodighet (26.12.2026) fant at tinn laa under
 # tiendepersentilen i 182 SAMMENHENGENDE MAANEDER, fra 1987 til 2003, og ga
@@ -57,6 +72,7 @@
 import csv
 import datetime as dt
 import json
+import math
 import os
 import statistics as st
 from zoneinfo import ZoneInfo
@@ -66,7 +82,8 @@ OSLO = ZoneInfo("Europe/Oslo")
 
 KREVES = 60.0          # begge foetter maa over dette
 MIN_MAAL = 8           # faerre maalinger gir ingen persentil
-MIN_HIST = 120         # maaneder foer realprispersentilen regnes
+MIN_HIST = 60          # som MIN_HIST i priser.py, saa tallet kan leses ved
+                       # siden av bordets A og Ad uten forbehold
 BULK = ("Capesize", "Newcastlemax", "Kamsarmax", "Panamax", "Ultramax",
         "Supramax", "Handysize")
 
@@ -95,8 +112,64 @@ def _skala(v, fryst, varm):
 
 
 def _persentil(hist, v):
-    """Andel UNDER v, i prosent. Snudd, saa hoeyt tall betyr billig."""
-    return round(100.0 - 100.0 * sum(1 for x in hist if x < v) / len(hist), 1)
+    """Andel paa eller under v, i prosent. Snudd, saa hoeyt tall betyr billig.
+
+    Teller med punktet selv, altsaa <= og ikke <, fordi expanding_pct i
+    priser.py gjoer det. Kontrollert 26.12.2026: oljeservice gir da 46,3 raa
+    og 98,4 detrendert, som er noeyaktig bordets A og Ad. Med streng < ble
+    tallene 0,2 poeng hoeyere, og feltet kunne ikke leses ved siden av A."""
+    return round(100.0 - 100.0 * sum(1 for x in hist if x <= v) / len(hist), 1)
+
+
+def _detrendert(hist):
+    """Siste punkts detrenderte persentil, samme formel som
+    expanding_pct_detrend i priser.py: punkt-i-tid lineaer trend paa LOG av
+    serien, persentil paa residualet, snudd saa hoeyt betyr billig.
+
+    Trenden tilpasses bare paa det som var kjent ved siste punkt, altsaa hele
+    serien fram til naa, som er riktig for et felt som bare viser naa-verdien.
+    Loggen er med vilje: aa trekke en rett linje fra realprisen selv straffer
+    en serie som har vokst eksponentielt. Retter samme feil som i bordet, der
+    Henry Hub laa over 80 i 66 prosent av tiden fordi realprisen falt 2,8
+    prosent i aaret, ikke fordi noe syklisk skjedde.
+
+    Rent standardbibliotek, saa minste kvadraters metode staar her i klartekst
+    i stedet for numpy.polyfit."""
+    n = len(hist)
+    if n < MIN_HIST or any(x <= 0 for x in hist):
+        return None
+    y = [math.log(x) for x in hist]
+    sx = (n - 1) / 2.0                        # snitt av 0, 1, ... n-1
+    sy = sum(y) / n
+    tss = sum((i - sx) ** 2 for i in range(n))
+    if tss == 0:
+        return None
+    b = sum((i - sx) * (y[i] - sy) for i in range(n)) / tss
+    a = sy - b * sx
+    r = [y[i] - (a + b * i) for i in range(n)]
+    return round(100.0 - 100.0 * sum(1 for x in r if x <= r[-1]) / n, 1)
+
+
+def _billig(hist):
+    """De to prisfoettene: raa persentil som bordets A, og detrendert som Ad.
+    Tilstanden avgjoeres av den HOEYESTE av dem, og billig_kilde sier hvilken
+    som baerer. Det er loesere enn bordets bunnsone, som krever at BEGGE er
+    over 80, og det er et bevisst valg etter Frodes beslutning 26.12.2026: her
+    er prisfoten bare «staar prisen lavt», mens tilbudsfoten gjoer jobben med
+    aa skille en syklisk bunn fra en varig billig raavare."""
+    raa = _persentil(hist, hist[-1])
+    det = _detrendert(hist)
+    if det is None:
+        return raa, None, raa, "rå (for kort historikk til detrendering)"
+    if raa >= KREVES and det >= KREVES:
+        kilde = "begge"
+    elif det > raa:
+        kilde = "detrendert"
+    elif raa > det:
+        kilde = "rå"
+    else:
+        kilde = "begge"
+    return raa, det, max(raa, det), kilde
 
 
 def _tilstand(fryst, billig):
@@ -148,9 +221,11 @@ def _skip():
             # Raten maa vaere like fersk som forholdstallet, ellers er den
             # ikke et bilde av samme tilstand. Bulkratene slutter i 2023.
             if k_t[:4] >= k_f[:4]:
+                raa, det, b, kilde = _billig([v for _, v in t_ser])
                 rad.update({"pris": rate, "pris_maaned": k_t,
                             "pris_enhet": "ettårs TC, dollar per dag",
-                            "billig": _persentil([v for _, v in t_ser], rate)})
+                            "billig_raa": raa, "billig_detrendert": det,
+                            "billig": b, "billig_kilde": kilde})
             else:
                 rad["pris_merknad"] = f"ratene slutter {k_t}, forholdstallet er fra {k_f}"
         rad["tilstand"] = _tilstand(rad.get("fryst"), rad.get("billig"))
@@ -193,11 +268,13 @@ def _metall(priser):
                "fryst": _skala(snitt5, CAPEX_FRYST, CAPEX_VARM),
                "selskaper": v.get("selskaper_siste") or v.get("selskaper")}
         seg = priser.get(SEGMENTNAVN.get(navn, navn))
-        if seg and len(seg) > MIN_HIST:
+        if seg and len(seg) >= MIN_HIST:
             hist = [p for _, p in seg]
+            raa, det, b, kilde = _billig(hist)
             rad.update({"pris": round(hist[-1], 2), "pris_maaned": seg[-1][0],
                         "pris_enhet": "realpris",
-                        "billig": _persentil(hist, hist[-1])})
+                        "billig_raa": raa, "billig_detrendert": det,
+                        "billig": b, "billig_kilde": kilde})
         rad["tilstand"] = _tilstand(rad.get("fryst"), rad.get("billig"))
         ut.append(rad)
     return ut
@@ -211,10 +288,10 @@ def _rigg(priser):
     with open(sti, encoding="utf-8") as f:
         d = json.load(f)
     os_ = priser.get("oljeservice") or []
-    billig = None
-    if len(os_) > MIN_HIST:
+    billig = raa = det = kilde = None
+    if len(os_) >= MIN_HIST:
         hist = [p for _, p in os_]
-        billig = _persentil(hist, hist[-1])
+        raa, det, billig, kilde = _billig(hist)
     ut = []
     for sid, v in sorted(d.get("segmenter", {}).items()):
         snitt5 = v.get("snitt5_siste")
@@ -228,7 +305,9 @@ def _rigg(priser):
                "selskaper": v.get("selskaper_siste")}
         if billig is not None:
             rad.update({"pris": round(os_[-1][1], 2), "pris_maaned": os_[-1][0],
-                        "pris_enhet": "oljeservice, realpris", "billig": billig})
+                        "pris_enhet": "oljeservice, realpris",
+                        "billig_raa": raa, "billig_detrendert": det,
+                        "billig": billig, "billig_kilde": kilde})
         rad["tilstand"] = _tilstand(rad.get("fryst"), rad.get("billig"))
         ut.append(rad)
     return ut
@@ -260,6 +339,10 @@ def bygg():
                "tiendepersentilen i 182 sammenhengende måneder, fra 1987 til "
                "2003, og ga minus 9,3 prosent. Begge tall går fra 0 til 100, og "
                "høyt betyr billig eller fryst, samme retning som bordets A. "
+               "Prisen måles både rått og detrendert, nøyaktig som bordets A og "
+               "Ad, og den høyeste av de to bærer. Det betyr noe: oljeservice "
+               "står 46 rått, men 98 detrendert, fordi realprisen har steget 2,2 "
+               "prosent i året siden 1985. "
                "Kontekst, ikke en skåre og ikke et signal. Feltet sier at "
                "tilbudet ikke KAN svare, ikke at noen kommer til å spørre: "
                "etterspørselen står ikke i noen av tallene."),
@@ -273,11 +356,15 @@ def main():
     with open(sti, "w", encoding="utf-8", newline="\n") as f:
         json.dump(d, f, ensure_ascii=False, indent=1)
     print("TILBUDSFRYS: hvem staar som toerrbulk i 2020 og tank i 2022?\n")
-    print(f"{'navn':<22}{'familie':<10}{'raatall':>9}{'fryst':>7}{'billig':>8}  tilstand")
+    print(f"{'navn':<22}{'familie':<10}{'raatall':>9}{'fryst':>7}"
+          f"{'raa':>6}{'detr':>6}{'billig':>8}  tilstand")
     for r in d["rader"]:
+        nan = float("nan")
         print(f"{r['navn'][:21]:<22}{r['familie']:<10}{r['raatall']:>9.2f}"
-              f"{(r['fryst'] if r.get('fryst') is not None else float('nan')):>7.0f}"
-              f"{(r['billig'] if r.get('billig') is not None else float('nan')):>8.0f}"
+              f"{(r['fryst'] if r.get('fryst') is not None else nan):>7.0f}"
+              f"{(r['billig_raa'] if r.get('billig_raa') is not None else nan):>6.0f}"
+              f"{(r['billig_detrendert'] if r.get('billig_detrendert') is not None else nan):>6.0f}"
+              f"{(r['billig'] if r.get('billig') is not None else nan):>8.0f}"
               f"  {r['tilstand']}")
     print(f"\nANKRE, slik moensteret saa ut da det betalte:")
     for a in d["ankre"]:
