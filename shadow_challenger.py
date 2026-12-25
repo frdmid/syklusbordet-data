@@ -172,6 +172,12 @@ def kjor(lager, rot, naa, note=print):
                  # plass foer dashbord/bygg, fordi den IKKE staar paa
                  # dashbordet: dommen gaar til ukeloggen gjennom note().
                  "vakt_dypt_vann",
+                 # Fra 26.12.2026 ogsaa bygg_edge (Frodes bestilling «legg den
+                 # inn i ukekjeden»). MAA gaa etter tilbudsfrys, aksjefrys og
+                 # vakt_dypt_vann, som den leser alle tre. Den PUBLISERER IKKE:
+                 # kjeden har ingen artifact-verktoey. Den holder kilden
+                 # dashbord/edge.html i repoet oppdatert, som for dashbordet.
+                 "bygg_edge",
                  "kontekst_handel",
                  "shadow_utfall", "miljo_logg", "dashbord/bygg", "ukerapport"):
         try:

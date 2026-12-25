@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 26.12.2026 18:05.
+Sist oppdatert 26.12.2026 19:30.
 
 - **CHALLENGER FOR INDEKSENES D OG NY GRAF I DASHBORDET, 15.12.2026.**
   (Frodes bestillinger: «Lag en Challenger for D med 24 måneders holdetid»
@@ -1008,6 +1008,65 @@ For Cowork: ingenting å gjøre. Indikatoren er ikke koblet til ukentlig kjørin
 eller dashbordet; Frode avgjør om den skal dit.
 
 ---
+### 26.12.2026 19:30, Claude Code (Syklusbord-økten)
+
+**EDGESIDEN INN I ONSDAGSKJØRINGEN.** Frodes spørsmål: «Hva med å bare legge
+denne siden inn i samme kjøringer som syklusbordet hver onsdag.» Svaret var ja,
+men det krevde at jeg først forsto hvordan onsdagen faktisk virker.
+
+## FUNNET SOM STYRTE LØSNINGEN
+
+**Syklusbordet republiseres aldri.** Rutinen 07:00 skriver tallene til
+artifactens *database*, og siden leser databasen ved innlasting. Derfor står det
+i rutineteksten: «ikke publiser artifacten på nytt».
+
+**Edgesiden kan ikke gjøre det samme**, fordi tallene står i selve HTML-en. Den
+må publiseres for å bli oppdatert. Løsningen ble derfor delt i to:
+
+| Hvem | Når | Gjør hva |
+| --- | --- | --- |
+| `bygg_edge.py` i kjeden | onsdag 06:45 | fyller tallene i `dashbord/edge.html` |
+| Onsdagsrutinen, punkt 10 | onsdag 07:08 | henter filen og publiserer siden |
+
+## RANGERINGEN ER NÅ REPRODUSERBAR
+
+Den var en vurdering da siden ble skrevet. Nå er de fem vilkårene kodet
+eksplisitt i `bygg_edge.py`: begge føtter, lang frys (48 måneder), billig mot
+eiendeler, lav gjeld, lite gått. Ett poeng per oppfylt vilkår.
+
+| # | Aksje | Poeng | Dom |
+| --- | --- | --- | --- |
+| 1 | **SDRL** | **5/5** | Nærmest |
+| 2 | NE | 4/5 | Nærmest |
+| 3 | RIG | 3/5 | Fusjon |
+| 4 | VALE | 3/5 | Tilbudet svarer |
+| 5 | RIO | 3/5 | Tilbudet svarer |
+
+Seadrill oppfyller alle fem. Vale og Rio kom inn på 3/5, som håndrangeringen min
+ikke hadde. Merkelappen for Borr ble presisert fra «Ingen frys» til «For kort
+frys»: 2,5 år er en ekte frys, bare for kort.
+
+## EN FEIL JEG INNFØRTE OG RETTET SAMME TIME
+
+`bygg_edge.kjor` skrev først HTML-en **til disk**. I GitHub Actions er det
+`lager` som committer, så filen ville blitt skrevet og så forsvunnet uten spor.
+Rettet til å lese og skrive gjennom lageret, som `dashbord/bygg.py` gjør. Testet
+mot et falskt lager: skriver når noe er endret, skriver ikke når ingenting er
+endret, og nekter trygt når filen mangler i lageret.
+
+## DEN MÅNEDLIGE OPPGAVEN ER SLETTET
+
+Jeg opprettet den 20 minutter tidligere. Den var overflødig når onsdagen tar
+jobben, og den manglet uansett både repoet og connectors, så den ville ikke ha
+virket. `trig_018faDqEQzZQm8va93pCSZrn`, slettet.
+
+## FILER
+
+Ny: `bygg_edge.py`, `dashbord/edge.html` (sidens kilde, som nå ligger i repoet og
+ikke bare i scratchpad). Endret: `shadow_challenger.py` (plass 10 i kjeden, etter
+vakt_dypt_vann), `notater/onsdagsrutine_prompt_2026-11-18.txt` (punkt 10), og
+onsdagsrutinens eget punkt 4, som måtte skille Syklusbordet fra edgesiden.
+
 ### 26.12.2026 18:05, Claude Code (Syklusbord-økten)
 
 **EGEN SIDE FOR EDGEN, LENKET BEGGE VEIER.** Frodes bestilling: «Kan du lage et

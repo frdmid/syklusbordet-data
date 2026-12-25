@@ -101,6 +101,17 @@ SLIK GJØR DU DET
    - Passerer dokumentet rundt 60 000 tegn, si det i én linje i rapporten og la det stå. Frode avgjør hva som skal gjøres med det.
    - Feiler lesingen eller skrivingen, si det i rapporten og gå videre. Databaseskrivingen er det viktige, loggen er dokumentasjon.
 
+10. EDGESIDEN. Frodes bestilling 26.12.2026: «Hva med å bare legge denne siden inn i samme kjøringer som syklusbordet hver onsdag.» Dette er et EGET ARBEID på en ANNEN artifact enn bordet, og her SKAL du publisere. Forbudet mot å publisere på nytt gjelder Syklusbordet, som leser databasen ved innlasting. Edgesiden har tallene i selve HTML-en og må derfor publiseres.
+
+   Siden heter «Edgen min i sykliske aksjer», slug ff76284c-1ef4-441d-adbe-be6883cbb0b8, https://claude.ai/artifact/YYe117s7wThNbaQYtYZ6kw . Den er lenket begge veier med Syklusbordet. Rør ikke de to lenkene.
+
+   - Arbeidsflyten har alt oppdatert tallene i den: `bygg_edge.py` går i kjeden i shadow_challenger.py, etter tilbudsfrys, aksjefrys og vakt_dypt_vann, og skriver `dashbord/edge.html` i repoet. Du skal bare flytte den ferdige filen ut.
+   - Hent den: curl -sS -H 'Cache-Control: no-cache' "https://raw.githubusercontent.com/frdmid/syklusbordet-data/main/dashbord/edge.html?cb=$RANDOM" -o edge.html . Svarer ikke adressen, eller er filen tom eller under 10 000 tegn: publiser ingenting og si det i rapporten.
+   - Les den publiserte siden og sammenlign. Er de like, publiser ingenting og si «edgesiden uendret» i én linje.
+   - Er de ulike, publiser edge.html til den slug-en, som hele dokumentet, med base_version fra lesingen. Behold tittel og ikon.
+   - Står det «advarsel» eller «alarm» i vaktavsnittet nederst på siden, si det ØVERST i rapporten din. Det betyr at dagratene faller eller at rigger reaktiveres.
+   - Mangler du verktøy for å publisere en artifact, ikke finn på en omvei: si i rapporten at edgesiden ikke ble publisert og hvorfor. Tallene står da riktig i repoet uansett, og siden kan publiseres neste uke eller for hånd.
+
 HVIS NOE ER GALT
 Svarer ikke raw.githubusercontent, eller mangler `dashbord/data.json`: skriv ingenting og si hva som skjedde. Det er alltid bedre å la forrige ukes tall stå enn å skrive noe halvt.
 

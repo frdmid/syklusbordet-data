@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<!-- KILDEN ER DENNE FILEN, dashbord/edge.html i repoet frdmid/syklusbordet-data,
+     ikke den publiserte artifacten. Tallene mellom merkene under fylles av
+     bygg_edge.py, som gaar i ukekjeden i shadow_challenger.py. Publisering er en
+     egen handling: ukekjeden kan ikke publisere, den har ingen artifact-verktoey.
+     Rediger teksten her, kjoer bygg_edge.py, og publiser derfra. -->
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Edgen min i sykliske aksjer</title>
+<meta name="claude:search" content="En referanseside for en traders egen edge i sykliske råvareaksjer: tålmodighet og risktoleranse. Siden definerer edgen operasjonelt, lister de fire vilkårene en situasjon må oppfylle for å passe den, og rangerer aktuelle aksjer etter hvor nær de kommer kravet, med P/B, EV/PPE, gjeldsandel og hvor langt papiret har gått fra syklusbunnen. Oppdateres månedlig.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout: én spalte, brødtekst til 66ch, tabellen full bredde med egen sidescroll. */
+:root{
+  --bunn:#f4f2ee;        /* papir, varmgrå med et drag mot messing */
+  --flate:#fffefb;
+  --kant:#d9d4c9;
+  --blekk:#23201b;
+  --dempet:#6b655a;
+  --aksent:#9a6b2f;      /* messing */
+  --god:#3f6b45;
+  --varsel:#9a6b2f;
+  --mot:#8c3a2e;
+  --vis:"Archivo",'Helvetica Neue',Arial,sans-serif;
+  --brod:"IBM Plex Sans",system-ui,-apple-system,Segoe UI,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bunn:#1a1815;--flate:#232019;--kant:#3b362d;--blekk:#ece8df;
+    --dempet:#a39b8c;--aksent:#d8a258;--god:#7fb186;--varsel:#d8a258;--mot:#dd8878;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bunn:#1a1815;--flate:#232019;--kant:#3b362d;--blekk:#ece8df;
+  --dempet:#a39b8c;--aksent:#d8a258;--god:#7fb186;--varsel:#d8a258;--mot:#dd8878;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bunn);color:var(--blekk);font-family:var(--brod);
+  font-size:16px;line-height:1.62;-webkit-font-smoothing:antialiased}
+.ark{max-width:1020px;margin:0 auto;padding:40px 20px 72px}
+.tekst{max-width:66ch}
+h1,h2,h3{font-family:var(--vis);text-wrap:balance;margin:0}
+h1{font-size:clamp(1.9rem,4.4vw,2.7rem);font-weight:700;letter-spacing:-.018em;line-height:1.1}
+h2{font-size:1.32rem;font-weight:600;letter-spacing:-.008em;margin:48px 0 6px;
+  padding-top:18px;border-top:1px solid var(--kant)}
+h3{font-size:1.02rem;font-weight:600;margin:26px 0 4px}
+p{margin:.7em 0}
+.topp{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:baseline;
+  margin-bottom:6px}
+.merke{font-family:var(--vis);font-size:.7rem;font-weight:600;letter-spacing:.11em;
+  text-transform:uppercase;color:var(--aksent)}
+.ingress{font-size:1.07rem;color:var(--dempet);max-width:62ch;margin-top:10px}
+blockquote{margin:18px 0;padding:14px 20px;background:var(--flate);
+  border-left:3px solid var(--aksent);border-radius:0 5px 5px 0;
+  font-size:1.07rem}
+blockquote p{margin:0}
+blockquote cite{display:block;margin-top:7px;font-size:.84rem;font-style:normal;
+  color:var(--dempet)}
+.vilkaar{display:grid;gap:12px;margin:18px 0 6px;padding:0;list-style:none}
+.vilkaar li{background:var(--flate);border:1px solid var(--kant);border-radius:7px;
+  padding:14px 16px 14px 52px;position:relative}
+.vilkaar li b{font-family:var(--vis);font-weight:600}
+.vilkaar li::before{content:counter(v);counter-increment:v;position:absolute;
+  left:15px;top:13px;width:24px;height:24px;border-radius:50%;
+  background:var(--aksent);color:var(--bunn);font-family:var(--vis);
+  font-weight:700;font-size:.82rem;display:grid;place-items:center}
+.vilkaar{counter-reset:v}
+.liten{font-size:.88rem;color:var(--dempet)}
+.ramme{overflow-x:auto;margin:20px 0 8px;border:1px solid var(--kant);
+  border-radius:7px;background:var(--flate)}
+table{border-collapse:collapse;width:100%;min-width:700px;font-size:.92rem}
+th,td{padding:9px 12px;text-align:right;border-bottom:1px solid var(--kant);
+  font-variant-numeric:tabular-nums}
+th{font-family:var(--vis);font-weight:600;font-size:.74rem;letter-spacing:.055em;
+  text-transform:uppercase;color:var(--dempet);text-align:right;
+  white-space:nowrap;background:var(--bunn)}
+th:first-child,td:first-child,th:nth-child(2),td:nth-child(2){text-align:left}
+tbody tr:last-child td{border-bottom:none}
+td.tic{font-family:var(--vis);font-weight:600}
+.rad-naer td{background:color-mix(in srgb,var(--aksent) 8%,transparent)}
+.pil{display:inline-block;width:3px;height:1.05em;vertical-align:-.17em;
+  margin-right:7px;border-radius:2px;background:var(--kant)}
+.pil-1{background:var(--god)}
+.pil-2{background:var(--varsel)}
+.pil-3{background:var(--mot)}
+.god{color:var(--god);font-weight:600}
+.mot{color:var(--mot);font-weight:600}
+.lapp{display:inline-block;font-family:var(--vis);font-size:.68rem;font-weight:600;
+  letter-spacing:.05em;text-transform:uppercase;padding:2px 7px;border-radius:3px;
+  border:1px solid var(--kant);color:var(--dempet);white-space:nowrap}
+.lapp-ja{border-color:var(--god);color:var(--god)}
+.lapp-nei{border-color:var(--mot);color:var(--mot)}
+.varselboks{margin:22px 0;padding:15px 18px;border:1px solid var(--mot);
+  border-left-width:3px;border-radius:0 6px 6px 0;background:var(--flate)}
+.varselboks h3{margin-top:0;color:var(--mot)}
+.varselboks p:last-child{margin-bottom:0}
+footer{margin-top:52px;padding-top:18px;border-top:1px solid var(--kant);
+  font-size:.86rem;color:var(--dempet);max-width:66ch}
+footer p{margin:.45em 0}
+a{color:var(--aksent)}
+.tilbake{display:inline-flex;align-items:center;gap:7px;margin-bottom:22px;
+  padding:7px 14px;border:1px solid var(--kant);border-radius:5px;
+  background:var(--flate);font-family:var(--vis);font-size:.84rem;
+  font-weight:600;color:var(--blekk);text-decoration:none}
+.tilbake:hover,.tilbake:focus-visible{border-color:var(--aksent);
+  color:var(--aksent)}
+</style>
+</head>
+<body>
+<div class="ark">
+
+<a class="tilbake" href="https://claude.ai/artifact/5fSPzKWdZhhV1vWB6DNZbF">&larr; Til Syklusbordet</a>
+
+<header class="tekst">
+  <div class="topp">
+    <span class="merke">Syklusbordet · arbeidsnotat</span>
+    <span class="liten" id="forankring"><!--FORANKRING-->Tall forankret 30.09.2026. Sist oppdatert 25.12.2026. Siden oppdateres månedlig.<!--/FORANKRING--></span>
+  </div>
+  <h1>Edgen min i sykliske aksjer</h1>
+  <p class="ingress">Hva edgen er, hvilke situasjoner som passer den, og hvilke
+  aksjer som kommer nærmest kravet akkurat nå.</p>
+</header>
+
+<section class="tekst">
+  <h2>Edgen</h2>
+  <blockquote>
+    <p>Min edge er tålmodighet og risktoleranse når aksjen er syklisk.</p>
+    <cite>Frode, 26.12.2026. Grunnlaget er 2021, da han holdt og tradet
+    tørrbulkaksjer som Golden Ocean og Star Bulk.</cite>
+  </blockquote>
+  <p>Operasjonelt betyr det noe ganske smalt: <b>evnen til å eie noe billig
+  mens det ennå ikke betaler, og tåle at det faller videre underveis.</b> Det er
+  bare en edge når ventetiden har en kjent slutt. Ellers er det bare risiko.</p>
+  <p>Derfor er spørsmålet aldri om aksjen er billig. Det er om <b>noe fysisk
+  hindrer tilbudet i å svare</b> mens du venter. Byggetid på ny kapasitet er en
+  slik hindring. Stemning er det ikke.</p>
+  <p class="liten">Motprøven er målt: tinn lå under tiendepersentilen i 182
+  sammenhengende måneder, fra november 1987 til november 2003, og ga minus 9,3
+  prosent. Billig i seg selv holder ikke. I tinn kunne gruvene svare.</p>
+</section>
+
+<section class="tekst">
+  <h2>Hvilke situasjoner passer</h2>
+  <p>Fire vilkår. De tre første er vilkår for at situasjonen i det hele tatt
+  ligner 2021. Det fjerde avgjør om du er tidlig nok til å bli betalt.</p>
+  <ol class="vilkaar">
+    <li><b>Billig i sin egen historikk.</b> Prisen eller raten lavt målt mot
+    hele sin egen fortid, både rått og detrendert. Ikke billig mot i fjor.</li>
+    <li><b>Ingen bygger nytt.</b> Brukt kapasitet koster mindre enn ny, og
+    ordrebøkene er tomme. Da <em>kan</em> ikke tilbudet svare.</li>
+    <li><b>Lang leveringstid.</b> Minst to til tre år før ny kapasitet kan
+    leveres. Jo lengre, jo mer er tålmodighet verdt. Et boreskip tar fem år.
+    En landrigg tar seks måneder, og da er det ingen edge i å vente.</li>
+    <li><b>Etterspørselen har ikke snudd ennå.</b> Dette er et
+    <em>inngangsvilkår</em>, ikke en innvending. Har den snudd, er aksjen
+    allerede opp og handelen er borte.</li>
+  </ol>
+  <h3>Og én ting som diskvalifiserer, uansett hvor billig</h3>
+  <p>At <b>tilbudet faktisk svarer</b>. Jernmalm er billig akkurat nå, 84 av 100
+  på bordets egen skala, men gruveselskapene bruker 1,78 kroner på investeringer
+  for hver krone i avskrivninger. De bygger. Det er tinnfellens form, og den
+  koster år.</p>
+</section>
+
+<section>
+  <h2 class="tekst">Aksjene nærmest kravet</h2>
+  <p class="tekst">Rangert etter hvor mange av vilkårene selskapet og segmentet
+  oppfyller, ikke etter hvor billig aksjen ser ut. <b>Tallene er råtall, ikke en
+  skåre.</b> Les dem selv.</p>
+  <div class="ramme">
+  <table>
+    <thead>
+      <tr>
+        <th>Aksje</th><th>Segment</th><th>P/B</th><th>EV/PPE</th>
+        <th>Gjeld</th><th>Fra bunn</th><th>Leveringstid</th><th>Dom</th>
+      </tr>
+    </thead>
+    <tbody>
+<!--TABELL-->
+      <tr class="rad-naer">
+        <td class="tic"><span class="pil pil-1"></span>SDRL</td>
+        <td>Dypt vann</td><td>0,99</td><td>1,11</td>
+        <td>0,28</td><td>2,2&times;</td><td>5 år</td>
+        <td><span class="lapp lapp-ja">Nærmest</span></td>
+      </tr>
+      <tr class="rad-naer">
+        <td class="tic"><span class="pil pil-1"></span>NE</td>
+        <td>Dypt vann</td><td>1,56</td><td>1,67</td>
+        <td>0,30</td><td><span class="god">1,9&times;</span></td><td>5 år</td>
+        <td><span class="lapp lapp-ja">Nærmest</span></td>
+      </tr>
+      <tr>
+        <td class="tic"><span class="pil pil-2"></span>RIG</td>
+        <td>Dypt vann</td><td>0,63</td><td>0,94</td>
+        <td><span class="mot">0,55</span></td><td>7,1&times;</td><td>5 år</td>
+        <td><span class="lapp">Fusjon</span></td>
+      </tr>
+      <tr>
+        <td class="tic"><span class="pil pil-2"></span>VALE</td>
+        <td>Jernmalm</td><td>0,94</td><td>1,75</td>
+        <td><span class="mot">0,62</span></td><td><span class="god">1,2&times;</span></td><td>4 år</td>
+        <td><span class="lapp lapp-nei">Tilbudet svarer</span></td>
+      </tr>
+      <tr>
+        <td class="tic"><span class="pil pil-2"></span>RIO</td>
+        <td>Jernmalm</td><td>1,58</td><td>1,82</td>
+        <td>0,38</td><td><span class="god">1,7&times;</span></td><td>4 år</td>
+        <td><span class="lapp lapp-nei">Tilbudet svarer</span></td>
+      </tr>
+      <tr>
+        <td class="tic"><span class="pil pil-2"></span>TDW</td>
+        <td>Dypt vann</td><td>2,53</td><td>2,93</td>
+        <td>0,26</td><td><span class="mot">15,0&times;</span></td><td>5 år</td>
+        <td><span class="lapp lapp-nei">Alt gått</span></td>
+      </tr>
+      <tr>
+        <td class="tic"><span class="pil pil-2"></span>OII</td>
+        <td>Dypt vann</td><td>2,73</td><td>9,41</td>
+        <td>0,32</td><td><span class="mot">11,4&times;</span></td><td>5 år</td>
+        <td><span class="lapp">Eier lite</span></td>
+      </tr>
+      <tr>
+        <td class="tic"><span class="pil pil-3"></span>BORR</td>
+        <td>Grunt vann</td><td>1,54</td><td>1,23</td>
+        <td><span class="mot">0,62</span></td><td>6,2&times;</td><td>30 mnd</td>
+        <td><span class="lapp lapp-nei">For kort frys</span></td>
+      </tr>
+      <tr>
+        <td class="tic"><span class="pil pil-3"></span>HP</td>
+        <td>Land</td><td>1,64</td><td>2,11</td>
+        <td><span class="mot">0,49</span></td><td>2,4&times;</td><td>6 mnd</td>
+        <td><span class="lapp lapp-nei">Ingen frys</span></td>
+      </tr>
+      <tr>
+        <td class="tic"><span class="pil pil-3"></span>PTEN</td>
+        <td>Land</td><td>1,36</td><td>2,43</td>
+        <td>0,36</td><td>4,7&times;</td><td>6 mnd</td>
+        <td><span class="lapp lapp-nei">Ingen frys</span></td>
+      </tr>
+<!--/TABELL-->
+    </tbody>
+  </table>
+  </div>
+  <p class="liten tekst"><b>Kolonnene:</b> <b>P/B</b> er pris mot bokført
+  egenkapital. <b>EV/PPE</b> er hele kapitalstrukturen delt på bokført verdi av
+  driftsmidler; under 1,0 betyr at alt selskapet skylder og er verdt til sammen
+  prises under bokført verdi av riggene. <b>Gjeld</b> er forpliktelser som andel
+  av eiendeler. <b>Fra bunn</b> er hvor mange ganger aksjen har gått fra
+  syklusbunnen etter 2018, altså hvor mye av reprisingen som allerede har
+  skjedd.</p>
+</section>
+
+<section class="tekst">
+  <h2>Hvorfor Seadrill og Noble, og hva som skiller dem</h2>
+  <p><b>Seadrill</b> er billigst mot eiendelene som faktisk omsettes. Flåten på
+  15 eide enheter er kontrollert mot selskapets egen tabell i årsrapporten, og
+  mot transaksjonspriser er hele selskapet priset til 0,78 til 1,16 av flåtens
+  verdi. Lavest gjeld av alle. Forbeholdet: boken ble nullstilt i 2019, så P/B
+  0,99 måles mot en nedskrevet bok.</p>
+  <p><b>Noble</b> er minst repriset, 1,9 ganger fra bunnen mot Transoceans 7,1.
+  Men det er også Noble som viser svekkelsen tydeligst: omsetningen falt 11,4
+  prosent i 2026 og ordrereserven med.</p>
+  <p><b>Transocean</b> er billigst på bok, men tallene er fra før
+  Valaris-fusjonen 1. desember 2026. Sammenslått blir EV/PPE 1,26, ikke 0,94.
+  Gjelden er høyest i gruppen. Ikke sammenlignbar før årsrapporten i februar.</p>
+</section>
+
+<section class="tekst">
+  <div class="varselboks">
+    <h3>Det som kan velte hele casen</h3>
+    <p><b>Den samme kapitaldisiplinen som frøs riggtilbudet, frøs også
+    riggetterspørselen.</b> Oljeselskapene bruker ikke penger: Oxy 0,73, Chevron
+    0,78, Exxon 0,91 i investeringer mot avskrivninger. Derfor bestiller ingen
+    rigger, og derfor stiger ikke dagratene. Begge føttene peker på samme
+    årsak.</p>
+    <p>Casen står og faller på om oljeselskapene åpner lommeboken. Skjer det
+    ikke, kan dypt vann ligge billig og fryst i mange år, slik tinn gjorde.</p>
+  </div>
+  <h3>Vakten som følger med</h3>
+  <p>To ting avgjør, og begge voktes automatisk hver uke. <b>Dagratene</b> under
+  rundt 400 000 dollar dagen lenge, og <b>reaktiveringer</b> av kaldstablede
+  rigger, som gir nytt tilbud uten at noen bestiller noe.</p>
+  <!--VAKT-->
+  <p>Status nå: <span class="god">rolig</span>. Omsetningen per rigg for Noble og Seadrill steg 4,4 prosent i snitt siste kvartal mot året før. Ingen reaktiveringer meldt.</p>
+  <!--/VAKT-->
+</section>
+
+<footer>
+  <p><!--NESTE--><b>Oppdateres månedlig.</b> Neste oppdatering januar 2027.<!--/NESTE-->
+  Tallene mellom oppdateringene står stille; vakten går hver uke og varsler i
+  ukeloggen hvis noe brekker.</p>
+  <p><b>Kilder.</b> Balansetall fra selskapenes egne SEC-rapporteringer, alle
+  forankret 30.09.2026 unntatt gruveselskapene, som er 31.12.2025. Riggpriser fra
+  faktiske transaksjoner i 2024 til 2026. Prisfot og frys fra Syklusbordets egne
+  serier. Reprising målt på månedsbarer fra syklusbunnen etter 2018.</p>
+  <p><b>Dette er ikke en handleliste.</b> Ingen av vilkårene er bevist, og
+  rekkefølgen er en vurdering, ikke en beregning. Fire selskaper mangler tall
+  fordi regnskapene ikke lot seg lese maskinelt: BHP, Alliance, Warrior og
+  Alpha.</p>
+</footer>
+
+</div>
+</body>
+</html>
