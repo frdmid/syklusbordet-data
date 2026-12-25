@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 25.12.2026 00:45.
+Sist oppdatert 25.12.2026 10:40.
 
 - **CHALLENGER FOR INDEKSENES D OG NY GRAF I DASHBORDET, 15.12.2026.**
   (Frodes bestillinger: «Lag en Challenger for D med 24 måneders holdetid»
@@ -1008,6 +1008,71 @@ For Cowork: ingenting å gjøre. Indikatoren er ikke koblet til ukentlig kjørin
 eller dashbordet; Frode avgjør om den skal dit.
 
 ---
+### 25.12.2026 10:40, Claude Code (Syklusbord-økten)
+
+**MARKEDSAGGREGATET FEILET OGSÅ, OG NÅ VET VI HVORFOR. ANBEFALING: SLUTT MED
+BOCPD PÅ KRYPTO.** Frodes bestilling: «Bygg markedsaggregatet.»
+
+26 av Krakens mest omsatte USD-par, stablecoins og valuta fjernet. Hver mynt
+standardisert med egen kausal etterslepende volatilitet, så tverrsnittssnittet,
+så standardisert på nytt. Time-, firetimers- og døgnbarer.
+
+**Alle tre kriteriene feilet på alle tre oppløsningene.**
+
+**Den avgjørende linjen er K2.** Gjennomsnittlig P(brudd) ved de oppdagede
+bruddene:
+
+| Oppløsning | P(brudd) | Mot prioren 1/180 |
+| --- | --- | --- |
+| 1 time | 0,0056 | **1,0x** |
+| 4 timer | 0,0056 | **1,0x** |
+| 1 døgn | 0,0056 | **1,0x** |
+
+**Nøyaktig hazard-prioren, til fire desimaler.** Posterioren samler seg aldri.
+Dataene sier aldri «her skjedde et skifte». Bruddene er bare MAP-løplengden
+som bytter mellom nesten like kandidater, altså støy.
+
+**De to nullhypotesene forklarer mekanismen.** NULL A beholdt samvariasjonen og
+ødela tidsrekkefølgen. NULL B ødela begge:
+
+| Oppløsning | Ekte | NULL A | NULL B |
+| --- | --- | --- | --- |
+| 1 time | 35 | 22 til 46 | **1 til 19** |
+| 4 timer | 38 | 19 til 40 | **8 til 23** |
+| 1 døgn | 17 | 6 til 21 | **0 til 14** |
+
+Ekte ligger innenfor NULL A overalt, men NULL B gir langt færre brudd.
+**Bruddene drives av tverrsnittskorrelasjonen, ikke av når trenden snur.**
+Korrelerte mynter gir store felles bevegelser, og BOCPD fyrer på dem enten det
+finnes et regimeskifte eller ikke. K3 ga 49, 46 og 35 % treff, altså myntkast.
+
+**RETTELSE AV FUNNET FRA 25.12 KL. 00:45.** Jeg skrev da at sammenfallet
+mellom mynter på 1 time og 4 timer viste at «korte trendskifter i krypto er en
+markedshendelse». **Den tolkningen er feil og trekkes.** Kontrollen min flyttet
+signalposisjonene tilfeldig, men ødela ikke den felles årsaken. Når bruddene
+drives av korrelasjon, faller de sammen nettopp fordi myntene samvarierer, uten
+at noe regime skifter. Målingen står, tolkningen faller.
+
+**ANBEFALING: dette sporet bør legges ned.** Fem forhåndsregistrerte tester,
+alle negative, og mekanismen er nå identifisert i stedet for bare observert:
+
+1. 23.12 BOCPD i bordets Ad
+2. 24.12 Normal-Gamma på rå avkastning (fant haler)
+3. 24.12 på log(r²) (fant volatilitet, slo ikke rullende vol)
+4. 25.12 trendskifter, standardisert (ikke raskere enn SMA)
+5. 25.12 markedsaggregat (P(brudd) = prioren)
+
+Det som gjenstår hvis sporet likevel tas opp: en annen observasjonsmodell enn
+Normal-Gamma, for eksempel Student-t med lav fast ν, eller en hazard som ikke
+er konstant. Begge krever at noen først viser at posterioren i det hele tatt
+kan samle seg på kryptodata. Det er den testen som bør komme før alt annet.
+
+Filer: `sonde_kjor_bocpd_marked.py` (ny),
+`sonder/sonde_kjor_bocpd_marked.txt` (ny), `sonder_ferdige.txt`,
+`notater/LOGG.md`. For Cowork: ingenting å gjøre, Championen er uberørt.
+
+---
+
 ### 25.12.2026 00:45, Claude Code (Syklusbord-økten)
 
 **NY MODELL: BOCPD PÅ TRENDSKIFTER I KRYPTO. ETT FUNN, OG EN VIKTIG ADVARSEL

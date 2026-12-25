@@ -1,0 +1,70 @@
+SONDE: BOCPD PAA MARKEDSAGGREGAT AV KRYPTO, 25.12.2026 09:31 norsk tid
+Kriteriene sto i filen foer kjoering. Hoerer ikke til Syklusbordet.
+
+   Univers: 26 mynter, mest omsatte USD-par uten stablecoins og valuta
+   XBT, ETH, XRP, ZEC, SOL, XDG, HYPE, SOFID, LTC, XMR, SUI, NEAR, ENA, ALGO, LINK, PUMP, XLM, STRK, ADA, NIGHT, VVV, TAO, QNT, PEPE, DGAI, TRX
+
+============================================================================================
+1. DATAGRUNNLAG
+============================================================================================
+   opploesning   mynter  barer          fra          til
+   1 time            26    719   2026-11-25   2026-12-25
+   4 timer           26    670   2026-09-04   2026-12-25
+   1 doegn           24    330   2026-01-29   2026-12-24
+
+============================================================================================
+2. K1: EKSISTENS. Skiller aggregatet seg fra NULL A?
+============================================================================================
+   NULL A: samme permutasjon paa alle mynter. Samvariasjonen beholdes,
+   tidsrekkefoelgen oedelegges. NULL B: uavhengig permutasjon per mynt.
+
+   opploesning   ekte    NULL A 5-95 %    NULL B 5-95 %  dom
+/home/user/syklusbordet-data/sonde_kjor_bocpd_marked.py:173: RuntimeWarning: Mean of empty slice
+  m = np.nanmean(Z, axis=0)
+   1 time          35        22 til 46         1 til 19  innenfor
+   4 timer         38        19 til 40         8 til 23  innenfor
+   1 doegn         17         6 til 21         0 til 14  innenfor
+
+============================================================================================
+3. K2: KONSENTRASJON. Samler posterioren seg, eller ligger den paa prioren?
+============================================================================================
+   Hazard-prioren er 1/180 = 0,0056,
+   Feilmodusen 24.12 var at P(brudd) laa paa prioren overalt.
+
+   opploesning   P(brudd) ved brudd  mot prior   NULL A  dom
+   1 time                    0.0056       1.0x   0.0056  ikke oppfylt
+   4 timer                   0.0056       1.0x   0.0056  ikke oppfylt
+   1 doegn                   0.0056       1.0x   0.0056  ikke oppfylt
+
+============================================================================================
+4. K3: NYTTE. Predikerer regimets drift markedet de neste 10 barene?
+============================================================================================
+   Maalt fra bar t+1. Markedet = likevektet snitt av raa logavkastning.
+
+   opploesning   brudd   treff    bootstrap 5-95 %  dom
+   1 time           35     49 %         34 til 63 %  innenfor
+   4 timer          37     46 %         35 til 65 %  innenfor
+   1 doegn          17     35 %         29 til 65 %  innenfor
+
+============================================================================================
+5. LAMBDA-FOELSOMHET
+============================================================================================
+   opploesning     l=90   l=180   l=365   brudd
+   1 time         +0,44   +0,49   +0,37   40, 35, 27
+   4 timer        +0,51   +0,46   +0,43   46, 38, 24
+   1 doegn        +0,47   +0,35   +0,62   20, 17, 8
+
+============================================================================================
+6. DOM
+============================================================================================
+   1 time       K1 NEI   K2 NEI   K3 NEI
+   4 timer      K1 NEI   K2 NEI   K3 NEI
+   1 doegn      K1 NEI   K2 NEI   K3 NEI
+
+   Opploesninger som bestaar alle tre: ingen
+
+   FORBEHOLD:
+   - Femte gang BOCPD proeves paa krypto. De fire foerste feilet.
+   - Timesbarene daekker rundt 30 doegn, firetimersbarene rundt 120.
+   - Faller K1, er K2 og K3 uten betydning: da skiller ikke aggregatet
+     seg fra stokkede data, og det er samme dom som enkeltmyntene fikk.

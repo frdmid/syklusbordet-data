@@ -142,3 +142,4 @@ sonde_kjor_bocpd_krypto
 sonde_kjor_bocpd_krypto2
 sonde_kjor_bocpd_trend
 sonde_kjor_bocpd_trend_kontroll
+sonde_kjor_bocpd_marked
