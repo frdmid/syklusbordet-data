@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 26.12.2026 00:25.
+Sist oppdatert 26.12.2026 01:30.
 
 - **CHALLENGER FOR INDEKSENES D OG NY GRAF I DASHBORDET, 15.12.2026.**
   (Frodes bestillinger: «Lag en Challenger for D med 24 måneders holdetid»
@@ -1008,6 +1008,87 @@ For Cowork: ingenting å gjøre. Indikatoren er ikke koblet til ukentlig kjørin
 eller dashbordet; Frode avgjør om den skal dit.
 
 ---
+### 26.12.2026 01:30, Claude Code (Syklusbord-økten)
+
+**TØRRBULKMØNSTERET FRA 2020 DEFINERT OG TESTET. DEN NAIVE VERSJONEN FALT, DEN
+EKTE MEKANISMEN HOLDT.** Frodes bestilling: definer mønsteret han handlet i
+2020 og 2021 som en algoritme, og test om noe viser samme mønster nå. Han ga
+fritak fra bordets A/B/C/D og pekte selv på Golden Ocean og Star Bulk.
+
+**HVA MØNSTERET FAKTISK VAR, målt i `shipping.json` før noe ble definert:**
+
+| Kvartal | Kamsarmax TC1Y | Brukt femåring / nybygg |
+| --- | --- | --- |
+| 2020K2 | 9 750 | 0,79 |
+| 2020K3 | 11 500 | 0,78 |
+| 2021K2 | 23 000 | 0,90 |
+| 2021K3 | 28 000 | 0,93 |
+
+Raten ble **2,9 ganger** høyere. SBLK gikk fra 5,09 til 24,04 dollar, altså
+**4,7 ganger**, GNK 4,3 og DSX 4,2. Driftsgearingen forsterket rateutslaget
+med rundt 1,5 ganger. Det er den tredje foten i mønsteret.
+
+**TEST ÉN, TÅLMODIGHETSPÅSTANDEN: FALT PÅ EGET KRITERIUM.** Ny sonde
+`sonde_kjor_taalmodighet.py`, 18 råvarer, realpriser 1960 til 2026, utvidende
+persentil med minst 120 måneders historikk. Median realavkastning 24 måneder
+fram:
+
+| Gruppe | Måneder | Median 24m |
+| --- | --- | --- |
+| Alle måneder (kontroll) | 6 638 | −2,1 % |
+| **BILLIG, persentil ≤ 10** | 1 203 | **+16,7 %** |
+| BASE, ≤ 20 i 24 av 30 mnd | 1 052 | +7,5 % |
+| BEGGE, billig nå og lenge | 707 | +12,9 % |
+
+K1 krevde at BEGGE skulle ligge minst 5 prosentpoeng over BILLIG. Den ligger
+3,8 **under**. Varigheten tilfører ingenting; den fortynner. K2 til K5 bestod
+alle, men K1 var skrevet som det avgjørende, og det står.
+
+Det drepende enkelteksempelet: **tinn lå under tiendepersentilen i 182
+sammenhengende måneder**, fra november 1987 til november 2003, og ga −9,3 %.
+Tålmodighet alene er ikke en kant, det er slik man dør.
+
+**TEST TO, TILBUDSFRYSEN: HOLDT.** 134 par av forholdstall og rateendring 24
+måneder fram, fire skipstyper:
+
+| Brukt/nybygg | n | Median rate 24m fram | Andel opp |
+| --- | --- | --- | --- |
+| **under 0,80** | 61 | **+52 %** | **95 %** |
+| 0,80 til 0,95 | 59 | +40 % | 66 % |
+| 0,95 til 1,05 | 14 | +64 % | 86 % |
+
+Men med ett lærerikt unntak: **VLCC i april 2020** hadde forholdstall 0,85 mens
+raten sto i 80 000 dollar dagen, fordi skipene ble brukt som flytende lager.
+Den falt 72 prosent. Signalet krever derfor **begge** føtter: lavt forholdstall
+OG lav rate. Forholdstallet alene er ikke nok.
+
+**ALGORITMEN, SLIK DEN FAKTISK SKAL SKRIVES.** Ikke «billig lenge», men:
+1. Raten eller prisen i nedre del av sin egen historikk, ikke på en topp.
+2. **Brukt kapasitet billigere enn ny kapasitet.** Det er årsaken, ikke et
+   symptom: ingen bestiller nytt, så tilbudet kan ikke svare på to til tre år.
+3. En børsnotert operatør med driftsgearing mot den raten.
+
+**SCREENEN NÅ: INGENTING UTLØSER.**
+
+- **Shipping:** alle forholdstall ligger 1,00 til 1,58. VLCC 1,58 og Suezmax
+  1,44 betyr at en femåring koster **mer** enn en nybygg, altså det motsatte
+  ytterpunktet.
+- **Tankratene står i alle tiders topp:** VLCC 170 000 og Suezmax 132 500 mot
+  22 500 og 15 200 i 2022. Den handelen har alt gått, og den var større enn
+  tørrbulk i 2021.
+- **Tørrbulkaksjene er nær topp:** SBLK 88 prosent av alltidtopp, HSHP 98,
+  EGLE 96.
+- **Råvarer:** ingen utløser begge føtter. Nærmest er Henry Hub (persentil 14,
+  base 24 av 30 måneder, men 1,87 ganger over laveste notering noensinne) og
+  jernmalm (persentil 15, men base bare 4 måneder).
+
+Sonden endrer ingenting på bordet.
+
+Filer: `sonde_kjor_taalmodighet.py` (ny), `sonder/taalmodighet.json` (ny),
+`sonder_ferdige.txt`, `notater/LOGG.md`.
+**For Cowork: forholdstallet brukt/nybygg fra `shipping.json` er det eneste
+leddet som bestod testen. Det hentes alt ukentlig fra Fearnleys.**
+
 ### 26.12.2026 00:25, Claude Code (Syklusbord-økten)
 
 **TIDFESTINGEN LIGGER NÅ SOM EGET KORT PÅ HVER FANE.** Frodes bestilling: «Legg
