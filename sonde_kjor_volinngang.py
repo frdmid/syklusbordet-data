@@ -173,7 +173,7 @@ def signaler(t, p):
     ut = []
     for i in range(len(p)):
         if (np.isfinite(A[i]) and np.isfinite(Ad[i]) and A[i] >= 80 and Ad[i] >= 80
-                and np.isfinite(vol[i]) and i + 1 + FRAM <= len(p)):
+                and np.isfinite(vol[i]) and i + 2 + FRAM <= len(p)):
             ut.append((i, vol[i], p[i + 1 + FRAM] / p[i + 1] - 1.0, t[i]))
     return ut
 

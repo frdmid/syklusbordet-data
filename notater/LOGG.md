@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 25.12.2026 14:05.
+Sist oppdatert 25.12.2026 15:10.
 
 - **CHALLENGER FOR INDEKSENES D OG NY GRAF I DASHBORDET, 15.12.2026.**
   (Frodes bestillinger: «Lag en Challenger for D med 24 måneders holdetid»
@@ -1008,6 +1008,84 @@ For Cowork: ingenting å gjøre. Indikatoren er ikke koblet til ukentlig kjørin
 eller dashbordet; Frode avgjør om den skal dit.
 
 ---
+### 25.12.2026 15:10, Claude Code (Syklusbord-økten)
+
+**UTVIDET AKSJEUNIVERS: KRITERIET BESTÅR, MEN MIN EGEN ROBUSTHETSSJEKK
+SVEKKER DET.** Frodes bestilling: «Utvid aksjeuniverset».
+
+98 nye symboler prøvd, 87 med nok historikk, **33 serier med minst 9 signaler
+og 1339 signaler. 230 unike serie-år-par mot 47 i forrige sonde.** Regelen er
+uendret: bunnsone er fortsatt både rå A ≥ 80 og detrendet A ≥ 80.
+
+**De forhåndsskrevne kriteriene består begge:**
+
+| | Verdi | Terskel | Dom |
+| --- | --- | --- | --- |
+| K1 rho i det rene holdoutet | **+0,168** | +0,119 | **OVER** |
+| K2 styrken økte | +0,119 | mot +0,273 før | **OPPFYLT** |
+
+**MEN JEG KJØRTE EN ROBUSTHETSSJEKK KRITERIENE IKKE BA OM, OG DEN ENDRER
+BILDET.** Fordelt på de 33 seriene hver for seg:
+
+- **Bare 18 av 33 har positiv rho. Tegntest p = 0,36**, altså omtrent myntkast.
+- Medianen av rho over seriene er +0,134, men spredningen er nesten
+  symmetrisk, fra +0,794 til −0,732.
+- Det samlede tallet lener seg på noen få serier med mange signaler og sterk
+  effekt, blant andre Transocean med 103 signaler og rho +0,655.
+
+**Effekten er altså ikke bred.** Kriteriet mitt målte det samlede tallet, og
+det samlede tallet skjulte dette.
+
+**MAGNITUDEN PÅ AKSJER ER DESSUTEN IKKE TIL Å STOLE PÅ.** Beslutningstesten ga
++17,9 prosentpoeng på aksjer mot +5,5 på råvarer, altså tre ganger. Årsaken
+er ekstrem skjevhet: aksjer med lang historikk som har steget hundrevis av
+prosent i realpris gir enorme 24-måneders multipler på tidlige signaler. Royal
+Gold ga +5373 prosentpoeng, som er et artefakt og ikke et resultat.
+**Rangkorrelasjonen er skalafri og tåler dette; prosentpoengene gjør det ikke.**
+Medianen over seriene er **+3,6 prosentpoeng**, ikke +17,9.
+
+**DET SOM LIKEVEL STÅR, og det er det sterkeste argumentet:** fem ulike kutt
+lander på samme størrelse.
+
+| Kutt | rho |
+| --- | --- |
+| Råvarer, hele panelet | +0,127 |
+| Råvarer før 1994 | +0,084 |
+| Råvarer fra 1994 | +0,163 |
+| Aksjer, de 8 gamle | +0,115 |
+| Aksjer, 33 nye (holdout) | **+0,168** |
+| Median over de 33 seriene | +0,134 |
+
+Alle positive, alle i området 0,08 til 0,17. **Det er signaturen til en liten,
+ekte effekt som de tidligere sondene ikke hadde styrke til å oppløse.** At
+råvarer gir samme rho som aksjer er også et argument mot at
+overlevelsesskjevheten driver det: råvarer kan ikke gå konkurs, og de gir
++0,163 mot aksjenes +0,168.
+
+**SAMLET DOM: effekten er trolig ekte, men liten (rho ≈ 0,13), ikke bred, og
+betalingen skal regnes fra råvarene (+5,5 pp), ikke fra aksjene (+17,9 pp).**
+En regel som koster halvparten av handlene for rundt 5 prosentpoeng på
+medianen er en marginal forretning. Den forhåndsskrevne dommen sa at neste
+steg ved bestått K1 og K2 er en Challenger etter bordets vanlige regler, ikke
+en endring av Championen. Det står, men robusthetssjekken gjør den
+Challengeren svakt begrunnet, og jeg anbefaler ikke å lage den nå.
+
+**RETTELSE AV EN FEIL I TRE SONDER.** Betingelsen `i + 1 + FRAM <= len(p)`
+tillot `i + 1 + FRAM == len(p)`, som indekserte `p[len(p)]`. Den krasjet her
+og er rettet til `i + 2 + FRAM` i `sonde_kjor_volinngang2.py`,
+`sonde_kjor_volinngang.py` og `sonde_kjor_volregime_storrelse.py`. **Feilen er
+fail-loud og krasjet aldri i de to første, så ingen verdi ble regnet feil der,
+og de resultatene står.** I denne sonden ble `//` rettet til `#` i en
+kommentarlinje før kjøring; teksten er uendret.
+
+Championen er urørt. Ingen endring i bordet.
+
+Filer: `sonde_kjor_volinngang2.py` (ny), `sonder/sonde_kjor_volinngang2.txt`
+(ny), `sonde_kjor_volinngang.py`, `sonde_kjor_volregime_storrelse.py`,
+`sonder_ferdige.txt`, `notater/LOGG.md`. For Cowork: ingenting å gjøre.
+
+---
+
 ### 25.12.2026 14:05, Claude Code (Syklusbord-økten)
 
 **FORHÅNDSREGISTRERT SONDE PÅ VOLATILITET VED INNGANG. IKKE BESTÅTT, MEN

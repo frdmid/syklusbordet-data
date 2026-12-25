@@ -267,7 +267,7 @@ print("   Alle bunnsonesignaler i alle raavarer samlet. Maalt fra maaneden ETTER
 par = []
 for navn, (sig, vol, p, t) in SIG.items():
     for i in np.flatnonzero(sig):
-        if i + 1 + FRAM <= len(p):
+        if i + 2 + FRAM <= len(p):
             par.append((vol[i], p[i + 1 + FRAM] / p[i + 1] - 1.0,
                         maks_nedtrekk(p[i + 1: i + 1 + FRAM + 1]), navn))
 if len(par) < 30:

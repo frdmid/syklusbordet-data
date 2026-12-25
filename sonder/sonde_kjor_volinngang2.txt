@@ -1,0 +1,56 @@
+SONDE: UTVIDET AKSJEUNIVERS, VOLATILITET VED INNGANG
+25.12.2026 10:43 norsk tid. Kriteriene sto i filen foer kjoering.
+Regelen er UENDRET. Bare antallet navn er oekt.
+Bare de NYE aksjene er et rent holdout; de 8 gamle er sett foer.
+
+   Proevd 98 nye symboler, 5 svarte ikke, 87 hadde nok historikk
+   NYE med minst 9 signaler: 33 serier, 1339 signaler
+   Unike serie-aar-par i det nye holdoutet: 230 (mot 47 i sonden 25.12)
+
+================================================================================================
+1. T1N PRIMAERTEST: BARE DE NYE AKSJENE. Eneste rene holdout.
+================================================================================================
+
+   test                               rho  null 95 %      n  serier   dom
+   T1N nye aksjer (HOLDOUT)         0.168      0.119   1339      33   OVER  
+
+================================================================================================
+2. K2 STYRKE: ble sonden faktisk sterkere?
+================================================================================================
+   8 aksjer 25.12 ga terskel +0,273. Lavere terskel betyr mer styrke.
+   Ny terskel: +0.119  mot  +0,273 tidligere
+   K2 (styrken oekte): OPPFYLT
+   Observert effekt laa rundt +0,13. Sonden skiller naa NED TIL +0.119.
+
+================================================================================================
+3. T1G og T1A: de gamle, og alle samlet. SETT FOER, ikke bevis.
+================================================================================================
+
+   test                               rho  null 95 %      n  serier   dom
+   T1A alle aksjer                  0.168      0.121   1339      33   OVER    (delvis sett)
+
+================================================================================================
+4. BESLUTNINGEN paa det nye holdoutet
+================================================================================================
+   alle signaler    n =  1339   median 24 mnd =    24.9 %
+   bare hoey vol    n =   662   median 24 mnd =    42.8 %
+   endring +17.9 prosentpoeng, mister 51 % av handlene
+
+================================================================================================
+5. DOM
+================================================================================================
+   K1 nye aksjer over null : JA
+   K2 styrken oekte        : JA
+
+   DOM: effekten holder i et rent holdout med oekt styrke. MEN
+   overlevelsesskjevheten peker samme vei som hypotesen, saa
+   utslaget er svakere bevis enn tallet ser ut som. Neste steg er
+   en Challenger etter bordets vanlige regler, ikke en endring.
+
+   FORBEHOLD:
+   - OVERLEVELSESSKJEVHET: universet er aksjer notert I DAG med lang
+     historikk. Selskaper som gikk konkurs paa en raavarebunn mangler,
+     og konkursene skjedde i de mest volatile bunnene. Skjevheten
+     BLAASER OPP hoeyvolatile innganger. Dette sto i filen foer kjoering.
+   - Aksjer i realpris er en utvidelse av bordets metode, ikke bordets
+     metode. Championen er uroert.
