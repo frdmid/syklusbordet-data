@@ -1,18 +1,18 @@
 {
  "id": "dram",
- "laget": "2026-12-25 12:36",
+ "laget": "2026-12-25 12:40",
  "laget_tz": "Europe/Oslo",
  "om": "Tallene til Nattsignaler. Sju registrerte regler paa fire signaler, der utbyttefanen staar for seg og har sin egen kalenderkilde. Fylt av dram_dashbord.py. En publisert artifact faar ikke hente selv, saa alderen er alt siden er.",
  "eurnok": 10.639,
  "perp": {
   "marked": "xyz:DRAM",
-  "mark": 40.306,
-  "orakel": 40.277,
-  "premie_pst": 0.072,
-  "doegnvolum_usd": 14086312.840099996,
-  "aapen_balanse": 1599733.0,
-  "funding_time_pst": 0.00225,
-  "funding_aar_pst": 19.7
+  "mark": 40.305,
+  "orakel": 40.282,
+  "premie_pst": 0.057,
+  "doegnvolum_usd": 14090595.879699996,
+  "aapen_balanse": 1599571.8,
+  "funding_time_pst": 0.00249,
+  "funding_aar_pst": 21.8
  },
  "signaler": [
   {
@@ -1466,9 +1466,9 @@
    "trend": {
     "regime": "opp",
     "dager": 20,
-    "snitt": 3.61,
+    "snitt": 3.65,
     "sist": 3.7,
-    "avstand_pst": 2.5
+    "avstand_pst": 1.5
    },
    "graf": {
     "start": "2026-12-17 10:00",
@@ -1534,7 +1534,7 @@
       "fre 25.12."
      ]
     ],
-    "timer": 194.61,
+    "timer": 194.68,
     "dager": 5,
     "perp_basis": 41.91,
     "etf_basis": 3.88,
@@ -2320,8 +2320,8 @@
       96.14
      ],
      [
-      194.61,
-      96.21
+      194.68,
+      96.18
      ]
     ],
     "etf": [
@@ -2708,12 +2708,12 @@
      "korr": 0.158
     },
     "fane": "DRAM.DE",
-    "handler": 4,
-    "igjen": 26,
+    "handler": 5,
+    "igjen": 25,
     "treff": 2,
-    "treffrate": 50.0,
-    "netto_snitt": 0.38,
-    "netto_sum": 1.52,
+    "treffrate": 40.0,
+    "netto_snitt": 0.25,
+    "netto_sum": 1.24,
     "handler_liste": [
      {
       "dato": "2026-12-04",
@@ -2740,6 +2740,14 @@
       "riktig": false
      },
      {
+      "dato": "2026-12-18",
+      "natt_pst": -6.21,
+      "retning": "ned",
+      "okt_pst": 0.03,
+      "netto_pst": -0.28,
+      "riktig": false
+     },
+     {
       "dato": "2026-12-22",
       "natt_pst": -4.31,
       "retning": "ned",
@@ -2762,16 +2770,18 @@
     },
     "alle": {
      "start_eur": 10000,
-     "slutt_eur": 13774,
-     "avkastning_pst": 37.7,
-     "handler": 43,
+     "slutt_eur": 13750,
+     "avkastning_pst": 37.5,
+     "handler": 44,
      "treff": 27,
      "verste_fall_pst": -10.0,
      "fra": "2026-06-23",
      "til": "2026-12-22"
     }
    },
-   "dager_fra_hukommelsen": []
+   "dager_fra_hukommelsen": [
+    "2026-12-18"
+   ]
   },
   {
    "id": "nod",
@@ -2882,7 +2892,7 @@
       "fre 25.12."
      ]
     ],
-    "timer": 194.61,
+    "timer": 194.68,
     "dager": 5,
     "perp_basis": 41.91,
     "etf_basis": 187.0,
@@ -3668,8 +3678,8 @@
       96.14
      ],
      [
-      194.61,
-      96.21
+      194.68,
+      96.18
      ]
     ],
     "etf": [
@@ -4218,7 +4228,7 @@
       "fre 25.12."
      ]
     ],
-    "timer": 194.61,
+    "timer": 194.68,
     "dager": 5,
     "perp_basis": 41.91,
     "etf_basis": 248.0,
@@ -5004,8 +5014,8 @@
       96.14
      ],
      [
-      194.61,
-      96.21
+      194.68,
+      96.18
      ]
     ],
     "etf": [
@@ -6292,7 +6302,7 @@
       "fre 25.12."
      ]
     ],
-    "timer": 194.61,
+    "timer": 194.68,
     "dager": 5,
     "perp_basis": 85.98,
     "etf_basis": 142.5,
@@ -7078,8 +7088,8 @@
       102.34
      ],
      [
-      194.61,
-      102.35
+      194.68,
+      102.36
      ]
     ],
     "etf": [
@@ -7553,7 +7563,7 @@
    "i_utvalget_om": "290 hendelser over 27 år, 31 papirer. p er ensidig binomisk mot 50 % på de kontrollerte tallene, altså det strengeste av de to. Alle seks kriterier i sonden bestod, stabilitetskravet inkludert: selv når det beste fireårsvinduet fjernes, holder effekten. Men den har krympet, og 2020 til 2024 bærer snittet: 4,51 % der mot 1,13 % før og 0,86 % nå. Snittet har en høyre hale, så medianen på 1,04 % er det mer realistiske tallet. Regelen er ikke bevist og krever 30 nye handler, som ved rundt 25 kvalifiserende hendelser i året tar over et år.",
    "vakt": {
     "id": "utbytte",
-    "oppdatert": "2026-12-25 12:28",
+    "oppdatert": "2026-12-25 12:40",
     "om": "Kommende ex-datoer med store utbytter. Kjøp i sluttauksjonen 16:20 siste handelsdag før ex-dato, salg i åpningsauksjonen 09:00 på ex-dato. Målt 2025 og 2026 i denne snittflaten: +0,54 prosent per handel etter 0,20 prosent i kostnader. Vakt, ikke anbefaling. Tom liste er normalt: de store årlige utbyttene på Oslo Børs annonseres i februar og mars, med ex-dato i april og mai.",
     "netto_anslag_pst": 0.54,
     "min_y_pst": 3.0,
@@ -7561,7 +7571,8 @@
     "start": "2026-12-25",
     "kost_pst": 0.073,
     "kilde": "stockanalysis.com, ex-datoer; Yahoo, kurser",
-    "gjenbrukt": true,
+    "papirer_sjekket": 37,
+    "kilder_uten_svar": 1,
     "hendelser": [
      {
       "papir": "PUBLI",
@@ -7798,12 +7809,12 @@
     "korr": 0.158
    },
    "fane": "DRAM.DE",
-   "handler": 4,
-   "igjen": 26,
+   "handler": 5,
+   "igjen": 25,
    "treff": 2,
-   "treffrate": 50.0,
-   "netto_snitt": 0.38,
-   "netto_sum": 1.52,
+   "treffrate": 40.0,
+   "netto_snitt": 0.25,
+   "netto_sum": 1.24,
    "handler_liste": [
     {
      "dato": "2026-12-04",
@@ -7827,6 +7838,14 @@
      "retning": "opp",
      "okt_pst": -3.08,
      "netto_pst": -3.33,
+     "riktig": false
+    },
+    {
+     "dato": "2026-12-18",
+     "natt_pst": -6.21,
+     "retning": "ned",
+     "okt_pst": 0.03,
+     "netto_pst": -0.28,
      "riktig": false
     },
     {
@@ -10741,6 +10760,11 @@
     "dato": "2026-12-17",
     "aapen": 3.854,
     "lukk": 3.9875
+   },
+   {
+    "dato": "2026-12-18",
+    "aapen": 3.812,
+    "lukk": 3.813
    },
    {
     "dato": "2026-12-21",

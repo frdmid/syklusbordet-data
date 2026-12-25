@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 25.12.2026 21:40.
+Sist oppdatert 25.12.2026 21:55.
 
 - **CHALLENGER FOR INDEKSENES D OG NY GRAF I DASHBORDET, 15.12.2026.**
   (Frodes bestillinger: «Lag en Challenger for D med 24 måneders holdetid»
@@ -1090,8 +1090,15 @@ eldre sonder. Ingen ny tidsfeil.
 Filer: `utbyttevakt.py` (ny), `dram_dashbord.py`, `dashbord/dram.html`,
 `dashbord/dram_data.json`, `notater/rutiner/nattsignaler_{0845,0855,1745}.txt`,
 `notater/vaktliste_utbytte.md` (ny), `notater/LOGG.md`.
-**For Cowork: Nattsignaler har SJU blokker nå, ikke seks. Artifacten er IKKE
-publisert ennå, så siden viser fortsatt seks faner til den publiseres.**
+**PUBLISERT 25.12.2026 21:55.** Artifacten er oppdatert til versjon
+`1798198788-9d73`, og tallene er skrevet til databasen som versjon 52. Samleren
+ble kjørt med morgenrutinens dokument (versjon 51, laget 08:46) som hukommelse,
+slik rutinene gjør, så ingen telleverk gikk bakover: `dram` sto på 5 i
+databasen mot 4 i min egen lokale kjøring, og 5 er bevart. Alle fire vinduene
+var `ferdig`, og 1. juledag er børsen stengt, så ingen økt pågikk.
+**For Cowork: Nattsignaler har SJU blokker nå, ikke seks. 17:45-rutinen vil
+lese mitt dokument fra 12:40 som «morgenens», og det er riktig for signalene,
+siden alle vinduene lukket senest 09:00.**
 
 ### 25.12.2026 19:10, Claude Code (Syklusbord-økten)
 
