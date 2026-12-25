@@ -1073,6 +1073,11 @@ git, som resten av `marked/`. Rutinen må kjøre `py -X utf8
 kontekst_tilbudsfrys.py` før `dashbord/bygg.py`, ellers avvises bordet på at
 feltet mangler.**
 
+Etterslep samme natt: `marked/` er nå lagt i `.gitignore`, slik `data_privat/`
+alt lå. Mappen er generert utdata og har aldri vært sporet, og utelatelsen
+gjøres eksplisitt fordi `marked/alu_tilbud` holder private IAI-data og dette
+repoet er offentlig.
+
 ### 26.12.2026 01:30, Claude Code (Syklusbord-økten)
 
 **TØRRBULKMØNSTERET FRA 2020 DEFINERT OG TESTET. DEN NAIVE VERSJONEN FALT, DEN
