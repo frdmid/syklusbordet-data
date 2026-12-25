@@ -1,3 +1,8 @@
 __pycache__/
 *.pyc
 data_privat/
+# marked/ er generert utdata fra kontekst_*.py, bygget paa nytt ved hver
+# kjoering, og har aldri vaert sporet. Det staar her fordi marked/alu_tilbud
+# holder private IAI-data, og dette repoet er offentlig. Se FORBUDT i
+# dashbord/bygg.py.
+marked/
