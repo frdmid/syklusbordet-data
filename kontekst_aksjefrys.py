@@ -69,6 +69,9 @@ SELSKAP = [
     ("RIG",  "Transocean",      "rigg_dyp",   "Flytere, dypt vann"),
     ("NE",   "Noble",           "rigg_dyp",   "Flytere og jackups"),
     ("SDRL", "Seadrill",        "rigg_dyp",   "Flytere, dypt vann"),
+    # Valaris lagt til 26.12.2026: de fire store flyterborerne er Transocean,
+    # Valaris, Noble og Seadrill, og uten Valaris var sammenligningen ufullstendig.
+    ("VAL",  "Valaris",         "rigg_dyp",   "Flytere og jackups"),
     ("BORR", "Borr Drilling",   "rigg_grunt", "Jackups"),
     ("HP",   "Helmerich & Payne", "rigg_land", "Landrigg"),
     ("NBR",  "Nabors",          "rigg_land",  "Landrigg"),
@@ -171,6 +174,11 @@ TRANSAKSJONER = {
             "prosent. Grunt vann skal derfor ikke leses som dypt vann."),
     },
 }
+# Der SEC lister selskapet under en annen ticker enn boersen. Valaris handles
+# som VAL paa NYSE, men SEC fant det 26.12.2026 bare under OTC-tickeren VALWF.
+# Kursen hentes fortsatt paa boerstickeren; dette gjelder bare regnskapstallene.
+CIK_OVERSTYRING = {"VAL": "0000314808"}
+
 ANKER_TOERRBULK = {
     "hva": "Kamsarmax, fem aar gammel mot nybygg, 2020",
     "forhold": 0.78,
@@ -379,9 +387,14 @@ def bygg(note=print):
                "segment_navn": (segfrys.get(seg) or {}).get("navn"),
                "fryst": (segfrys.get(seg) or {}).get("fryst"),
                "segment_tilstand": (segfrys.get(seg) or {}).get("tilstand")}
-        cik = cikkart.get(tic)
+        cik = CIK_OVERSTYRING.get(tic) or cikkart.get(tic)
         if not cik:
-            rad["mangler"] = "ingen CIK hos SEC"
+            # tilstand MAA settes her. Uten den krasjet feltet da Valaris ble
+            # lagt til 26.12.2026, fordi utvelgelsen nedenfor leser r["tilstand"]
+            # paa hver rad. En ticker SEC ikke kjenner skal gi en ufullstendig
+            # linje, ikke stanse hele feltet.
+            rad["mangler"] = "ingen CIK hos SEC under denne tickeren"
+            rad["tilstand"] = "ufullstendig"
             rader.append(rad)
             continue
         serier, tagger = {}, {}
@@ -484,6 +497,33 @@ def bygg(note=print):
             rad["regnskap_alder_dager"] = alder
             if alder > MAKS_ALDER_DAGER:
                 rad["gammelt_regnskap"] = True
+
+        # FRISKSTART. Maalt 26.12.2026, og det er den groveste fellen i feltet.
+        # Valaris skrev driftsmidlene ned fra 10 960 til 891 millioner dollar paa
+        # ett aar, fra 2020 til 2021. Det er ikke avskrivning, det er
+        # friskstart-regnskap etter chapter 11, som setter eiendelene til
+        # markedsverdi paa bunnen av syklusen. Nobles serie begynner i 2021 og
+        # har ingen historikk foer. Transocean har ingen slike tagger og en jevn
+        # kurve fra 17 402 til 12 577 over ni aar: selskapet er det ENESTE av de
+        # store flyterborerne som aldri gikk konkurs.
+        #
+        # Foelgen: EV mot driftsmidler kan IKKE sammenlignes over den grensen.
+        # Transoceans nevner er historisk kost gjennom tiaar, Valaris sin er et
+        # bunnmaal fra 2021. Det gjoer Transocean kunstig billig og Valaris
+        # kunstig dyr, bare av regnskapshistorie. Derfor veier transaksjonene
+        # tyngre enn bokfoert verdi, og derfor staar dette som et merke.
+        # MERK hva merket IKKE fanger: et selskap hvis serie BEGYNNER ved
+        # friskstarten viser ikke noe fall, fordi det ikke finnes et tall foer.
+        # Noble er akkurat slik, serien starter i 2021 paa 1 479 millioner mot
+        # 5 403 i dag, uten historikk foer reorganiseringen. Fravaer av merket
+        # beviser altsaa ikke at boken staar urort.
+        aarlig = sorted((k, v) for k, v in (serier.get("driftsmidler") or {}).items()
+                        if k.endswith(("-12-31", "-06-30")) and v)
+        for i in range(1, len(aarlig)):
+            if aarlig[i][1] < 0.5 * aarlig[i - 1][1]:
+                rad["bok_nullstilt"] = aarlig[i][0]
+                rad["bok_nullstilt_fra_til"] = [round(aarlig[i - 1][1] / 1e6),
+                                                round(aarlig[i][1] / 1e6)]
 
         ak_, ppe = tall.get("aksjer"), tall.get("driftsmidler")
         if ppe is None and tall.get("anleggsmidler"):
@@ -645,7 +685,8 @@ def main():
               f"{(r.get('kurs') or nan):>9.2f}{(r.get('pb') or nan):>6.2f}"
               f"{(r.get('ev_ppe') or nan):>8.2f}{(r.get('ppe_andel') or nan):>9.2f}"
               f"{(r.get('gjeldsandel') or nan):>11.2f}"
-              f"  {'AKTIVALETT, EV/PPE ikke sammenlignbar' if r.get('aktivalett') else r['tilstand']}")
+              f"  {'AKTIVALETT, EV/PPE ikke sammenlignbar' if r.get('aktivalett') else r['tilstand']}"
+              f"{'  [BOK NULLSTILT ' + str(r['bok_nullstilt'])[:4] + ']' if r.get('bok_nullstilt') else ''}")
     print("\nBRUKT MOT NY KAPASITET, det direkte maalet:")
     for seg, t in d["transaksjoner"].items():
         if t:

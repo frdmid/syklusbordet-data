@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 26.12.2026 05:05.
+Sist oppdatert 26.12.2026 05:40.
 
 - **CHALLENGER FOR INDEKSENES D OG NY GRAF I DASHBORDET, 15.12.2026.**
   (Frodes bestillinger: «Lag en Challenger for D med 24 måneders holdetid»
@@ -1008,6 +1008,50 @@ For Cowork: ingenting å gjøre. Indikatoren er ikke koblet til ukentlig kjørin
 eller dashbordet; Frode avgjør om den skal dit.
 
 ---
+### 26.12.2026 05:40, Claude Code (Syklusbord-økten)
+
+**VALARIS LAGT TIL, OG DEN AVDEKKET DEN GROVESTE FELLEN I FELTET.** Frodes
+bestilling: «Gi meg de ti». Før jeg kunne navngi noen måtte to hull lukkes.
+
+**HULL 1: Valaris manglet.** De fire store flyterborerne er Transocean, Valaris,
+Noble og Seadrill. Uten Valaris var sammenligningen ufullstendig. SEC lister
+selskapet under OTC-tickeren **VALWF**, ikke børstickeren VAL, så det trengs en
+eksplisitt CIK-overstyring til 0000314808. Kursen hentes fortsatt på VAL.
+
+**EN LATENT FEIL SOM VALARIS AVSLØRTE:** en ticker uten CIK fikk ingen
+`tilstand`, og utvelgelsen leser `r["tilstand"]` på hver rad. Feltet krasjet med
+KeyError. Det ville skjedd for enhver ticker SEC ikke kjenner. Nå gir den en
+ufullstendig linje i stedet for å stanse hele feltet.
+
+**HULL 2, OG DET ER DET ALVORLIGE: FRISKSTART-REGNSKAP.**
+
+| | PPE 2020 | PPE 2021 |
+| --- | --- | --- |
+| **Valaris** | 10 960 | **891** |
+| Transocean | 17 667 | 17 098 |
+
+Valaris skrev driftsmidlene ned **92 prosent på ett år**. Det er ikke
+avskrivning, det er friskstart etter chapter 11, som setter eiendelene til
+markedsverdi **på bunnen av syklusen**. Transocean har null friskstart-tagger og
+en jevn kurve fra 17 402 i 2017 til 12 577 i 2025: **selskapet er det eneste av
+de store flyterborerne som aldri gikk konkurs.**
+
+**Følgen: EV mot driftsmidler kan ikke sammenlignes over den grensen.**
+Transoceans nevner er historisk kost gjennom tiår, Valaris sin er et bunnmål fra
+2021. Det gjør Transocean kunstig billig og Valaris kunstig dyr, **bare av
+regnskapshistorie**. Transoceans 0,94 og Valaris sine 3,15 er ikke samme tall.
+
+Merket `bok_nullstilt` settes nå automatisk ved fall over 50 prosent i
+årsserien. Det fanget SDRL 2019 (6 659 til 27), TDW 2017 (2 659 til 851) og VAL
+2021 (10 960 til 898). **Det fanger IKKE Noble**, fordi serien dens begynner i
+2021 på 1 479 mot 5 403 i dag, uten historikk før reorganiseringen. Fravær av
+merket beviser altså ikke at boken står urørt.
+
+**DETTE ER GRUNNEN TIL AT TRANSAKSJONENE VEIER TYNGRE ENN BOKFØRT VERDI.** Ingen
+av bokverdiene er gjenanskaffelse. Brukt mot ny er det eneste direkte målet.
+
+Filer: `kontekst_aksjefrys.py`. Tretten selskaper nå.
+
 ### 26.12.2026 05:05, Claude Code (Syklusbord-økten)
 
 **FLERE RIGGSALG HENTET, OG DE DELTE TESEN I TO.** Frodes bestilling: «Hent
