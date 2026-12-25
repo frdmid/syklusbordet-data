@@ -185,6 +185,48 @@ def _tilstand(fryst, billig):
 
 
 # ------------------------------------------------------------------- skip
+# ---------------------------------------------------------------------------
+# LAKS ER PROEVD OG STRYKER. Dokumentert 26.12.2026 saa maalingen ikke gjentas.
+#
+# Laks saa ut som den beste kandidaten utenfor rigg: tilbudet er begrenset av
+# NORSKE KONSESJONER, maksimalt tillatt biomasse, som staten setter og som bare
+# vokser gjennom trafikklyssystemet med inntil seks prosent annethvert aar i
+# groenne omraader. Det er en hardere skranke enn et verft, fordi penger ikke
+# kan loese den. Prisfoten passerer ogsaa: A 50,2 og detrendert 64,5.
+#
+# MAALT PAA STAAENDE BIOMASSE PASSERTE DEN. laks_biomasse.json, Fiskeri-
+# direktoratet: 870 605 tonn i desember 2021 mot 895 014 i november 2026, altsaa
+# +0,56 prosent i aaret sammensatt. Omregnet paa skalaen null prosent fryst og
+# fem prosent varmt, der fem er segmentets eget tempo foer trafikklyssystemet kom
+# i 2017, gir det frysskaar 88,7. Begge foetter, tilsynelatende.
+#
+# MAALT PAA SLAKTEVOLUM STRYKER DEN HELT. Norske anlegg slaktet rundt 1,4
+# millioner tonn de foerste ni maanedene av 2026, hoeyeste siden statistikken
+# startet i 2018, OPP ELLEVE PROSENT fra samme periode i 2025 og tretti prosent
+# over 2024 (Mattilsynet, gjengitt av Salmonbusiness og Intrafish). Mowis egen
+# Norge-serie viser 1 334, 1 365, 1 534 og 1 585 tusen tonn for 2023 til 2026E,
+# altsaa +5,9 prosent i aaret. Frysskaaren blir 0,0.
+#
+# HVORFOR DE TO ER UENIGE, og det er poenget: BIOMASSE ER EN BEHOLDNING,
+# PRODUKSJON ER EN STROEM. En flat beholdning med raskere omloep gir voksende
+# tilbud. Fisken doer mindre og vokser bedre: andelen produksjonsfisk, altsaa
+# skadet fisk, falt fra 20,4 prosent i 2024 til 8,5 i 2026. Samme staaende
+# biomasse leverer da langt flere kilo i aaret.
+#
+# REGELEN SOM FOELGER: en frysmaaling skal maale en STROEM, ikke en beholdning.
+# capex delt paa avskrivninger er to stroemmer og er derfor riktig bygget. Brukt
+# mot nybygg er en pris, som baerer markedets forventning om leveringsplass, og
+# er ogsaa greit. Staaende biomasse, lagerbeholdning, installert kapasitet og
+# reserver i bakken er BEHOLDNINGER, og de maa aldri brukes alene.
+LAKS_PROEVD = {
+    "proevd": "2026-12-26",
+    "frys_paa_biomasse": 88.7,
+    "frys_paa_slaktevolum": 0.0,
+    "prisfot": 64.5,
+    "dom": "stryker: biomassen staar stille, men slaktevolumet vokser elleve prosent",
+}
+
+
 # ---------------------------------------------------------------- BDI-foten
 # Lagt til 26.12.2026 paa Frodes «let videre». PROBLEMET den loeser: toerrbulk
 # har frys-foten fersk til 2026-12, men TC-ratene i shipping.json STOPPER

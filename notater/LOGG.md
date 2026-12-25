@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 26.12.2026 12:10.
+Sist oppdatert 26.12.2026 13:05.
 
 - **CHALLENGER FOR INDEKSENES D OG NY GRAF I DASHBORDET, 15.12.2026.**
   (Frodes bestillinger: «Lag en Challenger for D med 24 måneders holdetid»
@@ -1008,6 +1008,78 @@ For Cowork: ingenting å gjøre. Indikatoren er ikke koblet til ukentlig kjørin
 eller dashbordet; Frode avgjør om den skal dit.
 
 ---
+### 26.12.2026 13:05, Claude Code (Syklusbord-økten)
+
+**LAKS PRØVD OG STRYKER. OG FEILEN AVSLØRTE EN REGEL SOM GJELDER HELE METODEN.**
+Frodes bestilling: mål laks mot bordets biomassefelt.
+
+## LAKS SÅ UT SOM DEN BESTE KANDIDATEN UTENFOR RIGG
+
+Tilbudet er begrenset av **norske konsesjoner**, maksimalt tillatt biomasse, som
+staten setter og som bare vokser gjennom trafikklyssystemet med inntil seks
+prosent annethvert år i grønne områder. Det er en hardere skranke enn et verft,
+fordi penger ikke kan løse den. Prisfoten passerer også: A 50,2, detrendert 64,5.
+
+## MÅLT PÅ STÅENDE BIOMASSE PASSERTE DEN
+
+Fiskeridirektoratet via `laks_biomasse.json`: 870 605 tonn desember 2021 mot
+895 014 november 2026, altså **+0,56 prosent i året** sammensatt. Omregnet på
+skalaen null prosent fryst og fem prosent varmt, der fem er segmentets eget tempo
+før trafikklyssystemet kom i 2017, gir det **frysskår 88,7**. Begge føtter,
+tilsynelatende.
+
+Omregningen ble skrevet FØR tallet ble sett, så den kunne ikke tilpasses svaret.
+
+## MÅLT PÅ SLAKTEVOLUM STRYKER DEN HELT
+
+Norske anlegg slaktet rundt **1,4 millioner tonn** de første ni månedene av 2026,
+høyeste siden statistikken startet i 2018, **opp elleve prosent** fra samme
+periode i 2025 og tretti prosent over 2024 (Mattilsynet, gjengitt av
+Salmonbusiness og Intrafish). Mowis egen Norge-serie: 1 334, 1 365, 1 534 og
+1 585 tusen tonn for 2023 til 2026E, altså **+5,9 prosent i året**.
+
+**Frysskåren blir 0,0.**
+
+| Mål | Vekst | Frys |
+| --- | --- | --- |
+| Stående biomasse, sammensatt | +0,56 % | **88,8** |
+| Stående biomasse, siste 12 mnd | +0,97 % | 80,6 |
+| **Slaktevolum, mot 2025** | **+11,0 %** | **0,0** |
+| Slaktevolum, Mowi-serien | +5,9 % | 0,0 |
+
+## HVORFOR DE TO ER UENIGE, og det er hele poenget
+
+**BIOMASSE ER EN BEHOLDNING. PRODUKSJON ER EN STRØM.** En flat beholdning med
+raskere omløp gir voksende tilbud. Fisken dør mindre og vokser bedre: andelen
+produksjonsfisk, altså skadet fisk, falt fra **20,4 prosent i 2024 til 8,5 i
+2026**. Samme stående biomasse leverer da langt flere kilo i året.
+
+Konsesjonstaket er ekte, men det begrenser biomassen, ikke produktiviteten. Og
+produktiviteten er der veksten kom.
+
+## REGELEN SOM FØLGER, OG SOM GJELDER HELE FELTET
+
+**En frysmåling skal måle en STRØM, ikke en beholdning.**
+
+- `capex` delt på `avskrivninger` er to strømmer. **Riktig bygget.**
+- Brukt mot nybygg er en pris, som bærer markedets forventning om leveringsplass.
+  **Greit.**
+- Stående biomasse, lagerbeholdning, installert kapasitet og reserver i bakken er
+  **BEHOLDNINGER, og må aldri brukes alene.**
+
+Dette er samme feilklasse som jeg gjorde tidligere i dag med jernmalm, bare
+motsatt vei: der undervurderte driftsmidler eiendelene fordi reservene er en
+beholdning utenfor balansen.
+
+Felle og dom er skrevet inn i `kontekst_tilbudsfrys.py` som `LAKS_PROEVD`, så
+målingen ikke gjentas av en senere økt.
+
+## STATUS ETTER DAGENS SØK
+
+Prøvd og strøket: tørrbulk, tank, jernmalm, kull, gull, kobber, uran, aluminium,
+olje, gass, urea, **laks**. Umålt: te, palmeolje, bly, nikkel, sink.
+**Dypt vann står fortsatt alene**, med 0,54 og frys 100 mot prisfot 98,4.
+
 ### 26.12.2026 12:10, Claude Code (Syklusbord-økten)
 
 **SØKET ETTER SEGMENTER MED BEGGE FØTTER ER NÅ KOMPLETT. SVARET ER DYPT VANN,
