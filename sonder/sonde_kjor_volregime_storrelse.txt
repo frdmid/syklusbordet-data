@@ -1,0 +1,140 @@
+SONDE: VEDVARENHET I VOLATILITET OG POSISJONSSTOERRELSE
+25.12.2026 10:17 norsk tid. Kriteriene sto i filen foer kjoering.
+Raavarer: bordets egne maanedsdata. Aksjer: Yahoo maanedsbarer.
+
+   18 raavarer, 11 aksjer
+
+==================================================================================================
+1. V1 VEDVARENHET: har volatiliteten regimer, eller er den stoey?
+==================================================================================================
+   Lag-1-autokorrelasjon i log(r^2). Krypto til sammenligning: 0,07 til 0,28
+
+   serie           type         mnd  autokorr    stokket 5-95 %  dom
+   S&P 500         aksje        503      0.05   -0.07 til +0.07  nei
+   BHP             aksje        561      0.02   -0.06 til +0.07  nei
+   Rio Tinto       aksje        438      0.15   -0.08 til +0.08  JA
+   Vale            aksje        297      0.06   -0.10 til +0.09  nei
+   Labrador        aksje        221      0.14   -0.11 til +0.10  JA
+   Champion        aksje        149      0.22   -0.14 til +0.13  JA
+   Hydro           aksje        324      0.02   -0.09 til +0.09  nei
+   Aker BP         aksje        216      0.15   -0.11 til +0.09  JA
+   TGS             aksje        324     -0.00   -0.11 til +0.08  nei
+   ArcelorMittal   aksje        352      0.06   -0.09 til +0.09  nei
+   Freeport        aksje        377      0.05   -0.08 til +0.07  nei
+   brent           raavare      475      0.15   -0.07 til +0.06  JA
+   wti             raavare      491      0.13   -0.08 til +0.06  JA
+   henryhub        raavare      359      0.17   -0.08 til +0.10  JA
+   gold            raavare      664      0.08   -0.06 til +0.07  JA
+   uran            raavare      467      0.26   -0.07 til +0.07  JA
+   laks            raavare      251      0.03   -0.09 til +0.09  nei
+   oljeservice     raavare      492      0.28   -0.08 til +0.07  JA
+   kobber          raavare      803      0.29   -0.06 til +0.06  JA
+   nikkel          raavare      563      0.22   -0.06 til +0.06  JA
+   aluminium       raavare      563      0.14   -0.08 til +0.07  JA
+   sink            raavare      803      0.18   -0.07 til +0.06  JA
+   bly             raavare      803      0.16   -0.05 til +0.06  JA
+   tinn            raavare      803      0.24   -0.06 til +0.06  JA
+   jernmalm        raavare      203     -0.02   -0.12 til +0.11  nei
+   kull            raavare      323      0.30   -0.08 til +0.08  JA
+   ttf             raavare      323      0.25   -0.11 til +0.09  JA
+   kakao           raavare      563      0.14   -0.07 til +0.07  JA
+   palmeolje       raavare      803      0.30   -0.06 til +0.06  JA
+
+   V1 (flertall utenfor baandet): 20 av 29 OPPFYLT
+
+==================================================================================================
+2. V2 FORUTSIGBARHET: predikerer siste 12 mnd volatilitet de NESTE 12?
+==================================================================================================
+   UTEN overlapp mellom vinduene. Overlapp ville gi autokorrelasjon ved
+   konstruksjon, slik korrelasjonsmaalet i kryptosonden fikk 0,97.
+
+   serie           type        par    korr    stokket 5-95 %  dom
+   S&P 500         aksje        40    0.37   -0.30 til +0.20  JA
+   BHP             aksje        45    0.31   -0.24 til +0.20  JA
+   Rio Tinto       aksje        35    0.42   -0.27 til +0.25  JA
+   Vale            aksje        23    0.32   -0.31 til +0.28  JA
+   Labrador        aksje        17    0.52   -0.41 til +0.30  JA
+   Champion        aksje        11    0.21   -0.58 til +0.40  nei
+   Hydro           aksje        25    0.30   -0.29 til +0.26  JA
+   Aker BP         aksje        16    0.06   -0.50 til +0.32  nei
+   TGS             aksje        25    0.09   -0.31 til +0.25  nei
+   ArcelorMittal   aksje        28    0.29   -0.36 til +0.26  JA
+   Freeport        aksje        30    0.16   -0.30 til +0.30  nei
+   brent           raavare      38    0.08   -0.26 til +0.23  nei
+   wti             raavare      39    0.11   -0.27 til +0.25  nei
+   henryhub        raavare      28   -0.00   -0.32 til +0.26  nei
+   gold            raavare      54    0.50   -0.22 til +0.19  JA
+   uran            raavare      37    0.43   -0.34 til +0.25  JA
+   laks            raavare      19    0.09   -0.41 til +0.36  nei
+   oljeservice     raavare      39    0.45   -0.26 til +0.25  JA
+   kobber          raavare      65    0.38   -0.22 til +0.15  JA
+   nikkel          raavare      45    0.26   -0.26 til +0.19  JA
+   aluminium       raavare      45    0.31   -0.27 til +0.23  JA
+   sink            raavare      65    0.35   -0.20 til +0.22  JA
+   bly             raavare      65    0.51   -0.23 til +0.17  JA
+   tinn            raavare      65    0.34   -0.17 til +0.18  JA
+   jernmalm        raavare      15    0.07   -0.48 til +0.34  nei
+   kull            raavare      25    0.45   -0.40 til +0.26  JA
+   ttf             raavare      25    0.82   -0.34 til +0.23  JA
+   kakao           raavare      45    0.20   -0.22 til +0.21  nei
+   palmeolje       raavare      65    0.58   -0.20 til +0.17  JA
+
+   V2 (flertall utenfor baandet): 19 av 29 OPPFYLT
+
+==================================================================================================
+3. V3 KONFLIKTEN: er volatiliteten hoey nettopp ved bordets bunnsignaler?
+==================================================================================================
+   Bunnsone = BAADE raa A >= 80 OG detrendet A >= 80, som i bordet.
+   Volatilitet ved inngang: standardavvik av de 12 maanedene FOER.
+
+   raavare          signaler  vol ved signal  vol ellers  persentil
+   brent                  31          0.0740      0.1027        37 %
+   wti                    35          0.0645      0.0914        27 %
+   henryhub               53          0.1211      0.1817        33 %
+   gold                   81          0.0257      0.0401        25 %
+   uran                   15          0.0202      0.0534        13 %
+   laks                   22          0.0791      0.0735        62 %
+   oljeservice             1   for faa signaler
+   kobber                 93          0.0389      0.0564        33 %
+   nikkel                 51          0.0485      0.0695        26 %
+   aluminium              28          0.0500      0.0449        74 %
+   sink                  151          0.0455      0.0512        49 %
+   bly                   131          0.0483      0.0554        52 %
+   tinn                  190          0.0397      0.0442        51 %
+   jernmalm               15          0.0705      0.0826        41 %
+   kull                    1   for faa signaler
+   ttf                    36          0.1088      0.0803        76 %
+   kakao                  34          0.0592      0.0563        64 %
+   palmeolje             174          0.0632      0.0578        66 %
+
+   Snittpersentil for volatiliteten ved bunnsignal: 46 % (50 % = ingen forskjell)
+
+==================================================================================================
+4. V4 AVVEININGEN: avkastning og nedtrekk 24 mnd fram, etter vol-tercil
+==================================================================================================
+   Alle bunnsonesignaler i alle raavarer samlet. Maalt fra maaneden ETTER.
+
+   tercil          n   realavkastning 24 mnd   maks nedtrekk
+   lav vol       378                   -3.3 %          -19.5 %
+   midt          380                   15.1 %          -20.9 %
+   hoey vol      378                   32.1 %          -28.1 %
+
+   Hoey minus lav vol, avkastning: +35.5 %   permutasjon 5-95 %: -9.1 til +9.2 %   UTENFOR
+   Hoey minus lav vol, nedtrekk:   -8.6 %
+
+   BESLUTNINGSREGELEN: hoeyvolatile innganger gir BEDRE avkastning (+32.1 % mot -3.3 %).
+   Omvendt volatilitetsstyring paa bordets innganger: IKKE FORSVARLIG.
+
+==================================================================================================
+5. DOM
+==================================================================================================
+   V1 vedvarenhet finnes      : 20 av 29
+   V2 volatilitet forutsigbar : 19 av 29
+
+   FORBEHOLD:
+   - At volatilitetsstyring virker generelt er ikke nytt og ikke maalt
+     her. Maalt er om det virker paa BORDETS egne innganger.
+   - Maanedsdata og 24 maaneders horisont gir faa uavhengige
+     observasjoner. Signalene overlapper i tid mellom raavarer.
+   - Aksjene er nominelle fra Yahoo, raavarene er realpris fra bordet.
+     V1 og V2 taaler det; de maaler vedvarenhet, ikke nivaa.

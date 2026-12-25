@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 25.12.2026 12:20.
+Sist oppdatert 25.12.2026 13:15.
 
 - **CHALLENGER FOR INDEKSENES D OG NY GRAF I DASHBORDET, 15.12.2026.**
   (Frodes bestillinger: «Lag en Challenger for D med 24 måneders holdetid»
@@ -1008,6 +1008,85 @@ For Cowork: ingenting å gjøre. Indikatoren er ikke koblet til ukentlig kjørin
 eller dashbordet; Frode avgjør om den skal dit.
 
 ---
+### 25.12.2026 13:15, Claude Code (Syklusbord-økten)
+
+**VOLATILITETSREGIMER OG POSISJONSSTØRRELSE PÅ RÅVARER OG AKSJER. VEDVARENHETEN
+FINNES, MEN OMVENDT STØRRELSESSTYRING ER FEIL VEI.** Frodes bestilling: «Kan
+samme modell brukes for vedvarenhet og størrelse på råvarer eller aksjer».
+
+Bordets egne månedsdata, 18 råvarer og 11 aksjer, A og Ad regnet med bordets
+egne funksjoner kopiert linje for linje fra `priser.py`. Championen er urørt.
+Tidskontrollen kjørt før sonden: OK.
+
+**V1 og V2: JA, og sterkere i råvarer enn i aksjer.**
+
+| | Råvarer | Aksjer |
+| --- | --- | --- |
+| V1 vedvarenhet i log(r²) utenfor stokket bånd | **14 av 18** | 4 av 11 |
+| V2 volatilitet forutsigbar 12 mnd fram, uten overlapp | **12 av 18** | 7 av 11 |
+
+Sterkest vedvarenhet: palmeolje og kull 0,30, kobber 0,29, oljeservice 0,28,
+uran 0,26. Til sammenligning lå krypto på 0,07 til 0,28 på dagsbarer.
+**Viktig unntak: olje feiler V2.** Brent 0,08, WTI 0,11, Henry Hub −0,00.
+Oljevolatilitet er ikke forutsigbar fra år til år, og det gjelder altså
+nettopp energidelen av bordet.
+
+V2 brukte IKKE-OVERLAPPENDE vinduer med vilje. Overlapp gir autokorrelasjon
+ved konstruksjon, og det var nettopp fellen som ga korrelasjonsmålet ac1 =
+0,97 i kryptosonden samme dag.
+
+**V3: MIN EGEN FORHÅNDSANTAKELSE VAR FEIL.** Jeg skrev i sondehodet før
+kjøring at volatiliteten trolig er HØY ved bordets bunnsignaler, siden bordet
+går inn ved kapitulasjon. **Den er lav.** Snittpersentil 46 %, og for de
+viktigste: uran 13 %, gull 25 %, nikkel 26 %, WTI 27 %, kobber 33 %.
+Bordets bunner kommer i ROLIGE perioder, ikke i panikk. A og Ad måler billig
+mot trend, og dyp billighet etter en lang nedsliping er en stille tilstand.
+Høyere var bare TTF 76 %, aluminium 74 %, palmeolje 66 %.
+
+**V4: BESLUTNINGSREGELEN SLO UT SOM SKREVET, OG SVARET ER NEI.** Bordets
+signaler delt etter volatilitet ved inngang:
+
+| Tercil | n | Realavkastning 24 mnd | Maks nedtrekk |
+| --- | --- | --- | --- |
+| Lav vol | 378 | **−3,3 %** | −19,5 % |
+| Midt | 380 | +15,1 % | −20,9 % |
+| Høy vol | 378 | **+32,1 %** | −28,1 % |
+
+Høyvolatile innganger gir altså BEDRE avkastning, monotont. Den
+forhåndsskrevne regelen sa at omvendt volatilitetsstyring bare kan forsvares
+hvis høy vol gir dårligere eller lik avkastning. **Den ville krympet nettopp
+de inngangene som betaler og forstørret dem som taper. Ikke forsvarlig.**
+
+**KONTROLLENE, og de er grunnen til at det motsatte heller ikke kan brukes.**
+Det fristende svaret er å styre størrelsen OPP i høy volatilitet. Tre
+kontroller:
+
+1. **Innad i hver råvare** krymper effekten fra +35,5 til **+17,5 %**
+   (5,1 → 16,7 → 22,6 %). Halvparten av den opprinnelige effekten var altså
+   sammensetning: hvilke råvarer, ikke hvilke måneder. Nedtrekksforskjellen
+   **forsvinner helt** innad (−22,7 / −21,3 / −21,0), så høy vol ved inngang
+   gir ikke dypere nedtrekk når man sammenligner likt. Det fjerner også
+   risikoargumentet for å krympe.
+2. **Blokk-bootstrap på kalenderår**, fordi signalene klumper seg i tid:
+   båndet er **−0,1 til +32,1 %**, altså **inneholder null**. 95 % av
+   trekningene er positive, men det holder ikke.
+3. **Reelt antall observasjoner**: 1134 signalmåneder, men bare 49 ulike år og
+   **171 unike råvare-år-par**. Med 24 måneders horisont overlapper
+   nabomåneder nesten helt.
+
+**KONKLUSJON. Vedvarenheten er ekte og sterkere enn i krypto, men den kan
+ikke brukes til størrelse på bordets innganger.** Omvendt styring er direkte
+skadelig, og motsatt styring står på 171 effektive observasjoner med et bånd
+som inneholder null. Det er et SPOR, ikke et funn. Skal det forfølges, må det
+være som eget forhåndsregistrert spørsmål med tidsklynget kontroll fra start,
+ikke som en justering av bordet.
+
+Filer: `sonde_kjor_volregime_storrelse.py` (ny),
+`sonder/sonde_kjor_volregime_storrelse.txt` (ny), `sonder_ferdige.txt`,
+`notater/LOGG.md`. For Cowork: ingenting å gjøre, Championen er urørt.
+
+---
+
 ### 25.12.2026 12:20, Claude Code (Syklusbord-økten)
 
 **LETINGEN ETTER EN BEDRE OBSERVABEL: INGEN FINNES, OG ÅRSAKEN ER
