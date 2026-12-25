@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 25.12.2026 18:05.
+Sist oppdatert 25.12.2026 19:10.
 
 - **CHALLENGER FOR INDEKSENES D OG NY GRAF I DASHBORDET, 15.12.2026.**
   (Frodes bestillinger: «Lag en Challenger for D med 24 måneders holdetid»
@@ -1008,6 +1008,94 @@ For Cowork: ingenting å gjøre. Indikatoren er ikke koblet til ukentlig kjørin
 eller dashbordet; Frode avgjør om den skal dit.
 
 ---
+### 25.12.2026 19:10, Claude Code (Syklusbord-økten)
+
+**UTBYTTEFANGST, RUNDE FIRE: EX-DATOENE ER VERIFISERT, OG SVARET FRA RUNDE TO
+OG TRE VAR FEIL.** Frodes bestilling: «Prøv med ekte ex-datoer».
+
+**V1, uavhengig kilde.** stockanalysis.com oppgir ex-dato, registreringsdato og
+betalingsdato hver for seg. 30 papirer, 420 ekte ex-datoer kontrollert mot
+Yahoo: **419 funnet med null dagers avvik, 99,8 %.** Eneste avvik er én dato i
+AKER.OL. Yahoos utbyttedatoer for Oslo Børs er altså riktige.
+
+**TO FEIL I MITT EGET ARBEID, BEGGE MINE:**
+
+1. *Runde to blamet kilden på grunnlag av en diagnose som selv var feil.* Jeg
+   utledet ex-datoen fra steg i `adjclose/close` og fant 1 til 3 dagers avvik.
+   Det var min indeksering som bommet, ikke Yahoo: justeringen ligger på alle
+   dager FØR ex-datoen, så steget viser seg på siste dag før. Da jeg kjørte V1
+   første gang, ga den 0 av 420 treff, fordi mellomlageret har `Timestamp` og
+   fasiten `date`. Kontrollen stoppet sonden i stedet for å gi feil svar, som
+   den skal, og rettelsen ga 99,8 %.
+2. *Lavt fallforhold rho er støy, ikke datafeil.* rho = −gap/y har y i
+   nevneren. BWO betaler 1,5 % kvartalsvis mens nattstøyen i en shippingaksje
+   er 2 til 3 %. Median rho nær 0 betyr da ingenting om datakvalitet. De 13
+   papirene runde tre valgte på «riktig» rho, var i hovedsak de som betaler
+   store årlige utbytter. **Rettelse til runde tre: jeg skrev at det utvalget
+   var konservativt fordi R = y × (1 − rho). Det holder bare ved lik y. Utvalget
+   traff også papirer med stor y, som trekker R opp, så det var ikke entydig
+   konservativt slik jeg påstod.**
+
+**RUNDE FIRE, `sonde_kjor_utbyttefangst4.py`.** Hele materialet, Frodes
+15-prosentfilter beholdt, pluss `MIN_Y` = 1 % (kjent før handelen, siden
+utbyttet er annonsert; under 1 % kan handelen ikke i teorien betale 0,20 % i
+kostnader). 1056 hendelser, 71 papirer, 27 år. Nytt kriterium skrevet før
+kjøring, som runde tre manglet:
+
+> **K4 STABILITET.** Selv når det BESTE sammenhengende fireårsvinduet fjernes,
+> skal netto være positiv med nedre 95 % over null.
+
+Runde tre krevde bare at 60 % av årene var positive. Det fanger ikke en effekt
+konsentrert i én episode, fordi mange små positive år teller likt med få store.
+
+| Kriterium | Resultat |
+| --- | --- |
+| V1 datoer | BESTOD, 99,8 % |
+| K1 utvalg | BESTOD |
+| K2 kontroll mot vanlige netter | BESTOD, 1,574 % mot nullterskel 0,089 % |
+| K3 kostnader | BESTOD, 1,374 % (95 % 1,229 til 1,534) |
+| **K4 stabilitet** | **BESTOD**, uten 2020-2023: 0,86 % (0,69 til 1,02) |
+| K5 nyere tid | BESTOD |
+
+Positiv i 26 av 27 år. Effekten skalerer monotont med utbyttets størrelse, slik
+teorien tilsier, som er en sterk intern konsistenssjekk: 1-2 % utbytte gir
+0,60 %, 3-5 % gir 1,58 %, 8-15 % gir 4,79 %.
+
+**MEN EFFEKTEN HAR KRYMPET KRAFTIG:**
+
+| Periode | n | Netto 0,20 % | 95 % bånd |
+| --- | --- | --- | --- |
+| 2000 til 2019 | 392 | +0,96 % | +0,75 til +1,16 |
+| 2020 til 2024 | 385 | +2,62 % | +2,31 til +2,92 |
+| **2025 og 2026** | **279** | **+0,24 %** | +0,01 til +0,45 |
+| 2026 alene | 139 | +0,07 % | −0,26 til +0,37 |
+
+279 hendelser er ikke et lite utvalg. Kostnadsfølsomheten avgjør: ved 0,60 %
+tur-retur er 2025-2026 negativ (−0,16 %), og ved 1,00 % er alt utenom den beste
+perioden borte (+0,06 %).
+
+**Beste snittflate:** utbytte minst 3 % og de 50 % mest likvide papirene, 281
+hendelser: 2000-2019 +0,92 %, 2020-2024 +4,21 %, **2025-2026 +0,54 %** (0,19 til
+0,97), omtrent 25 hendelser i året nå. Effekten er noe større i illikvide
+papirer (1,64 % mot 1,21 %), men der er 0,20 % i kostnad urealistisk lavt.
+
+**UTESTET FORUTSETNING, VIKTIG:** at Yahoos åpningskurs faktisk kan treffes i
+åpningsauksjonen. Kontrollert er bare at åpningen avviker fra forrige slutt på
+minst 80 % av dagene. For de illikvide er dette en reell risiko.
+
+**KONKLUSJON: effekten er ekte, men tynn nå.** Ikke avvist, men heller ikke en
+anbefaling. Skatt er omtrent nøytral for privatperson utenfor ASK.
+
+**LÆRDOM, VIKTIGERE ENN FUNNET: en datakontroll som forkaster et resultat, må
+selv verifiseres mot en uavhengig kilde før den får forkaste noe.** Runde to
+forkastet et riktig materiale på grunnlag av en kontroll som var feil, og runde
+tre bygget videre på den feilen. Begge rapporterte skråsikkert.
+
+Filer: `sonde_kjor_utbyttefangst4.py` (ny), `sonder/utbyttefangst4.txt` (ny),
+`sonder_ferdige.txt`, `notater/LOGG.md`.
+**For Cowork: innslaget 18:05 under er FEIL og er merket som det. Yahoos
+utbyttedatoer er riktige, verifisert 99,8 % mot uavhengig kilde.**
+
 ### 25.12.2026 18:05, Claude Code (Syklusbord-økten)
 
 **VOLATILITETSFELTET SKILLER NÅ «MÅLT IKKE VEDVARENDE» FRA «UKJENT», OG EN
@@ -1053,6 +1141,10 @@ likevel krediterer hele utbyttet. **D1-kravet var for svakt**: det spurte bare
 hvilken dag som lå nærmest 1,0, ikke om dag 0 faktisk er forenlig med 1,0.
 Også verdt å merke: 2025 ga 0,32 % og 2026 ga 0,13 %, de to årene med flest
 hendelser.
+
+**RETTET 25.12.2026 19:10: KONKLUSJONEN UNDER ER FEIL.** Yahoos datoer er
+riktige. Se innslaget 19:10 øverst. Teksten står igjen uendret, fordi den viser
+hvordan feilen oppsto.
 
 **RUNDE TO OG TRE, SVARET ER NEI.** Frodes filter («Fjern tilfeller hvor mer
 enn 15% av selskapets verdi utbetales som utbytte») er lagt inn som `MAKS_Y`.
