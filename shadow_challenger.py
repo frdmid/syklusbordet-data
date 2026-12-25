@@ -151,8 +151,15 @@ def kjor(lager, rot, naa, note=print):
     # S&P, Oslo og gull staar i, paa to skalaer. Den maa gaa FOER dashbord/bygg,
     # som tar tilstand.json med i data.json. Feiler den, baerer bygg forrige ukes
     # felt videre, slik den gjoer for de andre kontekstfilene.
+    #
+    # Fra 25.12.2026 ogsaa kontekst_volpersentil (Frodes bestilling «Legg
+    # volatilitetspersentilen inn som kontekstfelt i dashbordet»): hvor urolig
+    # hver raavare er naa, maalt mot sin egen historikk. Den leser bare bordets
+    # egen priser_mnd.csv og gjoer ingen nettkall, saa den kan ikke feile paa
+    # henting. Maa gaa FOER dashbord/bygg, som tar volpersentil.json med.
     for navn in ("kontekst_laks", "kontekst_regime", "kontekst_uran", "kontekst_miners",
-                 "kontekst_masse", "kontekst_tilstand", "kontekst_handel",
+                 "kontekst_masse", "kontekst_tilstand", "kontekst_volpersentil",
+                 "kontekst_handel",
                  "shadow_utfall", "miljo_logg", "dashbord/bygg", "ukerapport"):
         try:
             p = os.path.join(rot, f"{navn}.py")

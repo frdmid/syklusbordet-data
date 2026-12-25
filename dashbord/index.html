@@ -359,6 +359,17 @@ footer.foot p{margin:0 0 6px; max-width:70ch}
 .tilst .ts-rad:first-of-type{border-top:1px solid var(--rule-strong)}
 .tilst .ts-mk{font-weight:600; font-size:13.5px}
 .tilst .ts-mk span{display:block; font-weight:400; font-size:11.5px; color:var(--muted)}
+.tilst .vp-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(168px,1fr)); gap:1px; background:var(--rule); border:1px solid var(--rule-strong)}
+.tilst .vp-c{background:var(--surface); padding:6px 9px 7px}
+.tilst .vp-c .n{font-weight:600; font-size:12.5px; display:flex; justify-content:space-between; gap:6px; align-items:baseline}
+.tilst .vp-c .n i{font-style:normal; font-variant-numeric:tabular-nums; font-size:13.5px}
+.tilst .vp-c .o{font-size:11px; color:var(--muted); margin-top:1px}
+.tilst .vp-c .bar{height:3px; background:var(--rule); margin-top:4px}
+.tilst .vp-c .bar span{display:block; height:3px; background:var(--ink-2)}
+.tilst .vp-c.rolig .bar span{background:var(--ink-2); opacity:.45}
+.tilst .vp-c.uviss{opacity:.62}
+.tilst .vp-c.uviss .n i::after{content:"\00a0*"; font-size:11px; color:var(--muted)}
+.tilst .vp-fot{margin:8px 0 0; font-size:11.5px; color:var(--muted); max-width:95ch}
 .tilst .ts-sk .l{font-size:11px; letter-spacing:.05em; text-transform:uppercase; color:var(--muted)}
 .tilst .ts-sk .v{font-size:13.5px; color:var(--ink)}
 .tilst .ts-sk .v.ned{color:var(--warn)}
@@ -426,6 +437,11 @@ footer.foot p{margin:0 0 6px; max-width:70ch}
        helse-varselet: et varsel om at data mangler skal ikke gjemmes bak
        kontekst. -->
   <section class="tilst" id="tilstand" hidden aria-live="polite"></section>
+  <!-- Volatilitetspersentilen (25.12.2026, Frodes bestilling «Legg
+       volatilitetspersentilen inn som kontekstfelt i dashbordet»). Rett under
+       tilstandsfeltet: begge svarer paa HVA SLAGS bakgrunn en bunn kommer paa,
+       og ingen av dem er en skaar. -->
+  <section class="tilst" id="volpersentil" hidden aria-live="polite"></section>
   <section class="endr" id="endr-uke" hidden aria-live="polite"></section>
   <section class="endr" id="endr-kvartal" hidden aria-live="polite"></section>
   <section class="handel" id="handel" hidden aria-live="polite"></section>
@@ -1220,6 +1236,54 @@ function visTilstand(t){
     + `<details><summary>Hvordan feltet er laget</summary><p>${t.merknad || ""}</p>
         <p>${t.kilder || ""}</p>
         <p>Oppdatert ${t.oppdatert_norsk || t.oppdatert || "–"} norsk tid.</p></details>`;
+  el.hidden = false;
+}
+
+// Volatilitetspersentilen (25.12.2026, Frodes bestilling): hvor urolig hver
+// raavare er naa mot sin egen historikk, fra marked/volpersentil
+// (kontekst_volpersentil.py). KONTEKST, ikke en skaar, ikke i flagget.
+//
+// HVA DEN ER GOD FOR. Bordets bunnsignaler som kommer etter en urolig periode
+// har betalt bedre enn de som kommer i stille farvann: +22,6 mot +5,1 % realt
+// over 24 mnd innad i hver raavare, altsaa rundt 5 prosentpoeng paa medianen.
+// Fem uavhengige kutt peker samme vei, alle mellom rho +0,08 og +0,17.
+//
+// HVA DEN IKKE ER GOD FOR. Effekten er ikke bred: bare 18 av 33 aksjeserier har
+// positiv sammenheng, tegntest p = 0,36. Derfor er feltet en REKKEFOELGE og et
+// lite vektskift, ALDRI et filter. Aa droppe de rolige inngangene koster
+// halvparten av handlene for de samme 5 prosentpoengene.
+//
+// STJERNEN merker de seks raavarene der volatiliteten IKKE er vedvarende fra
+// aar til aar (V2, sonde_kjor_volregime_storrelse 25.12.2026). Der har
+// persentilen ikke prognoseinnhold, og tallet skal leses, men ikke handles paa.
+// INGEN VEKT staar her, av samme grunn som i tilstandsfeltet.
+function visVolpersentil(v){
+  const el = document.getElementById("volpersentil");
+  if (!el || !v || !Array.isArray(v.raavarer) || !v.raavarer.length) return;
+  const stor = s => !s ? "–" : s.charAt(0).toUpperCase() + s.slice(1);
+  const celle = r => {
+    const p = Math.max(0, Math.min(100, Number(r.persentil) || 0));
+    const kl = (p < 40 ? " rolig" : "") + (r.paalitelig === false ? " uviss" : "");
+    const tit = r.paalitelig === false
+      ? `${r.navn}: volatiliteten er ikke vedvarende fra år til år, så persentilen skal leses, men ikke handles på.`
+      : `${r.navn}: ${fmt(r.vol_12m, 1)} % månedlig standardavvik siste ${v.vindu_mnd || 12} måneder.`;
+    return `<div class="vp-c${kl}" title="${tit}">
+        <div class="n">${r.navn}<i>${fmt(p, 0)}</i></div>
+        <div class="o">${stor(r.ord)}</div>
+        <div class="bar"><span style="width:${p}%"></span></div></div>`;
+  };
+  const upaa = Array.isArray(v.upaalitelige) ? v.upaalitelige : [];
+  el.innerHTML = `<h3>Hvor urolig hver råvare er nå<span class="utestet">kontekst, ikke signal</span></h3>
+    <p class="ts-sub">${v.hva || ""}</p>
+    <div class="vp-grid">${v.raavarer.map(celle).join("")}</div>
+    <p class="vp-fot">${v.bruk || ""}</p>`
+    + (v.horisont ? `<p class="vp-fot">${v.horisont}</p>` : "")
+    + (upaa.length ? `<p class="vp-fot">* ${upaa.join(", ")}: volatiliteten er ikke
+        vedvarende fra år til år, så tallet skal leses, men ikke handles på.</p>` : "")
+    + `<details><summary>Hvordan feltet er laget</summary>
+        <p>${v.styrke || ""}</p><p>${v.merknad || ""}</p>
+        <p>Tall til og med ${monthLbl(v.siste_maaned)}. Oppdatert
+           ${v.oppdatert || "–"} norsk tid.</p></details>`;
   el.hidden = false;
 }
 function visRegime(g){
@@ -2430,6 +2494,7 @@ const LASTER_VERSJON = "2026-11-18d";
     visLaksBio(md.find(x => x && x.id === "laks_biomasse"));
     visAlu(alu);
     visTilstand(md.find(x => x && x.id === "tilstand"));
+    visVolpersentil(md.find(x => x && x.id === "volpersentil"));
     visRegime(md.find(x => x && x.id === "regime"));
     visUranK(md.find(x => x && x.id === "uran_kontrakt"));
     visHandel(md.find(x => x && x.id === "handel"));

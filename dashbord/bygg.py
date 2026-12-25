@@ -49,13 +49,19 @@ SKIP = ("ship_vlcc", "ship_suezmax", "ship_aframax", "ship_kamsarmax",
 # Dokumenter i samlingen marked som hentes fra repoet. alu_tilbud staar med
 # vilje IKKE her, se toppen av fila.
 MARKED = ("vix", "dollar", "endringer", "helse", "gass_b", "laks_biomasse",
-          "regime", "uran_kontrakt", "handel", "indekser_d", "tilstand")
+          "regime", "uran_kontrakt", "handel", "indekser_d", "tilstand",
+          "volpersentil")
 # tilstand (23.12.2026, Frodes bestilling «Legg inn tilstandsindikatoren oeverst
 # i dashbordet som kontekstfelt»): hvilket bein S&P, Oslo og gull staar i, paa to
 # skalaer, fra kontekst_tilstand.py. Kontekst, ikke en skaar og ikke et signal.
 # indekser_d (15.12.2026, Frodes bestilling «Lag en egen graf for indeksenes D i
 # dashbordet. Historikk fra 1990»): D for S&P 500, Nasdaq-100 og Oslo fra
 # kontekst_indekser_d.py, samme D som challenger_indekser_d_v1 bruker.
+# volpersentil (25.12.2026, Frodes bestilling «Legg volatilitetspersentilen inn
+# som kontekstfelt i dashbordet»): hvor urolig hver raavare er naa mot sin egen
+# historikk, fra kontekst_volpersentil.py. Kontekst, ikke en skaar og ikke et
+# signal. Feltet merker selv de seks raavarene der volatiliteten IKKE er
+# vedvarende, og der tallet derfor ikke skal handles paa.
 FORBUDT = ("alu_tilbud",)
 # Felt som skal baeres videre hvis de faller bort (rutinens punkt 5).
 BEVAR_TOPP = ("ettersp", "cot", "trend", "rate", "rigg_b", "instrumenter")
@@ -153,7 +159,7 @@ def krav_marked(mid, d, idag, idag_idx):
     # de ferske kontekstfilene: samme dato som index.json
     datokrav = {"gass_b": ("endring_12m_logpst",), "laks_biomasse": ("dB",),
                 "regime": (), "uran_kontrakt": ("kontrakt", "spot"), "handel": (),
-                "indekser_d": (), "tilstand": ()}
+                "indekser_d": (), "tilstand": (), "volpersentil": ()}
     if mid in datokrav:
         for f in datokrav[mid]:
             if not _tall(d.get(f)):
@@ -187,9 +193,18 @@ def krav_marked(mid, d, idag, idag_idx):
                 for skala in ("syklus", "kort"):
                     if not isinstance(x.get(skala), dict) or not x[skala].get("retning"):
                         return f"{x.get('marked')} mangler {skala}"
-        # kontekst_tilstand og handel stempler med «oppdatert», de andre med «laget».
-        stempel = d.get("oppdatert") if mid in ("handel", "tilstand") else d.get("laget")
-        navn = "oppdatert" if mid in ("handel", "tilstand") else "laget"
+        if mid == "volpersentil":
+            rr = d.get("raavarer")
+            if not (isinstance(rr, list) and len(rr) >= 10):
+                return "raavarer mangler eller har under 10 rader"
+            for x in rr:
+                if not _tall(x.get("persentil")):
+                    return f"{x.get('navn')} mangler persentil"
+        # kontekst_tilstand, volpersentil og handel stempler med «oppdatert»,
+        # de andre med «laget».
+        STEMPEL_OPPDATERT = ("handel", "tilstand", "volpersentil")
+        stempel = d.get("oppdatert") if mid in STEMPEL_OPPDATERT else d.get("laget")
+        navn = "oppdatert" if mid in STEMPEL_OPPDATERT else "laget"
         if str(stempel or "")[:10] != idag_idx:
             return f"{navn} {stempel} er ikke samme dato som index.json"
     return None
@@ -265,7 +280,8 @@ def bygg(lager, naa=None, note=print):
               "helse": "helse.json", "gass_b": "gass_b.json",
               "laks_biomasse": "laks_biomasse.json", "regime": "regime.json",
               "uran_kontrakt": "uran_kontrakt.json", "handel": "handel.json",
-              "indekser_d": "indekser_d.json", "tilstand": "tilstand.json"}
+              "indekser_d": "indekser_d.json", "tilstand": "tilstand.json",
+              "volpersentil": "volpersentil.json"}
     for mid in MARKED:
         d = _les(lager, kilder[mid])
         grunn = "filen mangler" if d is None else krav_marked(mid, d, idag, idag_idx)

@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 25.12.2026 15:10.
+Sist oppdatert 25.12.2026 16:20.
 
 - **CHALLENGER FOR INDEKSENES D OG NY GRAF I DASHBORDET, 15.12.2026.**
   (Frodes bestillinger: «Lag en Challenger for D med 24 måneders holdetid»
@@ -1008,6 +1008,71 @@ For Cowork: ingenting å gjøre. Indikatoren er ikke koblet til ukentlig kjørin
 eller dashbordet; Frode avgjør om den skal dit.
 
 ---
+### 25.12.2026 16:20, Claude Code (Syklusbord-økten)
+
+**VOLATILITETSPERSENTILEN LAGT INN SOM KONTEKSTFELT I DASHBORDET, OG ET NYTT
+FUNN: EFFEKTEN HANDLER OM TEMPO, IKKE OM TOTAL AVKASTNING.** Frodes
+bestillinger: «Legg volatilitetspersentilen inn som kontekstfelt i dashbordet»
+og «Sier den noe om avkastning på andre horisonter».
+
+**HORISONTFUNNET FØRST, for det endret hva feltet skal si.** Jeg hadde bare
+målt 24 måneder, som var bordets horisont og ikke et valg etter leting. Målt på
+sju horisonter, råvarer, rangert innad i hver råvare:
+
+| Horisont | rho | Null 95 % | Forskjell høy minus lav |
+| --- | --- | --- | --- |
+| 6 mnd | 0,049 | 0,116 | +0,4 pp |
+| 12 mnd | 0,072 | 0,144 | +1,5 pp |
+| 18 mnd | 0,106 | 0,148 | +3,5 pp |
+| **24 mnd** | **0,127** | 0,173 | **+10,5 pp** |
+| 36 mnd | 0,078 | 0,180 | +7,2 pp |
+| 48 mnd | 0,056 | 0,181 | +10,1 pp |
+| **60 mnd** | 0,032 | 0,172 | **−1,4 pp** |
+
+**Ved 60 måneder gir rolige innganger +19,8 % og urolige +18,4 %. De møtes.**
+Forskjellen handler altså om **tempo**, ikke om total avkastning. En rolig bunn
+er ikke en dårlig bunn, den er en **langsom** bunn. Har du fem år, spiller uroen
+liten rolle; har du to til fire, spiller den en rolle.
+
+To lesninger, og begge skal stå: formen er en jevn pukkel med topp på to år og
+null på fem, som er det en ekte syklisk gjeninnhenting ville sett ut som. Men
+toppen ligger på nettopp den horisonten jeg målte først, og **ingen av de sju
+slår sin egen nullterskel**, 24 måneder inkludert (0,127 mot 0,173).
+
+**FELTET.** Ny modul `kontekst_volpersentil.py` etter mønsteret til
+`kontekst_tilstand`. **`priser.py` står i KODEFILER og er urørt.** Modulen leser
+bare bordets egen `serier/priser_mnd.csv` og gjør ingen nettkall, så den kan
+ikke feile på henting. Viser alle 18 råvarer sortert etter persentil, med ord,
+stolpe og en stjerne på de seks der volatiliteten **ikke** er vedvarende fra år
+til år (Henry Hub, Kakao, Brent, WTI, Laks, Jernmalm). Der skal tallet leses,
+men ikke handles på. **Ingen anbefalt vekt**, av samme grunn som i
+tilstandsfeltet: et råd på et dashbord ser ut som belegg.
+
+Koblet inn fire steder: `shadow_challenger.py` (kjører modulen før
+`dashbord/bygg`), `dashbord/bygg.py` (MARKED, datokrav, egen validering på at
+`raavarer` har minst 10 rader med tall, og kildekart), og `dashbord/index.html`
+(CSS, seksjon rett under tilstandsfeltet, `visVolpersentil`, og kallet).
+Feltet bærer forrige ukes verdi videre hvis modulen feiler, som de andre
+kontekstfeltene.
+
+`py -X utf8 dashbord/kontroller.py`: **alt i orden**. Modulen er også testet mot
+nøyaktig den valideringen `bygg.py` vil kjøre: 18 råvarer, stempel 2026-12-25.
+
+**IKKE PUBLISERT.** Feltet vises først når onsdagsrutinen har kjørt
+`dashbord/bygg.py`, siden dashbordet leser `marked`-samlingen fra databasen og
+ikke `data.json` lokalt. Frode avgjør om det skal publiseres før det.
+
+Status på bordet nå: **ingen råvare er i bunnsone.** Nærmest er jernmalm med
+A 84 og Ad 70, og den står på **7. persentil**, altså omtrent så rolig som den
+blir. Etter funnet er det den langsomme typen inngang.
+
+Filer: `kontekst_volpersentil.py` (ny), `shadow_challenger.py`,
+`dashbord/bygg.py`, `dashbord/index.html`, `notater/LOGG.md`.
+**For Cowork: en ny kontekstmodul kjører nå i ukerutinen før `dashbord/bygg`.
+Championen og de seksten frosne filene er urørt.**
+
+---
+
 ### 25.12.2026 15:10, Claude Code (Syklusbord-økten)
 
 **UTVIDET AKSJEUNIVERS: KRITERIET BESTÅR, MEN MIN EGEN ROBUSTHETSSJEKK
