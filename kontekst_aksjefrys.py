@@ -50,6 +50,7 @@
 
 import datetime as dt
 import json
+import math
 import os
 import re
 import time
@@ -178,6 +179,24 @@ TRANSAKSJONER = {
 # som VAL paa NYSE, men SEC fant det 26.12.2026 bare under OTC-tickeren VALWF.
 # Kursen hentes fortsatt paa boerstickeren; dette gjelder bare regnskapstallene.
 CIK_OVERSTYRING = {"VAL": "0000314808"}
+
+# LEVERINGSTID paa NY kapasitet, i maaneder. Dette er det som avgjoer om
+# taalmodighet betaler seg: ventetiden maa vaere begrenset av noe fysisk, ikke
+# av stemning. Tallene er hentet for haand 26.12.2026, samme dag som
+# transaksjonene, og oppdateres ikke av seg selv.
+LEVERINGSTID_MND = {
+    "rigg_dyp": 60,    # Transocean oppgir selv fem aar for nytt boreskip.
+    "rigg_grunt": 30,  # To til tre aar; Dalian leverer des. 2026 og mai 2027.
+    "rigg_land": 6,    # Landrigg bygges og reaktiveres paa maaneder, ikke aar.
+    "aluminium": 36,   # Nytt verk, men hvilende kapasitet startes paa maaneder.
+}
+# Over denne grensen regnes frysen som fysisk, altsaa lang nok til at
+# taalmodighet er en edge og ikke bare venting. Satt til fire aar fordi
+# toerrbulk 2020, som faktisk ga 4,7 ganger, hadde to til tre aar, mens dypt
+# vann i dag har fem. Grensen skiller dem.
+LANG_FRYS_MND = 48
+# Sykluslav regnes fra dette aaret, ikke fra finanskrisen.
+BUNN_FRA_AAR = 2018
 
 ANKER_TOERRBULK = {
     "hva": "Kamsarmax, fem aar gammel mot nybygg, 2020",
@@ -331,6 +350,117 @@ def _kurs(sym, idag):
     d = _hent(u, "Mozilla/5.0", 25)
     m = d["chart"]["result"][0]["meta"]
     return m.get("regularMarketPrice"), m.get("currency")
+
+
+# NIVAAENE. Reglene staar her, og rekkefoelgen UTLEDES av maalte tall, saa
+# feltet ikke bare lagrer en mening. Frodes egen edge, hans ord 26.12.2026:
+# «tålmodighet og risktoleranse når aksjen er syklisk». Da er det ventetidens
+# lengde som avgjoer, ikke hvor billig aksjen ser ut.
+NIVAA_TEKST = {
+    1: ("frysen er fysisk: segmentet er fryst, ingen ny kapasitet bestilles, og "
+        "leveringstiden er lengre enn fire år"),
+    2: ("samme segment, men selskapet eier knapt driftsmidler, så EV mot "
+        "driftsmidler måler noe annet enn riggverdi"),
+    3: ("fryst på capex, men syklusen er kortere enn fire år, så ny kapasitet "
+        "kan rekke fram mens du venter. Se leveringstid_mnd for hvor kort"),
+    4: "tilbudet svarer allerede: verftene leverer, så frysen er i ferd med å tine",
+    9: "ufullstendige tall, ikke rangert",
+}
+
+
+def _nivaa(rad, forhold):
+    """Hvilket nivaa raden hoerer til. Bare maalte verdier avgjoer."""
+    if rad.get("tilstand") == "ufullstendig" or rad.get("ev_ppe") is None:
+        return 9
+    f = forhold.get(rad["segment"]) or {}
+    if f.get("tilbudet_svarer") is True:
+        return 4
+    fryst = rad.get("fryst")
+    if not isinstance(fryst, (int, float)) or fryst < FRYST_KREVES:
+        return 9
+    if (LEVERINGSTID_MND.get(rad["segment"]) or 0) < LANG_FRYS_MND:
+        return 3
+    return 2 if rad.get("aktivalett") else 1
+
+
+def _rangering(rader):
+    """Innen hvert nivaa: lav gjeld foerst, saa minst alt gaatt.
+
+    De to tallene er de eneste som svarer paa «taaler jeg ventetiden» og «er
+    det noe igjen aa hente». Begge er maalt.
+
+    MAALT, IKKE RANGERT, og det er en rettelse. Foerste versjon summerte
+    PLASSERINGER, og da havnet Tidewater paa tredjeplass fordi 0,02 lavere
+    gjeldsandel enn Noble veide like tungt som at aksjen alt hadde gaatt 15
+    ganger mot Nobles 1,9. En plassering kjenner ikke forskjell paa stort og
+    smaatt. Naa skaleres hver stoerrelse til 0 til 1 innen nivaaet, saa avstand
+    teller.
+
+    Oppgangen maales i LOGARITME, fordi 2 til 4 ganger bruker opp like mye av
+    potensialet som 4 til 8. Uten log ville alt under ti ganger sett likt ut
+    ved siden av Tidewaters femten.
+    """
+    for niv in sorted({r["nivaa"] for r in rader}):
+        gr = [r for r in rader if r["nivaa"] == niv]
+        for noekkel, navn, logg in (("gjeldsandel", "s_gjeld", False),
+                                    ("x_fra_bunn", "s_gaatt", True)):
+            verdier = {}
+            for r in gr:
+                v = r.get(noekkel)
+                if isinstance(v, (int, float)) and (v > 0 if logg else True):
+                    verdier[id(r)] = math.log(v) if logg else v
+            if verdier:
+                lo, hi = min(verdier.values()), max(verdier.values())
+                for r in gr:
+                    v = verdier.get(id(r))
+                    # Ukjent faar 1,0, altsaa bakerst, ikke midt paa.
+                    r[navn] = (1.0 if v is None else
+                               0.0 if hi == lo else round((v - lo) / (hi - lo), 3))
+            else:
+                for r in gr:
+                    r[navn] = 1.0
+        for r in gr:
+            r["skaar"] = round(r["s_gjeld"] + r["s_gaatt"], 3)
+    rader.sort(key=lambda r: (r["nivaa"], r["skaar"], r.get("ev_ppe") or 99))
+    for i, r in enumerate(rader, 1):
+        r["plass"] = i
+    return rader
+
+
+def _rerating(sym):
+    """Hvor mange ganger aksjen alt har gaatt fra sykluslaven.
+
+    TID: Yahoo maanedsbarer, merket med maanedens AAPNING. period1 brukes, ikke
+    range=max, som gir maanedsbarer uansett intervall. Datoene leses i UTC, men
+    bare for aa gruppere maaneder, og ingen beslutning henger paa timen.
+
+    HVORFOR IKKE «under egen topp»: det tallet er oedelagt av omvendte splitter.
+    Maalt 26.12.2026 sto Tidewater 97 prosent under en topp paa 2 286 dollar og
+    Nabors 97 prosent under 2 461, begge rene splitteartefakter, mens Tidewater
+    samtidig hadde gaatt 15 ganger fra bunnen. Ganger fra sykluslaven er det
+    eneste av de to som taaler aa bli brukt.
+    """
+    n = int(dt.datetime(BUNN_FRA_AAR - 2, 1, 1, tzinfo=dt.timezone.utc).timestamp())
+    na = int(dt.datetime.now(dt.timezone.utc).timestamp())
+    try:
+        d = _hent(f"https://query1.finance.yahoo.com/v8/finance/chart/{sym}"
+                  f"?period1={n}&period2={na}&interval=1mo", "Mozilla/5.0", 30)
+        r = d["chart"]["result"][0]
+        par = [(a, b) for a, b in zip(r["timestamp"],
+                                      r["indicators"]["quote"][0]["close"]) if b]
+    except Exception:
+        return None
+    etter = [(a, b) for a, b in par
+             if dt.datetime.fromtimestamp(a, dt.timezone.utc).year >= BUNN_FRA_AAR]
+    if len(etter) < 24:
+        # Valaris har bare seks maaneder hos Yahoo, trolig fordi papiret ble
+        # byttet ved reorganiseringen. Da sies det, i stedet for aa regne.
+        return {"mangler": f"bare {len(etter)} maanedsbarer siden {BUNN_FRA_AAR}"}
+    bts, bunn = min(etter, key=lambda x: x[1])
+    kurs = etter[-1][1]
+    return {"bunn": round(bunn, 2),
+            "bunn_mnd": dt.datetime.fromtimestamp(bts, dt.timezone.utc).strftime("%Y-%m"),
+            "x_fra_bunn": round(kurs / bunn, 1) if bunn else None}
 
 
 def _forhold(seg):
@@ -634,7 +764,20 @@ def bygg(note=print):
         rader.append(rad)
         note(f"   {tic:<5} {rad.get('tilstand')}")
 
-    rader.sort(key=lambda r: (r.get("ev_ppe") is None, r.get("ev_ppe") or 9e9))
+    # Hvor mye hver alt har gaatt. Hentes til slutt, saa en feil mot Yahoo ikke
+    # velter regnskapstallene, som er de dyre aa hente.
+    for rad in rader:
+        rr = _rerating(rad["ticker"])
+        if rr:
+            rad.update(rr)
+        time.sleep(0.1)
+
+    forhold = {k: _forhold(k) for k in TRANSAKSJONER if k != "hentet"}
+    for rad in rader:
+        rad["nivaa"] = _nivaa(rad, forhold)
+        rad["nivaa_hvorfor"] = NIVAA_TEKST[rad["nivaa"]]
+        rad["leveringstid_mnd"] = LEVERINGSTID_MND.get(rad["segment"])
+    _rangering(rader)
     traff = [r for r in rader
              if r["tilstand"] == "fryst segment, priset under eiendelene"]
     naa = dt.datetime.now(OSLO)
@@ -647,7 +790,18 @@ def bygg(note=print):
         "rader": rader,
         "traff": [r["ticker"] for r in traff],
         "antall_traff": len(traff),
-        "transaksjoner": {k: _forhold(k) for k in TRANSAKSJONER if k != "hentet"},
+        "transaksjoner": forhold,
+        # De ti oeverst, altsaa feltets eget utvalg. Rekkefoelgen er utledet,
+        # ikke valgt: nivaa foerst, saa lav gjeld og minst alt gaatt.
+        # SKAAR SAMMENLIGNES BARE INNEN ETT NIVAA. Den skaleres per nivaa, saa
+        # et nivaa med bare ett selskap gir det 0,00 uten at det betyr noe.
+        # Oceaneering staar alene paa nivaa 2 og er et slikt tilfelle.
+        "utvalg": [{k: r.get(k) for k in
+                    ("plass", "ticker", "navn", "virksomhet", "nivaa",
+                     "nivaa_hvorfor", "ev_ppe", "pb", "gjeldsandel",
+                     "x_fra_bunn", "bunn_mnd", "leveringstid_mnd", "skaar",
+                     "aktivalett", "bok_nullstilt", "forpliktelser_usikre")}
+                   for r in rader[:10]],
         "anker_toerrbulk": ANKER_TOERRBULK,
         "om": ("Feltet finner selskapene som sitter i segmentene "
                "kontekst_tilbudsfrys har merket som fryste, og måler hvor "
@@ -687,6 +841,14 @@ def main():
               f"{(r.get('gjeldsandel') or nan):>11.2f}"
               f"  {'AKTIVALETT, EV/PPE ikke sammenlignbar' if r.get('aktivalett') else r['tilstand']}"
               f"{'  [BOK NULLSTILT ' + str(r['bok_nullstilt'])[:4] + ']' if r.get('bok_nullstilt') else ''}")
+    print("\nUTVALGET, utledet av nivaa og maalte stoerrelser:")
+    for r in d["utvalg"]:
+        xb = r.get("x_fra_bunn")
+        print(f"   {r['plass']:>2}. {r['ticker']:<5} nivaa {r['nivaa']}  "
+              f"skaar {r.get('skaar'):.2f}  gjeld {r.get('gjeldsandel')}  "
+              f"gaatt {f'{xb:.1f}x' if xb else 'ukjent'}  "
+              f"lev. {r.get('leveringstid_mnd')} mnd")
+
     print("\nBRUKT MOT NY KAPASITET, det direkte maalet:")
     for seg, t in d["transaksjoner"].items():
         if t:

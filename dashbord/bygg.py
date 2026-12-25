@@ -224,6 +224,14 @@ def krav_marked(mid, d, idag, idag_idx):
                 # Et tall uten forankring er et tall fra blandede perioder.
                 if x.get("ev_ppe") is not None and not x.get("forankret_paa"):
                     return f"{x.get('ticker')} har ev_ppe uten forankret_paa"
+            u = d.get("utvalg")
+            if not (isinstance(u, list) and len(u) >= 5):
+                return "utvalg mangler eller har under 5 linjer"
+            if [x.get("plass") for x in u] != list(range(1, len(u) + 1)):
+                return "utvalget er ikke sammenhengende rangert fra 1"
+            for x in u:
+                if x.get("nivaa") not in (1, 2, 3, 4, 9):
+                    return f"{x.get('ticker')} har ukjent nivaa {x.get('nivaa')!r}"
         if mid == "tilbudsfrys":
             rr = d.get("rader")
             if not (isinstance(rr, list) and len(rr) >= 8):

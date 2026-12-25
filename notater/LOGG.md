@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 26.12.2026 05:40.
+Sist oppdatert 26.12.2026 06:25.
 
 - **CHALLENGER FOR INDEKSENES D OG NY GRAF I DASHBORDET, 15.12.2026.**
   (Frodes bestillinger: «Lag en Challenger for D med 24 måneders holdetid»
@@ -1008,6 +1008,61 @@ For Cowork: ingenting å gjøre. Indikatoren er ikke koblet til ukentlig kjørin
 eller dashbordet; Frode avgjør om den skal dit.
 
 ---
+### 26.12.2026 06:25, Claude Code (Syklusbord-økten)
+
+**UTVALGET BYGGET INN I FELTET, UTLEDET OG IKKE VALGT.** Frodes bestilling:
+«Bygg feltet også», etter at de ti ble gitt i chatten.
+
+**PRINSIPPET:** rekkefølgen skal utledes av målte tall, ellers lagrer feltet
+bare en mening. Reglene står i `NIVAA_TEKST` og `_nivaa`, og grunnlaget er
+Frodes egen edge, hans ord: «tålmodighet og risktoleranse når aksjen er
+syklisk». Da er det **ventetidens lengde** som avgjør, ikke hvor billig aksjen
+ser ut.
+
+**NIVÅENE**, avgjort av målte verdier alene:
+
+| Nivå | Regel |
+| --- | --- |
+| 1 | Segment fryst, ingen ny kapasitet bestilt, leveringstid over fire år |
+| 2 | Samme segment, men aktivalett, så EV/PPE måler noe annet |
+| 3 | Fryst på capex, men syklusen kortere enn fire år |
+| 4 | Tilbudet svarer, verftene leverer |
+
+`LEVERINGSTID_MND` er ny: dypt vann 60, grunt vann 30, landrigg 6, aluminium
+36. `LANG_FRYS_MND` er satt til 48, fordi tørrbulk 2020 hadde to til tre år og
+dypt vann i dag har fem. Grensen skiller dem.
+
+**RESULTATET, og det reproduserte håndlista uavhengig:** 1. NE, 2. SDRL, 3. TDW,
+4. VAL, 5. RIG, 6. OII, 7. HP, 8. PTEN, 9. CENX, 10. WFRD.
+
+**TO FEIL I MIN EGEN METODE, funnet og rettet:**
+
+1. **Plasseringssum ignorerer størrelse.** Første versjon summerte plasseringer,
+   og da havnet Tidewater på tredjeplass fordi 0,02 lavere gjeldsandel enn Noble
+   veide **like tungt** som at aksjen alt hadde gått 15 ganger mot Nobles 1,9. En
+   plassering kjenner ikke forskjell på stort og smått. Nå skaleres hver
+   størrelse til 0 til 1 innen nivået, så avstand teller. Noble og Seadrill står
+   nå på 0,14 mot Tidewaters 1,00.
+2. **Oppgangen måles i logaritme**, fordi 2 til 4 ganger bruker opp like mye av
+   potensialet som 4 til 8. Uten log så alt under ti ganger likt ut ved siden av
+   Tidewaters femten.
+
+**«UNDER EGEN TOPP» ER FORKASTET SOM MÅL.** Det er ødelagt av omvendte splitter:
+Tidewater sto 97 prosent under en topp på 2 286 dollar og Nabors 97 prosent under
+2 461, begge rene artefakter, mens Tidewater **samtidig** hadde gått 15 ganger
+fra bunnen. Ganger fra sykluslaven er det eneste av de to som tåler bruk. Samme
+feil som kurspersentil, tredje gang den dukker opp i dette feltet.
+
+**FORBEHOLD SOM STÅR I FILEN:** `skaar` skaleres per nivå og sammenlignes bare
+innen ett nivå. Oceaneering står alene på nivå 2 og får derfor 0,00 uten at det
+betyr noe. Valaris har bare seks månedsbarer hos Yahoo, trolig fordi papiret ble
+byttet ved reorganiseringen, så oppgangen er ukjent og plasseres bakerst.
+
+**VAKT:** `krav_marked` avviser nå manglende utvalg, hull i rangeringen og
+ukjent nivå. Alle tre prøvd begge veier.
+
+Filer: `kontekst_aksjefrys.py`, `dashbord/bygg.py`.
+
 ### 26.12.2026 05:40, Claude Code (Syklusbord-økten)
 
 **VALARIS LAGT TIL, OG DEN AVDEKKET DEN GROVESTE FELLEN I FELTET.** Frodes
