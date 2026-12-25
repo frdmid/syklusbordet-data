@@ -1,0 +1,78 @@
+SONDE: LETER ETTER OBSERVABEL MED SKIFTE OVER 0,8 SD
+25.12.2026 10:04 norsk tid. Kriteriene sto i filen foer kjoering.
+Samme maalemetode som ga 0,8 for drift, saa tallene er sammenlignbare.
+
+   Univers: 26 mynter
+   22 mynter med nok historikk, 529 felles dagsbarer
+   2025-07-14 til 2026-12-24
+
+====================================================================================================
+1. O1 OG AUTOKORRELASJON: hvor stort er skiftet, og er det ekte eller treghet?
+====================================================================================================
+   Driftens referanse er 0,8. Detektorens terskel er rundt 2,0.
+   Autokorrelasjon over 0.3 betyr at d er oppblaast av treghet.
+
+   observabel                      d  mot drift  autokorr    stokket 5-95 %  dom
+   drift (XBT)                  0.68       0.8x      0.04     0.40 til 0.73  nei
+   log(r^2) (XBT)               0.79       1.0x      0.08     0.39 til 0.72  nei
+   Parkinson (XBT)              1.24       1.6x      0.46     0.41 til 0.71  TREGHET
+   |avkastning| (XBT)           0.79       1.0x      0.28     0.38 til 0.71  nei
+   log volum (XBT)              2.00       2.5x      0.59     0.41 til 0.75  TREGHET
+   log handler (XBT)            2.69       3.4x      0.78     0.42 til 0.74  TREGHET
+   drift (ETH)                  0.58       0.7x      0.03     0.40 til 0.71  nei
+   log(r^2) (ETH)               0.71       0.9x      0.08     0.40 til 0.71  nei
+   Parkinson (ETH)              1.04       1.3x      0.33     0.43 til 0.73  TREGHET
+   |avkastning| (ETH)           0.81       1.0x      0.15     0.38 til 0.71  nei
+   log volum (ETH)              1.28       1.6x      0.50     0.41 til 0.72  TREGHET
+   log handler (ETH)            2.09       2.6x      0.69     0.41 til 0.77  TREGHET
+   drift (XRP)                  0.53       0.7x      0.00     0.40 til 0.72  nei
+   log(r^2) (XRP)               0.77       1.0x      0.07     0.42 til 0.70  nei
+   Parkinson (XRP)              1.01       1.3x      0.34     0.39 til 0.71  TREGHET
+   |avkastning| (XRP)           0.75       0.9x      0.23     0.40 til 0.70  nei
+   log volum (XRP)              1.75       2.2x      0.65     0.39 til 0.71  TREGHET
+   log handler (XRP)            1.98       2.5x      0.66     0.41 til 0.73  TREGHET
+   spredning (tverrsnitt)       1.29       1.6x      0.46     0.40 til 0.70  TREGHET
+   bredde (andel opp)           0.59       0.7x     -0.00     0.42 til 0.75  nei
+   korrelasjon (vindu 20)       2.32       2.9x      0.97     0.38 til 0.71  TREGHET
+
+====================================================================================================
+2. O3: oppdager BOCPD det spleisede skiftet innen 20 barer?
+====================================================================================================
+   Spleis: 60 barer hoeyt regime, saa 60 barer lavt.
+   Driften brukte 22 til 58 barer, eller aldri, av 60.
+
+   observabel                      d   forsinkelse   topp P(r<=5)  dom
+   log handler (XBT)            2.69       0 barer           100 %  treghet
+   korrelasjon (vindu 20)       2.32       0 barer            66 %  treghet
+   log handler (ETH)            2.09       1 barer            99 %  treghet
+   log volum (XBT)              2.00       2 barer            98 %  treghet
+   log handler (XRP)            1.98oppdages aldri            39 %  treghet
+   log volum (XRP)              1.75oppdages aldri            11 %  treghet
+   spredning (tverrsnitt)       1.29oppdages aldri            15 %  treghet
+   log volum (ETH)              1.28oppdages aldri             9 %  treghet
+   Parkinson (XBT)              1.24oppdages aldri            27 %  treghet
+   Parkinson (ETH)              1.04oppdages aldri             3 %  treghet
+   Parkinson (XRP)              1.01oppdages aldri             3 %  treghet
+   |avkastning| (ETH)           0.81oppdages aldri             6 %  nei
+   |avkastning| (XBT)           0.79oppdages aldri             4 %  nei
+   log(r^2) (XBT)               0.79oppdages aldri            34 %  nei
+   log(r^2) (XRP)               0.77oppdages aldri            14 %  nei
+   |avkastning| (XRP)           0.75oppdages aldri             5 %  nei
+   log(r^2) (ETH)               0.71       8 barer            76 %  nei
+   drift (XBT)                  0.68      57 barer           100 %  nei
+   bredde (andel opp)           0.59oppdages aldri             8 %  nei
+   drift (ETH)                  0.58      29 barer            63 %  nei
+   drift (XRP)                  0.53      59 barer            92 %  nei
+
+====================================================================================================
+3. DOM
+====================================================================================================
+   INGEN observabel bestaar alle fire. Se kolonnen for aarsak.
+
+   FORBEHOLD:
+   - d er kirsebaerplukket (beste mot verste strekk), akkurat som
+     driftens 0,8. Sammenligningen er rettferdig, nivaaet er optimistisk.
+   - Korrelasjon bruker et 20-bars vindu og er autokorrelert ved
+     KONSTRUKSJON. Den er med som referanse, ikke som kandidat.
+   - Volatilitet og volum er autokorrelert i alle markeder. Hoey d der
+     er delvis treghet, ikke bare regimer.

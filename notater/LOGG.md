@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 25.12.2026 11:30.
+Sist oppdatert 25.12.2026 12:20.
 
 - **CHALLENGER FOR INDEKSENES D OG NY GRAF I DASHBORDET, 15.12.2026.**
   (Frodes bestillinger: «Lag en Challenger for D med 24 måneders holdetid»
@@ -1008,6 +1008,73 @@ For Cowork: ingenting å gjøre. Indikatoren er ikke koblet til ukentlig kjørin
 eller dashbordet; Frode avgjør om den skal dit.
 
 ---
+### 25.12.2026 12:20, Claude Code (Syklusbord-økten)
+
+**LETINGEN ETTER EN BEDRE OBSERVABEL: INGEN FINNES, OG ÅRSAKEN ER
+STRUKTURELL.** Frodes bestilling: «Let etter observabel med større skifte.»
+
+21 kandidater på 22 mynter og 529 dagsbarer, målt med nøyaktig samme metode
+som ga driftens 0,8, så tallene er sammenlignbare. To kontroller: lag-1
+autokorrelasjon og 200 stokkinger.
+
+**FUNN 1: d er nesten utelukkende en funksjon av autokorrelasjon.**
+
+| | |
+| --- | --- |
+| Sammenheng d mot autokorrelasjon | **r = +0,947** |
+| Forklart varians | **90 %** |
+| Regresjon | d = 0,48 + 2,11 × autokorr |
+| Lav autokorrelasjon (under 0,3) **og** d over 1,5 | **0 av 21** |
+
+En observabel med treghet får stor d nesten gratis: nabobarer er ikke
+uavhengige, så et 60-bars vindu kan drive langt fra snittet ved ren
+vedvarenhet. **Alle de store skiftene er treghet, ikke regimer.** Det bryter
+også BOCPDs antakelse, så de tre som «oppdages» raskest (log handler XBT på
+0 barer, korrelasjon på 0, log handler ETH på 1) er nettopp de mest
+autokorrelerte, og den deteksjonen er ikke til å stole på.
+
+**FUNN 2, og dette er det egentlige svaret.** Deler vi kandidatene etter om de
+bærer RETNING:
+
+| Gruppe | Snitt d | Spenn | n |
+| --- | --- | --- | --- |
+| Bærer retning (drift, bredde) | **0,59** | 0,53 til 0,68 | 4 |
+| Retningsløs (volum, handler, volatilitet, spredning, korrelasjon) | **1,37** | 0,71 til 2,69 | 17 |
+
+Stokket bånd for ren støy er 0,38 til 0,75. **Ingen av de fire
+retningsbærende observablene kommer over 0,75**, altså ikke engang over det
+tilfeldig valgte vinduer gir på støy.
+
+**I krypto skifter det som ikke bærer retning, og det som bærer retning
+skifter ikke.** Det er en egenskap ved markedet, ikke ved BOCPD og ikke ved
+letingen. Derfor finnes det ingen observabel å finne for retningssignaler, og
+letingen er ferdig.
+
+**Dette skjerper også gårsdagens tall.** Driftens 0,8 var ikke bare lite: her
+måles 0,53 til 0,68, altså **innenfor** det stokkede båndet. Driftens
+«regimeskifte» er ikke skilleverdig fra ingen regimestruktur i det hele tatt.
+
+**DET ENE SOM STÅR IGJEN, og det er ærlig ment.** Volum, antall handler og
+volatilitet har ekte og vedvarende regimer. De er bare ubrukelige til retning.
+De kan derimot brukes til **posisjonsstørrelse**, altså når man skal være
+liten, ikke hvilken vei. Det er et annet produkt enn et signal, og det
+forklarer også hvorfor rullende realisert volatilitet var en så sterk
+referanse 24.12: vedvarenhet er nettopp det som gjør volatilitet forutsigbar.
+Skal noe forfølges, hører det hjemme der, og ikke i en changepoint-detektor,
+som forutsetter uavhengige observasjoner og dermed er feil verktøy for en
+vedvarende serie.
+
+**FORBEHOLD.** 529 dagsbarer, én vinduslengde (60), én standardisering. De
+fire retningsbærende observablene er drift på tre mynter pluss bredde, altså
+ikke uavhengige av hverandre. Konklusjonen hviler på et mønster over 21
+kandidater, ikke på en formell test.
+
+Filer: `sonde_kjor_observabler.py` (ny),
+`sonder/sonde_kjor_observabler.txt` (ny), `sonder_ferdige.txt`,
+`notater/LOGG.md`. For Cowork: ingenting å gjøre, Championen er uberørt.
+
+---
+
 ### 25.12.2026 11:30, Claude Code (Syklusbord-økten)
 
 **POSTERIORTESTEN: EN ALVORLIG MÅLEFEIL HOS MEG, OG SÅ DET EGENTLIGE SVARET.**
