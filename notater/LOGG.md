@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 25.12.2026 10:40.
+Sist oppdatert 25.12.2026 11:30.
 
 - **CHALLENGER FOR INDEKSENES D OG NY GRAF I DASHBORDET, 15.12.2026.**
   (Frodes bestillinger: «Lag en Challenger for D med 24 måneders holdetid»
@@ -1008,6 +1008,87 @@ For Cowork: ingenting å gjøre. Indikatoren er ikke koblet til ukentlig kjørin
 eller dashbordet; Frode avgjør om den skal dit.
 
 ---
+### 25.12.2026 11:30, Claude Code (Syklusbord-økten)
+
+**POSTERIORTESTEN: EN ALVORLIG MÅLEFEIL HOS MEG, OG SÅ DET EGENTLIGE SVARET.**
+Frodes bestilling: «Kjør test først», altså den billige testen på om
+posterioren i det hele tatt kan samle seg, før sporet eventuelt legges ned.
+
+**FØRST MÅLEFEILEN, OG DEN VELTER OVERSKRIFTEN MIN FRA KL. 10:40.** Testen ble
+bygget med en positiv kontroll, og den **feilet**: P(brudd) var 1,0 ganger
+prioren også på et syntetisk 3 standardavviks nivåskifte, altså på noe som
+umulig kan være uoppdagbart. Årsaken er algebraisk:
+
+```
+log_brudd  = S + log H            der S = logsumexp(logR + logp)
+sum_vekst  = S + log(1 - H)
+normalisert:  P(r=0) = H / (H + (1-H)) = H     ALLTID
+```
+
+Begge grenene i rekursjonen vekter med **samme** prediktiv, så massen på r=0
+forkortes til hazard-prioren uansett data. **P(r=0) er en identitet, ikke en
+måling.**
+
+**RETTELSE:** innslaget kl. 10:40 kalte «P(brudd) = 0,0056 = nøyaktig prioren»
+for den avgjørende linjen og konkluderte at «posterioren samler seg aldri».
+**Den slutningen er ugyldig og trekkes.** K2 i markedsaggregatet målte
+ingenting. K1 og K3 der brukte andre størrelser (bruddtelling fra
+MAP-løplengden og treffrate framover) og **står fortsatt**, så den negative
+konklusjonen om aggregatet holder, men begrunnelsen jeg framhevet var feil.
+
+Riktig størrelse er **P(r ≤ 5)**, massen på «tidlig i et nytt regime». Med den
+virker kontrollen: 3 sd gir 89 %, volatilitetsskifte 1 til 4 gir 72 %.
+
+**SÅ DET EGENTLIGE SVARET, og det er et tall.** Følsomhetsstigen, 20 kjøringer
+per nivå, forsinkelse til P(r ≤ 5) passerer 50 %:
+
+| Nivåskifte | Forsinkelse | Oppdaget |
+| --- | --- | --- |
+| 3,0 sd | 1 bar | 19/20 |
+| 2,0 sd | 3 barer | 16/20 |
+| 1,5 sd | | 5/20 |
+| 1,0 sd | | 1/20 |
+| 0,8 sd | | 1/20 |
+
+**BOCPDs praktiske terskel ligger rundt 2 standardavvik.** Under 1,5 sd
+feiler den.
+
+Og hvor stort er et ekte kryptotrendskifte? Beste oppgangsperiode mot beste
+nedgangsperiode, hver standardisert med sin egen volatilitet:
+
+| Mynt | Driftskifte d | Forsinkelse | Regimet varer |
+| --- | --- | --- | --- |
+| Bitcoin | 0,74 sd | 58 barer | 60 barer |
+| Ethereum | 0,79 sd | **oppdages aldri** | 60 barer |
+| Solana | 0,89 sd | 22 barer | 60 barer |
+
+**Kryptos trendskifter er rundt 0,8 sd. BOCPD trenger rundt 2.** Gapet er en
+faktor 2,5 i signal, altså rundt 6 i nødvendige observasjoner. Når den endelig
+fyrer, er bevegelsen stort sett over.
+
+**Dette er en grense i signal mot støy, ikke en svakhet ved BOCPD.** Et skifte
+på 0,8 sd krever i størrelsesorden (3/0,8)² ≈ 14 barer for tre sigmas
+sikkerhet uansett metode. **Ingen online-detektor kommer rundt det.** Det
+gjelder også SMA-kryss, Student-t-varianter og alt annet i samme familie, og
+det forklarer alle fem negative testene i ett tall.
+
+Vinsorisert variant endret ingenting (3 til 9 % mot 3 til 11 %).
+
+**Anbefalingen fra kl. 10:40 står, men nå av riktig grunn.** Sporet bør legges
+ned, ikke fordi BOCPD er dårlig implementert, men fordi signalet er for lite.
+Den som vil videre må finne en observabel med større skifte enn 0,8 sd, ikke
+en bedre detektor.
+
+Rettet også i sonden: kolonnen «barer som trengs» brukte 1/d², som er
+atskillelse på ett sigma. Riktig er rundt (3/d)². Kriteriene er kommentert,
+ikke flyttet.
+
+Filer: `sonde_kjor_bocpd_posterior.py` (ny),
+`sonder/sonde_kjor_bocpd_posterior.txt` (ny), `sonder_ferdige.txt`,
+`notater/LOGG.md`. For Cowork: ingenting å gjøre, Championen er uberørt.
+
+---
+
 ### 25.12.2026 10:40, Claude Code (Syklusbord-økten)
 
 **MARKEDSAGGREGATET FEILET OGSÅ, OG NÅ VET VI HVORFOR. ANBEFALING: SLUTT MED

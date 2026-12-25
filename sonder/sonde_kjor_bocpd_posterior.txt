@@ -1,0 +1,74 @@
+SONDE: KAN POSTERIOREN SAMLE SEG? 25.12.2026 09:56 norsk tid
+Kriteriene sto i filen foer kjoering. Hoerer ikke til Syklusbordet.
+Prioren er 1/180 = 0,0056, Alt maales som multiplum av den,
+
+================================================================================================
+1. NIVAA 1: SYNTETISK MED KJENT BRUDD. Virker avlesningen i det hele tatt?
+================================================================================================
+   serie                               maks    ved brudd     median  over 50 %
+                                    P(r<=5)      P(r<=5)
+   nivaaskifte 3 sd                   100 %         89 %      1.8 %      1.3 %  
+   nivaaskifte 1 sd                   100 %         17 %      2.0 %      0.8 %  
+   nivaaskifte 0,25 sd                100 %          3 %      2.1 %      0.8 %  
+   nivaaskifte 0,05 sd                100 %          2 %      2.1 %      0.8 %  
+   volatilitet 1 til 4                100 %         72 %      2.0 %      1.0 %  
+
+   C1 (3 sd gir over 10x prioren innen 5 barer): OPPFYLT
+
+================================================================================================
+2. HVOR STORT ER DRIFTSKIFTET I KRYPTO, MAALT I STANDARDAVVIK PER BAR?
+================================================================================================
+   Dette er sondens viktigste tall. Et skifte paa d sd krever rundt
+   1/d^2 barer foer det kan skilles fra stoey.
+
+   mynt          barer   beste opp   beste ned  drift-skifte d  barer som trengs
+   Bitcoin         719      0.235      -0.505           0.739                2
+   Ethereum        719      0.358      -0.432           0.791                2
+   Solana          719      0.403      -0.491           0.893                1
+
+================================================================================================
+3. NIVAA 2: SPLEISET EKTE KRYPTO. Bruddet finnes ved KONSTRUKSJON.
+================================================================================================
+   Beste oppgangsperiode etterfulgt av beste nedgangsperiode, hver
+   standardisert med sin egen volatilitet, saa bare driften skiller.
+
+   serie                               maks    ved brudd     median  over 50 %
+                                    P(r<=5)      P(r<=5)
+   Bitcoin spleiset                   100 %          3 %      2.7 %      6.7 %  d = 0,74
+   Bitcoin spleiset, vinsorisert      100 %          4 %      2.4 %      4.2 %  
+   Ethereum spleiset                  100 %         11 %      2.9 %      4.2 %  d = 0,79
+   Ethereum spleiset, vinsorisert     100 %          9 %      2.6 %      4.2 %  
+   Solana spleiset                    100 %          6 %      2.9 %      9.2 %  d = 0,89
+   Solana spleiset, vinsorisert       100 %          8 %      2.4 %      4.2 %  
+
+   C2 (P(r<=5) over 30 % innen 10 barer etter spleisen, alle mynter): IKKE OPPFYLT
+
+================================================================================================
+4. NIVAA 3: EKTE KRYPTO SOM DEN ER
+================================================================================================
+   serie                               maks    ved brudd     median  over 50 %
+                                    P(r<=5)      P(r<=5)
+   Bitcoin                            100 %                   2.5 %      3.0 %  
+   Bitcoin, vinsorisert               100 %                   2.2 %      1.0 %  
+   Ethereum                           100 %                   2.6 %      4.4 %  
+   Ethereum, vinsorisert              100 %                   2.2 %      0.9 %  
+   Solana                             100 %                   2.5 %      4.0 %  
+   Solana, vinsorisert                100 %                   2.2 %      0.7 %  
+
+================================================================================================
+5. DOM
+================================================================================================
+   C1 syntetisk 3 sd        : JA
+   C2 spleiset ekte krypto  : NEI
+
+   DOM: BOCPD finner ikke engang et regimeskifte som er lagt inn i
+   ekte kryptodata ved konstruksjon. Sporet boer legges ned.
+   Se driftskiftet d i punkt 2 for hvorfor: er d lite, er dette en
+   grense i signal mot stoey som ingen online-detektor kommer rundt.
+
+   FORBEHOLD:
+   - Den vinsoriserte varianten er en forenkling, ikke en ekte
+     Student-t-modell. Den beholder konjugasjonen og demper halene.
+   - Spleisen velger den BESTE opp- og nedgangsperioden, altsaa det
+     mest gunstige tilfellet som finnes i dataene. Klarer BOCPD ikke
+     det, klarer den ikke noe mildere heller.
