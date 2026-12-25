@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 26.12.2026 04:20.
+Sist oppdatert 26.12.2026 05:05.
 
 - **CHALLENGER FOR INDEKSENES D OG NY GRAF I DASHBORDET, 15.12.2026.**
   (Frodes bestillinger: «Lag en Challenger for D med 24 måneders holdetid»
@@ -1008,6 +1008,66 @@ For Cowork: ingenting å gjøre. Indikatoren er ikke koblet til ukentlig kjørin
 eller dashbordet; Frode avgjør om den skal dit.
 
 ---
+### 26.12.2026 05:05, Claude Code (Syklusbord-økten)
+
+**FLERE RIGGSALG HENTET, OG DE DELTE TESEN I TO.** Frodes bestilling: «Hent
+flere salg», etter at brukt mot ny hvilte på ett salg per segment.
+
+**FUNNET SOM GÅR IMOT TESEN, og det er det viktigste:** jackup-ordreboken er
+IKKE tom. Dalian Shipbuilding Offshore er tildelt to 400-fots jackups til
+1,7722 milliarder yuan for CNPC Offshore Engineering, med levering desember
+2026 og mai 2027. ARO Drilling bygger Kingdom 3 og Kingdom 4 ved IMI i
+Saudi-Arabia, og det er kuttet stål i Kingdom 4. Markedsoversikter anslår 8 til
+12 jackup-leveranser i året i 2026 og 2027. **Grunt vann skal derfor ikke leses
+som dypt vann.** Et lavt forholdstall uten fryst tilbud er VLCC i april 2020:
+forholdet var 0,85, raten 80 000 dollar dagen, og to år senere var den ned 72
+prosent.
+
+**DEN ANDRE RETTELSEN:** nybyggprisen for jackup var feil. Første versjon satte
+200 til 250 millioner dollar fra udaterte sekundærkilder og fikk forholdet 0,29
+til 0,36. Dalian-tildelingen er en faktisk pris, rundt 125 millioner per rigg.
+Forholdet er altså **0,44 til 0,60, ikke 0,29 til 0,36.**
+
+**DYPT VANN HOLDER, nå på tre transaksjoner i stedet for én:**
+
+1. Deep Value Driller til Eldorado for **300 musd**, arbeidsklart 2014-skip,
+   70 ved signering og 230 i tredje kvartal 2026. Saipems avtale på 272,5 falt.
+2. Valaris DS-13 og DS-14 for **337 musd samlet**, altså 168,5 per skip, men
+   kaldstablet. Reaktivering anslås til 40 til 50 musd i én kilde og 100 til
+   150 i en annen, så alt inkludert 210 til 290 per skip. Samme spenn.
+3. Gulvet: Noble resirkulerte to boreskip for **41 musd samlet**, 20,5 per
+   skip. Transocean solgte Discoverer Luanda til resirkulering.
+
+**OG GRUNNEN TIL AT TILBUDET IKKE KAN SVARE:** ingen boreskip bestilt siden
+2014, ingen spekulativ nybyggordre i denne syklusen, ordreboken fra 2015 og 2016
+levert innen 2019, minst fem års leveringstid. Regnestykket: et nybygg krever
+dagrater over **720 000 dollar** med femårskontrakt, mens ultradypt vann ligger
+på 480 000 til 550 000. Ratene må altså opp rundt 40 prosent, og så tar det fem
+år. Lengre frys enn tørrbulk i 2020.
+
+| Segment | Brukt mot ny | Tilbudet |
+| --- | --- | --- |
+| **Dypt vann** | **0,17 til 0,50** | ingen nye bestilt siden 2014 |
+| Grunt vann | 0,44 til 0,60 | **svarer, verftene leverer** |
+| Tørrbulk 2020 | 0,78 | fryst, ga 4,7 ganger |
+
+**BORRS TALL ER PRIMÆRKILDE.** Begge jackup-transaksjonene er lest direkte fra
+selskapets egne 6-K på sec.gov, ikke fra pressedekning: fem premium jackups fra
+Noble for 360,0 musd samlet, avtalt desember 2025 og gjennomført januar 2026,
+alle levert 2008 eller senere; og fem singaporske jackup-selskaper til
+felleskontrollert BC Ventures for 287,0 musd, avtalt 23.03.2026 og gjennomført
+29.07.2026. Selgerkreditten på Noble-handelen er 150 musd, ikke 237 som et
+tidligere notat sa.
+
+**BÅNDET ER NÅ BREDERE, og det er riktigere.** Med flere salg per segment går
+det fra laveste brukte mot høyeste nybygg til høyeste brukte mot laveste. Ett
+salg ga et falskt presist tall.
+
+Filer: `kontekst_aksjefrys.py`. Også rettet utdatert «dekning»-ordlyd til EV mot
+driftsmidler to steder.
+**For Cowork: `tilbudet_svarer` er nytt i `marked/aksjefrys.json`. True betyr at
+verftene leverer, og da skal ikke et lavt forholdstall leses som frys.**
+
 ### 26.12.2026 04:20, Claude Code (Syklusbord-økten)
 
 **AKSJEFELTET BYGGET. SJU FEIL FUNNET OG RETTET UNDERVEIS.** Frodes bestilling:

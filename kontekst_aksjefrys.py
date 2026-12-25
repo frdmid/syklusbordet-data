@@ -26,7 +26,8 @@
 # som ser dyrt ut, men markedsverdi mot netto eiendeler er 0,97, altsaa det
 # billigste i hele utvalget. Forskjellen er at egenkapitalen er skrevet ned av
 # tidligere tap. For sykliske selskaper som har vaert gjennom en nedtur er P/B
-# derfor misvisende, og dekningstallet er det riktige. Begge staar i feltet.
+# derfor misvisende, og EV mot driftsmidler er det riktige. Begge staar i
+# feltet, med PPE-andelen, saa aktivalette selskaper kan skilles ut.
 #
 # HVORFOR IKKE KURSPERSENTIL. Foerste forsoek brukte persentil paa kursen, som
 # i bordets A. Den maa ALDRI brukes paa aksjer: Transocean og Nabors sto begge
@@ -87,29 +88,87 @@ SELSKAP = [
 TRANSAKSJONER = {
     "hentet": "2026-12-25",
     "rigg_dyp": {
-        "brukt_musd": 300,
-        "brukt_hva": ("Deep Value Driller, syvendegenerasjons boreskip fra 2014, "
-                      "solgt til Eldorado Drilling for 300 millioner dollar. "
-                      "70 millioner betalt ved signering, 230 ved levering i "
-                      "tredje kvartal 2026. Saipem hadde foerst avtalt 272,5."),
+        # TRE transaksjoner, ikke én, etter Frodes «hent flere salg» 26.12.2026.
+        # De spenner hele skalaen fra skrap til arbeidsklart skip, og de peker
+        # samme vei. Laveste og hoeyeste brukte pris staar hver for seg.
+        "brukt_musd": 169,
+        "brukt_musd_hoy": 300,
+        "brukt_hva": (
+            "1) Deep Value Driller, syvendegenerasjons boreskip fra 2014, solgt "
+            "til Eldorado Drilling for 300 millioner dollar, 70 ved signering og "
+            "230 i tredje kvartal 2026. Saipem hadde foerst avtalt 272,5, og den "
+            "avtalen falt. Dette er et arbeidsklart skip, altsaa oevre ende. "
+            "2) Valaris DS-13 og DS-14 kjoept for 337 millioner samlet, altsaa "
+            "168,5 per skip, men kaldstablet: reaktivering anslaas til 40 til 50 "
+            "millioner i én kilde og 100 til 150 i en annen, saa alt inkludert "
+            "blir 210 til 290 per skip. Det treffer det samme spennet. "
+            "3) Gulvet: Noble resirkulerte to boreskip for 41 millioner samlet, "
+            "altsaa 20,5 per skip, og Transocean solgte Discoverer Luanda til "
+            "resirkulering. Et skip som ikke skal arbeide igjen er verdt "
+            "skrapstaalet, og det er grunnen til at flaaten krymper."),
         "ny_musd_lav": 600, "ny_musd_hoy": 1000,
         "ny_hva": ("Anslag, ikke transaksjon: 600 til 750 millioner historisk, "
                    "850 millioner til over 1 milliard for syvende generasjon i "
                    "dag. Transocean oppgir over 1 milliard og fem aars "
                    "leveringstid. At det ikke finnes ferske nybyggpriser er "
                    "selve poenget: ingen bestiller."),
-        "kilde": ("offshore-energy.biz og worldoil.com 17.02.2026, "
-                  "indexbox.io om den reviderte prisen"),
+        "kilde": ("Oslo Boers NewsWeb og offshore-energy.biz 17.02.2026 om Deep "
+                  "Value Driller; Esgian-analyse om DS-13, DS-14 og DS-11; "
+                  "offshore-mag.com om resirkuleringene"),
+        # Motstykket til jackups: her svarer tilbudet IKKE.
+        "tilbudet_svarer": False,
+        "svarer_hvorfor": (
+            "Ingen nye boreskip er bestilt siden 2014, og ingen stor aktoer har "
+            "lagt inn en spekulativ nybyggordre i denne syklusen. Ordreboken fra "
+            "2015 og 2016 var levert innen 2018 og 2019. Leveringstiden er minst "
+            "fem aar, saa selv om noen bestilte i dag, kommer ikke ny kapasitet "
+            "foer 2029 eller 2030. Regnestykket forklarer hvorfor: et nybygg "
+            "krever dagrater over 720 000 dollar med femaarskontrakt for aa "
+            "forsvare seg, mens ultradypt vann i dag ligger paa 480 000 til "
+            "550 000. Tilbudet kan altsaa ikke svare foer ratene stiger rundt 40 "
+            "prosent til, og da tar det fem aar. Det er den lengste frysen i "
+            "materialet, lengre enn toerrbulk i 2020."),
     },
     "rigg_grunt": {
-        "brukt_musd": 72,
-        "brukt_hva": ("Fem moderne jackups omsatt for 360 millioner dollar "
-                      "samlet i januar 2026, altsaa 72 per rigg. Borr og PPL "
-                      "avtalte tidligere 139 millioner per rigg, som loeftet "
-                      "Bassoes verdianslag for premium jackups over 30 prosent."),
-        "ny_musd_lav": 200, "ny_musd_hoy": 250,
-        "ny_hva": "Anslag for ny premium jackup.",
-        "kilde": "bassoe.no og sekundaerkilder, usikker datering",
+        # RETTET 26.12.2026. Foerste versjon satte nybygg til 200 til 250
+        # millioner fra sekundaerkilder uten datering, og fikk forholdet 0,29
+        # til 0,36. Det var for hoeyt. Dalian Shipbuilding Offshore fikk i
+        # september tildelt to 400-fots jackups til 1,7722 milliarder yuan
+        # samlet, altsaa i stoerrelsesorden 125 millioner dollar per rigg med
+        # kurs rundt 7,1. Da blir forholdet 0,46 til 0,58, ikke 0,29 til 0,36.
+        "brukt_musd": 57.4,
+        "brukt_hva": ("TO transaksjoner, begge fra Borrs egne 6-K til SEC, som "
+                      "er primaerkilde: fem premium jackups fra Noble for 360,0 "
+                      "millioner dollar samlet, avtalt desember 2025 og "
+                      "gjennomfoert januar 2026, altsaa 72,0 per rigg, alle "
+                      "levert 2008 eller senere; og fem singaporske "
+                      "jackup-selskaper til felleskontrollert BC Ventures for "
+                      "287,0 millioner samlet, avtalt 23.03.2026 og gjennomfoert "
+                      "29.07.2026, altsaa 57,4 per rigg. Spennet brukt er "
+                      "57,4 til 72,0."),
+        "brukt_musd_hoy": 72.0,
+        "ny_musd_lav": 120, "ny_musd_hoy": 130,
+        "ny_hva": ("Dalian Shipbuilding Offshore, to 400-fots jackups til "
+                   "1,7722 milliarder yuan samlet for CNPC Offshore "
+                   "Engineering, levering desember 2026 og mai 2027. Dette er "
+                   "en FAKTISK tildeling, ikke et anslag, i motsetning til "
+                   "nybyggtallet for dypt vann."),
+        "kilde": ("Borr Drilling, Form 6-K Q1 og Q3 2026, sec.gov; "
+                  "oceanwideinsight.com om Dalian-tildelingen"),
+        # DETTE ER DET VIKTIGSTE FUNNET, og det gaar IMOT tesen.
+        "tilbudet_svarer": True,
+        "svarer_hvorfor": (
+            "Jackup-ordreboken er IKKE tom. Dalian bygger to 400-fots jackups "
+            "med levering desember 2026 og mai 2027. ARO Drilling bygger "
+            "Kingdom 3 og Kingdom 4 ved IMI i Saudi-Arabia, og det er kuttet "
+            "staal i Kingdom 4. Markedsoversikter anslaar 8 til 12 "
+            "jackup-leveranser i aaret i 2026 og 2027, i hovedsak fra kinesiske "
+            "og midtoestlige verft. Leveringstiden er to til tre aar, ikke fem. "
+            "Det er nettopp DETTE toerrbulk i 2020 ikke hadde, og grunnen til "
+            "at frysen der holdt lenge nok til aa gi 4,7 ganger. Et lavt "
+            "forholdstall uten fryst tilbud er VLCC i april 2020: forholdet var "
+            "0,85, raten 80 000 dollar dagen, og to aar senere var den ned 72 "
+            "prosent. Grunt vann skal derfor ikke leses som dypt vann."),
     },
 }
 ANKER_TOERRBULK = {
@@ -271,11 +330,20 @@ def _forhold(seg):
     t = TRANSAKSJONER.get(seg)
     if not t:
         return None
+    # Baandet spenner nå fra LAVESTE brukte mot HOEYESTE nybygg til hoeyeste
+    # brukte mot laveste nybygg, saa flere salg per segment gjoer baandet
+    # bredere og aerligere, ikke smalere. Ett salg ga et falskt presist tall.
+    bh = t.get("brukt_musd_hoy", t["brukt_musd"])
     return {"lav": round(t["brukt_musd"] / t["ny_musd_hoy"], 2),
-            "hoy": round(t["brukt_musd"] / t["ny_musd_lav"], 2),
-            "brukt_musd": t["brukt_musd"], "brukt_hva": t["brukt_hva"],
+            "hoy": round(bh / t["ny_musd_lav"], 2),
+            "brukt_musd": t["brukt_musd"], "brukt_musd_hoy": bh,
+            "brukt_hva": t["brukt_hva"],
             "ny_musd_lav": t["ny_musd_lav"], "ny_musd_hoy": t["ny_musd_hoy"],
             "ny_hva": t["ny_hva"], "kilde": t["kilde"],
+            # Et lavt forholdstall betyr ingenting hvis verftene leverer.
+            # Se VLCC april 2020 i svarer_hvorfor for grunt vann.
+            "tilbudet_svarer": t.get("tilbudet_svarer"),
+            "svarer_hvorfor": t.get("svarer_hvorfor"),
             "hentet": TRANSAKSJONER["hentet"]}
 
 
@@ -545,9 +613,11 @@ def bygg(note=print):
                "kontekst_tilbudsfrys har merket som fryste, og måler hvor "
                "billig hvert av dem er mot sine egne eiendeler. Dekning under "
                "1,0 betyr at børsen priser egenkapitalen lavere enn de bokførte "
-               "driftsmidlene minus gjelden. Pris mot bok står ved siden av, "
-               "men er misvisende alene for selskaper som har skrevet ned i en "
-               "nedtur: Nabors står P/B 2,29 og dekning 0,97 samtidig. "
+               "driftsmidlene. Pris mot bok står ved siden av, men er "
+               "misvisende alene for selskaper som har skrevet ned i en "
+               "nedtur. Tallet kan bare sammenlignes mellom aktivatunge "
+               "selskaper: Oceaneering eier bare 16 prosent av balansen i "
+               "driftsmidler mot borernes 77 til 81, og er merket aktivalett. "
                "Kurspersentil er bevisst utelatt, fordi omvendte splitter gjør "
                "at Transocean og Nabors begge ser ut som «97 prosent under "
                "topp» uten at det betyr noe. Gearing står synlig fordi den er "
@@ -579,9 +649,14 @@ def main():
     print("\nBRUKT MOT NY KAPASITET, det direkte maalet:")
     for seg, t in d["transaksjoner"].items():
         if t:
+            sv = t.get("tilbudet_svarer")
+            merke = ("  TILBUDET SVARER, verftene leverer" if sv
+                     else "  ingen nye bestilt" if sv is False else "")
+            bl, bh = t["brukt_musd"], t.get("brukt_musd_hoy", t["brukt_musd"])
+            spenn = f"{bl:g}" if bl == bh else f"{bl:g} til {bh:g}"
             print(f"   {seg:<12} {t['lav']:.2f} til {t['hoy']:.2f}  "
-                  f"(brukt {t['brukt_musd']} musd mot ny "
-                  f"{t['ny_musd_lav']} til {t['ny_musd_hoy']})")
+                  f"(brukt {spenn} musd mot ny "
+                  f"{t['ny_musd_lav']} til {t['ny_musd_hoy']}){merke}")
     a = d["anker_toerrbulk"]
     print(f"   {'toerrbulk 2020':<12} {a['forhold']:.2f}            {a['hva']}")
     print(f"\nTreff: {', '.join(d['traff']) if d['traff'] else 'INGEN'}")
