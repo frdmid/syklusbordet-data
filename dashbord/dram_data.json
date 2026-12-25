@@ -1,18 +1,18 @@
 {
  "id": "dram",
- "laget": "2026-12-25 12:40",
+ "laget": "2026-12-25 12:59",
  "laget_tz": "Europe/Oslo",
  "om": "Tallene til Nattsignaler. Sju registrerte regler paa fire signaler, der utbyttefanen staar for seg og har sin egen kalenderkilde. Fylt av dram_dashbord.py. En publisert artifact faar ikke hente selv, saa alderen er alt siden er.",
  "eurnok": 10.639,
  "perp": {
   "marked": "xyz:DRAM",
-  "mark": 40.305,
-  "orakel": 40.282,
-  "premie_pst": 0.057,
-  "doegnvolum_usd": 14090595.879699996,
-  "aapen_balanse": 1599571.8,
-  "funding_time_pst": 0.00249,
-  "funding_aar_pst": 21.8
+  "mark": 40.336,
+  "orakel": 40.298,
+  "premie_pst": 0.094,
+  "doegnvolum_usd": 13915210.827199992,
+  "aapen_balanse": 1599688.4,
+  "funding_time_pst": 0.00242,
+  "funding_aar_pst": 21.2
  },
  "signaler": [
   {
@@ -1534,7 +1534,7 @@
       "fre 25.12."
      ]
     ],
-    "timer": 194.68,
+    "timer": 195.0,
     "dager": 5,
     "perp_basis": 41.91,
     "etf_basis": 3.88,
@@ -2320,8 +2320,8 @@
       96.14
      ],
      [
-      194.68,
-      96.18
+      195.0,
+      96.23
      ]
     ],
     "etf": [
@@ -2892,7 +2892,7 @@
       "fre 25.12."
      ]
     ],
-    "timer": 194.68,
+    "timer": 195.0,
     "dager": 5,
     "perp_basis": 41.91,
     "etf_basis": 187.0,
@@ -3678,8 +3678,8 @@
       96.14
      ],
      [
-      194.68,
-      96.18
+      195.0,
+      96.23
      ]
     ],
     "etf": [
@@ -4228,7 +4228,7 @@
       "fre 25.12."
      ]
     ],
-    "timer": 194.68,
+    "timer": 195.0,
     "dager": 5,
     "perp_basis": 41.91,
     "etf_basis": 248.0,
@@ -5014,8 +5014,8 @@
       96.14
      ],
      [
-      194.68,
-      96.18
+      195.0,
+      96.23
      ]
     ],
     "etf": [
@@ -6302,7 +6302,7 @@
       "fre 25.12."
      ]
     ],
-    "timer": 194.68,
+    "timer": 195.0,
     "dager": 5,
     "perp_basis": 85.98,
     "etf_basis": 142.5,
@@ -7088,8 +7088,8 @@
       102.34
      ],
      [
-      194.68,
-      102.36
+      195.0,
+      102.38
      ]
     ],
     "etf": [
@@ -7523,29 +7523,23 @@
    "start": "2026-12-25",
    "krav": 30,
    "i_utvalget": {
-    "handler": 290,
-    "treffrate": 81.0,
-    "netto_snitt": 2.04,
-    "median_pst": 1.04,
-    "netto_snitt_kontroll": 1.89,
-    "uten_beste_pst": 2.0,
-    "p": 1.56e-20,
-    "korr": 0.234,
+    "handler": 213,
+    "treffrate": 75.6,
+    "netto_snitt": 1.05,
+    "median_pst": 0.6,
+    "netto_snitt_kontroll": 1.01,
+    "uten_beste_pst": 1.02,
+    "p": 1.56e-16,
+    "korr": 0.198,
     "fra": "2000",
     "til": "2026",
-    "papirer": 31,
+    "papirer": 30,
     "per_periode": [
      {
-      "periode": "2000-2019",
-      "handler": 149,
-      "netto_pst": 1.13,
-      "treffrate": 73.8
-     },
-     {
-      "periode": "2020-2024",
-      "handler": 83,
-      "netto_pst": 4.51,
-      "treffrate": 96.4
+      "periode": "2000-2020",
+      "handler": 155,
+      "netto_pst": 1.12,
+      "treffrate": 74.8
      },
      {
       "periode": "2025-2026",
@@ -7560,12 +7554,12 @@
    "kost_kilde": "Nordnet Gold i Norden, 39 kroner hver vei",
    "kjoeper": "16:20, sluttauksjonen siste handelsdag før ex-dato",
    "selger": "09:00, åpningsauksjonen på ex-dato",
-   "i_utvalget_om": "290 hendelser over 27 år, 31 papirer. p er ensidig binomisk mot 50 % på de kontrollerte tallene, altså det strengeste av de to. Alle seks kriterier i sonden bestod, stabilitetskravet inkludert: selv når det beste fireårsvinduet fjernes, holder effekten. Men den har krympet, og 2020 til 2024 bærer snittet: 4,51 % der mot 1,13 % før og 0,86 % nå. Snittet har en høyre hale, så medianen på 1,04 % er det mer realistiske tallet. Regelen er ikke bevist og krever 30 nye handler, som ved rundt 25 kvalifiserende hendelser i året tar over et år.",
+   "i_utvalget_om": "213 hendelser, 30 papirer. Årene 2021 til 2024 er tatt ut: der ligger hele kursfallet på cum-dagen, fordi utbyttedatoen er en dag for sein i begge kildene, og de 77 hendelsene var bokføringsfeil, ikke avkastning. Det som står igjen, er to uavhengige blokker som stemmer med hverandre: +1,12 % over 21 år, så +0,86 % nå. Fratrekk for papirets vanlige natt endrer lite, +1,01 %, og uten den beste handelen står +1,02 %. Snittet har en høyre hale, så medianen på 0,60 % er det realistiske tallet. Mekanismen er at kursen bare faller rundt 85 % av utbyttet, ikke hele. Regelen er ikke bevist og krever 30 nye handler, som ved rundt 29 kvalifiserende hendelser i året tar om lag et år.",
    "vakt": {
     "id": "utbytte",
-    "oppdatert": "2026-12-25 12:40",
-    "om": "Kommende ex-datoer med store utbytter. Kjøp i sluttauksjonen 16:20 siste handelsdag før ex-dato, salg i åpningsauksjonen 09:00 på ex-dato. Målt 2025 og 2026 i denne snittflaten: +0,54 prosent per handel etter 0,20 prosent i kostnader. Vakt, ikke anbefaling. Tom liste er normalt: de store årlige utbyttene på Oslo Børs annonseres i februar og mars, med ex-dato i april og mai.",
-    "netto_anslag_pst": 0.54,
+    "oppdatert": "2026-12-25 12:59",
+    "om": "Kommende ex-datoer med store utbytter. Kjøp i sluttauksjonen 16:20 siste handelsdag før ex-dato, salg i åpningsauksjonen 09:00 på ex-dato. Målt 2025 og 2026 i denne snittflaten: +0,86 prosent per handel etter 0,073 prosent i kostnader. Vakt, ikke anbefaling. Tom liste er normalt: de store årlige utbyttene på Oslo Børs annonseres i februar og mars, med ex-dato i april og mai.",
+    "netto_anslag_pst": 0.86,
     "min_y_pst": 3.0,
     "maks_y_pst": 15.0,
     "start": "2026-12-25",
@@ -7623,29 +7617,23 @@
     "maalt_med_kost_pst": 0.073,
     "krav": 30,
     "i_utvalget": {
-     "handler": 290,
-     "treffrate": 81.0,
-     "netto_snitt": 2.04,
-     "median_pst": 1.04,
-     "netto_snitt_kontroll": 1.89,
-     "uten_beste_pst": 2.0,
-     "p": 1.56e-20,
-     "korr": 0.234,
+     "handler": 213,
+     "treffrate": 75.6,
+     "netto_snitt": 1.05,
+     "median_pst": 0.6,
+     "netto_snitt_kontroll": 1.01,
+     "uten_beste_pst": 1.02,
+     "p": 1.56e-16,
+     "korr": 0.198,
      "fra": "2000",
      "til": "2026",
-     "papirer": 31,
+     "papirer": 30,
      "per_periode": [
       {
-       "periode": "2000-2019",
-       "handler": 149,
-       "netto_pst": 1.13,
-       "treffrate": 73.8
-      },
-      {
-       "periode": "2020-2024",
-       "handler": 83,
-       "netto_pst": 4.51,
-       "treffrate": 96.4
+       "periode": "2000-2020",
+       "handler": 155,
+       "netto_pst": 1.12,
+       "treffrate": 74.8
       },
       {
        "periode": "2025-2026",
@@ -7662,35 +7650,30 @@
     "treffrate": null,
     "netto_snitt": null,
     "netto_sum": 0.0,
+    "dato_mistenkt": 0,
     "handler_liste": []
    },
    "simulering": {
-    "antall": 290,
-    "treff": 235,
+    "antall": 213,
+    "treff": 161,
     "belop_eur": 10000.0,
     "kost_eur": 7.3,
     "kost_pst": 0.073,
-    "snitt_eur": 204,
-    "median_eur": 104,
-    "sum_eur": 59160,
+    "snitt_eur": 105,
+    "median_eur": 60,
+    "sum_eur": 22365,
     "med_spread_kost_eur": 32,
-    "med_spread_sum_eur": 51910,
+    "med_spread_sum_eur": 17040,
     "spread_pst": 0.25,
     "fra": "2000",
     "til": "2026",
-    "papirer": 31,
+    "papirer": 30,
     "per_periode": [
      {
-      "periode": "2000-2019",
-      "handler": 149,
-      "netto_pst": 1.13,
-      "treffrate": 73.8
-     },
-     {
-      "periode": "2020-2024",
-      "handler": 83,
-      "netto_pst": 4.51,
-      "treffrate": 96.4
+      "periode": "2000-2020",
+      "handler": 155,
+      "netto_pst": 1.12,
+      "treffrate": 74.8
      },
      {
       "periode": "2025-2026",
@@ -7699,7 +7682,7 @@
       "treffrate": 77.6
      }
     ],
-    "om": "I utvalget: de samme hendelsene regelen ble funnet i. Ingen prognose. Tallene er fra sonden 25.12.2026 og regnes ikke om i samleren. Snittet bæres av en høyre hale, så medianen på 1,04 prosent er det mer realistiske tallet, og «etter kontroll» er det strengeste: der er papirets egen vanlige nattbevegelse trukket fra, og den ville kommet uansett."
+    "om": "I utvalget: de samme hendelsene regelen ble funnet i. Ingen prognose. Tallene er fra sonden 25.12.2026 og regnes ikke om i samleren. Snittet bæres av en høyre hale, så medianen på 0,60 prosent er det mer realistiske tallet, og «etter kontroll» er det strengeste: der er papirets egen vanlige nattbevegelse trukket fra, og den ville kommet uansett."
    }
   }
  ],
@@ -8070,29 +8053,23 @@
    "maalt_med_kost_pst": 0.073,
    "krav": 30,
    "i_utvalget": {
-    "handler": 290,
-    "treffrate": 81.0,
-    "netto_snitt": 2.04,
-    "median_pst": 1.04,
-    "netto_snitt_kontroll": 1.89,
-    "uten_beste_pst": 2.0,
-    "p": 1.56e-20,
-    "korr": 0.234,
+    "handler": 213,
+    "treffrate": 75.6,
+    "netto_snitt": 1.05,
+    "median_pst": 0.6,
+    "netto_snitt_kontroll": 1.01,
+    "uten_beste_pst": 1.02,
+    "p": 1.56e-16,
+    "korr": 0.198,
     "fra": "2000",
     "til": "2026",
-    "papirer": 31,
+    "papirer": 30,
     "per_periode": [
      {
-      "periode": "2000-2019",
-      "handler": 149,
-      "netto_pst": 1.13,
-      "treffrate": 73.8
-     },
-     {
-      "periode": "2020-2024",
-      "handler": 83,
-      "netto_pst": 4.51,
-      "treffrate": 96.4
+      "periode": "2000-2020",
+      "handler": 155,
+      "netto_pst": 1.12,
+      "treffrate": 74.8
      },
      {
       "periode": "2025-2026",
@@ -8109,6 +8086,7 @@
    "treffrate": null,
    "netto_snitt": null,
    "netto_sum": 0.0,
+   "dato_mistenkt": 0,
    "handler_liste": []
   }
  ],

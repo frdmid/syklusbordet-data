@@ -12,11 +12,11 @@
 # 1056 hendelser over 27 aar. Alle seks kriterier bestod, stabilitetskravet
 # inkludert, og effekten skalerer monotont med utbyttets stoerrelse. Men den
 # har krympet:
-#     2000 til 2019   +0,96 %   (392 hendelser)
-#     2020 til 2024   +2,62 %   (385)
-#     2025 og 2026    +0,24 %   (279)
+#     2000 til 2020   +1,12 %   (155 hendelser)
+#     2021 til 2024   TATT UT, utbyttedatoen er en dag for sein, se under
+#     2025 og 2026    +0,86 %   (58)
 # I snittflaten under, utbytte over 3 % i den likvide halvparten, ga 2025 og
-# 2026 +0,54 % per handel etter 0,20 % i kostnader. Det er tallet vakten
+# 2026 +0,86 % per handel etter 0,073 % i kostnader. Det er tallet vakten
 # oppgir, ikke det historiske. Ved 0,60 % i kostnader er de to siste aarene
 # negative.
 #
@@ -30,7 +30,7 @@
 #                og likvidasjonsutbytter, ikke vanlig utbytte
 #   MAKS_SPENN   bare den likvide halvparten, median daglig spenn under
 #                3,05 %. Effekten er stoerre i illikvide papirer (1,64 % mot
-#                1,21 %), men der er 0,20 % i kostnad urealistisk lavt og
+#                1,21 %), men der er 0,073 % i kostnad urealistisk lavt og
 #                auksjonen tynn.
 #
 # LISTEN ER TOM MESTEPARTEN AV AARET, OG DET ER NORMALT. Paa Oslo Boers
@@ -83,7 +83,7 @@ UT = os.path.join(ROT, "notater", "vaktliste_utbytte.md")
 MIN_Y, MAKS_Y = 0.03, 0.15
 MAKS_SPENN = 0.0305
 FRAM_DAGER = 120
-NETTO_ANSLAG_PST = 0.54
+NETTO_ANSLAG_PST = 0.86
 # Vakten hentes paa nytt naar listen er eldre enn dette. 8 timer er valgt
 # slik at 07:30 henter, 08:45 og 08:55 gjenbruker, og 17:45 henter paa nytt.
 # Den siste hentingen er poenget: en handel gjort i gaar 16:20 og lukket i
@@ -105,32 +105,48 @@ FANE = "Utbytte"
 # tillegg og staar for seg paa bordet, slik den gjoer for de andre.
 KOST_PST = 0.073
 
-# Fra sonde_kjor_utbyttefangst4, 25.12.2026, paa NOEYAKTIG denne snittflaten:
-# utbytte 3 til 15 % av kursen, den likvide halvparten, kostnad 0,073 %.
+# Fra sonde_kjor_utbyttefangst4, rettet 25.12.2026 etter kontrollen under.
+# Snittflaten: utbytte 3 til 15 % av kursen, den likvide halvparten, 0,073 %.
 # handler/treffrate/netto_snitt maaler handelen slik den faktisk gjoeres, uten
 # fratrekk for papirets vanlige nattbevegelse, slik de andre fanene ogsaa gjoer.
-# netto_snitt_kontroll er det samme MED fratrekk, og er det riktige tallet aa
-# tro paa: papirenes vanlige natt er +0,2 %, og den ville kommet uansett.
+# netto_snitt_kontroll er det samme MED fratrekk.
+#
+# AARENE 2021 TIL 2024 ER TATT UT, OG SKAL IKKE LEGGES INN IGJEN.
+# Kontroll 25.12.2026: for hver hendelse ble det maalt hvor mye av utbyttet som
+# faktisk trekkes fra kursen, og paa hvilken dag. Median rho:
+#               cum-dagen   natten inn i ex-dato   ex-dagen   de tre til sammen
+#   2000-2020      -0,01            0,82             0,07           0,93
+#   2021-2024       0,84           -0,06             0,16           0,98
+#   2025-2026      -0,03            0,87             0,17           1,01
+# I 2021-2024 ligger hele fallet paa CUM-DAGEN: utbyttedatoen er systematisk
+# EN DAG FOR SEIN i de aarene, hos Yahoo og hos stockanalysis. Kjoepet skjedde
+# da etter at fallet alt var tatt, og utbyttet ble kreditert likevel. De 77
+# hendelsene ga tilsynelatende +4,79 % hver og var ren bokfoeringsfeil.
+# Rundene en til fire maalte alle dette uten aa se det: runde fire verifiserte
+# at de to kildene er ENIGE om datoen, ikke at kursen faller paa den dagen.
+# De to rene blokkene er uavhengige og stemmer: +1,12 % over 21 aar, saa
+# +0,86 % naa. Det er funnet.
 I_UTVALGET = {
-    "handler": 290, "treffrate": 81.0, "netto_snitt": 2.04, "median_pst": 1.04,
-    "netto_snitt_kontroll": 1.89, "uten_beste_pst": 2.00,
-    "p": 1.56e-20, "korr": 0.234,
-    "fra": "2000", "til": "2026", "papirer": 31,
+    "handler": 213, "treffrate": 75.6, "netto_snitt": 1.05, "median_pst": 0.60,
+    "netto_snitt_kontroll": 1.01, "uten_beste_pst": 1.02,
+    "p": 1.56e-16, "korr": 0.198,
+    "fra": "2000", "til": "2026", "papirer": 30,
     "per_periode": [
-        {"periode": "2000-2019", "handler": 149, "netto_pst": 1.13, "treffrate": 73.8},
-        {"periode": "2020-2024", "handler": 83, "netto_pst": 4.51, "treffrate": 96.4},
+        {"periode": "2000-2020", "handler": 155, "netto_pst": 1.12, "treffrate": 74.8},
         {"periode": "2025-2026", "handler": 58, "netto_pst": 0.86, "treffrate": 77.6},
     ],
 }
 IUTVALGET_OM = (
-    "290 hendelser over 27 år, 31 papirer. p er ensidig binomisk mot 50 % på "
-    "de kontrollerte tallene, altså det strengeste av de to. Alle seks "
-    "kriterier i sonden bestod, stabilitetskravet inkludert: selv når det "
-    "beste fireårsvinduet fjernes, holder effekten. Men den har krympet, og "
-    "2020 til 2024 bærer snittet: 4,51 % der mot 1,13 % før og 0,86 % nå. "
-    "Snittet har en høyre hale, så medianen på 1,04 % er det mer realistiske "
-    "tallet. Regelen er ikke bevist og krever 30 nye handler, som ved rundt "
-    "25 kvalifiserende hendelser i året tar over et år.")
+    "213 hendelser, 30 papirer. Årene 2021 til 2024 er tatt ut: der ligger "
+    "hele kursfallet på cum-dagen, fordi utbyttedatoen er en dag for sein i "
+    "begge kildene, og de 77 hendelsene var bokføringsfeil, ikke avkastning. "
+    "Det som står igjen, er to uavhengige blokker som stemmer med hverandre: "
+    "+1,12 % over 21 år, så +0,86 % nå. Fratrekk for papirets vanlige natt "
+    "endrer lite, +1,01 %, og uten den beste handelen står +1,02 %. Snittet "
+    "har en høyre hale, så medianen på 0,60 % er det realistiske tallet. "
+    "Mekanismen er at kursen bare faller rundt 85 % av utbyttet, ikke hele. "
+    "Regelen er ikke bevist og krever 30 nye handler, som ved rundt 29 "
+    "kvalifiserende hendelser i året tar om lag et år.")
 
 # Den likvide halvparten, median daglig spenn under 3,05 %, maalt 25.12.2026
 # paa hele kurshistorikken. Fast liste, saa vakten virker uten mellomlageret.
@@ -256,7 +272,7 @@ OM = ("Kommende ex-datoer med store utbytter. Kjøp i sluttauksjonen 16:20 "
       "siste handelsdag før ex-dato, salg i åpningsauksjonen 09:00 på "
       "ex-dato. Målt 2025 og 2026 i denne snittflaten: +"
       + f"{NETTO_ANSLAG_PST:.2f}".replace(".", ",")
-      + " prosent per handel etter 0,20 prosent i kostnader. Vakt, ikke "
+      + " prosent per handel etter 0,073 prosent i kostnader. Vakt, ikke "
       "anbefaling. Tom liste er normalt: de store årlige utbyttene på Oslo "
       "Børs annonseres i februar og mars, med ex-dato i april og mai.")
 
@@ -340,6 +356,20 @@ def bygg_liste(forrige=None, papirer=None, logg=False, start=None):
                                 "gap_pst": round(100 * (ope / cum - 1), 2),
                                 "netto_pst": round(100 * (ope / cum - 1 + y)
                                                    - KOST_PST, 2)})
+                    # DATOVAKT. Feilen som oedela aarene 2021 til 2024 var at
+                    # utbyttedatoen laa EN DAG FOR SEIN i kildene: hele fallet
+                    # kom paa cum-dagen, og kjoepet skjedde etter det. Den kan
+                    # komme tilbake, saa hver gjennomfoert handel maaler selv
+                    # hvor fallet laa. rho er andelen av utbyttet natten tok,
+                    # rho_cum andelen cum-dagen tok. Ligger fallet paa
+                    # cum-dagen og ikke om natten, er datoen mistenkt.
+                    b_for = (barer or {}).get(forrige_handelsdag(kjop).isoformat())
+                    rho = -(ope / cum - 1) / y if y else None
+                    rad["rho"] = round(rho, 2) if rho is not None else None
+                    if b_for and b_for[1] > 0 and y:
+                        rho_cum = -(cum / b_for[1] - 1) / y
+                        rad["rho_cum"] = round(rho_cum, 2)
+                        rad["dato_mistenkt"] = bool(rho_cum > 0.5 and rho < 0.3)
                 else:
                     y = h["belop"] / kurs
                     rad.update({"kurs": round(kurs, 2), "y_pst": round(100 * y, 2),
@@ -418,6 +448,10 @@ def teller_utbytte(vakt):
             "treffrate": round(100 * treff / n, 1) if n else None,
             "netto_snitt": round(sum(netto) / n, 2) if n else None,
             "netto_sum": round(sum(netto), 2) if n else 0.0,
+            # Hvor mange av handlene datovakten mistenker, se bygg_liste.
+            # Er dette tallet ikke null, er regelen ikke maalt, den er feil
+            # bokfoert, og tallene over skal ikke brukes.
+            "dato_mistenkt": sum(1 for x in liste if x.get("dato_mistenkt")),
             "handler_liste": liste[-10:]}
 
 
@@ -498,14 +532,14 @@ def skriv_markdown(v):
         "",
         "| Periode | Antall | Netto per handel |",
         "| --- | --- | --- |",
-        "| 2000 til 2019 | 392 | +0,96 % |",
-        "| 2020 til 2024 | 385 | +2,62 % |",
-        "| **2025 og 2026** | **279** | **+0,24 %** |",
+        "| 2000 til 2020 | 155 | +1,12 % |",
+        "| 2021 til 2024 | 77 | tatt ut, feil dato |",
+        "| **2025 og 2026** | **58** | **+0,86 %** |",
         "",
         f"I denne snittflaten, utbytte over {100 * MIN_Y:.0f} % i den likvide",
         f"halvparten, ga 2025 og 2026 **+{NETTO_ANSLAG_PST:.2f} %** per handel",
-        "etter 0,20 % i kostnader. Ved 0,60 % i kostnader er de to siste årene",
-        "negative.",
+        "etter 0,073 % i kostnader. Ved 0,60 % i kostnader er de to siste",
+        "årene negative.",
         "",
         "## Listen",
         "",

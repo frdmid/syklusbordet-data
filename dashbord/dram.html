@@ -799,7 +799,13 @@ function utbytteFane(d, b){
         <div class="u">Låst ${b.start}. ${t.handler
           ? `Treff ${fmt(t.treffrate, 0)} prosent, netto ${sg(t.netto_snitt, 2)} prosent per handel.`
           : "Ingen nye handler ennå."}
-          Ved rundt 25 kvalifiserende hendelser i året tar kravet over et år å innfri.</div>
+          Ved rundt 29 kvalifiserende hendelser i året tar kravet om lag et år å innfri.</div>
+        ${t.dato_mistenkt ? `<div class="u" style="color:var(--crit)"><b>Datovakt:
+          ${t.dato_mistenkt} av ${t.handler} handler har kursfallet på cum-dagen i
+          stedet for om natten.</b> Da er ex-datoen fra kilden for sein, kjøpet skjer
+          etter at fallet er tatt, og nettotallene over er bokføringsfeil og ikke
+          avkastning. Det er nøyaktig feilen som gjorde årene 2021 til 2024 ubrukelige.
+          Kontroller datoene mot selskapets melding på NewsWeb før flere handler.</div>` : ""}
       </div>
       ${(t.handler_liste || []).length ? `<div class="sim-w"><table class="sim-t">
         <thead><tr><th>Ex-dato</th><th>Papir</th><th>Utbytte</th><th>Gap</th><th>Netto</th></tr></thead>

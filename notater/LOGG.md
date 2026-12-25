@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 25.12.2026 21:55.
+Sist oppdatert 25.12.2026 23:10.
 
 - **CHALLENGER FOR INDEKSENES D OG NY GRAF I DASHBORDET, 15.12.2026.**
   (Frodes bestillinger: «Lag en Challenger for D med 24 måneders holdetid»
@@ -1008,6 +1008,71 @@ For Cowork: ingenting å gjøre. Indikatoren er ikke koblet til ukentlig kjørin
 eller dashbordet; Frode avgjør om den skal dit.
 
 ---
+### 25.12.2026 23:10, Claude Code (Syklusbord-økten)
+
+**ÅRENE 2021 TIL 2024 I UTBYTTESTUDIEN ER BOKFØRINGSFEIL. RUNDE FIRE VAR FOR
+HØY, OG TALLENE PÅ FANEN ER RETTET.** Frode spurte om CAGR siste fire år. Svaret
+var 89 prosent, og det er ikke en utbyttefangst. 2023 ga +231 prosent på 20
+netter, og YAR gikk ex et utbytte på 14,55 prosent og åpnet 0,48 prosent **opp**.
+
+**Kontrollen som skulle vært gjort i runde én.** For hver hendelse ble det målt
+hvor mye av utbyttet kursen faktisk gir fra seg, og **på hvilken dag**. Median
+rho, altså andelen av utbyttet:
+
+| Periode | Cum-dagen | Natten inn i ex | Ex-dagen | De tre til sammen |
+| --- | --- | --- | --- | --- |
+| 2000-2020 | −0,01 | **0,82** | 0,07 | 0,93 |
+| **2021-2024** | **0,84** | **−0,06** | 0,16 | 0,98 |
+| 2025-2026 | −0,03 | **0,87** | 0,17 | 1,01 |
+
+Største fall lå på cum-dagen i **74 prosent** av hendelsene i 2021-2024, mot 6
+og 2 prosent i de andre periodene. Utbyttet trekkes fra fullt ut i alle tre
+periodene (0,93, 0,98, 1,01), bare på **ulik dag**. I 2021-2024 er
+utbyttedatoen systematisk **en dag for sein**, hos Yahoo og hos stockanalysis.
+Kjøpet skjedde da etter at fallet var tatt, og utbyttet ble kreditert likevel.
+
+**Hvorfor ingen av de fire rundene fant det.** Runde to målte faktisk dette og
+**feilet** på det: median rho 0,49, bare 27,2 prosent med største fall på dag
+null. Konklusjonen «nei» var riktig. Runde fire verifiserte 419 av 420 datoer
+mot stockanalysis og passerte, men den sjekket at **de to kildene er enige om
+datoen**, ikke at kursen faller på den dagen. Begge kildene er like seine.
+K4-stabilitetskravet fjernet 2020-2023, ikke 2021-2024, så ett korrupt år ble
+igjen og kravet passerte.
+
+**HVA SOM STÅR IGJEN, OG DET ER FORTSATT ET FUNN.** De to rene blokkene er
+uavhengige og stemmer med hverandre: 2000-2020 ga +1,12 prosent over 155
+handler, 2025-2026 ga +0,86 prosent over 58. Samlet 213 handler, snitt +1,05
+prosent, median +0,60 prosent, treff 75,6 prosent, t = 8,25. Fratrekk for
+papirets vanlige natt endrer lite (+1,01), og uten beste handel står +1,02.
+Mekanismen er at kursen bare faller rundt 85 prosent av utbyttet.
+
+**Svaret på spørsmålet, 100 000 kr i hver av de tre høyeste per kjøpsdag:**
+
+| Periode | Handler | Resultat | Per handel | Per år på kapitalen ute |
+| --- | --- | --- | --- | --- |
+| 2023-2026 som først målt | 108 | +287 668 kr | +2,66 % | 25,0 % |
+| **2025-2026, rene år** | 58 | **+50 105 kr** | **+0,86 %** | **11,8 %** |
+| 2000-2020, rene år | 155 | +174 144 kr | +1,12 % | 2,2 % |
+
+De 2,2 prosentene i den lange perioden skyldes få handler, 7 i året mot 29 nå,
+så kapitalen sto stille. Framover, på dagens takt: 29 handler x 100 000 kr x
+1,05 prosent = **rundt 30 500 kr i året**, altså 15 prosent på 200 000 kr avsatt,
+før skatt. Maks 200 000 kr ute samtidig.
+
+**NY DATOVAKT I KODEN, så feilen ikke kan komme tilbake usett.** Hver
+gjennomført handel måler nå selv `rho` (andelen natten tok) og `rho_cum`
+(andelen cum-dagen tok), og settes som `dato_mistenkt` når fallet ligger på
+cum-dagen. `teller.dato_mistenkt` teller dem, og fanen viser en rød advarsel om
+tallet ikke er null. Testet med en kunstig mistenkt handel: varselet tegner.
+
+Siden er oppdatert til `1798200066-67d7`, databasen til versjon 53.
+
+Filer: `utbyttevakt.py`, `dashbord/dram.html`, `dashbord/dram_data.json`,
+`notater/LOGG.md`.
+**For Cowork: tallene for utbytteregelen er halvert. Bruk +1,05 prosent snitt
+eller +0,60 prosent median, ALDRI +2,04 prosent. Årene 2021-2024 skal ikke
+legges inn igjen.**
+
 ### 25.12.2026 21:40, Claude Code (Syklusbord-økten)
 
 **UTBYTTEFANE I NATTSIGNALER, SJUENDE REGEL.** Frodes bestilling: «Lag
