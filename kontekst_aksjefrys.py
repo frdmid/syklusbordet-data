@@ -971,3 +971,151 @@ def kjor(lager, note=print):
              f"{len(d.get('utvalg') or [])} i utvalget")
     except Exception as e:                                        # noqa: BLE001
         note(f"   kontekst aksjefrys.json feilet: {type(e).__name__}: {str(e)[:80]}")
+
+
+# ---------------------------------------------------------------------------
+# SAMMENSLAATT TRANSOCEAN, bygget 26.12.2026 paa Frodes bestilling: «Bygg
+# sammenslaatt estimat. Jeg er interessert i hva som reellt er billig, ikke
+# noedvendigvis hva regnskapstall sier.»
+#
+# HVORFOR DET TRENGS: Transocean fullfoerte oppkjoepet av Valaris 1.12.2026.
+# Feltets egen rad for RIG blander aksjetall fra foer closing med kurs fra etter,
+# og driftsmidler uten Valaris sine rigger. Her settes begge sider i samme
+# selskap, og flaaten verdsettes til TRANSAKSJONSPRIS i stedet for bokfoert kost.
+#
+# HVA SOM ER MAALT OG HVA SOM ER ANSLAG. Alt under «maalt» er hentet fra SEC
+# eller fra selskapets egne meldinger ved closing. Alt under «anslag» er mitt,
+# bygget paa transaksjonene i TRANSAKSJONER, og det er der usikkerheten ligger.
+SAMMENSLAATT = {
+    "satt": "2026-12-26",
+    "gjelder": "RIG",
+    "maalt": {
+        # Aksjer: RIG sine egne, pluss nye utstedt til Valaris-eierne.
+        "rig_aksjer": 1_116_921_983,          # 10-Q, per 27.10.2026
+        "val_aksjer": 69_443_058,             # 10-Q, per 29.10.2026
+        "byttforhold": 15.235,
+        # Balansene, BEGGE per 30.09.2026, altsaa samme dag.
+        "rig_eiendeler": 15_068, "rig_egenkapital": 8_454,
+        "rig_ppe": 12_238, "rig_kontanter": 499,
+        "val_eiendeler": 5_482, "val_egenkapital": 3_271,
+        "val_ppe": 2_259, "val_kontanter": 525,
+        # Rentebaerende nettogjeld. Transoceans tall er Evercores anslag i
+        # fusjonsdokumentet per 31.12.2025, det ferskeste som er offentlig;
+        # Valaris sitt er langsiktig gjeld minus kontanter per 30.09.2026.
+        "rig_nettogjeld": 4_807, "val_nettogjeld": 563,
+        # Flaaten ved closing, fra selskapets egen melding 01.12.2026.
+        "boreskip": 33, "semi": 7, "jackup": 28,
+        "ordrereserve_musd": 12_700,
+        "selskapets_ev_musd": 16_500,   # selskapets eget tall ved closing
+    },
+    # ANSLAG. Per enhet, i millioner dollar, forankret i transaksjonene.
+    "anslag": {
+        "boreskip": [230, 330],
+        "boreskip_hvorfor": (
+            "Deep Value Driller, 2014-bygd syvendegenerasjon, gikk for 300 i "
+            "februar 2026 arbeidsklar. Valaris DS-13 og DS-14 gikk for 168,5 "
+            "hver kaldstablet, pluss 40 til 150 i reaktivering. Gulvet er 20,5, "
+            "som Noble fikk for to til resirkulering. Flaaten her er i hovedsak "
+            "kontraktsfestet og inneholder aattendegenerasjon med 20 000 psi, "
+            "som er verdt mer enn 300, og eldre sjettegenerasjon, som er verdt "
+            "mindre. 230 til 330 er et blandet snitt, ikke en pris paa én rigg."),
+        "semi": [250, 400],
+        "semi_hvorfor": (
+            "SVAKESTE ANSLAGET. Ingen transaksjon funnet for en moderne "
+            "harsk-miljoe-semi. Spennet er satt ut fra at de gaar i Nordsjoen "
+            "paa premiumrater, og det er altsaa en vurdering, ikke en maaling. "
+            "Syv enheter, saa feil her flytter totalen lite: 150 i spenn per "
+            "enhet er 1 050 millioner, under syv prosent av flaateverdien."),
+        "jackup": [57.4, 72.0],
+        "jackup_hvorfor": (
+            "To transaksjoner, begge fra Borrs 6-K: fem fra Noble for 360,0 "
+            "samlet, altsaa 72,0 per rigg, og fem til BC Ventures for 287,0, "
+            "altsaa 57,4. Dette er de best underbygde tallene i hele estimatet."),
+    },
+}
+
+
+def sammenslaatt(kurs):
+    """Transocean etter fusjonen, mot flaatens TRANSAKSJONSVERDI.
+
+    Returnerer baade EV mot bokfoerte driftsmidler og EV mot anslaatt
+    flaateverdi, med spenn. Kontrollen mot selskapets eget EV-tall ligger i
+    svaret, saa et estimat som ikke stemmer med virkeligheten blir synlig.
+    """
+    m = SAMMENSLAATT["maalt"]
+    a = SAMMENSLAATT["anslag"]
+    nye = m["val_aksjer"] * m["byttforhold"]
+    aksjer = m["rig_aksjer"] + nye
+    mv = kurs * aksjer / 1e6
+    # Forpliktelser som regnskapsidentitet, samme definisjon som ellers i feltet.
+    forpl = ((m["rig_eiendeler"] - m["rig_egenkapital"])
+             + (m["val_eiendeler"] - m["val_egenkapital"]))
+    kont = m["rig_kontanter"] + m["val_kontanter"]
+    ppe = m["rig_ppe"] + m["val_ppe"]
+    nettogjeld = m["rig_nettogjeld"] + m["val_nettogjeld"]
+    # TO EV-tall, med vilje. Feltet bruker alle forpliktelser; markedet og
+    # selskapet bruker rentebaerende nettogjeld. De svarer paa hver sin ting.
+    ev_bredt = mv + forpl - kont
+    ev_gjeld = mv + nettogjeld
+    flaate_lav = (m["boreskip"] * a["boreskip"][0] + m["semi"] * a["semi"][0]
+                  + m["jackup"] * a["jackup"][0])
+    flaate_hoy = (m["boreskip"] * a["boreskip"][1] + m["semi"] * a["semi"][1]
+                  + m["jackup"] * a["jackup"][1])
+    return {
+        "kurs": kurs,
+        "aksjer_millioner": round(aksjer / 1e6),
+        "nye_aksjer_millioner": round(nye / 1e6),
+        "rig_eiernes_andel": round(m["rig_aksjer"] / aksjer, 3),
+        "markedsverdi_musd": round(mv),
+        "forpliktelser_musd": forpl, "kontanter_musd": kont,
+        "nettogjeld_musd": nettogjeld,
+        "ev_alle_forpliktelser_musd": round(ev_bredt),
+        "ev_nettogjeld_musd": round(ev_gjeld),
+        "ppe_bok_musd": ppe,
+        "ev_ppe_bok": round(ev_bredt / ppe, 2),
+        "flaateverdi_musd": [round(flaate_lav), round(flaate_hoy)],
+        "ev_flaate": [round(ev_gjeld / flaate_hoy, 2),
+                      round(ev_gjeld / flaate_lav, 2)],
+        "enheter": m["boreskip"] + m["semi"] + m["jackup"],
+    }
+
+
+# FLAATER per selskap, hentet for haand 26.12.2026. Dette er det Frode spurte om:
+# «en liste med billige selskaper basert paa verdi av eiendeler». Enheter, ikke
+# kroner, saa de kan ganges med transaksjonsprisene i SAMMENSLAATT["anslag"].
+# SIKKERHETEN VARIERER, og det staar paa hver linje. Et flaatetall som er feil
+# med én enhet flytter lite; et som er feil med fem flytter mye.
+FLAATER = {
+    "RIG": {"boreskip": 33, "semi": 7, "jackup": 28, "sikkerhet": "god",
+            "kilde": ("selskapets egen melding ved closing 01.12.2026, 68 "
+                      "enheter samlet etter fusjonen med Valaris"),
+            "ev_overstyring": "sammenslaatt"},
+    "NE": {"boreskip": 17, "semi": 7, "jackup": 6, "sikkerhet": "middels",
+           "kilde": ("aarsrapporten for 2025 oppgir 31 enheter, 17 boreskip, 8 "
+                     "semier og 6 jackups. Ocean Apex ble solgt til skraping i "
+                     "juli 2026, saa semier er satt til 7. Markedsfoert flaate "
+                     "er 28 per 26.10.2026, altsaa noen staar stablet")},
+    "SDRL": {"boreskip": 11, "semi": 4, "jackup": 1, "sikkerhet": "svak",
+             "kilde": ("investorpresentasjon februar 2026: markedsfoert flaate "
+                       "14, derav 10 boreskip inkludert to FORVALTEDE som ikke "
+                       "eies, 4 semier og 1 jackup, og i tillegg tre stablede. "
+                       "Eide boreskip er derfor anslaatt til 11, og dette er "
+                       "det minst sikre flaatetallet i tabellen")},
+    "BORR": {"boreskip": 0, "semi": 0, "jackup": 31, "sikkerhet": "god",
+             "kilde": ("Borrs 6-K for tredje kvartal 2026: 29 premium jackups, "
+                       "alle levert 2008 eller senere, pluss fem eid 50/50 "
+                       "gjennom BC Ventures, altsaa 2,5 netto, rundet til 31")},
+}
+
+
+def flaateverdi(tic):
+    """Flaatens transaksjonsverdi for ett selskap, som et spenn."""
+    f = FLAATER.get(tic)
+    if not f:
+        return None
+    a = SAMMENSLAATT["anslag"]
+    lav = sum(f[k] * a[k][0] for k in ("boreskip", "semi", "jackup"))
+    hoy = sum(f[k] * a[k][1] for k in ("boreskip", "semi", "jackup"))
+    return {"lav": round(lav), "hoy": round(hoy),
+            "enheter": f["boreskip"] + f["semi"] + f["jackup"],
+            "sikkerhet": f["sikkerhet"], "kilde": f["kilde"]}

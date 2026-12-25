@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 26.12.2026 07:30.
+Sist oppdatert 26.12.2026 08:40.
 
 - **CHALLENGER FOR INDEKSENES D OG NY GRAF I DASHBORDET, 15.12.2026.**
   (Frodes bestillinger: «Lag en Challenger for D med 24 måneders holdetid»
@@ -1008,6 +1008,65 @@ For Cowork: ingenting å gjøre. Indikatoren er ikke koblet til ukentlig kjørin
 eller dashbordet; Frode avgjør om den skal dit.
 
 ---
+### 26.12.2026 08:40, Claude Code (Syklusbord-økten)
+
+**SAMMENSLÅTT TRANSOCEAN OG FLÅTEVERDI PÅ TVERS. SVARET GÅR IMOT TESEN.** Frodes
+bestilling: «Bygg sammenslått estimat. Jeg er interessert i hva som reellt er
+billig, ikke nødvendigvis hva regnskapstall sier», og «en liste med billige
+selskaper basert på verdi av eiendeler er akkurat det jeg trenger».
+
+**METODEN ER BEKREFTET MOT EN UAVHENGIG KILDE.** Ved closing-kursen 5,13, utledet
+av Valaris sin siste handel delt på byttforholdet, regner `sammenslaatt()` EV til
+**16 525 millioner dollar** mot selskapets egne **16 500** ved closing. **0,2
+prosent avvik.** Aksjetall, gjeld og metode stemmer altså.
+
+**DEN FØRSTE KONSEKVENSEN: 0,94 VAR FEIL.** Sammenslått er Transocean 2 175
+millioner aksjer, ikke 1 117. Markedsverdi 10 396, nettogjeld 5 370, EV 15 766.
+Mot bokførte driftsmidler på 14 497 gir det **1,26, ikke 0,94**. Den tilsynelatende
+billigheten var utelukkende artefakten av aksjetall fra før fusjonen mot kurs fra
+etter.
+
+**FLÅTEN TIL TRANSAKSJONSPRIS, ikke bok.** 33 boreskip, 7 semier, 28 jackups, 68
+enheter. Anslag per enhet forankret i transaksjonene: boreskip 230 til 330
+(Deep Value Driller 300 arbeidsklar, DS-13 og DS-14 168,5 kaldstablet, skrap
+20,5), semi 250 til 400 (svakeste anslag, ingen transaksjon funnet), jackup 57,4
+til 72 (to Borr-handler, best underbygd).
+
+| Tick | Enh | EV musd | Flåteverdi | EV/flåte | Sikkerhet |
+| --- | --- | --- | --- | --- | --- |
+| **SDRL** | 16 | 3 544 | 3 587-5 302 | **0,67-0,99** | svak |
+| NE | 30 | 9 213 | 6 004-8 842 | 1,04-1,53 | middels |
+| RIG | 68 | 18 197 | 10 947-15 706 | 1,16-1,66 | god |
+| BORR | 31 | 3 501 | 1 779-2 232 | 1,57-1,97 | god |
+
+**KONKLUSJONEN, og den er negativ: sektoren er ikke billig mot eiendelenes
+markedsverdi.** Bare Seadrill ligger under 1,0, og **det treffet er ikke robust.**
+Følsomhetstesten:
+
+| Boreskip | Semi | EV/flåte | Lesning |
+| --- | --- | --- | --- |
+| 13 | 4 | 0,59-0,88 | under 1,0 |
+| 11 | 4 | 0,67-0,99 | under 1,0 (mitt anslag) |
+| 8 | 4 | 0,82-1,22 | spenner over |
+| 8 | 2 | **1,01-1,48** | **over 1,0** |
+
+Seadrill oppgir markedsført flåte 14, men to av de ti boreskipene er FORVALTEDE
+og ikke eide, og tre enheter står stablet uten at fordelingen er oppgitt. Om de
+eide boreskipene er 8 eller 13 avgjør om selskapet er billig, og det kunne jeg
+ikke fastslå. **Treffet står og faller på det tallet.**
+
+**HVA DETTE BETYR FOR FRODES EDGE, nøkternt.** I tørrbulk 2020 fikk han BÅDE en
+rabatt på eiendelene, 0,78 brukt mot ny, OG rateoppgangen. Her finnes bare den
+andre. Frysen i dypt vann er reell og lengre enn tørrbulks, men **markedet har
+alt priset den inn**: EV ligger på eller over flåtens omsetningsverdi hos alle
+utenom kanskje Seadrill. Oppsiden ligger derfor ikke i å kjøpe en rabatt som
+ikke finnes, men i at flåteverdiene selv skal stige mot gjenanskaffelse, 230 til
+330 i dag mot over 1 000 for nybygg. Det er en annen og tregere handel enn den
+som ga 4,7 ganger.
+
+Filer: `kontekst_aksjefrys.py` (`SAMMENSLAATT`, `sammenslaatt()`, `FLAATER`,
+`flaateverdi()`).
+
 ### 26.12.2026 07:30, Claude Code (Syklusbord-økten)
 
 **RUTINEN OPPDATERT, OG TO FEIL FUNNET SOM VILLE KNEKT UKESKJØRINGEN.** Frodes
