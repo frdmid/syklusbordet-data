@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 25.12.2026 23:55.
+Sist oppdatert 26.12.2026 00:25.
 
 - **CHALLENGER FOR INDEKSENES D OG NY GRAF I DASHBORDET, 15.12.2026.**
   (Frodes bestillinger: «Lag en Challenger for D med 24 måneders holdetid»
@@ -1008,6 +1008,49 @@ For Cowork: ingenting å gjøre. Indikatoren er ikke koblet til ukentlig kjørin
 eller dashbordet; Frode avgjør om den skal dit.
 
 ---
+### 26.12.2026 00:25, Claude Code (Syklusbord-økten)
+
+**TIDFESTINGEN LIGGER NÅ SOM EGET KORT PÅ HVER FANE.** Frodes bestilling: «Legg
+inn gap-tallet.» Kortet heter «Hvor mye av signalet rekker du?» og svarer på
+det ene spørsmålet datokontrollen reiste: signalet måles om natten, men kjøpet
+skjer i åpningen, så hvor mye er alt priset inn da?
+
+**Tallene er FROSNE konstanter, ikke noe som regnes på nytt hver kjøring.**
+`TIDFESTING` i `dram_dashbord.py`, målt 25.12.2026, med dato i feltet. Samme
+behandling som `i_utvalget`: en frossen måling med dato kan etterprøves, en som
+drifter kan det ikke. Skal de oppdateres, kjøres sonden på nytt og tallene
+settes inn for hånd. Det står i kommentaren over tabellen.
+
+Kortet viser én linje per vindu, med en kolonne for om regelen **kan** handle
+det, og tre ting som slår ut av seg selv:
+
+- Overskriften sier hvor stor andel åpningen tar, og merket sier «økten er
+  størst» (grønt) eller «åpningen er størst» (grått).
+- Er samvariasjonen med forrige dags økt størst, altså det utbyttefeilen så ut
+  som, merkes den raden rød og teksten sier det uttrykkelig.
+- Tjener den umulige dagen før mer enn regelens egen dag, står det «Her tjener
+  den umulige dagen mer enn regelens egen, og det er et varsel.» Det slår ut på
+  NHY.OL mot CME-aluminium (+0,520 mot +0,326) og på TGS (+0,147 mot +0,023).
+
+Tegnet i nettleser på alle åtte fanene, ingen feil i konsollen. AQ.ST viser 32
+prosent tatt i åpningen og grønt merke, TGS 79 prosent, NHY.OL 73 prosent.
+
+**Utbyttefanen har ingen tidfesting, med vilje:** handelen der går motsatt vei,
+sluttauksjon til åpningsauksjon, så vinduene finnes ikke. Den har sin egen
+datovakt fra i går.
+
+**Rettet samtidig:** utbyttefanen sa fortsatt «290 hendelser, 81 prosent av
+utbyttet» i kortet «Hva dette er». Nå står det 213 hendelser og rundt 85
+prosent, med en setning om at 2021 til 2024 er holdt utenfor.
+
+Dokumentet er 242 kB av 256 KiB, 92 prosent. Kortet kostet 1,8 kB.
+Siden er oppdatert til `1798202231-200f`, databasen til versjon 54.
+
+Filer: `dram_dashbord.py`, `dashbord/dram.html`, `dashbord/dram_data.json`,
+`notater/LOGG.md`.
+**For Cowork: hver regelfane har nå et felt `tidfesting` i blokken, med
+korr_gap, korr_okt, korr_m1, korr_p1, netto_0, netto_m1 og netto_p1.**
+
 ### 25.12.2026 23:55, Claude Code (Syklusbord-økten)
 
 **DATOKONTROLL AV ALLE SEKS REGLENE ETTER UTBYTTEFEILEN. INGEN HAR SAMME FEIL,

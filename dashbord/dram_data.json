@@ -1,18 +1,18 @@
 {
  "id": "dram",
- "laget": "2026-12-25 12:59",
+ "laget": "2026-12-25 13:22",
  "laget_tz": "Europe/Oslo",
  "om": "Tallene til Nattsignaler. Sju registrerte regler paa fire signaler, der utbyttefanen staar for seg og har sin egen kalenderkilde. Fylt av dram_dashbord.py. En publisert artifact faar ikke hente selv, saa alderen er alt siden er.",
  "eurnok": 10.639,
  "perp": {
   "marked": "xyz:DRAM",
-  "mark": 40.336,
-  "orakel": 40.298,
-  "premie_pst": 0.094,
-  "doegnvolum_usd": 13915210.827199992,
-  "aapen_balanse": 1599688.4,
-  "funding_time_pst": 0.00242,
-  "funding_aar_pst": 21.2
+  "mark": 40.326,
+  "orakel": 40.317,
+  "premie_pst": 0.022,
+  "doegnvolum_usd": 13913779.448500114,
+  "aapen_balanse": 1602825.8,
+  "funding_time_pst": 0.00204,
+  "funding_aar_pst": 17.9
  },
  "signaler": [
   {
@@ -134,6 +134,18 @@
    "signal": "shfe",
    "signal_navn": "Shanghai-aluminium",
    "grense_pst": 1.0,
+   "tidfesting": {
+    "korr_gap": 0.306,
+    "korr_okt": 0.165,
+    "korr_m1": 0.067,
+    "korr_p1": 0.015,
+    "handler": 482,
+    "treff_0": 61.4,
+    "netto_0": 0.551,
+    "netto_m1": 0.152,
+    "netto_p1": -0.003,
+    "maalt": "2026-12-25"
+   },
    "kommando": {
     "farge": "rød",
     "ordre": "Ikke kjøp NHY.OL på åpning",
@@ -1458,6 +1470,18 @@
    "signal": "perp",
    "signal_navn": "DRAM-perpen",
    "grense_pst": 3.0,
+   "tidfesting": {
+    "korr_gap": 0.755,
+    "korr_okt": 0.148,
+    "korr_m1": -0.121,
+    "korr_p1": -0.012,
+    "handler": 43,
+    "treff_0": 55.8,
+    "netto_0": 0.713,
+    "netto_m1": -0.318,
+    "netto_p1": 0.268,
+    "maalt": "2026-12-25"
+   },
    "kommando": {
     "farge": "rød",
     "ordre": "Ikke kjøp DRAM.DE på åpning",
@@ -1534,7 +1558,7 @@
       "fre 25.12."
      ]
     ],
-    "timer": 195.0,
+    "timer": 195.38,
     "dager": 5,
     "perp_basis": 41.91,
     "etf_basis": 3.88,
@@ -2321,7 +2345,11 @@
      ],
      [
       195.0,
-      96.23
+      96.25
+     ],
+     [
+      195.38,
+      96.21
      ]
     ],
     "etf": [
@@ -2816,6 +2844,18 @@
    "signal": "perp",
    "signal_navn": "DRAM-perpen",
    "grense_pst": 3.0,
+   "tidfesting": {
+    "korr_gap": 0.405,
+    "korr_okt": 0.104,
+    "korr_m1": 0.005,
+    "korr_p1": -0.136,
+    "handler": 51,
+    "treff_0": 47.1,
+    "netto_0": 0.153,
+    "netto_m1": 0.058,
+    "netto_p1": -0.328,
+    "maalt": "2026-12-25"
+   },
    "kommando": {
     "farge": "rød",
     "ordre": "Ikke kjøp NOD.OL på åpning",
@@ -2892,7 +2932,7 @@
       "fre 25.12."
      ]
     ],
-    "timer": 195.0,
+    "timer": 195.38,
     "dager": 5,
     "perp_basis": 41.91,
     "etf_basis": 187.0,
@@ -3679,7 +3719,11 @@
      ],
      [
       195.0,
-      96.23
+      96.25
+     ],
+     [
+      195.38,
+      96.21
      ]
     ],
     "etf": [
@@ -4152,6 +4196,18 @@
    "signal": "perp",
    "signal_navn": "DRAM-perpen",
    "grense_pst": 3.0,
+   "tidfesting": {
+    "korr_gap": 0.152,
+    "korr_okt": 0.322,
+    "korr_m1": 0.006,
+    "korr_p1": -0.006,
+    "handler": 51,
+    "treff_0": 72.5,
+    "netto_0": 0.811,
+    "netto_m1": 0.134,
+    "netto_p1": -0.086,
+    "maalt": "2026-12-25"
+   },
    "kommando": {
     "farge": "rød",
     "ordre": "Ikke kjøp AQ.ST på åpning",
@@ -4228,7 +4284,7 @@
       "fre 25.12."
      ]
     ],
-    "timer": 195.0,
+    "timer": 195.38,
     "dager": 5,
     "perp_basis": 41.91,
     "etf_basis": 248.0,
@@ -5015,7 +5071,11 @@
      ],
      [
       195.0,
-      96.23
+      96.25
+     ],
+     [
+      195.38,
+      96.21
      ]
     ],
     "etf": [
@@ -5488,6 +5548,18 @@
    "signal": "alu",
    "signal_navn": "Aluminium",
    "grense_pst": 1.6,
+   "tidfesting": {
+    "korr_gap": 0.464,
+    "korr_okt": 0.173,
+    "korr_m1": 0.14,
+    "korr_p1": -0.094,
+    "handler": 30,
+    "treff_0": 53.3,
+    "netto_0": 0.326,
+    "netto_m1": 0.52,
+    "netto_p1": -0.574,
+    "maalt": "2026-12-25"
+   },
    "kommando": {
     "farge": "grå",
     "ordre": "Ingen ordre i dag",
@@ -6226,6 +6298,18 @@
    "signal": "brent",
    "signal_navn": "Brent-perpen",
    "grense_pst": 0.5,
+   "tidfesting": {
+    "korr_gap": 0.152,
+    "korr_okt": 0.04,
+    "korr_m1": 0.164,
+    "korr_p1": 0.007,
+    "handler": 134,
+    "treff_0": 51.5,
+    "netto_0": 0.023,
+    "netto_m1": 0.147,
+    "netto_p1": -0.07,
+    "maalt": "2026-12-25"
+   },
    "kommando": {
     "farge": "rød",
     "ordre": "Ikke kjøp TGS.OL på åpning",
@@ -6302,7 +6386,7 @@
       "fre 25.12."
      ]
     ],
-    "timer": 195.0,
+    "timer": 195.38,
     "dager": 5,
     "perp_basis": 85.98,
     "etf_basis": 142.5,
@@ -7090,6 +7174,10 @@
      [
       195.0,
       102.38
+     ],
+     [
+      195.38,
+      102.43
      ]
     ],
     "etf": [
@@ -7557,7 +7645,7 @@
    "i_utvalget_om": "213 hendelser, 30 papirer. Årene 2021 til 2024 er tatt ut: der ligger hele kursfallet på cum-dagen, fordi utbyttedatoen er en dag for sein i begge kildene, og de 77 hendelsene var bokføringsfeil, ikke avkastning. Det som står igjen, er to uavhengige blokker som stemmer med hverandre: +1,12 % over 21 år, så +0,86 % nå. Fratrekk for papirets vanlige natt endrer lite, +1,01 %, og uten den beste handelen står +1,02 %. Snittet har en høyre hale, så medianen på 0,60 % er det realistiske tallet. Mekanismen er at kursen bare faller rundt 85 % av utbyttet, ikke hele. Regelen er ikke bevist og krever 30 nye handler, som ved rundt 29 kvalifiserende hendelser i året tar om lag et år.",
    "vakt": {
     "id": "utbytte",
-    "oppdatert": "2026-12-25 12:59",
+    "oppdatert": "2026-12-25 13:22",
     "om": "Kommende ex-datoer med store utbytter. Kjøp i sluttauksjonen 16:20 siste handelsdag før ex-dato, salg i åpningsauksjonen 09:00 på ex-dato. Målt 2025 og 2026 i denne snittflaten: +0,86 prosent per handel etter 0,073 prosent i kostnader. Vakt, ikke anbefaling. Tom liste er normalt: de store årlige utbyttene på Oslo Børs annonseres i februar og mars, med ex-dato i april og mai.",
     "netto_anslag_pst": 0.86,
     "min_y_pst": 3.0,

@@ -567,6 +567,55 @@ function kort(d, b){
         p ${fmt(iu.p, 4)}, alt sammen i utvalget regelen ble funnet i. Telleren nederst er det som teller.</div></div>
     </div></div>`);
 
+  // TIDFESTING. Hvor mye av signalet er alt priset inn i aapningen, altsaa
+  // foer regelen kan kjoepe? Frossen maaling 25.12.2026, se TIDFESTING i
+  // dram_dashbord.py. Kortet vises bare naar feltet finnes.
+  const tf = b.tidfesting || {};
+  if (tf.korr_okt != null && tf.korr_gap != null){
+    const forhold = Math.abs(tf.korr_okt) < 1e-9 ? null : Math.abs(tf.korr_gap / tf.korr_okt);
+    const gapTar = forhold == null ? null : Math.round(100 * Math.abs(tf.korr_gap) /
+      (Math.abs(tf.korr_gap) + Math.abs(tf.korr_okt)));
+    const feildatert = Math.abs(tf.korr_m1) > Math.abs(tf.korr_okt);
+    ut.push(`<div class="kort">
+      <h3>Hvor mye av signalet rekker du?
+        <span class="tall">${gapTar == null ? "?" : gapTar + " %"} tas i åpningen</span>
+        <span class="merke ${forhold != null && forhold < 1 ? "pa" : "av"}">${
+          forhold == null ? "umålt" : forhold < 1 ? "økten er størst" : "åpningen er størst"}</span></h3>
+      <div class="hva">Signalet måles om natten, men du kjøper først i åpningen. Spørsmålet er
+        hvor mye av bevegelsen som alt er priset inn der. Tallene er signalets samvariasjon med
+        fire vinduer i ${b.papir}, målt ${tf.maalt} på ${tf.handler} handler. Bare ett av dem kan
+        regelen handle.
+        <br>${forhold == null ? "" : forhold < 1
+          ? `Her er <b>økten størst</b>, altså det uvanlige og gode tilfellet: åpningsauksjonen
+             priser ikke natten fullt ut, så det er noe igjen å hente.`
+          : `Her er <b>åpningen ${fmt(forhold, 1)} ganger større</b> enn økten. Signalet er stort
+             sett priset inn når børsen åpner, og regelen henter en rest av en større bevegelse.
+             Det er ikke en feil, for regelen handler åpning til lukk med vilje, men det er
+             grunnen til at marginen er tynn.`}</div>
+      <div class="sim-w"><table class="sim-t">
+        <thead><tr><th>Vindu</th><th>Kan handles</th><th>Samvariasjon</th></tr></thead>
+        <tbody>
+          <tr><td>Forrige dags økt</td><td>nei, ligger før signalet</td>
+            <td class="${feildatert ? "minus" : ""}">${sg(tf.korr_m1, 3)}</td></tr>
+          <tr><td>Gapet, lukk til åpning</td><td>nei, du kjøper i åpningen</td>
+            <td>${sg(tf.korr_gap, 3)}</td></tr>
+          <tr><td><b>Økten, åpning til lukk</b></td><td><b>ja, dette er handelen</b></td>
+            <td class="${forhold != null && forhold < 1 ? "pluss" : ""}"><b>${sg(tf.korr_okt, 3)}</b></td></tr>
+          <tr><td>Dagen etter</td><td>nei</td><td>${sg(tf.korr_p1, 3)}</td></tr>
+        </tbody></table></div>
+      <div class="u">Kontrollen flyttet også handelsdagen en børsdag hver vei. Regelen ga
+        ${sg(tf.netto_0, 3)} prosent på sin egen dag, ${sg(tf.netto_m1, 3)} prosent dagen før og
+        ${sg(tf.netto_p1, 3)} prosent dagen etter. Dagen før er en <b>umulig</b> handel: der handles
+        det før signalet finnes. ${tf.netto_m1 != null && tf.netto_0 != null && tf.netto_m1 >= tf.netto_0
+          ? "<b>Her tjener den umulige dagen mer enn regelens egen, og det er et varsel.</b>"
+          : "At den gir mindre, er slik det skal være."}
+        ${feildatert ? " <b>Samvariasjonen er dessuten størst med forrige dags økt, som signalet " +
+          "ikke kan forklare.</b>" : ""}
+        Målt ${tf.maalt} av <code>sonde_kjor_datokontroll_regler.py</code>, etter at
+        utbyttefangsten viste seg å være feildatert i årene 2021 til 2024.</div>
+    </div>`);
+  }
+
   ut.push(grafSvg(d, b));
 
   return ut.join("");
@@ -777,8 +826,9 @@ function utbytteFane(d, b){
     <div class="kort">
       <h3>Hva dette er</h3>
       <div class="hva">Kurs faller på ex-dato fordi utbyttet forlater selskapet, men den
-        faller litt mindre enn utbyttet. Målt på 290 hendelser falt kursen 81 prosent av
-        utbyttet, og differansen er det regelen henter.
+        faller litt mindre enn utbyttet. Målt på 213 hendelser falt kursen rundt 85 prosent av
+        utbyttet, og differansen er det regelen henter. Årene 2021 til 2024 er holdt utenfor:
+        der lå hele fallet på cum-dagen, fordi ex-datoen var en dag for sein i kildene.
         <br><b>Hva du gjør:</b> kjøper i sluttauksjonen 16:20 siste handelsdag før ex-dato
         og selger i åpningsauksjonen 09:00 på ex-dato. Begge er auksjonskurser en ordre
         faktisk kan treffe.

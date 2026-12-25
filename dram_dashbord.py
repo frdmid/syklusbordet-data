@@ -202,6 +202,53 @@ REKKEFOLGE_SIGNAL = ["shfe", "perp", "alu", "brent"]
 REKKEFOLGE_REGEL = ["hydro_shfe", "dram", "nod", "aq", "hydro", "tgs"]
 SIGNALER.sort(key=lambda s: REKKEFOLGE_SIGNAL.index(s["id"]))
 REGLER.sort(key=lambda r: REKKEFOLGE_REGEL.index(r["id"]))
+
+# TIDFESTING, maalt 25.12.2026 av sonde_kjor_datokontroll_regler.py, etter
+# Frodes bestilling da utbyttefangsten viste seg aa vaere feildatert. Tallene
+# regnes IKKE paa nytt i hver kjoering, like lite som i_utvalget: en frossen
+# maaling med dato er etterproevbar, en som drifter er det ikke. Skal de
+# oppdateres, kjoeres sonden paa nytt og tallene settes inn her for haand.
+#
+#   korr_gap  signalets samvariasjon med GAPET, lukk til aapning. Det er
+#             bevegelsen regelen IKKE faar: kjoepet skjer i aapningen.
+#   korr_okt  samvariasjonen med OEKTEN regelen handler, aapning til lukk.
+#   korr_m1   forrige dags oekt. Den ligger foer signalvinduet aapner, saa
+#             signalet kan ikke forklare den. Er den stoerst, er regelen
+#             feildatert. Det var ingen av de seks.
+#   korr_p1   dagen etter.
+#   netto_m1  regelen i sin helhet, men handelsdagen flyttet en boersdag bak.
+#             Den handelen er umulig: der handles det foer signalet finnes.
+#   netto_p1  samme, en dag fram.
+#
+# Er korr_gap stoerre enn korr_okt, er signalet stort sett priset inn naar
+# boersen aapner, og regelen hoester en rest. Det gjelder fem av seks. AQ.ST
+# er unntaket, og det henger sammen med at papiret er en svensk mellomstor
+# aksje der aapningsauksjonen ikke priser natten fullt ut.
+TIDFESTING_MAALT = "2026-12-25"
+TIDFESTING = {
+    "hydro_shfe": {"korr_gap": 0.306, "korr_okt": 0.165, "korr_m1": 0.067, "korr_p1": 0.015,
+                       "handler": 482, "treff_0": 61.4, "netto_0": 0.551,
+                       "netto_m1": 0.152, "netto_p1": -0.003},
+    "dram": {"korr_gap": 0.755, "korr_okt": 0.148, "korr_m1": -0.121, "korr_p1": -0.012,
+                 "handler": 43, "treff_0": 55.8, "netto_0": 0.713,
+                 "netto_m1": -0.318, "netto_p1": 0.268},
+    "nod": {"korr_gap": 0.405, "korr_okt": 0.104, "korr_m1": 0.005, "korr_p1": -0.136,
+                "handler": 51, "treff_0": 47.1, "netto_0": 0.153,
+                "netto_m1": 0.058, "netto_p1": -0.328},
+    "aq": {"korr_gap": 0.152, "korr_okt": 0.322, "korr_m1": 0.006, "korr_p1": -0.006,
+               "handler": 51, "treff_0": 72.5, "netto_0": 0.811,
+               "netto_m1": 0.134, "netto_p1": -0.086},
+    "hydro": {"korr_gap": 0.464, "korr_okt": 0.173, "korr_m1": 0.14, "korr_p1": -0.094,
+                  "handler": 30, "treff_0": 53.3, "netto_0": 0.326,
+                  "netto_m1": 0.52, "netto_p1": -0.574},
+    "tgs": {"korr_gap": 0.152, "korr_okt": 0.04, "korr_m1": 0.164, "korr_p1": 0.007,
+                "handler": 134, "treff_0": 51.5, "netto_0": 0.023,
+                "netto_m1": 0.147, "netto_p1": -0.07},
+}
+for _r in REGLER:
+    _r["tidfesting"] = dict(TIDFESTING.get(_r["id"], {}),
+                            maalt=TIDFESTING_MAALT)
+
 # i_utvalget ble RETTET 02.12.2026 (sonde_kjor_nattvindu_tid.py): tallene
 # fra registreringen var maalt med vinduet til 10:00, fordi timesbarene var
 # merket med starttid. De rettede tallene er maalt paa de samme dagene med
@@ -1043,6 +1090,9 @@ def instrument(regel, sig, kilde, naa, n_dato, forrige, kurs_nok):
                                                   if dagens["aapen"] else None),
                               "lukker": regel["lukker"] + " norsk tid"})},
         "signal": sig["id"], "signal_navn": sig["navn"], "grense_pst": grense,
+        # Frossen maaling, se TIDFESTING oeverst. Ligger i blokken fordi
+        # fanen viser den ved siden av i_utvalget.
+        "tidfesting": regel.get("tidfesting"),
         "kommando": kommando(natt_n, regel, grense, sig, naa, kort_pst),
         "trend": trendregime(hele),
         "graf": graf_med_signal(kilde, regel["papir"], ut_t, inn_t, sig, n_dato),
