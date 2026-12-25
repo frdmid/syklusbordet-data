@@ -58,14 +58,28 @@
 #
 # PAALITELIGHET PER RAAVARE, og dette er feltets viktigste egenskap.
 # Persentilen har bare prognoseinnhold der volatiliteten faktisk er VEDVARENDE.
-# sonde_kjor_volregime_storrelse maalte det (V2, ikke-overlappende 12 mnd):
-#   BESTOD  gull 0,50, uran 0,43, oljeservice 0,45, kobber 0,38, nikkel 0,26,
-#           aluminium 0,31, sink 0,35, bly 0,51, tinn 0,34, kull 0,45,
-#           ttf 0,82, palmeolje 0,58
-#   FEILET  brent 0,08, wti 0,11, henryhub -0,00, laks 0,09, jernmalm 0,07,
-#           kakao 0,20
-# For de seks som feilet er volatiliteten ikke forutsigbar fra aar til aar, og
-# persentilen skal da LESES, men ikke handles paa. Feltet merker dem selv.
+# sonde_kjor_volregime_storrelse maalte det (V2, ikke-overlappende 12 mnd).
+#
+# TRE TILSTANDER, ikke to, etter Frodes spoersmaal 25.12.2026 «forklar meg
+# enkelt hvorfor feks jernmalm har stjerne». Et avkrysset «feilet» blandet to
+# helt ulike ting: at vi har MAALT at volatiliteten ikke henger sammen fra aar
+# til aar, og at vi har for lite data til aa si noe. Med N ikke-overlappende
+# vinduer er usikkerheten rundt null omtrent 1,96 / sqrt(N - 1), og en raavare
+# med faa vinduer kan ikke skille 0,04 fra 0,42.
+#   VEDVARENDE   korrelasjonen er stoerre enn raavarens egen usikkerhet:
+#                gull 0,42 (54 par), bly 0,47 (65), ttf 0,75 (25), kull 0,44
+#                (25), uran, oljeservice, kobber, nikkel, aluminium, sink, tinn,
+#                palmeolje
+#   IKKE VEDV.   korrelasjonen er naer null OG usikkerheten er liten nok til aa
+#                si det (baand 0,45 eller mindre): brent 0,04 (38 par, +/-0,32),
+#                wti 0,04 (39, +/-0,32), henryhub -0,04 (28, +/-0,38),
+#                kakao 0,16 (45, +/-0,30)
+#   UKJENT       for kort serie til aa avgjoere: jernmalm 0,04 (15 par,
+#                +/-0,52) og laks 0,08 (19, +/-0,46). Her betyr merket «vi vet
+#                ikke», ikke «det virker ikke».
+# I de to siste gruppene skal tallet LESES, men ikke handles paa. Forskjellen
+# er at «ukjent» kan bli «vedvarende» naar serien blir lengre, mens «ikke
+# vedvarende» er maalt og blir staaende.
 #
 # KAUSALT. Volatiliteten ved maaned t bruker bare de 12 maanedene FOER t.
 # Persentilen maales mot raavarens egen historikk til og med t. Ingen fasit
@@ -88,14 +102,16 @@ OSLO = ZoneInfo("Europe/Oslo")
 VOL_VINDU = 12
 MIN_HIST = 60
 
-# V2 i sonde_kjor_volregime_storrelse, 25.12.2026: bestod volatiliteten proeven
-# paa vedvarenhet fra aar til aar, uten overlappende vinduer?
-PAALITELIG = {
-    "gold": True, "uran": True, "oljeservice": True, "kobber": True,
-    "nikkel": True, "aluminium": True, "sink": True, "bly": True,
-    "tinn": True, "kull": True, "ttf": True, "palmeolje": True,
-    "brent": False, "wti": False, "henryhub": False, "laks": False,
-    "jernmalm": False, "kakao": False,
+# V2 i sonde_kjor_volregime_storrelse, 25.12.2026, og presiseringen samme dag:
+# "ja"      vedvarende, maalt
+# "nei"     ikke vedvarende, maalt med nok data til aa si det
+# "ukjent"  for kort serie til aa avgjoere, se filhodet
+VEDVARENDE = {
+    "gold": "ja", "uran": "ja", "oljeservice": "ja", "kobber": "ja",
+    "nikkel": "ja", "aluminium": "ja", "sink": "ja", "bly": "ja",
+    "tinn": "ja", "kull": "ja", "ttf": "ja", "palmeolje": "ja",
+    "brent": "nei", "wti": "nei", "henryhub": "nei", "kakao": "nei",
+    "jernmalm": "ukjent", "laks": "ukjent",
 }
 NAVN = {
     "brent": "Brent", "wti": "WTI", "henryhub": "Henry Hub", "gold": "Gull",
@@ -164,7 +180,8 @@ def beregn(priser_csv, note=print):
             "persentil": round(pers, 0),
             "vol_12m": round(100 * vol[-1], 2),
             "ord": _ord(pers),
-            "paalitelig": bool(PAALITELIG.get(seg, False)),
+            "vedvarende": VEDVARENDE.get(seg, "ukjent"),
+            "paalitelig": VEDVARENDE.get(seg, "ukjent") == "ja",
             "siste": t[-1],
             "maaneder": len(kjent),
         })
@@ -174,7 +191,9 @@ def beregn(priser_csv, note=print):
     if not rader:
         note("   kontekst volpersentil: ingen raavarer regnet")
 
-    upaa = [x["navn"] for x in rader if not x["paalitelig"]]
+    ikke_vedv = [x["navn"] for x in rader if x["vedvarende"] == "nei"]
+    ukjent = [x["navn"] for x in rader if x["vedvarende"] == "ukjent"]
+    upaa = ikke_vedv + ukjent
     return {
         "oppdatert": dt.datetime.now(OSLO).strftime("%Y-%m-%d %H:%M"),
         "siste_maaned": siste_mnd,
@@ -199,12 +218,22 @@ def beregn(priser_csv, note=print):
                   "har positiv sammenheng, tegntest p = 0,36. Liten og ekte nok "
                   "til å rangere etter, for liten til å styre på.",
         "upaalitelige": upaa,
+        "ikke_vedvarende": ikke_vedv,
+        "ukjent": ukjent,
         "merknad": "Volatiliteten ved en måned bruker bare de 12 månedene FØR, "
                    "og persentilen måles mot råvarens egen historikk. "
                    "Persentilen har bare prognoseinnhold der volatiliteten er "
-                   "VEDVARENDE. I " + (", ".join(upaa) if upaa else "ingen") +
-                   " feilet den prøven (V2 i sonde_kjor_volregime_storrelse, "
-                   "25.12.2026), så der skal tallet leses, men ikke handles på. "
+                   "VEDVARENDE, og der skilles det mellom to ting. I " +
+                   (", ".join(ikke_vedv) if ikke_vedv else "ingen") +
+                   " er det MÅLT at uroen ikke henger sammen fra år til år, med "
+                   "nok data til å si det. I " +
+                   (", ".join(ukjent) if ukjent else "ingen") +
+                   " er serien for kort til å avgjøre: der betyr merket «vi vet "
+                   "ikke», ikke «det virker ikke». Jernmalm har bare 16 "
+                   "tolvmånedersvinduer, og da kan ikke målingen skille 0,04 "
+                   "fra gullets 0,42. I begge gruppene skal tallet leses, men "
+                   "ikke handles på. Forskjellen er at «ukjent» kan bli "
+                   "«vedvarende» når serien blir lengre. "
                    "Ingen anbefalt vekt står her, av samme grunn som i "
                    "tilstandsfeltet: et råd på et dashbord ser ut som belegg. "
                    "Kilde: bordets egen serie priser_mnd.csv, ingen nye kilder.",

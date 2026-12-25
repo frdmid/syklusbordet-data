@@ -1,0 +1,134 @@
+SONDE: UTBYTTEFANGST PAA NORSKE AKSJER
+Kjoep dagen foer ex-utbytte, salg paa aapningen ex-dagen.
+Kriteriene staar oeverst i filen, skrevet foer kjoering.
+
+1. UNIVERS
+
+   Euronext-listen: 286 papirer
+   ... 50 av 286 forsoekt, 13 med utbytte og ekte aapning
+   ... 100 av 286 forsoekt, 27 med utbytte og ekte aapning
+
+   74 papirer med utbyttehistorikk og ekte aapningskurs
+   83 papirer hadde nok historikk men ingen utbytter
+   D2: 109 papirer kastet fordi aapningen oftest er lik forrige slutt
+      BALT.OL: ekte aapning bare 18 % av dagene
+      GYL.OL: ekte aapning bare 28 % av dagene
+      AASB.OL: ekte aapning bare 32 % av dagene
+      MELG.OL: ekte aapning bare 33 % av dagene
+      AURG.OL: ekte aapning bare 34 % av dagene
+
+
+2. DATAKONTROLL D1: ER YAHOOS UTBYTTEDATO VIRKELIG EX-DATOEN?
+
+   Fallforholdet rho = -gap / y maales paa dag-1, dag 0 og dag+1.
+   Er datoen ex-datoen, ligger fallet paa dag 0 og rho naermest 1,0.
+
+   forskyvning         n   median rho   snitt |gap|
+   dag -1           1270        -0.07         0.93 %
+   dag 0            1270         0.49         2.20 %
+   dag +1           1269        -0.04         1.00 %
+
+   rho naermest 1,0 paa dag 0:   JA
+   stoerst |gap| paa dag 0:      JA
+
+   D1 BESTOD: datoen oppfoerer seg som en ex-dato.
+
+   Utvalg: 1270 hendelser, 71 papirer, 27 aar (2000 til 2026)
+   K1 UTVALG: BESTOD
+
+
+3. K2: BRUTTO, FOER KOSTNADER
+
+   Median fallforhold rho:        0.49  (1,00 = kursen faller noeyaktig med utbyttet)
+   Snitt utbytteprosent y:        3.13 %
+   Snitt nattbevegelse gap:       -1.47 %
+   Snitt R = gap + y:             1.656 %   (95 % 1.488 til 1.828)
+   Median R:                      1.060 %
+   Andel positive:                80.9 %
+
+   K2: BESTOD
+
+
+4. K3: KONTROLL MOT PAPIRETS ANDRE NETTER
+
+   Oslo Boers har en kjent positiv nattdrift. Uten denne kontrollen
+   maaler sonden driften og kaller den en strategi.
+
+   Papirenes vanlige nattbevegelse: 0.236 % i snitt
+   R minus vanlig natt:             1.420 %
+   Null (tilfeldig natt, 2000 trekk):  95 % terskel 0.084 %, baand -0.102 til 0.098
+
+   K3: BESTOD
+
+
+5. K4: ETTER KOSTNADER
+
+   Kurtasje 2 x 0.05 % + slippasje 0.10 % = 0.20 % tur-retur
+   Netto per handel:              1.220 %   (95 % 1.053 til 1.394)
+   Andel positive etter kostnad:  69.0 %
+
+   K4: BESTOD
+
+
+6. K5: ROBUSTHET
+
+   aar         n     netto
+   2000        4   -11.04 %
+   2001        7     0.74 %
+   2002        7     1.33 %
+   2003       12     1.99 %
+   2004       14     2.31 %
+   2005       15     0.52 %
+   2006       16     1.16 %
+   2007       17     0.88 %
+   2008       18     1.84 %
+   2009       15     1.32 %
+   2010       27     1.20 %
+   2011       30     1.28 %
+   2012       25     1.70 %
+   2013       29     1.28 %
+   2014       36     0.94 %
+   2015       32     0.87 %
+   2016       31     0.67 %
+   2017       32     0.53 %
+   2018       37    -0.00 %
+   2019       47     0.23 %
+   2020       56     1.01 %
+   2021       67     1.88 %
+   2022       94     2.52 %
+   2023      121     3.20 %
+   2024      142     2.01 %
+   2025      170     0.32 %
+   2026      169     0.13 %
+
+   Positive aar: 93 % (25 av 27)
+   Uten de 5 % stoerste utbytteprosentene (over 8.6 %): 0.987 % paa 1206 hendelser
+
+   K5: BESTOD
+
+
+7. DOMMEN, MOT BESLUTNINGSREGELEN SKREVET FOER KJOERING
+
+   K1 utvalg       BESTOD
+   K2 brutto       BESTOD
+   K3 kontroll     BESTOD
+   K4 kostnader    BESTOD
+   K5 robusthet    BESTOD
+
+   ALLE KRAV HOLDER. Strategien er forsvarlig aa bruke.
+
+
+8. STOERSTE OG MINSTE ENKELTHENDELSER (kontroll for aapenbare datafeil)
+
+   Stoerst R:
+      2024-05-30  VEND.OL     y  27.5 %  gap     0.4 %  R    27.9 %
+      2004-06-17  FRO.OL      y  25.6 %  gap     1.4 %  R    27.0 %
+      2024-02-21  HAUTO.OL    y  18.7 %  gap     1.3 %  R    20.0 %
+      2023-06-13  YAR.OL      y  14.6 %  gap     0.5 %  R    15.0 %
+      2024-03-19  MPCC.OL     y  11.2 %  gap     2.6 %  R    13.8 %
+   Minst R:
+      2000-04-14  TOM.OL      y   0.2 %  gap   -50.0 %  R   -49.8 %
+      2026-04-24  TOM.OL      y   1.8 %  gap   -16.5 %  R   -14.7 %
+      2025-05-07  TOM.OL      y   1.3 %  gap    -9.6 %  R    -8.3 %
+      2013-04-23  TOM.OL      y   2.1 %  gap    -9.1 %  R    -7.0 %
+      2004-04-23  TOM.OL      y   0.9 %  gap    -7.9 %  R    -7.0 %

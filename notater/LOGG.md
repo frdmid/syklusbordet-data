@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 25.12.2026 16:50.
+Sist oppdatert 25.12.2026 17:25.
 
 - **CHALLENGER FOR INDEKSENES D OG NY GRAF I DASHBORDET, 15.12.2026.**
   (Frodes bestillinger: «Lag en Challenger for D med 24 måneders holdetid»
@@ -1008,6 +1008,65 @@ For Cowork: ingenting å gjøre. Indikatoren er ikke koblet til ukentlig kjørin
 eller dashbordet; Frode avgjør om den skal dit.
 
 ---
+### 25.12.2026 17:25, Claude Code (Syklusbord-økten)
+
+**VOLATILITETSFELTET SKILLER NÅ «MÅLT IKKE VEDVARENDE» FRA «UKJENT», OG EN
+UTBYTTESONDE ER STARTET.** Frodes spørsmål: «Forklar meg enkelt hvorfor feks
+jernmalm har stjerne» og «Hva betyr det at volatiliteten ikke er vedvarende fra
+år til år», og bestillingen «Kan du teste strategi kjøp dagen før ex utbytte og
+salg på morgen ex utbytte på norske aksjer?».
+
+**FELTET, versjon 97.** Stjernen blandet to helt ulike ting. Med N
+ikke-overlappende tolvmånedersvinduer er usikkerheten rundt null omtrent
+1,96 / √(N−1), og da deler de seks seg i to grupper:
+
+| Råvare | Vinduer | Korrelasjon | Usikkerhet | Merke |
+| --- | --- | --- | --- | --- |
+| Brent | 39 | 0,04 | ±0,32 | målt ikke vedvarende |
+| WTI | 40 | 0,04 | ±0,32 | målt ikke vedvarende |
+| Henry Hub | 29 | −0,04 | ±0,38 | målt ikke vedvarende |
+| Kakao | 46 | 0,16 | ±0,30 | målt ikke vedvarende |
+| **Laks** | 20 | 0,08 | ±0,46 | **ukjent** |
+| **Jernmalm** | 16 | 0,04 | ±0,52 | **ukjent** |
+
+Jernmalm har bare 16 vinduer, og målingen kan ikke skille 0,04 fra gullets
+0,42. **Merket der betyr «vi vet ikke», ikke «det virker ikke»**, og det er
+viktig fordi jernmalm er den Frode faktisk vurderer. `kontekst_volpersentil.py`
+har nå `VEDVARENDE` med tre verdier (`ja`, `nei`, `ukjent`) i stedet for en
+bolsk `PAALITELIG`, og dashbordet viser `*` og `?` med hver sin fotnote.
+`kontroller.py`: alt i orden.
+
+**UTBYTTESONDEN, `sonde_kjor_utbyttefangst.py`, kjørt én gang.** Kriteriene
+står øverst i filen, skrevet før kjøring. Rå Yahoo-kurser, ikke justerte, fordi
+adjclose alt har trukket ut utbyttet og ville gitt null per konstruksjon.
+1270 hendelser, 71 papirer, 2000 til 2026.
+
+**Alle fem kriterier bestod, og det er grunn til å tro at kriteriene var for
+svake.** Brutto R = 1,66 % per handel, netto 1,22 %, mot et nullbånd på
+±0,10 %. Men median fallforhold rho = 0,49, altså faller kursen bare halvparten
+av utbyttet, mot 0,7 til 0,9 i internasjonal litteratur. Og
+**enkelthendelsene avslører problemet**: VEND.OL med 27,5 % utbytte og en
+nattbevegelse på +0,4 %, Yara med 14,6 % og +0,5 %. En aksje som deler ut en
+fjerdedel av verdien åpner ikke flatt. Mistanken er at Yahoos utbyttedato for
+en del av utvalget ikke er ex-datoen, slik at fallet alt har skjedd mens sonden
+likevel krediterer hele utbyttet. **D1-kravet var for svakt**: det spurte bare
+hvilken dag som lå nærmest 1,0, ikke om dag 0 faktisk er forenlig med 1,0.
+Også verdt å merke: 2025 ga 0,32 % og 2026 ga 0,13 %, de to årene med flest
+hendelser.
+
+En diagnose av rho-fordelingen kjører, for å se om den er todelt (en klynge
+nær 1 med riktige datoer og en nær 0 med gale). Frode har i tillegg bedt om at
+tilfeller der mer enn 15 % av verdien deles ut, fjernes. **Ingen konklusjon er
+gitt til Frode ennå, og sonden skal ikke brukes før datospørsmålet er avklart.**
+
+Filer: `kontekst_volpersentil.py`, `dashbord/index.html`,
+`sonde_kjor_utbyttefangst.py` (ny), `sonder/utbyttefangst.txt` (ny),
+`notater/LOGG.md`.
+**For Cowork: utbyttesonden er IKKE et resultat ennå. Den bestod sine egne krav,
+men kravene var for svake, og tallene bærer preg av en datafeil i ex-datoene.**
+
+---
+
 ### 25.12.2026 16:50, Claude Code (Syklusbord-økten)
 
 **VOLATILITETSPERSENTILEN LAGT INN SOM KONTEKSTFELT I DASHBORDET, OG ET NYTT

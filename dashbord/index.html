@@ -369,6 +369,7 @@ footer.foot p{margin:0 0 6px; max-width:70ch}
 .tilst .vp-c.rolig .bar span{background:var(--ink-2); opacity:.45}
 .tilst .vp-c.uviss{opacity:.62}
 .tilst .vp-c.uviss .n i::after{content:"\00a0*"; font-size:11px; color:var(--muted)}
+.tilst .vp-c.ukjent .n i::after{content:"\00a0?"}
 .tilst .vp-fot{margin:8px 0 0; font-size:11.5px; color:var(--muted); max-width:95ch}
 .tilst .ts-sk .l{font-size:11px; letter-spacing:.05em; text-transform:uppercase; color:var(--muted)}
 .tilst .ts-sk .v{font-size:13.5px; color:var(--ink)}
@@ -1263,23 +1264,33 @@ function visVolpersentil(v){
   const stor = s => !s ? "–" : s.charAt(0).toUpperCase() + s.slice(1);
   const celle = r => {
     const p = Math.max(0, Math.min(100, Number(r.persentil) || 0));
-    const kl = (p < 40 ? " rolig" : "") + (r.paalitelig === false ? " uviss" : "");
-    const tit = r.paalitelig === false
-      ? `${r.navn}: volatiliteten er ikke vedvarende fra år til år, så persentilen skal leses, men ikke handles på.`
+    const vd = r.vedvarende || (r.paalitelig === false ? "nei" : "ja");
+    const kl = (p < 40 ? " rolig" : "")
+      + (vd === "nei" ? " uviss" : vd === "ukjent" ? " uviss ukjent" : "");
+    const tit = vd === "nei"
+      ? `${r.navn}: det er MÅLT at uroen ikke henger sammen fra år til år, så persentilen skal leses, men ikke handles på.`
+      : vd === "ukjent"
+      ? `${r.navn}: serien er for kort til å avgjøre om uroen henger sammen fra år til år. Merket betyr «vi vet ikke», ikke «det virker ikke».`
       : `${r.navn}: ${fmt(r.vol_12m, 1)} % månedlig standardavvik siste ${v.vindu_mnd || 12} måneder.`;
     return `<div class="vp-c${kl}" title="${tit}">
         <div class="n">${r.navn}<i>${fmt(p, 0)}</i></div>
         <div class="o">${stor(r.ord)}</div>
         <div class="bar"><span style="width:${p}%"></span></div></div>`;
   };
-  const upaa = Array.isArray(v.upaalitelige) ? v.upaalitelige : [];
+  const ikkeVedv = Array.isArray(v.ikke_vedvarende) ? v.ikke_vedvarende
+    : (Array.isArray(v.upaalitelige) ? v.upaalitelige : []);
+  const ukjent = Array.isArray(v.ukjent) ? v.ukjent : [];
   el.innerHTML = `<h3>Hvor urolig hver råvare er nå<span class="utestet">kontekst, ikke signal</span></h3>
     <p class="ts-sub">${v.hva || ""}</p>
     <div class="vp-grid">${v.raavarer.map(celle).join("")}</div>
     <p class="vp-fot">${v.bruk || ""}</p>`
     + (v.horisont ? `<p class="vp-fot">${v.horisont}</p>` : "")
-    + (upaa.length ? `<p class="vp-fot">* ${upaa.join(", ")}: volatiliteten er ikke
-        vedvarende fra år til år, så tallet skal leses, men ikke handles på.</p>` : "")
+    + (ikkeVedv.length ? `<p class="vp-fot">* ${ikkeVedv.join(", ")}: her er det
+        <strong>målt</strong> at uroen ikke henger sammen fra år til år, så tallet
+        skal leses, men ikke handles på.</p>` : "")
+    + (ukjent.length ? `<p class="vp-fot">? ${ukjent.join(", ")}: serien er for kort
+        til å avgjøre. Merket betyr <strong>«vi vet ikke»</strong>, ikke «det virker
+        ikke», og kan bli borte når serien blir lengre.</p>` : "")
     + `<details><summary>Hvordan feltet er laget</summary>
         <p>${v.styrke || ""}</p><p>${v.merknad || ""}</p>
         <p>Tall til og med ${monthLbl(v.siste_maaned)}. Oppdatert
