@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 26.12.2026 15:35.
+Sist oppdatert 26.12.2026 16:50.
 
 - **CHALLENGER FOR INDEKSENES D OG NY GRAF I DASHBORDET, 15.12.2026.**
   (Frodes bestillinger: «Lag en Challenger for D med 24 måneders holdetid»
@@ -1008,6 +1008,69 @@ For Cowork: ingenting å gjøre. Indikatoren er ikke koblet til ukentlig kjørin
 eller dashbordet; Frode avgjør om den skal dit.
 
 ---
+### 26.12.2026 16:50, Claude Code (Syklusbord-økten)
+
+**VAKT PÅ DYPT VANN-CASEN.** Frodes bestilling, etter at han sa jeg hadde gått
+meg bort i kompleksitet: «Jeg søker ikke det perfekte, men de beste casene vi kan
+finne for det som er min edge.» Vakten er derfor liten med vilje. To signaler, én
+dom, ingen skåring. Ny fil `vakt_dypt_vann.py`.
+
+## HVA DEN VOKTER
+
+De to tingene som kan velte casen: **dagratene brekker** under rundt 400 000
+dollar dagen, eller en **bølge av reaktiveringer** av kaldstablede rigger, som
+gir nytt tilbud uten at noen bestiller noe.
+
+## FØRSTE KJØRING
+
+| | Siste kvartal | Mot i fjor | Endring |
+| --- | --- | --- | --- |
+| Noble | 24,3 musd per rigg | 26,6 | −8,7 % |
+| Seadrill | 21,9 musd per rigg | 18,7 | +17,5 % |
+| **Snitt** | | | **+4,4 %** |
+| Transocean | 937 musd samlet | 1 028 | −8,9 % |
+
+**Dom: rolig.** Terskel −15 prosent for advarsel, −25 for alarm. Ingen
+reaktiveringsord på Transoceans nyhetsside.
+
+## TRE FEIL FANGET UNDERVEIS
+
+1. **To av fire CIK-er var helt andre selskaper.** Jeg hardkodet dem fra
+   hukommelsen: `0000861884` er **Reliance Inc.**, ikke Transocean, og
+   `0001715268` er **Golub Capital**, ikke Borr. Tallene så plausible ut, men
+   årsomsetningen på 14,3 milliarder avslørte det. Vakten slår nå alltid opp CIK
+   i SECs eget register. Det committede aksjefeltet gjør allerede dette og er
+   uberørt, kontrollert.
+2. **Samme «flest kvartaler vinner»-feil som i aksjefeltet.** Transocean fikk en
+   serie som stoppet i 2018. Rettet til at ferskeste serie vinner.
+3. **Førfusjonsomsetning delt på etterfusjonsflåte.** Ga Transocean 13,8 musd per
+   rigg mot Nobles 24,3. Per-rigg utelates nå for RIG til flåtetallet gjelder;
+   prosentendringen står, siden det er samme selskap i begge periodene.
+
+## HVORFOR SIGNAL 2 IKKE ER REGNSKAPSBASERT
+
+Capex fra SEC ble prøvd og **forkastet**: Noble og Borr rapporterer ingen
+capex-tagg i XBRL i det hele tatt, og Seadrill bare for andre kvartal.
+Reaktiveringskostnad er nettopp det Noble og Seadrill ville hatt, så en
+capex-måling ville målt de to som ikke rapporterer. Leser i stedet
+reaktiveringsord på selskapenes nyhetssider. Grovere, og det står i svaret.
+
+## KONTROLLER
+
+Ti mottester bestått: tersklene slår ut på riktig sted (−15 gir advarsel, −25
+gir alarm), den sammenligner kvartal mot samme kvartal og ikke mot forrige, den
+svarer None i stedet for å krasje på for få data, den skriver til lageret, den
+skriver ikke på nytt når ingenting er endret, og den feiler mykt hvis SEC er nede
+så kjeden ikke stopper. `tidskontroll.py --uten-nett`: ADVARSEL, 29 bestått, 0
+feil, 1 kjent advarsel.
+
+## HVORDAN DEN NÅR FRODE
+
+Lagt i kjeden i `shadow_challenger.py`, etter `kontekst_aksjefrys`. Den står
+**ikke** på dashbordet, etter Frodes «lager trenger ikke å publiseres». Dommen
+går til `note()`, altså til ukeloggen, og et nivå over rolig merkes med «SE PÅ
+DENNE».
+
 ### 26.12.2026 15:35, Claude Code (Syklusbord-økten)
 
 **TREDJE FOT BYGGET, OG DEN AVKREFTER ALLE TRE TREFFENE.** Frodes bestilling:

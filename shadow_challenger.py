@@ -167,6 +167,11 @@ def kjor(lager, rot, naa, note=print):
     for navn in ("kontekst_laks", "kontekst_regime", "kontekst_uran", "kontekst_miners",
                  "kontekst_masse", "kontekst_tilstand", "kontekst_volpersentil",
                  "kontekst_tilbudsfrys", "kontekst_aksjefrys",
+                 # Fra 26.12.2026 ogsaa vakt_dypt_vann (Frodes bestilling «sett
+                 # opp vakten»). Den avhenger ikke av de andre og trenger ingen
+                 # plass foer dashbord/bygg, fordi den IKKE staar paa
+                 # dashbordet: dommen gaar til ukeloggen gjennom note().
+                 "vakt_dypt_vann",
                  "kontekst_handel",
                  "shadow_utfall", "miljo_logg", "dashbord/bygg", "ukerapport"):
         try:
