@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 26.12.2026 08:40.
+Sist oppdatert 26.12.2026 09:25.
 
 - **CHALLENGER FOR INDEKSENES D OG NY GRAF I DASHBORDET, 15.12.2026.**
   (Frodes bestillinger: «Lag en Challenger for D med 24 måneders holdetid»
@@ -1008,6 +1008,59 @@ For Cowork: ingenting å gjøre. Indikatoren er ikke koblet til ukentlig kjørin
 eller dashbordet; Frode avgjør om den skal dit.
 
 ---
+### 26.12.2026 09:25, Claude Code (Syklusbord-økten)
+
+**SEADRILL PINNET NED. TREFFET FORSVANT.** Frodes bestilling: «Pinn ned Seadrill»,
+fordi hele det ene treffet i flåtetabellen hvilte på et tall jeg hadde anslått.
+
+**KILDEN SOM AVGJORDE:** Seadrills egen tabell «Drilling units owned» i Item 1 i
+årsrapporten for 2025, hentet direkte fra SEC.
+
+| Klasse | Eide 31.12.2025 |
+| --- | --- |
+| Boreskip, rolig farvann | **10** |
+| Semi, rolig farvann | 2 |
+| Jackup, rolig farvann | 0 |
+| Semi, harsk miljø | 2 |
+| Jackup, harsk miljø | 1 |
+| **Totalt eid** | **15** |
+
+Navnelisten bekrefter rigg for rigg: West Carina, Jupiter, Neptune, Saturn,
+Tellus, Auriga, Vela, Gemini, Polaris og Capella er de ti boreskipene; Sevan
+Louisiana, West Eclipse, West Aquarius og West Phoenix er de fire semiene; West
+Elara er jackupen. **De to forvaltede boreskipene for Sonangol står i en EGEN
+tabell og er ikke eid**, så de er holdt utenfor.
+
+**TO UAVHENGIGE KONTROLLER:**
+1. 15 eide minus 3 stablede pluss 2 forvaltede er **14**, som er nøyaktig den
+   markedsførte flåten investorpresentasjonen i februar 2026 oppgir. De to
+   tellingene stemmer overens.
+2. Tredjekvartalsrapporten levert 04.11.2026 er gjennomsøkt for salg, kjøp,
+   skraping og avhending av enheter. **Ingen flåteendring i 2026.** Tabellen per
+   31.12.2025 gjelder altså fortsatt på måledatoen 30.09.2026.
+
+**JEG BOMMET MED ÉN, OG DET VAR NOK.** Jeg anslo 11 boreskip, fasiten er 10. I
+tillegg skiller selskapet mellom semi i rolig farvann og harsk miljø, noe jeg
+ikke gjorde. Det er en reell forskjell: en Nordsjø-semi går på premiumrater, en
+Sevan-skrogsemi i Mexicogolfen gjør ikke det. Ny klasse `semi_rolig` på 100 til
+200 mot 250 til 400 for harsk miljø.
+
+**RESULTATET, og det velter konklusjonen fra i natt:**
+
+| Tick | Enh | EV musd | Flåteverdi | EV/flåte | Lesning |
+| --- | --- | --- | --- | --- | --- |
+| SDRL | 15 | 3 544 | 3 057-4 572 | **0,78-1,16** | spenner over 1,0 |
+| NE | 30 | 9 213 | 6 004-8 842 | 1,04-1,53 | over 1,0 |
+| RIG | 68 | 18 197 | 10 947-15 706 | 1,16-1,66 | over 1,0 |
+| BORR | 31 | 3 501 | 1 779-2 232 | 1,57-1,97 | over 1,0 |
+
+**INGEN SELSKAPER I UNIVERSET ER KLART BILLIGE MOT EIENDELENES MARKEDSVERDI.**
+Seadrill var det eneste kandidaten, og med riktig flåtetall spenner spennet over
+1,0 i stedet for å ligge under. Følsomhetstesten fra i natt forutså nettopp
+dette: den viste at treffet velter ved 8 til 10 boreskip, og fasiten ble 10.
+
+Filer: `kontekst_aksjefrys.py` (`FLAATER["SDRL"]`, `semi_rolig`, `flaateverdi`).
+
 ### 26.12.2026 08:40, Claude Code (Syklusbord-økten)
 
 **SAMMENSLÅTT TRANSOCEAN OG FLÅTEVERDI PÅ TVERS. SVARET GÅR IMOT TESEN.** Frodes

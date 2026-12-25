@@ -1020,6 +1020,12 @@ SAMMENSLAATT = {
             "som er verdt mer enn 300, og eldre sjettegenerasjon, som er verdt "
             "mindre. 230 til 330 er et blandet snitt, ikke en pris paa én rigg."),
         "semi": [250, 400],
+        "semi_rolig": [100, 200],
+        "semi_rolig_hvorfor": (
+            "Semi i rolig farvann, ikke harsk miljoe. Seadrills egen tabell "
+            "skiller de to, og det gjoer en forskjell: en Nordsjoe-semi gaar paa "
+            "premiumrater, en Sevan-skrogsemi i Mexicogolfen gjoer ikke det. "
+            "Satt lavere enn harsk-miljoe-semi, og dette er ogsaa et anslag."),
         "semi_hvorfor": (
             "SVAKESTE ANSLAGET. Ingen transaksjon funnet for en moderne "
             "harsk-miljoe-semi. Spennet er satt ut fra at de gaar i Nordsjoen "
@@ -1095,12 +1101,24 @@ FLAATER = {
                      "semier og 6 jackups. Ocean Apex ble solgt til skraping i "
                      "juli 2026, saa semier er satt til 7. Markedsfoert flaate "
                      "er 28 per 26.10.2026, altsaa noen staar stablet")},
-    "SDRL": {"boreskip": 11, "semi": 4, "jackup": 1, "sikkerhet": "svak",
-             "kilde": ("investorpresentasjon februar 2026: markedsfoert flaate "
-                       "14, derav 10 boreskip inkludert to FORVALTEDE som ikke "
-                       "eies, 4 semier og 1 jackup, og i tillegg tre stablede. "
-                       "Eide boreskip er derfor anslaatt til 11, og dette er "
-                       "det minst sikre flaatetallet i tabellen")},
+    "SDRL": {"boreskip": 10, "semi": 2, "semi_rolig": 2, "jackup": 1,
+             "sikkerhet": "god",
+             "kilde": ("PINNET NED 26.12.2026 mot selskapets EGEN tabell "
+                       "«Drilling units owned» i aarsrapporten for 2025, Item 1: "
+                       "10 boreskip i rolig farvann, 2 semier i rolig farvann, "
+                       "2 harsk-miljoe-semier, 1 harsk-miljoe-jackup, og null "
+                       "jackups i rolig farvann. Totalt 15 EIDE enheter. "
+                       "Navnelisten bekrefter tallet rigg for rigg: West "
+                       "Carina, Jupiter, Neptune, Saturn, Tellus, Auriga, Vela, "
+                       "Gemini, Polaris og Capella er de ti boreskipene; Sevan "
+                       "Louisiana, West Eclipse, West Aquarius og West Phoenix "
+                       "er de fire semiene; West Elara er jackupen. De to "
+                       "forvaltede boreskipene for Sonangol staar i en EGEN "
+                       "tabell og er IKKE eid, saa de er holdt utenfor. "
+                       "Kontroll: 15 eide minus 3 stablede pluss 2 forvaltede "
+                       "er 14, som er nettopp den markedsfoerte flaaten "
+                       "investorpresentasjonen i februar 2026 oppgir. De to "
+                       "tellingene stemmer overens.")},
     "BORR": {"boreskip": 0, "semi": 0, "jackup": 31, "sikkerhet": "god",
              "kilde": ("Borrs 6-K for tredje kvartal 2026: 29 premium jackups, "
                        "alle levert 2008 eller senere, pluss fem eid 50/50 "
@@ -1114,8 +1132,9 @@ def flaateverdi(tic):
     if not f:
         return None
     a = SAMMENSLAATT["anslag"]
-    lav = sum(f[k] * a[k][0] for k in ("boreskip", "semi", "jackup"))
-    hoy = sum(f[k] * a[k][1] for k in ("boreskip", "semi", "jackup"))
+    KL = ("boreskip", "semi", "semi_rolig", "jackup")
+    lav = sum(f.get(k, 0) * a[k][0] for k in KL)
+    hoy = sum(f.get(k, 0) * a[k][1] for k in KL)
     return {"lav": round(lav), "hoy": round(hoy),
-            "enheter": f["boreskip"] + f["semi"] + f["jackup"],
+            "enheter": sum(f.get(k, 0) for k in KL),
             "sikkerhet": f["sikkerhet"], "kilde": f["kilde"]}
