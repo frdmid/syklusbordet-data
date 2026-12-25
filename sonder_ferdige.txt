@@ -146,3 +146,4 @@ sonde_kjor_bocpd_marked
 sonde_kjor_bocpd_posterior
 sonde_kjor_observabler
 sonde_kjor_volregime_storrelse
+sonde_kjor_volinngang

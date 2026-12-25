@@ -1,0 +1,83 @@
+SONDE: VOLATILITET VED INNGANG PAA BORDETS BUNNSIGNALER
+25.12.2026 10:26 norsk tid. Kriteriene sto i filen foer kjoering.
+Hypotesen og retningen er bestemt paa forhaand. Ensidig proeving.
+Raavarepanelet er alt sett i fullt utvalg 25.12, saa T1 og T2 er proeven.
+
+   Raavarer: 16 av 18 med minst 9 signaler, 1134 signaler
+   Aksjer:   8 av 30 med minst 9 signaler, 263 signaler
+
+==============================================================================================
+1. T1 PRIMAERTEST: AKSJENE, som aldri ble brukt i V4-analysen 25.12
+==============================================================================================
+   Ekte holdout for hypotesen. Realpris, bordets A og Ad, samme regel.
+
+   test                             rho   null 95 %       n  serier   dom
+   T1 aksjer (holdout)            0.115       0.273     263       8   under
+
+==============================================================================================
+2. T2 HOLDOUT I TID: raavarenes ANDRE halvdel
+==============================================================================================
+   Delt ved medianen av signaldatoene: 1994-01.
+   Foerste halvdel skapte i praksis hypotesen. Andre halvdel er proeven.
+
+   test                             rho   null 95 %       n  serier   dom
+   T2a foer 1994-01 (ikke proeve)   0.084       0.207     558      10   under
+   T2b fra 1994-01 (PROEVEN)      0.163       0.189     567      15   under
+
+==============================================================================================
+3. T3 HELE RAAVAREPANELET: anslag paa stoerrelse, IKKE uavhengig bevis
+==============================================================================================
+
+   test                             rho   null 95 %       n  serier   dom
+   T3 raavarer (sett foer)        0.127       0.133    1134      16   under
+
+   Bredden paa nullfordelingen: 5-95 % = -0.159 til +0.133
+   Sammenlign med en vanlig stokking, som ville gitt et langt
+   smalere baand. Forskjellen ER tidsklyngingen.
+
+==============================================================================================
+4. T4 STYRKE: hva KAN denne sonden i det hele tatt oppdage?
+==============================================================================================
+   Raavarer: 1134 signalmaaneder, men bare 171 unike serie-aar-par.
+   Aksjer:   263 signalmaaneder, men bare 47 unike serie-aar-par.
+   Med 24 maaneders horisont overlapper nabomaaneder nesten helt, saa
+   det effektive antallet ligger naermere serie-aar-parene.
+   aksjer                     minste rho som kan skilles fra null: +0.273
+   raavarer, andre halvdel    minste rho som kan skilles fra null: +0.189
+   Et nullresultat under denne terskelen er IKKE bevis for at
+   effekten mangler, bare at sonden ikke kan avgjoere den.
+
+==============================================================================================
+5. T5 BESLUTNINGEN: endrer det noe aa droppe de rolige inngangene?
+==============================================================================================
+   Frodes regel: maal om det endrer en beslutning foerst.
+   Regel: ta bare signaler i OEVERSTE halvdel av volatilitet innad i serien.
+
+   raavarer:
+      alle signaler      n =  1134   median 24 mnd =    14.2 %
+      bare hoey vol      n =   562   median 24 mnd =    19.7 %
+      endring +5.5 prosentpoeng, mister 572 handler (50 %)
+      K3 (minst 5 prosentpoeng): OPPFYLT
+
+   aksjer:
+      alle signaler      n =   263   median 24 mnd =    68.1 %
+      bare hoey vol      n =   130   median 24 mnd =    76.4 %
+      endring +8.4 prosentpoeng, mister 133 handler (51 %)
+
+==============================================================================================
+6. DOM
+==============================================================================================
+   K1 aksjeholdout over null : NEI
+   K2 tidsholdout over null  : NEI
+   K3 endrer beslutningen    : JA
+
+   DOM: ingen av holdoutene bestaar. Spoersmaalet lukkes, MED
+   mindre T4 viser at sonden var for svak til aa avgjoere det.
+   Les T4 foer dette leses som at effekten ikke finnes.
+
+   FORBEHOLD:
+   - Aksjer i realpris er en UTVIDELSE av bordets metode. Aksjer
+     stiger i realpris, saa raa A er streng paa dem.
+   - T3 er ikke uavhengig bevis: de dataene er sett foer.
+   - Nullen er sirkulaer forskyvning, som beholder tidsklyngingen.
+     Et smalere baand fra vanlig stokking ville vaert for optimistisk.

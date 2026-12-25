@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 25.12.2026 13:15.
+Sist oppdatert 25.12.2026 14:05.
 
 - **CHALLENGER FOR INDEKSENES D OG NY GRAF I DASHBORDET, 15.12.2026.**
   (Frodes bestillinger: «Lag en Challenger for D med 24 måneders holdetid»
@@ -1008,6 +1008,66 @@ For Cowork: ingenting å gjøre. Indikatoren er ikke koblet til ukentlig kjørin
 eller dashbordet; Frode avgjør om den skal dit.
 
 ---
+### 25.12.2026 14:05, Claude Code (Syklusbord-økten)
+
+**FORHÅNDSREGISTRERT SONDE PÅ VOLATILITET VED INNGANG. IKKE BESTÅTT, MEN
+HELLER IKKE MOTBEVIST: SONDEN ER FOR SVAK.** Frodes bestilling: «Skriv
+sonden».
+
+Hypotesen og retningen ble skrevet ned før kjøring, ensidig prøving.
+**Raavarepanelet var alt sett i fullt utvalg 25.12 kl. 13:15, så det kunne
+ikke bekrefte noe.** Sonden ble derfor bygget på data som ikke var brukt:
+aksjene, som aldri inngikk i V4-analysen, og råvarenes andre halvdel.
+Målet er Spearman innad i hver serie, uten tercilkutt. Nullen er **sirkulær
+tidsforskyvning**, som beholder autokorrelasjonen i begge seriene og bare
+ødelegger samstillingen.
+
+| Test | rho | Null 95 % | Dom |
+| --- | --- | --- | --- |
+| T1 aksjer, ekte holdout | +0,115 | +0,273 | under |
+| T2a råvarer før 1994 | +0,084 | +0,207 | under |
+| T2b råvarer fra 1994, prøven | +0,163 | +0,189 | under |
+| T3 hele råvarepanelet (sett før) | +0,127 | +0,133 | under |
+
+**K1 og K2 feiler begge. Men T4 avgjør hvordan det skal leses.** Den
+forhåndsskrevne dommen sa uttrykkelig at et nullresultat ikke er bevis for
+fravær hvis sonden er for svak, og det er den:
+
+- Observert effekt: **rho rundt 0,13**
+- Sonden kan skille: **rho over 0,19 til 0,27**
+
+Gapet er grunnen til at ingen enkelttest slår ut. 1134 signalmåneder er bare
+171 unike serie-år-par, og 263 aksjesignaler bare 47. **Spørsmålet er altså
+uavklart, ikke lukket.**
+
+**DET KRITERIENE IKKE FANGET: alle tre uavhengige utvalg peker samme vei.**
+Aksjer +0,115, råvarer før 1994 +0,084, råvarer fra 1994 +0,163. T3 teller
+ikke, den er summen av de to råvarekuttene. Tre av tre positive gir
+sannsynlighet **0,125** under nullhypotesen. Antydende, ikke avgjørende, og
+det er en etterpåbetraktning, ikke et forhåndsregistrert kriterium.
+
+**K3 BESLUTNINGEN ER OPPFYLT**, men den måler størrelse og ikke om effekten
+finnes:
+
+| | Alle signaler | Bare høy vol | Endring |
+| --- | --- | --- | --- |
+| Råvarer | +14,2 % | +19,7 % | **+5,5 pp**, mister 50 % av handlene |
+| Aksjer | +68,1 % | +76,4 % | **+8,4 pp**, mister 51 % av handlene |
+
+**ANBEFALING: ikke handle på dette ennå.** Fortegnet er konsistent og
+størrelsen er materiell, men ingen enkelttest med riktig tidsklynget null
+slår ut, og det er nettopp slike funn som forsvinner. Den billige veien til
+et svar er mer uavhengige serier i holdoutet: **bare 8 av 30 aksjer fikk nok
+signaler**, så et bredere aksjeunivers ville øke styrken direkte der det
+teller. Det er et konkret neste steg hvis Frode vil ha saken avgjort.
+
+Championen er urørt. Dette er ingen endring i bordet.
+
+Filer: `sonde_kjor_volinngang.py` (ny), `sonder/sonde_kjor_volinngang.txt`
+(ny), `sonder_ferdige.txt`, `notater/LOGG.md`. For Cowork: ingenting å gjøre.
+
+---
+
 ### 25.12.2026 13:15, Claude Code (Syklusbord-økten)
 
 **VOLATILITETSREGIMER OG POSISJONSSTØRRELSE PÅ RÅVARER OG AKSJER. VEDVARENHETEN
