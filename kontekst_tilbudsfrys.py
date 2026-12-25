@@ -186,6 +186,178 @@ def _tilstand(fryst, billig):
 
 # ------------------------------------------------------------------- skip
 # ---------------------------------------------------------------------------
+# TREDJE FOT: ETTERSPOERSELEN. Bygget 26.12.2026 paa Frodes «bygg lagersjekken».
+#
+# HVORFOR DEN TRENGS. Bly bestod begge foetter og var likevel et daarlig kjoep:
+# gruveproduksjonen laa flat i fem aar (frysskaar 95,5) og prisen var billig
+# (66,4), men etterspoerselen laa like flat, lageret steg 39 prosent og prisen
+# falt 5,3 prosent. De to foettene maaler TILBUD og PRIS. Ingen av dem ser paa
+# om noen vil ha varen. Et laast tilbud betaler bare naar etterspoerselen vokser
+# forbi det, slik den gjorde i toerrbulk 2021.
+#
+# HVA SOM MAALES. Ikke lagerNIVAAET, men GAPET mellom etterspoerselsvekst og
+# tilbudsvekst, i prosentpoeng per aar. Det foelger regelen laksen ga: maal en
+# stroem, ikke en beholdning. Et lagernivaa er en beholdning; endringen i det er
+# en stroem, og gapet er det samme uttrykt i vekst.
+#
+#   gap = etterspoerselsvekst - tilbudsvekst, i prosentpoeng per aar
+#   0 prosentpoeng eller lavere -> skaar 0   (markedet strammes ikke)
+#   2 prosentpoeng eller hoeyere -> skaar 100
+#
+# To prosentpoeng er valgt fordi toerrbulk 2021, som faktisk betalte, hadde et
+# langt stoerre gap: flaaten vokste rundt én prosent mens tonnkilometer steg
+# godt over fem. To er altsaa en LAV terskel, satt slik at foten ikke avviser
+# noe den ikke maa.
+#
+# KILDER, og de daekker ikke alt:
+#   etterspoersel.json  verdensforbruk av olje, gass, kull og kjernekraft,
+#                       1965 til 2024, TWh primaerenergi. Filen advarer selv om
+#                       at forbruk er lik produksjon per definisjon, saa dette
+#                       er etterspoerselsTRENDEN alene, ikke et gap mot tilbud.
+#                       Det er nettopp det som trengs her: tilbudsbenet hentes
+#                       fra frysmaalingen.
+#   kurve_hist.json     terminkurvens helning for brent, wti, henryhub, gull,
+#                       kobber og kakao. BACKWARDATION, altsaa negativ helning,
+#                       betyr at markedet betaler ekstra for levering naa, og
+#                       det skjer bare naar lageret er stramt. Contango betyr
+#                       det motsatte: noen maa betales for aa lagre overskuddet.
+#                       Dette er en PRIS, ikke en statistikk, saa den er fersk og
+#                       revideres ikke.
+#
+# FORBEHOLD SOM MAA STAA:
+#   1. Kurven finnes bare for seks segmenter og bare fire maaneder tilbake. Den
+#      leses derfor som et fortegn, ikke som en persentil.
+#   2. Forbrukstallene stopper i 2024 og daekker bare energi. For metaller og
+#      skip finnes ingen etterspoerselsserie i repoet.
+#   3. Der ingen av kildene naar fram, svarer foten UKJENT. Den later ikke som
+#      den vet. Et treff med ukjent tredje fot er svakere enn et med groenn.
+ETTERSP_GAP_LAV, ETTERSP_GAP_HOEY = 0.0, 2.0
+
+# Tilbudsvekst per segment, i prosent per aar, der den ER maalt. Hentet for haand
+# og datert, som TRANSAKSJONER i aksjefeltet. Bly er fra ILZSGs femaarstabell,
+# de andre fra maalingene 26.12.2026.
+# Bare id-er som FINNES i feltet staar her. Bly og nikkel er maalt (se
+# BLY_PROEVD og loggen), men de er ikke segmenter i bordet, saa en oppfoering
+# for dem ville vaert en doed noekkel.
+TILBUDSVEKST = {
+    "kull": {"vekst": 1.01, "hentet": "2026-12-26",
+             "kilde": "b_capex, capex mot avskrivninger, som forholdstall"},
+}
+
+# RIGGENE HAR INGEN FORBRUKSSERIE, men de har noe bedre: selskapenes egen
+# omsetning. For en rigg er omsetning = dagrate ganger utnyttelse ganger
+# flaate, saa omsetning per rigg ER etterspoerselen, maalt i kroner.
+# Hentet for haand fra SEC 26.12.2026, musd per enhet per aar.
+RIGG_OMSETNING = {
+    "per_rigg": {"RIG": [38, 42, 52, 58], "NE": [47, 86, 102, 110],
+                 "SDRL": [77, 67, 73], "BORR": [14, 25, 33, 33]},
+    "aar": "2022 til 2025",
+    # Ni foerste maaneder 2026 mot samme periode 2025, musd samlet.
+    "ni_mnd": {"2025": 6259, "2026": 6179},
+    "hentet": "2026-12-26",
+    "kilde": "SEC, kvartals- og aarsrapporter for Transocean, Noble og Seadrill",
+    # Flaaten vokser ikke: ingen nye boreskip er bestilt siden 2014, og Noble
+    # resirkulerte to i 2024. Tilbudsveksten settes derfor til null for dypt
+    # vann, som er et FORSIKTIG anslag: den er trolig svakt negativ.
+    "tilbudsvekst": {"rigg_dyp": 0.0, "rigg_grunt": 2.0, "rigg_land": 0.0},
+}
+
+
+def _rigg_ettersp(seg_id):
+    """Etterspoerselen i riggsegmentene, maalt som omsetning."""
+    if seg_id not in RIGG_OMSETNING["tilbudsvekst"]:
+        return None
+    n = RIGG_OMSETNING["ni_mnd"]
+    siste = 100 * (n["2026"] / n["2025"] - 1)
+    return {"vekst": siste, "fra": 2025, "til": 2026,
+            "baerer": "omsetning for Transocean, Noble og Seadrill",
+            "enhet": "musd, ni foerste maaneder mot samme periode i fjor",
+            "merknad": ("Omsetning per rigg STEG kraftig fra 2022 til 2025, "
+                        "Transocean fra 38 til 58 og Noble fra 47 til 110 musd, "
+                        "men veksten stoppet i 2026. Det siste aaret baerer, "
+                        "fordi det er det som gjelder naa.")}
+
+# Etterspoerselsvekst der forbrukstallene naar fram. Segment-id mot baerer.
+BAERER = {"brent": "Olje", "wti": "Olje", "henryhub": "Gass", "ttf": "Gass",
+          "kull": "Kull", "uran": "Kjernekraft"}
+
+
+def _ettersp_vekst(seg_id, aar=5):
+    """Verdensforbrukets vekst i prosent per aar, eller None."""
+    baerer = BAERER.get(seg_id)
+    if not baerer:
+        return None
+    try:
+        with open(os.path.join(ROT, "etterspørsel.json"), encoding="utf-8") as f:
+            b = json.load(f)["baerere"][baerer]
+    except Exception:                                             # noqa: BLE001
+        return None
+    par = [(b["aar"][i], b["verdi"][i])
+           for i in range(min(len(b["aar"]), len(b["verdi"])))
+           if b["verdi"][i]]
+    if len(par) <= aar:
+        return None
+    d = par[-1 - aar:]
+    return {"vekst": 100 * ((d[-1][1] / d[0][1]) ** (1 / aar) - 1),
+            "fra": d[0][0], "til": d[-1][0], "baerer": baerer,
+            "enhet": b.get("enhet")}
+
+
+def _kurve(seg_id):
+    """Terminkurvens helning i prosent. Negativ er backwardation, altsaa stramt."""
+    try:
+        with open(os.path.join(ROT, "kurve_hist.json"), encoding="utf-8") as f:
+            k = json.load(f)
+    except Exception:                                             # noqa: BLE001
+        return None
+    v = k.get(seg_id)
+    if not isinstance(v, dict) or not v:
+        return None
+    mnd = max(v)
+    return {"helning": v[mnd], "maaned": mnd,
+            "lesning": "backwardation, stramt lager" if v[mnd] < 0
+                       else "contango, rikelig lager"}
+
+
+def _etterspoerselsfot(seg_id):
+    """Tredje fot: strammes markedet, eller staar etterspoerselen stille?"""
+    ut = {"id": seg_id}
+    e = _rigg_ettersp(seg_id) or _ettersp_vekst(seg_id)
+    t = TILBUDSVEKST.get(seg_id)
+    if e and seg_id in RIGG_OMSETNING["tilbudsvekst"]:
+        t = {"vekst": RIGG_OMSETNING["tilbudsvekst"][seg_id],
+             "kilde": "ingen nye boreskip bestilt siden 2014"}
+    k = _kurve(seg_id)
+    if k:
+        ut["kurve_pst"] = k["helning"]
+        ut["kurve_maaned"] = k["maaned"]
+        ut["kurve_lesning"] = k["lesning"]
+    if e:
+        ut["etterspoerselsvekst_pst_aar"] = round(e["vekst"], 2)
+        ut["etterspoersel_periode"] = f"{e['fra']} til {e['til']}"
+        ut["etterspoersel_kilde"] = (e["baerer"] if "omsetning" in e["baerer"]
+                                     else f"verdensforbruk av {e['baerer'].lower()}")
+        if e.get("merknad"):
+            ut["etterspoersel_merknad"] = e["merknad"]
+    if e and t:
+        gap = e["vekst"] - t["vekst"]
+        ut["tilbudsvekst_pst_aar"] = t["vekst"]
+        ut["gap_prosentpoeng"] = round(gap, 2)
+        ut["ettersp"] = round(_skala(-gap, -ETTERSP_GAP_HOEY, -ETTERSP_GAP_LAV), 1)
+        ut["dom"] = ("markedet strammes" if gap > 0.5 else
+                     "etterspoerselen staar stille" if gap > -0.5 else
+                     "etterspoerselen faller bak tilbudet")
+    elif k:
+        # Uten vekstall leses kurven alene, som et fortegn og ikke en skaar.
+        ut["ettersp"] = None
+        ut["dom"] = k["lesning"]
+    else:
+        ut["ettersp"] = None
+        ut["dom"] = "UKJENT: ingen etterspoerselsserie og ingen terminkurve"
+    return ut
+
+
+# ---------------------------------------------------------------------------
 # BLY ER PROEVD OG STRYKER, OG FUNNET AVSLOERER EN MANGEL I SELVE TESTEN.
 # Dokumentert 26.12.2026.
 #
@@ -481,8 +653,20 @@ def _rigg(priser):
 def bygg():
     priser = _realpris()
     rader = _skip() + _metall(priser) + _rigg(priser)
+    # TREDJE FOT paa hver rad. Den kan svare UKJENT, og da staar det.
+    for r in rader:
+        r["etterspoerselsfot"] = _etterspoerselsfot(r.get("id", ""))
     rader.sort(key=lambda r: (-(r.get("fryst") or -1), -(r.get("billig") or -1)))
     traff = [r for r in rader if r["tilstand"] == "begge føtter"]
+    # Et treff deles i to: de der tredje fot BEKREFTER, og de der den ikke gjoer
+    # det eller ikke vet. Treffet fjernes ikke, fordi de to foerste foettene
+    # fortsatt er maalt; det graderes.
+    for r in traff:
+        e = r["etterspoerselsfot"]
+        sk = e.get("ettersp")
+        r["tredje_fot"] = ("bekrefter" if isinstance(sk, (int, float)) and sk >= 60
+                           else "avkrefter" if isinstance(sk, (int, float))
+                           else "ukjent")
     naa = dt.datetime.now(OSLO)
     return {
         "id": "tilbudsfrys",
@@ -495,6 +679,9 @@ def bygg():
         "rader": rader,
         "traff": [r["navn"] for r in traff],
         "antall_traff": len(traff),
+        "traff_med_tredje_fot": [r["navn"] for r in traff
+                                 if r.get("tredje_fot") == "bekrefter"],
+        "traff_uten_tredje_fot": {r["navn"]: r.get("tredje_fot") for r in traff},
         "ankre": ANKRE,
         "om": ("Mønsteret som ga avkastning på tørrbulk i 2021 og tank i 2022 "
                "har to føtter, og begge må stå. BILLIG: prisen eller raten lavt "
@@ -508,9 +695,17 @@ def bygg():
                "Ad, og den høyeste av de to bærer. Det betyr noe: oljeservice "
                "står 46 rått, men 98 detrendert, fordi realprisen har steget 2,2 "
                "prosent i året siden 1985. "
-               "Kontekst, ikke en skåre og ikke et signal. Feltet sier at "
-               "tilbudet ikke KAN svare, ikke at noen kommer til å spørre: "
-               "etterspørselen står ikke i noen av tallene."),
+               "TREDJE FOT lagt til 26.12.2026. Feltet sa tidligere selv at "
+               "etterspørselen ikke sto i noen av tallene, og bly viste hva det "
+               "koster: gruveproduksjonen lå flat i fem år og prisen var billig, "
+               "men etterspørselen lå like flat, lageret steg 39 prosent og "
+               "prisen falt 5,3 prosent. Tredje fot måler derfor GAPET mellom "
+               "etterspørselsvekst og tilbudsvekst i prosentpoeng per år, ikke "
+               "lagernivået, fordi et nivå er en beholdning og et gap er en "
+               "strøm. Der ingen etterspørselsserie og ingen terminkurve når "
+               "fram, svarer den UKJENT, og da står det. Et treff med ukjent "
+               "tredje fot er svakere enn et der den bekrefter. "
+               "Kontekst, ikke en skåre og ikke et signal."),
     }
 
 

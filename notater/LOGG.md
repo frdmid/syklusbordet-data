@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 26.12.2026 14:20.
+Sist oppdatert 26.12.2026 15:35.
 
 - **CHALLENGER FOR INDEKSENES D OG NY GRAF I DASHBORDET, 15.12.2026.**
   (Frodes bestillinger: «Lag en Challenger for D med 24 måneders holdetid»
@@ -1008,6 +1008,77 @@ For Cowork: ingenting å gjøre. Indikatoren er ikke koblet til ukentlig kjørin
 eller dashbordet; Frode avgjør om den skal dit.
 
 ---
+### 26.12.2026 15:35, Claude Code (Syklusbord-økten)
+
+**TREDJE FOT BYGGET, OG DEN AVKREFTER ALLE TRE TREFFENE.** Frodes bestilling:
+«Ja, bygg lagersjekken».
+
+## FELTET VISSTE DET SELV
+
+`om`-teksten i `kontekst_tilbudsfrys.py` sa allerede: *«Feltet sier at tilbudet
+ikke KAN svare, ikke at noen kommer til å spørre: etterspørselen står ikke i noen
+av tallene.»* Mangelen var altså kjent og nedskrevet. Det nye er at bly ga et
+**målt** eksempel på at den biter.
+
+## HVA SOM MÅLES
+
+Ikke lagerNIVÅET, men **gapet mellom etterspørselsvekst og tilbudsvekst**, i
+prosentpoeng per år. Det følger regelen laksen ga: et nivå er en beholdning, et
+gap er en strøm. 0 prosentpoeng gir 0, 2 prosentpoeng gir 100. To er satt lavt
+med vilje, fordi tørrbulk 2021 hadde et langt større gap.
+
+Kilder, og de dekker ikke alt:
+
+| Kilde | Dekker | Hva den gir |
+| --- | --- | --- |
+| `etterspørsel.json` | olje, gass, kull, uran | verdensforbruk 1965-2024 |
+| `kurve_hist.json` | brent, wti, gass, gull, kobber, kakao | backwardation = stramt lager |
+| `RIGG_OMSETNING` | de tre riggsegmentene | omsetning per rigg, fra SEC |
+
+For riggene finnes ingen forbruksserie, men noe bedre: **omsetning per rigg er
+etterspørselen målt i kroner**, siden omsetning = dagrate × utnyttelse × flåte.
+
+## RESULTATET
+
+| Segment | To føtter | Tredje fot | Dom |
+| --- | --- | --- | --- |
+| Dypt vann | begge | **0** | **avkrefter** |
+| Land | begge | **0** | **avkrefter** |
+| Grunt vann | begge | **0** | **avkrefter** |
+| Kull | billig, tilbudet svarer | 0 | etterspørselen står stille |
+| Kobber | ingen | - | contango, rikelig lager |
+| Åtte andre | - | - | **UKJENT**, og det står |
+
+Alle tre riggtreffene avkreftes, fordi aggregatomsetningen falt 1,28 prosent i
+2026 mens flåten står stille. Tilbudsveksten for dypt vann er satt til null, som
+er forsiktig: ingen nye boreskip er bestilt siden 2014, og Noble resirkulerte to.
+
+## FIRE MOTTESTER, ALLE BESTÅTT
+
+1. **Skalaen peker riktig vei.** 2 pp gir 100, 0 pp gir 0, negativt gir 0.
+2. **Foten er ikke blind for oppgang.** Transocean gikk fra 38 til 58 musd per
+   rigg i 2022-2025, altså +15,1 prosent i året, og foten ville sagt
+   **bekrefter** i 2025. **Det er 2026 som snudde den, ikke skalaen.**
+3. **Den fanger blytilfellet.** Gap −0,04 pp gir 0, altså avkrefter.
+4. **Den sier UKJENT når den ikke vet**, i stedet for å gjette.
+
+Treffet **fjernes ikke** når tredje fot avkrefter, fordi de to første fortsatt er
+målt. Det graderes, i `traff_med_tredje_fot` og `traff_uten_tredje_fot`.
+
+## KONTROLLER
+
+`krav_marked('tilbudsfrys', ...)` GODKJENT. Kjederekkefølgen står: tilbudsfrys
+plass 7, aksjefrys 8, `dashbord/bygg` 12. `tidskontroll.py --uten-nett`:
+ADVARSEL, 29 bestått, 0 feil, 1 kjent advarsel. Aksjefeltet uendret, ti i
+utvalget med NE først.
+
+## HVA DEN IKKE GJØR
+
+Åtte av tretten segmenter svarer UKJENT. Kurven finnes bare fire måneder tilbake
+og leses som et fortegn, ikke en persentil. Forbrukstallene stopper i 2024 og
+dekker bare energi. **For skip og de fleste metaller finnes ingen
+etterspørselsserie i repoet**, og det er den største gjenstående svakheten.
+
 ### 26.12.2026 14:20, Claude Code (Syklusbord-økten)
 
 **DE SISTE FEM PRØVD. SØKET ER FERDIG. OG BLY AVSLØRTE EN MANGEL I SELVE
