@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 26.12.2026 16:50.
+Sist oppdatert 26.12.2026 18:05.
 
 - **CHALLENGER FOR INDEKSENES D OG NY GRAF I DASHBORDET, 15.12.2026.**
   (Frodes bestillinger: «Lag en Challenger for D med 24 måneders holdetid»
@@ -1008,6 +1008,40 @@ For Cowork: ingenting å gjøre. Indikatoren er ikke koblet til ukentlig kjørin
 eller dashbordet; Frode avgjør om den skal dit.
 
 ---
+### 26.12.2026 18:05, Claude Code (Syklusbord-økten)
+
+**EGEN SIDE FOR EDGEN, LENKET BEGGE VEIER.** Frodes bestilling: «Kan du lage et
+enkelt artifakt for arbeidet med edgen min? Ta med din definisjon av edge. Hvilke
+situasjoner som passer. Og liste med aksjer som er nærmest kravet. Oppdatering
+månedlig.»
+
+Ny artifact: **Edgen min i sykliske aksjer**,
+`https://claude.ai/artifact/YYe117s7wThNbaQYtYZ6kw`. Kilden er ikke i repoet, i
+motsetning til dashbordet; siden er skrevet som én HTML-fil og publisert derfra.
+
+## INNHOLD
+
+Edgen operasjonelt definert: evnen til å eie noe billig mens det ennå ikke
+betaler. Fire vilkår for at en situasjon passer, der det fjerde, at
+etterspørselen **ikke** har snudd, er et inngangsvilkår og ikke en innvending.
+Tabell med ti aksjer rangert etter hvor mange vilkår de oppfyller, med råtall og
+ikke skåre. Seadrill og Noble merket «nærmest».
+
+## LENKER BEGGE VEIER
+
+Som Nattsignaler. Fra `dashbord/index.html` linje 423, med samme klasse
+`til-dram`, og tilbake fra edgesiden til Syklusbordet. Dashbordet republisert,
+versjon 98.
+
+## EN KONTROLL SOM VAR VERDT Å GJØRE
+
+Repofilen var **140 byte mindre** enn det publiserte, selv etter at jeg la til
+rundt 430. Jeg stoppet og sjekket før publisering. Forklaringen: artifacten ble
+publisert 10:47 UTC, mens commiten med volatilitetsrettelsen kom **10:50:28
+UTC**, altså tre minutter etter. Repoet var nyest, og publiseringen tok med
+rettelsen som ennå ikke var ute. Ingenting gikk tapt, men differansen var verdt
+å forstå før og ikke etter.
+
 ### 26.12.2026 16:50, Claude Code (Syklusbord-økten)
 
 **VAKT PÅ DYPT VANN-CASEN.** Frodes bestilling, etter at han sa jeg hadde gått
