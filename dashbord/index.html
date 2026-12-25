@@ -2494,12 +2494,18 @@ const LASTER_VERSJON = "2026-11-18d";
     visLaksBio(md.find(x => x && x.id === "laks_biomasse"));
     visAlu(alu);
     visTilstand(md.find(x => x && x.id === "tilstand"));
-    visVolpersentil(md.find(x => x && x.id === "volpersentil"));
     visRegime(md.find(x => x && x.id === "regime"));
     visUranK(md.find(x => x && x.id === "uran_kontrakt"));
     visHandel(md.find(x => x && x.id === "handel"));
     visIndekserD(md.find(x => x && x.id === "indekser_d"));
   } catch (e) { /* enkeltfelt mangler, de staar skjult */ }
+  // Volatilitetspersentilen staar i en egen try, og SIST: feltet er nytt og
+  // utestet, og en feil i det skal ikke kunne rive med seg handlingslisten
+  // eller de andre feltene over. Plasseringen paa siden styres av seksjonen i
+  // HTML, ikke av rekkefoelgen her, saa feltet vises likevel oeverst.
+  try {
+    visVolpersentil(md.find(x => x && x.id === "volpersentil"));
+  } catch (e) { /* feltet staar skjult */ }
 })();
 </script>
 

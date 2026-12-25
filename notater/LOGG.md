@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 25.12.2026 16:20.
+Sist oppdatert 25.12.2026 16:50.
 
 - **CHALLENGER FOR INDEKSENES D OG NY GRAF I DASHBORDET, 15.12.2026.**
   (Frodes bestillinger: «Lag en Challenger for D med 24 måneders holdetid»
@@ -1008,7 +1008,7 @@ For Cowork: ingenting å gjøre. Indikatoren er ikke koblet til ukentlig kjørin
 eller dashbordet; Frode avgjør om den skal dit.
 
 ---
-### 25.12.2026 16:20, Claude Code (Syklusbord-økten)
+### 25.12.2026 16:50, Claude Code (Syklusbord-økten)
 
 **VOLATILITETSPERSENTILEN LAGT INN SOM KONTEKSTFELT I DASHBORDET, OG ET NYTT
 FUNN: EFFEKTEN HANDLER OM TEMPO, IKKE OM TOTAL AVKASTNING.** Frodes
@@ -1058,9 +1058,26 @@ kontekstfeltene.
 `py -X utf8 dashbord/kontroller.py`: **alt i orden**. Modulen er også testet mot
 nøyaktig den valideringen `bygg.py` vil kjøre: 18 råvarer, stempel 2026-12-25.
 
-**IKKE PUBLISERT.** Feltet vises først når onsdagsrutinen har kjørt
-`dashbord/bygg.py`, siden dashbordet leser `marked`-samlingen fra databasen og
-ikke `data.json` lokalt. Frode avgjør om det skal publiseres før det.
+**OPPDATERT, versjon 96 (kl. 16:50, Frodes bestilling «Publiser så jeg kan se
+på det»).** Dashbordet leser `marked`-samlingen fra databasen og ikke
+`data.json`, så feltet ville stått skjult til onsdagsrutinen kjørte. Jeg skrev
+derfor dokumentet `marked/volpersentil` direkte til databasen og oppdaterte
+siden fra `dashbord/index.html` i repoet. Onsdagsrutinen skriver dokumentet på
+nytt gjennom `bygg.py`, og overskriver det da med samme innhold.
+
+**To ting ble rettet underveis, begge verdt å vite:**
+
+1. **Kallet står nå i sin egen `try`, og sist.** De elleve `vis*`-kallene deler
+   én `try`, så en feil i et nytt og utestet felt ville hoppet over
+   `visRegime`, `visUranK`, `visHandel` og `visIndekserD`, altså også
+   handlingslisten. Plasseringen på siden styres av seksjonen i HTML, ikke av
+   rekkefølgen på kallene, så feltet vises likevel øverst.
+2. **Grensene for ordene var for løse.** 78. persentil fikk «uvanlig urolig».
+   Nå betyr «uvanlig» omtrent én av ti måneder: under 10 og over 90.
+
+Avviket mellom publisert fil (799 270 byte) og repoet (798 724 ved forrige
+commit) er et **serverlagt omslag** øverst i den publiserte filen (doctype,
+viewport, safe-area), rundt 546 byte. Ingenting upublisert lå i artifacten.
 
 Status på bordet nå: **ingen råvare er i bunnsone.** Nærmest er jernmalm med
 A 84 og Ad 70, og den står på **7. persentil**, altså omtrent så rolig som den

@@ -109,13 +109,15 @@ NAVN = {
 def _ord(p):
     if p is None:
         return "ukjent"
-    if p < 25:
+    # Grensene er satt slik at «uvanlig» betyr omtrent en av ti maaneder, ikke
+    # en av fire: 78. persentil er ikke uvanlig urolig.
+    if p < 10:
         return "uvanlig rolig"
     if p < 40:
         return "roligere enn vanlig"
     if p <= 60:
         return "normal uro"
-    if p <= 75:
+    if p <= 90:
         return "mer urolig enn vanlig"
     return "uvanlig urolig"
 
@@ -177,34 +179,34 @@ def beregn(priser_csv, note=print):
         "oppdatert": dt.datetime.now(OSLO).strftime("%Y-%m-%d %H:%M"),
         "siste_maaned": siste_mnd,
         "vindu_mnd": VOL_VINDU,
-        "hva": "Hvor urolig hver raavare er naa, maalt mot sin egen historikk. "
-               "Sier ingenting om retning og endrer ingen skaar.",
-        "bruk": "Bruk feltet til REKKEFOELGE naar flere signaler konkurrerer om "
+        "hva": "Hvor urolig hver råvare er nå, målt mot sin egen historikk. "
+               "Sier ingenting om retning og endrer ingen skår.",
+        "bruk": "Bruk feltet til REKKEFØLGE når flere signaler konkurrerer om "
                 "samme kapital, og til et lite vektskift innenfor vekten du "
-                "likevel hadde tenkt. Ikke som filter: aa droppe de rolige "
+                "likevel hadde tenkt. Ikke som filter: å droppe de rolige "
                 "inngangene koster halvparten av handlene for rundt 5 "
-                "prosentpoeng paa medianen.",
-        "horisont": "Forskjellen handler om TEMPO, ikke om total avkastning. Maalt "
-                    "25.12.2026 paa sju horisonter: nesten ingenting paa 6 og 12 "
-                    "maaneder (+0,4 og +1,5 prosentpoeng), topp paa 24 maaneder "
-                    "(+10,5), fortsatt der paa 36 og 48, og BORTE paa 60 "
-                    "maaneder, der rolige gir +19,8 % og urolige +18,4 %. De "
-                    "moetes altsaa. En rolig bunn er ikke en daarlig bunn, den er "
-                    "en LANGSOM bunn. Har du fem aar, spiller uroen liten rolle; "
+                "prosentpoeng på medianen.",
+        "horisont": "Forskjellen handler om TEMPO, ikke om total avkastning. Målt "
+                    "25.12.2026 på sju horisonter: nesten ingenting på 6 og 12 "
+                    "måneder (+0,4 og +1,5 prosentpoeng), topp på 24 måneder "
+                    "(+10,5), fortsatt der på 36 og 48, og BORTE på 60 "
+                    "måneder, der rolige gir +19,8 % og urolige +18,4 %. De "
+                    "møtes altså. En rolig bunn er ikke en dårlig bunn, den er "
+                    "en LANGSOM bunn. Har du fem år, spiller uroen liten rolle; "
                     "har du to til fire, spiller den en rolle.",
         "styrke": "Fem uavhengige kutt peker samme vei, alle mellom rho +0,08 og "
                   "+0,17. Men effekten er ikke bred: bare 18 av 33 aksjeserier "
                   "har positiv sammenheng, tegntest p = 0,36. Liten og ekte nok "
-                  "til aa rangere etter, for liten til aa styre paa.",
+                  "til å rangere etter, for liten til å styre på.",
         "upaalitelige": upaa,
-        "merknad": "Volatiliteten ved en maaned bruker bare de 12 maanedene FOER, "
-                   "og persentilen maales mot raavarens egen historikk. "
+        "merknad": "Volatiliteten ved en måned bruker bare de 12 månedene FØR, "
+                   "og persentilen måles mot råvarens egen historikk. "
                    "Persentilen har bare prognoseinnhold der volatiliteten er "
                    "VEDVARENDE. I " + (", ".join(upaa) if upaa else "ingen") +
-                   " feilet den proeven (V2 i sonde_kjor_volregime_storrelse, "
-                   "25.12.2026), saa der skal tallet leses, men ikke handles paa. "
-                   "Ingen anbefalt vekt staar her, av samme grunn som i "
-                   "tilstandsfeltet: et raad paa et dashbord ser ut som belegg. "
+                   " feilet den prøven (V2 i sonde_kjor_volregime_storrelse, "
+                   "25.12.2026), så der skal tallet leses, men ikke handles på. "
+                   "Ingen anbefalt vekt står her, av samme grunn som i "
+                   "tilstandsfeltet: et råd på et dashbord ser ut som belegg. "
                    "Kilde: bordets egen serie priser_mnd.csv, ingen nye kilder.",
         "raavarer": rader,
     }
