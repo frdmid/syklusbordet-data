@@ -1,0 +1,592 @@
+# ---------------------------------------------------------------------------
+# kontekst_aksjefrys: aksjebeinet i tilbudsfrysen. Hvilke selskaper staar i et
+# fryst segment OG prises under sine egne eiendeler?
+#
+# Frodes bestilling 26.12.2026: «Bygg aksjefeltet.» KONTEKST, ikke en skaar og
+# ikke et signal, samme status som kontekst_tilbudsfrys og kontekst_regime.
+#
+# HVORFOR DETTE FELTET FINNES. kontekst_tilbudsfrys maaler tilbudsfrysen per
+# SEGMENT. Men Frode handlet aldri raavaren, han handlet aksjene: Star Bulk gikk
+# 4,7 ganger mens Kamsarmax-raten gikk 2,9. Driftsgearingen forsterket
+# rateutslaget rundt halvannen gang. Feltet finner selskapene som sitter i de
+# fryste segmentene, og maaler hvor billig hvert av dem er mot sine egne
+# eiendeler.
+#
+# TRE MAAL PER SELSKAP, og det tredje er det som skiller feltet fra en vanlig
+# screen:
+#   1 FRYST     segmentets tilbudsfryse, arvet fra kontekst_tilbudsfrys.
+#   2 DEKNING   markedsverdi delt paa (driftsmidler minus nettogjeld). Under 1,0
+#               betyr at boersen priser egenkapitalen lavere enn de bokfoerte
+#               eiendelene minus gjelden.
+#   3 GEARING   nettogjeld delt paa driftsmidler. Hoeyt tall er BAADE oppsiden
+#               og det som tar deg til null. Det er her Frodes edge ligger, og
+#               det er derfor tallet staar her i stedet for aa vaere gjemt.
+#
+# HVORFOR IKKE PRIS MOT BOK ALENE. Kontroll 26.12.2026: Nabors staar P/B 2,29,
+# som ser dyrt ut, men markedsverdi mot netto eiendeler er 0,97, altsaa det
+# billigste i hele utvalget. Forskjellen er at egenkapitalen er skrevet ned av
+# tidligere tap. For sykliske selskaper som har vaert gjennom en nedtur er P/B
+# derfor misvisende, og dekningstallet er det riktige. Begge staar i feltet.
+#
+# HVORFOR IKKE KURSPERSENTIL. Foerste forsoek brukte persentil paa kursen, som
+# i bordets A. Den maa ALDRI brukes paa aksjer: Transocean og Nabors sto begge
+# «97 prosent under topp», men det er omvendte splitter og utvanning, ikke
+# billighet. Tidewater sto «96 prosent under topp» samtidig som den hadde steget
+# 15 ganger fra 2016. Feltet maaler derfor verdsettelse, ikke kurshistorikk.
+#
+# BOKFOERT VERDI ER IKKE GJENANSKAFFELSE, og det er feltets stoerste svakhet.
+# En rigg som ble skrevet ned i en konkurs staar for lavt i boeker. Derfor staar
+# TRANSAKSJONER oeverst i feltet, som dateringer med kilde, hentet for haand:
+# de er det eneste direkte maalet paa brukt mot ny kapasitet, altsaa samme tall
+# som 0,78 var for Kamsarmax i 2020. De oppdateres ikke av seg selv.
+#
+# KILDER: SEC XBRL companyconcept for regnskapstallene, Yahoo for kurs.
+# Kontaktadressen til SEC leses fra SEC_KONTAKT i miljoeet, ellers fra SEC_UA i
+# tilbud_b.py, som er prosjektets egen. Den skrives ikke inn her.
+#
+# Bare standardbiblioteket.
+# ---------------------------------------------------------------------------
+
+import datetime as dt
+import json
+import os
+import re
+import time
+import urllib.request
+from zoneinfo import ZoneInfo
+
+ROT = os.path.dirname(os.path.abspath(__file__))
+OSLO = ZoneInfo("Europe/Oslo")
+
+EV_PPE_BILLIG = 1.00       # hele kapitalen priset under driftsmidlene
+FRYST_KREVES = 60.0        # segmentet maa vaere fryst saa mye
+MAKS_ALDER_DAGER = 400     # regnskapstall eldre enn dette merkes som gamle
+
+# Selskapene, og hvilket segment i kontekst_tilbudsfrys de hoerer til.
+# Segmentnoeklene er id-ene det feltet skriver.
+SELSKAP = [
+    ("RIG",  "Transocean",      "rigg_dyp",   "Flytere, dypt vann"),
+    ("NE",   "Noble",           "rigg_dyp",   "Flytere og jackups"),
+    ("SDRL", "Seadrill",        "rigg_dyp",   "Flytere, dypt vann"),
+    ("BORR", "Borr Drilling",   "rigg_grunt", "Jackups"),
+    ("HP",   "Helmerich & Payne", "rigg_land", "Landrigg"),
+    ("NBR",  "Nabors",          "rigg_land",  "Landrigg"),
+    ("PTEN", "Patterson-UTI",   "rigg_land",  "Landrigg"),
+    ("TDW",  "Tidewater",       "rigg_dyp",   "Forsyningsskip"),
+    ("OII",  "Oceaneering",     "rigg_dyp",   "Undervannstjenester"),
+    ("WFRD", "Weatherford",     "rigg_land",  "Broenntjenester"),
+    ("AA",   "Alcoa",           "aluminium",  "Aluminium"),
+    ("CENX", "Century Aluminum", "aluminium", "Aluminium"),
+]
+
+# ---------------------------------------------------------------------------
+# TRANSAKSJONER: brukt mot ny kapasitet, det direkte maalet. Hentet for haand
+# 26.12.2026 og oppdateres IKKE av seg selv. Datoen staar paa hver linje.
+# Dette er parallellen til at en fem aar gammel Kamsarmax kostet 0,78 av en
+# nybygg i 2020, altsaa den konfigurasjonen som ga 4,7 ganger i Star Bulk.
+TRANSAKSJONER = {
+    "hentet": "2026-12-25",
+    "rigg_dyp": {
+        "brukt_musd": 300,
+        "brukt_hva": ("Deep Value Driller, syvendegenerasjons boreskip fra 2014, "
+                      "solgt til Eldorado Drilling for 300 millioner dollar. "
+                      "70 millioner betalt ved signering, 230 ved levering i "
+                      "tredje kvartal 2026. Saipem hadde foerst avtalt 272,5."),
+        "ny_musd_lav": 600, "ny_musd_hoy": 1000,
+        "ny_hva": ("Anslag, ikke transaksjon: 600 til 750 millioner historisk, "
+                   "850 millioner til over 1 milliard for syvende generasjon i "
+                   "dag. Transocean oppgir over 1 milliard og fem aars "
+                   "leveringstid. At det ikke finnes ferske nybyggpriser er "
+                   "selve poenget: ingen bestiller."),
+        "kilde": ("offshore-energy.biz og worldoil.com 17.02.2026, "
+                  "indexbox.io om den reviderte prisen"),
+    },
+    "rigg_grunt": {
+        "brukt_musd": 72,
+        "brukt_hva": ("Fem moderne jackups omsatt for 360 millioner dollar "
+                      "samlet i januar 2026, altsaa 72 per rigg. Borr og PPL "
+                      "avtalte tidligere 139 millioner per rigg, som loeftet "
+                      "Bassoes verdianslag for premium jackups over 30 prosent."),
+        "ny_musd_lav": 200, "ny_musd_hoy": 250,
+        "ny_hva": "Anslag for ny premium jackup.",
+        "kilde": "bassoe.no og sekundaerkilder, usikker datering",
+    },
+}
+ANKER_TOERRBULK = {
+    "hva": "Kamsarmax, fem aar gammel mot nybygg, 2020",
+    "forhold": 0.78,
+    "utfall": ("Raten gikk fra 9 800 til 26 500 dollar dagen paa to aar. "
+               "Star Bulk gikk fra 5,09 til 24,04 dollar, altsaa 4,7 ganger."),
+}
+
+SEC_TAGS = {
+    # TO egenkapitalbegreper, med vilje, fordi de svarer paa hver sin ting.
+    # «egenkapital» er aksjonaerenes del og brukes til pris mot bok.
+    # «egenkapital_totalt» inkluderer minoritetsinteresser og brukes til aa
+    # regne forpliktelser som eiendeler minus egenkapital. Maalt 26.12.2026:
+    # med bare aksjonaerenes del ble Nabors sine forpliktelser 3 877 mot
+    # 2 948 tagget, altsaa 31,5 prosent for hoeyt, fordi minoritetene i
+    # samarbeidet med Saudi Aramco da ble talt som gjeld.
+    # Pris mot bok tar helst aksjonaerenes del, men godtar varianten med
+    # minoritetsinteresser naar den er ferskere, ellers mistet Helmerich og
+    # Alcoa tallet helt. Da settes pb_inkluderer_minoritet, saa det er synlig.
+    "egenkapital": ["StockholdersEquity",
+                    "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"],
+    "egenkapital_totalt": [
+        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest",
+        "StockholdersEquity"],
+    "driftsmidler": ["PropertyPlantAndEquipmentNet", "PropertyPlantAndEquipmentGross"],
+    # Forpliktelser hentes helst direkte, men REGNES om tagen mangler, se
+    # nedenfor. Foerste versjon proevde seks gjeldstagger etter tur, og da
+    # valgte selskapene hver sin: Transocean fikk
+    # LongTermDebtAndCapitalLeaseObligations, Nabors LongTermDebtNoncurrent og
+    # Century DebtLongtermAndShorttermCombinedAmount. De betyr ikke det samme.
+    # Weatherford kom ut med nettogjeld 55 millioner dollar og gearing 0,05,
+    # altsaa tilsynelatende gjeldfritt, fordi tagen utelot kortsiktig gjeld.
+    # Tall som ikke er sammenlignbare paa tvers av selskaper er verre enn ingen
+    # tall. Liabilities er totale forpliktelser, konservativt definert: den tar
+    # med leverandoergjeld og pensjoner ogsaa.
+    "forpliktelser": ["Liabilities"],
+    "kontanter": ["CashAndCashEquivalentsAtCarryingValue"],
+    "eiendeler": ["Assets"],
+    # Reserve for driftsmidlene. Borr Drilling og Seadrill foerer riggene slik
+    # at den udimensjonerte PropertyPlantAndEquipmentNet bare er et fragment:
+    # Borr fikk 2 millioner dollar mot en balanse paa 3 700. Begge bruker
+    # us-gaap, ikke IFRS, saa navnerommet var ikke aarsaken. Anleggsmidler er
+    # ikke det samme som riggene, men for et riggselskap er det naer nok til aa
+    # vaere et maal, og feltet sier hvilken tag som er brukt.
+    "anleggsmidler": ["AssetsNoncurrent"],
+}
+
+# To vakter, begge satt etter at feltet produserte tull 26.12.2026.
+#
+# 1 SAMME PERIODE. Transocean fikk foerst dekning 1,07 av driftsmidler per
+#   30.09.2026 og nettogjeld per 31.12.2016, fordi koden tok siste verdi per
+#   felt uten aa kreve at de var fra samme regnskap. Et forholdstall av tall fra
+#   to tiaar er ikke et forholdstall. Naa regnes dekning og gearing bare naar
+#   tallene som inngaar er fra samme periode, innenfor dette spennet.
+MAKS_SPREK_DAGER = 120
+# 2 RIKTIG TAG. Borr Drilling fikk driftsmidler 2 millioner dollar og Seadrill
+#   27, mot en markedsverdi paa 1 478 og 2 794. Begge foerer riggene under egne
+#   tagger, saa PropertyPlantAndEquipmentNet fanget opp kontorutstyr, og
+#   gearingen ble 1 256. For et riggselskap maa driftsmidlene vaere en vesentlig
+#   del av balansen. Er de under dette, er tagen feil, og feltet sier det i
+#   stedet for aa regne.
+MIN_PPE_AV_EIENDELER = 0.15
+# Avvik mellom tagget og avledet forpliktelse over dette merkes som usikkert.
+MAKS_AVVIK = 0.10
+# Under denne andelen driftsmidler av balansen er selskapet aktivalett, og
+# EV mot driftsmidler kan ikke sammenlignes med et riggselskaps.
+MIN_AKTIVATUNG = 0.40
+
+
+def _kontakt():
+    """SEC krever en kontakt i User-Agent. Den leses, aldri skrives inn her."""
+    v = os.environ.get("SEC_KONTAKT")
+    if v:
+        return v
+    sti = os.path.join(ROT, "tilbud_b.py")
+    if os.path.exists(sti):
+        with open(sti, encoding="utf-8") as f:
+            m = re.search(r'SEC_UA\s*=\s*\{"User-Agent":\s*"([^"]+)"', f.read())
+        if m:
+            return m.group(1)
+    raise SystemExit("SEC_KONTAKT er ikke satt, og SEC_UA finnes ikke i tilbud_b.py")
+
+
+def _hent(u, ua, t=40):
+    r = urllib.request.Request(u, headers={"User-Agent": ua})
+    with urllib.request.urlopen(r, timeout=t) as sv:
+        return json.load(sv)
+
+
+# Felt der REKKEFOELGEN paa taggene bestemmer, ikke hvilken som er ferskest.
+# egenkapital_totalt MAA vaere varianten med minoritetsinteresser naar den
+# finnes, ellers blir forpliktelsene feil. For de andre feltene vinner
+# ferskeste tag, som var noedvendig for Alcoa og Helmerich.
+REKKEFOELGE_STYRER = ("egenkapital_totalt",)
+
+
+def _sec_serie(cik, tags, ua, foerste_vinner=False):
+    """Hele serien som {sluttdato: verdi}, ikke bare siste.
+
+    Siste verdi per felt var feil, og vakten avdekket det: for Transocean
+    rapporteres LongTermDebtNoncurrent sist i 2016, mens balansen ellers er fra
+    2026, og for Alcoa og Century staar gjelden bare i aarsrapporten. Koden
+    sammenlignet da et kvartal med et annet aar. Naa hentes hele serien, saa
+    hvert tall kan velges fra SAMME periode som driftsmidlene."""
+    # Alle taggene proeves, og den med FERSKEST data vinner. Aa ta den foerste
+    # som hadde noe data var feil: Alcoa og Helmerich foerer StockholdersEquity
+    # bare aarlig, mens kvartalstallet staar under varianten med
+    # minoritetsinteresser. Da sto begge uten pris mot bok selv om tallet fantes.
+    beste, beste_tag = {}, None
+    for tag in tags:
+        try:
+            d = _hent(f"https://data.sec.gov/api/xbrl/companyconcept/CIK{cik}"
+                      f"/us-gaap/{tag}.json", ua, 30)
+        except Exception:
+            continue
+        # 20-F, 6-K og 40-F maa vaere med: Seadrill og Borr Drilling er
+        # utenlandske utstedere og leverer ikke 10-K.
+        ut = {}
+        for x in d.get("units", {}).get("USD", []):
+            if x.get("form") in ("10-K", "10-Q", "20-F", "6-K", "40-F"):
+                ut[x["end"]] = x["val"]
+        if not ut:
+            continue
+        if foerste_vinner:
+            return ut, tag
+        if not beste or max(ut) > max(beste):
+            beste, beste_tag = ut, tag
+    return beste, beste_tag
+
+
+def _paa_dato(serie, dato, maks_dager=MAKS_SPREK_DAGER):
+    """Verdien naermest dato, men bare innenfor maks_dager. Ellers ingenting,
+    saa et forholdstall aldri blander to regnskap."""
+    if not serie or not dato:
+        return None, None
+    d0 = dt.date.fromisoformat(dato)
+    beste, bd = None, None
+    for k, v in serie.items():
+        try:
+            avst = abs((dt.date.fromisoformat(k) - d0).days)
+        except ValueError:
+            continue
+        if avst <= maks_dager and (bd is None or avst < bd):
+            beste, bd = (v, k), avst
+    return (beste if beste else (None, None))
+
+
+def _kurs(sym, idag):
+    u = (f"https://query1.finance.yahoo.com/v8/finance/chart/{sym}"
+         f"?range=5d&interval=1d")
+    d = _hent(u, "Mozilla/5.0", 25)
+    m = d["chart"]["result"][0]["meta"]
+    return m.get("regularMarketPrice"), m.get("currency")
+
+
+def _forhold(seg):
+    """brukt delt paa ny, som et baand fordi nybyggprisen er et anslag."""
+    t = TRANSAKSJONER.get(seg)
+    if not t:
+        return None
+    return {"lav": round(t["brukt_musd"] / t["ny_musd_hoy"], 2),
+            "hoy": round(t["brukt_musd"] / t["ny_musd_lav"], 2),
+            "brukt_musd": t["brukt_musd"], "brukt_hva": t["brukt_hva"],
+            "ny_musd_lav": t["ny_musd_lav"], "ny_musd_hoy": t["ny_musd_hoy"],
+            "ny_hva": t["ny_hva"], "kilde": t["kilde"],
+            "hentet": TRANSAKSJONER["hentet"]}
+
+
+def bygg(note=print):
+    ua = _kontakt()
+    note(f"SEC-klient: {ua.split()[0]} (kontakt lest, ikke skrevet inn)")
+    idag = dt.datetime.now(OSLO).date()
+
+    # Segmentenes tilbudsfryse, fra det feltet som alt maaler den.
+    frys_sti = os.path.join(ROT, "marked", "tilbudsfrys.json")
+    segfrys = {}
+    if os.path.exists(frys_sti):
+        with open(frys_sti, encoding="utf-8") as f:
+            for r in json.load(f)["rader"]:
+                segfrys[r["id"]] = {"fryst": r.get("fryst"),
+                                    "billig": r.get("billig"),
+                                    "tilstand": r.get("tilstand"),
+                                    "navn": r.get("navn")}
+    else:
+        note("ADVARSEL: marked/tilbudsfrys.json mangler, segmentfrysen blir tom")
+
+    # CIK-oppslaget. www.sec.gov godtar bare prosjektets egen kontakt.
+    try:
+        tick = _hent("https://www.sec.gov/files/company_tickers.json", ua, 60)
+        cikkart = {v["ticker"].upper(): str(v["cik_str"]).zfill(10)
+                   for v in tick.values()}
+    except Exception as e:
+        raise SystemExit(f"fikk ikke CIK-listen fra SEC: {type(e).__name__}")
+
+    rader = []
+    for tic, navn, seg, hva in SELSKAP:
+        rad = {"ticker": tic, "navn": navn, "segment": seg, "virksomhet": hva,
+               "segment_navn": (segfrys.get(seg) or {}).get("navn"),
+               "fryst": (segfrys.get(seg) or {}).get("fryst"),
+               "segment_tilstand": (segfrys.get(seg) or {}).get("tilstand")}
+        cik = cikkart.get(tic)
+        if not cik:
+            rad["mangler"] = "ingen CIK hos SEC"
+            rader.append(rad)
+            continue
+        serier, tagger = {}, {}
+        for felt, tags in SEC_TAGS.items():
+            serier[felt], tagger[felt] = _sec_serie(
+                cik, tags, ua, foerste_vinner=(felt in REKKEFOELGE_STYRER))
+            time.sleep(0.12)
+        # Alle taggene lagres, ikke bare driftsmidlenes: gjeldstagen avgjoer
+        # gearingen, og uten den i filen kan ikke et tall ettergaas.
+        rad["tagger"] = {k: v for k, v in tagger.items() if v}
+        rad["driftsmidler_tag"] = tagger.get("driftsmidler")
+        # Alt forankres paa den SISTE datoen der baade driftsmidler og gjeld
+        # finnes, ikke paa siste kvartal. Grunnen er at flere selskaper bare
+        # oppgir gjelden i aarsrapporten: forankret paa siste kvartal fantes
+        # det da ingen gjeld innenfor vinduet, og Alcoa, Helmerich og Century
+        # falt ut selv om tallene finnes. Et aarsregnskap som er konsistent er
+        # bedre enn et kvartal som mangler halve forholdstallet.
+        # Forankringen maa vaere BAADE konsistent og fersk. Forankret paa siste
+        # felles dato uten alderskrav havnet Transocean paa 31.12.2016, saa en
+        # ti aar gammel balanse moette dagens kurs og ga dekning 0,33. Derfor
+        # velges den nyeste felles datoen som ogsaa er fersk nok.
+        # Forpliktelser REGNES der tagen mangler: eiendeler minus egenkapital.
+        # Liabilities tagges ikke kvartalsvis av alle, og uten dette falt
+        # Transocean, Helmerich, Tidewater, Oceaneering og Century ut selv om
+        # balansen finnes. Differansen er per definisjon konsistent, og
+        # kontrolleres mot tagen der begge finnes (se avvik_forpliktelser).
+        avledet = {}
+        for k, a in (serier.get("eiendeler") or {}).items():
+            e = (serier.get("egenkapital_totalt") or {}).get(k)
+            if e is not None and a is not None:
+                avledet[k] = a - e
+        # Den AVLEDEDE verdien brukes for alle, ikke bare der tagen mangler.
+        # Grunnen er maalt: blandet bruk ga 196 prosent avvik mellom tag og
+        # differanse for Weatherford og 42 for Nabors, saa selskapene var ikke
+        # sammenlignbare med hverandre. Eiendeler minus egenkapital er en
+        # regnskapsidentitet og alltid konsistent. Tagen beholdes bare som
+        # kontroll, maalt paa forankringsdatoen, se avvik_forpliktelser.
+        tagget = dict(serier["forpliktelser"])
+        if avledet:
+            serier["forpliktelser"] = avledet
+            rad["forpliktelser_avledet"] = True
+        # Anleggsmidler teller ogsaa som aktivaside i forankringen: Seadrill
+        # oppgir ingen fersk PropertyPlantAndEquipmentNet i det hele tatt, og
+        # uten dette fikk selskapet ingen dato aa forankre paa.
+        aktiva = set(serier["driftsmidler"]) | set(serier.get("anleggsmidler") or {})
+        felles = sorted(aktiva & set(serier["forpliktelser"]), reverse=True)
+        ppe_dato = None
+        for k in felles:
+            try:
+                if (idag - dt.date.fromisoformat(k)).days <= MAKS_ALDER_DAGER:
+                    ppe_dato = k
+                    break
+            except ValueError:
+                continue
+        rad["forankring_felles"] = bool(felles)
+        rad["forankret_paa"] = ppe_dato
+        # Kontrollen maales PAA forankringsdatoen. Foerste versjon tok stoerste
+        # avvik over hele historikken, og rapporterte da 196 prosent for
+        # Weatherford fra et gammelt aar der selskapet restrukturerte, selv om
+        # dagens tall stemmer. Et kontrolltall som maaler feil sted er verre enn
+        # ingen kontroll, fordi det saar tvil om riktige tall.
+        if ppe_dato and ppe_dato in tagget and ppe_dato in avledet and tagget[ppe_dato]:
+            rad["avvik_forpliktelser"] = round(
+                abs(tagget[ppe_dato] - avledet[ppe_dato]) / tagget[ppe_dato], 4)
+            rad["forpliktelser_tagget_musd"] = round(tagget[ppe_dato] / 1e6)
+            if rad["avvik_forpliktelser"] > MAKS_AVVIK:
+                # Nabors staar 17 prosent etter at minoritetene er tatt med.
+                # Rest-avviket ligger trolig i innloesbare minoriteter, som
+                # regnskapsmessig staar mellom gjeld og egenkapital. Tallet
+                # blir staaende, men merket, for det er en reell usikkerhet.
+                rad["forpliktelser_usikre"] = True
+        if felles and not ppe_dato:
+            rad["forankring_for_gammel"] = felles[0]
+        tall, datoer = {}, {}
+        for felt in SEC_TAGS:
+            tall[felt], datoer[felt] = _paa_dato(serier[felt], ppe_dato)
+        rad["datoer"] = {k: v for k, v in datoer.items() if v}
+        # Egenkapitalen til pris mot bok tas ALLTID fra siste regnskap, ikke fra
+        # forankringen: P/B skal maale dagens kurs mot dagens bok. Dekning og
+        # gearing bruker derimot den forankrede, konsistente balansen.
+        ek_serie = serier.get("egenkapital") or {}
+        ek_dato = max(ek_serie) if ek_serie else None
+        rad["egenkapital_per"] = ek_dato
+        eldste = ppe_dato or ek_dato
+        try:
+            d = _hent(f"https://data.sec.gov/api/xbrl/companyconcept/CIK{cik}"
+                      f"/dei/EntityCommonStockSharesOutstanding.json", ua, 30)
+            ak = sorted(d.get("units", {}).get("shares", []), key=lambda x: x["end"])
+            tall["aksjer"] = ak[-1]["val"] if ak else None
+        except Exception:
+            tall["aksjer"] = None
+
+        try:
+            kurs, valuta = _kurs(tic, idag)
+        except Exception:
+            kurs, valuta = None, None
+        rad.update({"kurs": kurs, "valuta": valuta, "regnskap_per": eldste})
+        if eldste:
+            alder = (idag - dt.date.fromisoformat(eldste)).days
+            rad["regnskap_alder_dager"] = alder
+            if alder > MAKS_ALDER_DAGER:
+                rad["gammelt_regnskap"] = True
+
+        ak_, ppe = tall.get("aksjer"), tall.get("driftsmidler")
+        if ppe is None and tall.get("anleggsmidler"):
+            ppe = tall["anleggsmidler"]
+            rad["driftsmidler_tag"] = "AssetsNoncurrent"
+            rad["driftsmidler_erstattet"] = ("SEC oppgir ingen driftsmidler på "
+                                             "denne datoen, så anleggsmidler "
+                                             "brukes i stedet")
+        gj, ka = tall.get("forpliktelser"), tall.get("kontanter") or 0
+        # P/B paa ferskeste egenkapital, og bare hvis den er fersk nok.
+        ek = ek_serie.get(ek_dato) if ek_dato else None
+        if ek_dato:
+            rad["egenkapital_alder_dager"] = (idag - dt.date.fromisoformat(ek_dato)).days
+        if ek and ak_ and kurs and rad.get("egenkapital_alder_dager", 9999) <= MAKS_ALDER_DAGER:
+            rad["bok_per_aksje"] = round(ek / ak_, 2)
+            rad["pb"] = round(kurs / (ek / ak_), 2)
+            if tagger.get("egenkapital", "").endswith("NoncontrollingInterest"):
+                rad["pb_inkluderer_minoritet"] = True
+        elif ek_dato:
+            rad["pb_utelatt"] = f"ferskeste egenkapital er fra {ek_dato}"
+        if ak_ and kurs:
+            rad["markedsverdi_musd"] = round(kurs * ak_ / 1e6)
+        if ppe and gj is None:
+            # Manglende forpliktelser maa ALDRI leses som null: da ser et
+            # belaant selskap ubelaant ut, og det er den farligste feilen
+            # dette feltet kan gjoere.
+            rad["driftsmidler_musd"] = round(ppe / 1e6)
+            rad["mangler"] = ("SEC oppgir ingen forpliktelser innenfor samme "
+                              "periode som driftsmidlene, og manglende "
+                              "forpliktelser regnes aldri som null")
+        elif ppe:
+            rad["driftsmidler_musd"] = round(ppe / 1e6)
+            rad["forpliktelser_musd"] = round(gj / 1e6)
+            rad["kontanter_musd"] = round(ka / 1e6)
+            # VAKT 2: er tagen i det hele tatt riktig? Se MIN_PPE_AV_EIENDELER.
+            eiend = tall.get("eiendeler")
+            anl = tall.get("anleggsmidler")
+            if eiend and ppe / eiend < MIN_PPE_AV_EIENDELER and anl and \
+                    anl / eiend >= MIN_PPE_AV_EIENDELER:
+                # Reserveloesningen, se «anleggsmidler» i SEC_TAGS.
+                rad["driftsmidler_erstattet"] = (
+                    f"{rad.get('driftsmidler_tag')} ga bare "
+                    f"{100 * ppe / eiend:.1f} prosent av balansen, så "
+                    f"anleggsmidler brukes i stedet")
+                ppe = anl
+                rad["driftsmidler_musd"] = round(ppe / 1e6)
+                rad["driftsmidler_tag"] = "AssetsNoncurrent"
+            if eiend and ppe / eiend < MIN_PPE_AV_EIENDELER:
+                rad["mangler"] = (
+                    f"driftsmidlene er bare {100 * ppe / eiend:.1f} prosent av "
+                    f"balansen, så {rad.get('driftsmidler_tag')} fanger ikke "
+                    f"riggene, og anleggsmidler hjelper ikke")
+                rad["tag_feil"] = True
+            else:
+                # VAKT 1: er tallene fra samme regnskap? Se MAKS_SPREK_DAGER.
+                brukt = [datoer[f] for f in ("driftsmidler", "forpliktelser",
+                                             "kontanter") if datoer.get(f)]
+                sprek = None
+                if len(brukt) >= 2:
+                    d0 = [dt.date.fromisoformat(x) for x in brukt]
+                    sprek = (max(d0) - min(d0)).days
+                rad["sprek_dager"] = sprek
+                if sprek is not None and sprek > MAKS_SPREK_DAGER:
+                    rad["mangler"] = (
+                        f"tallene er fra ulike regnskap, {sprek} dager fra "
+                        f"eldste til nyeste ({', '.join(sorted(set(brukt)))}), "
+                        f"så tallene ville blandet perioder")
+                    rad["blandede_perioder"] = True
+                elif rad.get("markedsverdi_musd"):
+                    # EV mot driftsmidler, ett tall med samme definisjon for
+                    # alle: hva markedet OG kreditorene til sammen betaler per
+                    # krone bokfoerte driftsmidler, med kontanter trukket fra.
+                    # Under 1,0 betyr at hele kapitalen prises lavere enn
+                    # eiendelene staar i boekene.
+                    ev = kurs * ak_ + gj - ka
+                    rad["ev_musd"] = round(ev / 1e6)
+                    rad["ev_ppe"] = round(ev / ppe, 2)
+                    if eiend:
+                        rad["eiendeler_musd"] = round(eiend / 1e6)
+                        rad["ppe_andel"] = round(ppe / eiend, 2)
+                        if ppe / eiend < MIN_AKTIVATUNG:
+                            # EV mot driftsmidler er IKKE sammenlignbart naar
+                            # selskapet knapt eier noe. Oceaneering kom ut paa
+                            # 9,41 og Weatherford 7,21, men de er ikke dyre, de
+                            # eier bare faa eiendeler. Uten dette merket ville
+                            # rangeringen lest som om tjenesteselskaper var
+                            # dyrest, naar den bare maaler en annen type drift.
+                            rad["aktivalett"] = True
+                    # Hvor stor del av kapitalen som er forpliktelser. Hoeyt
+                    # tall er baade oppsiden og det som tar deg til null.
+                    rad["gjeldsandel"] = round(gj / (gj + kurs * ak_), 2)
+        else:
+            rad["mangler"] = ("SEC oppgir ingen driftsmidler under de tagene "
+                              "feltet kjenner, så tallet kan ikke regnes")
+
+        f_ = rad.get("fryst")
+        d_ = rad.get("ev_ppe")
+        if f_ is None or d_ is None:
+            rad["tilstand"] = "ufullstendig"
+        elif f_ >= FRYST_KREVES and d_ < EV_PPE_BILLIG:
+            rad["tilstand"] = "fryst segment, priset under eiendelene"
+        elif f_ >= FRYST_KREVES:
+            rad["tilstand"] = "fryst segment, men ikke billig"
+        elif d_ < EV_PPE_BILLIG:
+            rad["tilstand"] = "billig, men segmentet er ikke fryst"
+        else:
+            rad["tilstand"] = "ingen av delene"
+        rader.append(rad)
+        note(f"   {tic:<5} {rad.get('tilstand')}")
+
+    rader.sort(key=lambda r: (r.get("ev_ppe") is None, r.get("ev_ppe") or 9e9))
+    traff = [r for r in rader
+             if r["tilstand"] == "fryst segment, priset under eiendelene"]
+    naa = dt.datetime.now(OSLO)
+    return {
+        "id": "aksjefrys",
+        "navn": "Aksjer i fryste segmenter, priset mot egne eiendeler",
+        "oppdatert": naa.strftime("%Y-%m-%d %H:%M"),
+        "oppdatert_tz": "Europe/Oslo",
+        "kilder": "SEC XBRL companyconcept, Yahoo for kurs",
+        "rader": rader,
+        "traff": [r["ticker"] for r in traff],
+        "antall_traff": len(traff),
+        "transaksjoner": {k: _forhold(k) for k in TRANSAKSJONER if k != "hentet"},
+        "anker_toerrbulk": ANKER_TOERRBULK,
+        "om": ("Feltet finner selskapene som sitter i segmentene "
+               "kontekst_tilbudsfrys har merket som fryste, og måler hvor "
+               "billig hvert av dem er mot sine egne eiendeler. Dekning under "
+               "1,0 betyr at børsen priser egenkapitalen lavere enn de bokførte "
+               "driftsmidlene minus gjelden. Pris mot bok står ved siden av, "
+               "men er misvisende alene for selskaper som har skrevet ned i en "
+               "nedtur: Nabors står P/B 2,29 og dekning 0,97 samtidig. "
+               "Kurspersentil er bevisst utelatt, fordi omvendte splitter gjør "
+               "at Transocean og Nabors begge ser ut som «97 prosent under "
+               "topp» uten at det betyr noe. Gearing står synlig fordi den er "
+               "både oppsiden og det som tar deg til null. Bokført verdi er "
+               "ikke gjenanskaffelse, så transaksjonene øverst er det eneste "
+               "direkte målet på brukt mot ny kapasitet, og de er hentet for "
+               "hånd og oppdateres ikke av seg selv. Kontekst, ikke en skåre "
+               "og ikke et signal."),
+    }
+
+
+def main():
+    d = bygg()
+    sti = os.path.join(ROT, "marked", "aksjefrys.json")
+    os.makedirs(os.path.dirname(sti), exist_ok=True)
+    with open(sti, "w", encoding="utf-8", newline="\n") as f:
+        json.dump(d, f, ensure_ascii=False, indent=1)
+    nan = float("nan")
+    print("\nAKSJEFRYS\n")
+    print(f"{'tick':<6}{'navn':<20}{'segm':>6}{'kurs':>9}{'P/B':>6}"
+          f"{'EV/PPE':>8}{'PPE-del':>9}{'gjeldsdel':>11}  tilstand")
+    for r in d["rader"]:
+        print(f"{r['ticker']:<6}{r['navn'][:19]:<20}"
+              f"{(r['fryst'] if r.get('fryst') is not None else nan):>6.0f}"
+              f"{(r.get('kurs') or nan):>9.2f}{(r.get('pb') or nan):>6.2f}"
+              f"{(r.get('ev_ppe') or nan):>8.2f}{(r.get('ppe_andel') or nan):>9.2f}"
+              f"{(r.get('gjeldsandel') or nan):>11.2f}"
+              f"  {'AKTIVALETT, EV/PPE ikke sammenlignbar' if r.get('aktivalett') else r['tilstand']}")
+    print("\nBRUKT MOT NY KAPASITET, det direkte maalet:")
+    for seg, t in d["transaksjoner"].items():
+        if t:
+            print(f"   {seg:<12} {t['lav']:.2f} til {t['hoy']:.2f}  "
+                  f"(brukt {t['brukt_musd']} musd mot ny "
+                  f"{t['ny_musd_lav']} til {t['ny_musd_hoy']})")
+    a = d["anker_toerrbulk"]
+    print(f"   {'toerrbulk 2020':<12} {a['forhold']:.2f}            {a['hva']}")
+    print(f"\nTreff: {', '.join(d['traff']) if d['traff'] else 'INGEN'}")
+    print(f"Skrevet {os.path.relpath(sti, ROT)}")
+
+
+if __name__ == "__main__":
+    main()

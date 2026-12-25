@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 26.12.2026 02:45.
+Sist oppdatert 26.12.2026 04:20.
 
 - **CHALLENGER FOR INDEKSENES D OG NY GRAF I DASHBORDET, 15.12.2026.**
   (Frodes bestillinger: «Lag en Challenger for D med 24 måneders holdetid»
@@ -1008,6 +1008,97 @@ For Cowork: ingenting å gjøre. Indikatoren er ikke koblet til ukentlig kjørin
 eller dashbordet; Frode avgjør om den skal dit.
 
 ---
+### 26.12.2026 04:20, Claude Code (Syklusbord-økten)
+
+**AKSJEFELTET BYGGET. SJU FEIL FUNNET OG RETTET UNDERVEIS.** Frodes bestilling:
+«Bygg aksjefeltet», med «du kan bruke min adresse for å logge inn på sec» og
+«pris på rigger kan du skrape fra nett», og til slutt «jobb videre helt til du
+har tallene du trenger og stoler på at de er riktige».
+
+**HVORFOR FELTET FINNES.** `kontekst_tilbudsfrys` måler frysen per SEGMENT. Men
+Frode handlet aldri råvaren, han handlet aksjene: Star Bulk gikk 4,7 ganger mens
+Kamsarmax-raten gikk 2,9. Feltet finner selskapene i de fryste segmentene og
+måler hvor billig hvert av dem er mot sine egne eiendeler.
+
+**DET VIKTIGSTE TALLET, og det er en verifisert transaksjon:** Deep Value
+Driller, et syvendegenerasjons boreskip fra 2014, er solgt til Eldorado Drilling
+for **300 millioner dollar**, mot nybygganslag på 600 til over 1 000. Altså
+**0,30 til 0,50 av ny kapasitet, mot tørrbulks 0,78 i 2020**, og med fem års
+leveringstid mot to til tre for skip. Frysen i dypt vann er dypere og lengre enn
+den som ga Frode 4,7 ganger.
+
+**RESULTATET, tolv selskaper, alle forankret 30.09.2026:**
+
+| Tick | Segm | P/B | EV/PPE | PPE-del | Gjeldsdel |
+| --- | --- | --- | --- | --- | --- |
+| **RIG** | 100 | **0,63** | **0,94** | 0,81 | 0,55 |
+| SDRL | 100 | 0,99 | 1,11 | 0,81 | 0,28 |
+| BORR | 80 | 1,54 | 1,23 | 0,79 | 0,62 |
+| NBR | 82 | 2,29 | 1,48 | 0,65 | 0,73 |
+| NE | 100 | 1,56 | 1,67 | 0,77 | 0,30 |
+| HP | 82 | 1,64 | 2,11 | 0,57 | 0,49 |
+| PTEN | 82 | 1,36 | 2,43 | 0,47 | 0,36 |
+| TDW | 100 | 2,53 | 2,93 | 0,57 | 0,26 |
+
+Alcoa, Century, Weatherford og Oceaneering er merket AKTIVALETT og rangeres
+ikke, se feil 7. Transocean er eneste treff.
+
+**DE SJU FEILENE, i rekkefølge, fordi hver av dem ga tall som så riktige ut:**
+
+1. **Kurspersentil på aksjer.** Første forsøk målte kursen mot egen historikk,
+   som bordets A. Transocean og Nabors sto begge «97 prosent under topp», men
+   det er omvendte splitter og utvanning. Tidewater sto «96 prosent under topp»
+   samtidig som den hadde steget 15 ganger fra 2016. Forkastet helt.
+2. **Blandede perioder.** Transocean fikk dekning 1,07 av driftsmidler per
+   30.09.2026 og gjeld per **31.12.2016**, fordi koden tok siste verdi per felt.
+   Et forholdstall av tall fra to tiår er ikke et forholdstall.
+3. **Feil tag.** Borr fikk driftsmidler 2 millioner dollar mot en balanse på
+   3 700, og gearing 1 256, fordi `PropertyPlantAndEquipmentNet` fanget
+   kontorutstyr.
+4. **Manglende gjeld lest som null gjeld**, som ville fått et belånt selskap
+   til å se ubelånt ut. Nå nektes beregningen i stedet.
+5. **Tag-fallback stoppet ved første tag med data**, ikke den med ferskest.
+   Alcoa og Helmerich fører `StockholdersEquity` bare årlig og mistet derfor
+   pris mot bok helt.
+6. **Seks gjeldstagger som ikke betyr det samme.** Transocean fikk
+   `LongTermDebtAndCapitalLeaseObligations`, Nabors `LongTermDebtNoncurrent`,
+   Century `DebtLongtermAndShorttermCombinedAmount`. Weatherford kom ut
+   tilsynelatende gjeldfritt, gearing 0,05, fordi tagen utelot kortsiktig gjeld.
+   Nå regnes forpliktelser som eiendeler minus egenkapital, en
+   regnskapsidentitet, for alle. Kryssjekket mot tagen: fem av seks stemmer på
+   0,00 prosent.
+7. **EV mot driftsmidler er ikke sammenlignbart mellom aktivatunge og
+   aktivalette selskaper.** Oceaneering kom ut på 9,41 og Weatherford 7,21, men
+   de er ikke dyre, de eier bare få eiendeler, 0,16 og 0,22 av balansen mot
+   borernes 0,77 til 0,81. Merkes nå i stedet for å rangeres.
+
+Og en åttende, i min egen kontroll: avviket mellom tagget og avledet
+forpliktelse ble først målt som **største avvik over hele historikken**, og
+rapporterte 196 prosent for Weatherford fra et gammelt restruktureringsår selv
+om dagens tall stemmer. Et kontrolltall som måler feil sted er verre enn ingen
+kontroll, fordi det sår tvil om riktige tall. Måles nå på forankringsdatoen.
+
+**SEC-KONTAKTEN SKRIVES ALDRI INN.** Personvernhooken blokkerer kommandoer som
+inneholder adressen, og peker selv på løsningen. Feltet leser `SEC_KONTAKT` fra
+miljøet, ellers `SEC_UA` i `tilbud_b.py`, som er prosjektets egen.
+`data.sec.gov` godtar generisk klientnavn, men `www.sec.gov` gjør det ikke.
+
+**KONTROLLER:** `ast.parse` på begge filer. Transocean kontrollregnet for hånd:
+1 117 millioner aksjer, EV 11 454, EV/PPE 0,94, alle datoer 30.09.2026.
+`krav_marked('aksjefrys', …)` godkjenner filen og avviser et tall uten
+forankring, prøvd begge veier. `tidskontroll.py --uten-nett`: 0 feil, og null
+tidsmønstre i begge nye filer.
+
+**SVAKHETEN SOM STÅR IGJEN:** bokført verdi er ikke gjenanskaffelse. Derfor står
+transaksjonene øverst i feltet, hentet for hånd og dateret, og de oppdateres
+ikke av seg selv. Nabors er merket `forpliktelser_usikre`, 17 prosent avvik
+etter at minoritetene i samarbeidet med Saudi Aramco er tatt med.
+
+Filer: `kontekst_aksjefrys.py` (ny), `dashbord/bygg.py`.
+**For Cowork: rutinen må kjøre `py -X utf8 kontekst_aksjefrys.py` etter
+`kontekst_tilbudsfrys.py` og før `dashbord/bygg.py`. Feltet leser segmentfrysen
+fra `marked/tilbudsfrys.json`, så rekkefølgen betyr noe.**
+
 ### 26.12.2026 02:45, Claude Code (Syklusbord-økten)
 
 **DETRENDERT PRISFOT LAGT INN I TILBUDSFRYS, OG DEN SNUDDE SVARET.** Frodes

@@ -50,7 +50,7 @@ SKIP = ("ship_vlcc", "ship_suezmax", "ship_aframax", "ship_kamsarmax",
 # vilje IKKE her, se toppen av fila.
 MARKED = ("vix", "dollar", "endringer", "helse", "gass_b", "laks_biomasse",
           "regime", "uran_kontrakt", "handel", "indekser_d", "tilstand",
-          "volpersentil", "tilbudsfrys")
+          "volpersentil", "tilbudsfrys", "aksjefrys")
 # tilstand (23.12.2026, Frodes bestilling «Legg inn tilstandsindikatoren oeverst
 # i dashbordet som kontekstfelt»): hvilket bein S&P, Oslo og gull staar i, paa to
 # skalaer, fra kontekst_tilstand.py. Kontekst, ikke en skaar og ikke et signal.
@@ -69,6 +69,12 @@ MARKED = ("vix", "dollar", "endringer", "helse", "gass_b", "laks_biomasse",
 # kontekst_tilbudsfrys.py. To foetter, og begge maa staa over 60. Kontekst, ikke
 # en skaar og ikke et signal. Ankrene i feltet er toerrbulk 2020 og tank 2022,
 # altsaa slik moensteret saa ut da det betalte.
+# aksjefrys (26.12.2026, Frodes bestilling «Bygg aksjefeltet»): aksjebeinet i
+# tilbudsfrysen, fra kontekst_aksjefrys.py. Hvilke selskaper staar i et fryst
+# segment OG prises under sine egne eiendeler, maalt som EV mot driftsmidler
+# med ETT tall-sett per selskap fra samme regnskap. Kontekst, ikke en skaar og
+# ikke et signal. Feltet merker selv de aktivalette selskapene, der EV mot
+# driftsmidler ikke kan sammenlignes med et riggselskaps.
 FORBUDT = ("alu_tilbud",)
 # Felt som skal baeres videre hvis de faller bort (rutinens punkt 5).
 BEVAR_TOPP = ("ettersp", "cot", "trend", "rate", "rigg_b", "instrumenter")
@@ -167,7 +173,7 @@ def krav_marked(mid, d, idag, idag_idx):
     datokrav = {"gass_b": ("endring_12m_logpst",), "laks_biomasse": ("dB",),
                 "regime": (), "uran_kontrakt": ("kontrakt", "spot"), "handel": (),
                 "indekser_d": (), "tilstand": (), "volpersentil": (),
-                "tilbudsfrys": ()}
+                "tilbudsfrys": (), "aksjefrys": ()}
     if mid in datokrav:
         for f in datokrav[mid]:
             if not _tall(d.get(f)):
@@ -208,6 +214,16 @@ def krav_marked(mid, d, idag, idag_idx):
             for x in rr:
                 if not _tall(x.get("persentil")):
                     return f"{x.get('navn')} mangler persentil"
+        if mid == "aksjefrys":
+            rr = d.get("rader")
+            if not (isinstance(rr, list) and len(rr) >= 8):
+                return "rader mangler eller har under 8 linjer"
+            for x in rr:
+                if not x.get("ticker"):
+                    return "en linje mangler ticker"
+                # Et tall uten forankring er et tall fra blandede perioder.
+                if x.get("ev_ppe") is not None and not x.get("forankret_paa"):
+                    return f"{x.get('ticker')} har ev_ppe uten forankret_paa"
         if mid == "tilbudsfrys":
             rr = d.get("rader")
             if not (isinstance(rr, list) and len(rr) >= 8):
@@ -222,7 +238,8 @@ def krav_marked(mid, d, idag, idag_idx):
                     return f"{x.get('navn')} har ukjent tilstand {x.get('tilstand')!r}"
         # kontekst_tilstand, volpersentil, tilbudsfrys og handel stempler med
         # «oppdatert», de andre med «laget».
-        STEMPEL_OPPDATERT = ("handel", "tilstand", "volpersentil", "tilbudsfrys")
+        STEMPEL_OPPDATERT = ("handel", "tilstand", "volpersentil", "tilbudsfrys",
+                             "aksjefrys")
         stempel = d.get("oppdatert") if mid in STEMPEL_OPPDATERT else d.get("laget")
         navn = "oppdatert" if mid in STEMPEL_OPPDATERT else "laget"
         if str(stempel or "")[:10] != idag_idx:
