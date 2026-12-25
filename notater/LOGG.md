@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 25.12.2026 17:25.
+Sist oppdatert 25.12.2026 18:05.
 
 - **CHALLENGER FOR INDEKSENES D OG NY GRAF I DASHBORDET, 15.12.2026.**
   (Frodes bestillinger: «Lag en Challenger for D med 24 måneders holdetid»
@@ -1008,7 +1008,7 @@ For Cowork: ingenting å gjøre. Indikatoren er ikke koblet til ukentlig kjørin
 eller dashbordet; Frode avgjør om den skal dit.
 
 ---
-### 25.12.2026 17:25, Claude Code (Syklusbord-økten)
+### 25.12.2026 18:05, Claude Code (Syklusbord-økten)
 
 **VOLATILITETSFELTET SKILLER NÅ «MÅLT IKKE VEDVARENDE» FRA «UKJENT», OG EN
 UTBYTTESONDE ER STARTET.** Frodes spørsmål: «Forklar meg enkelt hvorfor feks
@@ -1054,16 +1054,62 @@ hvilken dag som lå nærmest 1,0, ikke om dag 0 faktisk er forenlig med 1,0.
 Også verdt å merke: 2025 ga 0,32 % og 2026 ga 0,13 %, de to årene med flest
 hendelser.
 
-En diagnose av rho-fordelingen kjører, for å se om den er todelt (en klynge
-nær 1 med riktige datoer og en nær 0 med gale). Frode har i tillegg bedt om at
-tilfeller der mer enn 15 % av verdien deles ut, fjernes. **Ingen konklusjon er
-gitt til Frode ennå, og sonden skal ikke brukes før datospørsmålet er avklart.**
+**RUNDE TO OG TRE, SVARET ER NEI.** Frodes filter («Fjern tilfeller hvor mer
+enn 15% av selskapets verdi utbetales som utbytte») er lagt inn som `MAKS_Y`.
+Det løste ikke datoproblemet, som ventet: Yara sto på 14,6 %, under grensen.
+
+**Runde to, `sonde_kjor_utbyttefangst2.py`, med strammet D1 og D2 skrevet før
+kjøring. Begge feilet:**
+
+| Kontroll | Krav før kjøring | Målt |
+| --- | --- | --- |
+| D1 median rho dag 0 | 0,70 til 1,15 | **0,49** |
+| D2 andel umulige | under 10 % | **13,0 %** |
+
+Og det avgjørende: **bare 27,2 % av hendelsene har sitt største enkeltdagsfall
+på dag 0.** 10,6 % ligger på dag −1, resten er spredt utover ±10 dager.
+Fordelingen av rho er flat, ikke todelt: 20,5 % har rho under −0,2, og bare
+21,9 % ligger i 0,8 til 1,2. Spredningen i rho **innad** i hvert papir er 0,74,
+altså er blandingen per hendelse. Yahoos utbyttedatoer for Oslo Børs er ikke
+pålitelige ex-datoer.
+
+**Runde tre, `sonde_kjor_utbyttefangst3.py`.** rho per papir viste at de
+største navnene har riktige data (EQNR 0,90 på 63 hendelser, DNB 0,85, TEL
+0,81), mens små og kvartalsbetalende ligger på 0,00 (AHTS, BWO, KCC, NORAM).
+Målingen ble kjørt på de 13 papirene med median rho mellom 0,70 og 1,15, 322
+hendelser. **Utvalget går IMOT hypotesen**, fordi R = y × (1 − rho): å velge
+høy rho er å velge lav R. K6 bestod formelt, netto +0,97 % per handel. Men
+nedbrytningen viser hvor det kommer fra:
+
+| Utvalg | n | Netto | 95 % bånd |
+| --- | --- | --- | --- |
+| Alt 2000 til 2026 | 322 | +0,97 % | +0,70 til +1,25 |
+| **Uten 2021 til 2024** | 231 | **+0,10 %** | −0,04 til +0,24 |
+| Bare 2021 til 2024 | 91 | +3,18 % | +2,50 til +3,91 |
+| **Bare 2025 og 2026** | 60 | **−0,19 %** | −0,50 til +0,17 |
+| Uten MPCC, HAUTO og 2021 til 2024 | 215 | +0,12 % | −0,02 til +0,27 |
+
+**Hele effekten ligger i 2021 til 2024**, altså shipping- og energiutbyttene i
+fraktboomen. I de 23 andre årene er den null, og i de to siste årene, som har
+den tetteste dataen, er den svakt negativ. EQNR, det best dekkede navnet med 63
+hendelser, gir +0,19 %, altså ingenting etter kostnader.
+
+**KONKLUSJON: strategien virker ikke på norske aksjer.** Det som så ut som en
+kant i runde én var dels en datafeil i ex-datoene, dels en enkeltepisode.
+Lærdommen for senere sonder: **datakontrollene må avgjøre før strategikriteriene
+måles.** Runde én målte strategien før den hadde slått fast at dataene var
+ekte, og bestod da alle fem kriterier på et grunnlag som ikke holdt.
+
+Skatt endrer ikke bildet: i Norge skattlegges utbytte og aksjegevinst med samme
+effektive sats, så et mottatt utbytte og et kurstap motvirker hverandre omtrent
+krone for krone for en privatperson utenfor ASK. Satsene bør kontrolleres.
 
 Filer: `kontekst_volpersentil.py`, `dashbord/index.html`,
-`sonde_kjor_utbyttefangst.py` (ny), `sonder/utbyttefangst.txt` (ny),
-`notater/LOGG.md`.
-**For Cowork: utbyttesonden er IKKE et resultat ennå. Den bestod sine egne krav,
-men kravene var for svake, og tallene bærer preg av en datafeil i ex-datoene.**
+`sonde_kjor_utbyttefangst.py`, `sonde_kjor_utbyttefangst2.py`,
+`sonde_kjor_utbyttefangst3.py` (alle nye), `sonder/utbyttefangst*.txt`,
+`sonder_ferdige.txt`, `notater/LOGG.md`.
+**For Cowork: utbyttefangst er avvist. Ingenting fra runde én skal brukes.
+Trengs det en ny runde, må ex-datoene komme fra en uavhengig kilde, ikke Yahoo.**
 
 ---
 

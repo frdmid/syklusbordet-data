@@ -1,0 +1,82 @@
+SONDE: UTBYTTEFANGST DER DATOENE FAKTISK ER EX-DATOER
+Kriteriet K6 staar oeverst i filen, skrevet foer kjoering.
+Utvalget gaar IMOT hypotesen, fordi R = y * (1 - rho).
+
+1. UTVALG
+
+   43 papirer med minst 8 hendelser
+   13 har median rho mellom 0.7 og 1.15: datoene oppfoerer seg som ex-datoer
+   322 hendelser, 27 aar (2000 til 2026)
+
+   papir           n  median rho
+   EQNR.OL        63        0.90
+   TEL.OL         38        0.81
+   AKER.OL        28        0.75
+   ORK.OL         28        0.84
+   YAR.OL         25        0.78
+   DNB.OL         22        0.85
+   MPCC.OL        22        0.79
+   GJF.OL         20        0.82
+   HAUTO.OL       17        0.81
+   STB.OL         17        0.81
+   SALM.OL        17        0.85
+   ODL.OL         15        0.72
+   PLSV.OL        10        0.86
+
+
+2. MAALINGEN
+
+   Median rho:                 0.81  (kursen faller 81 % av utbyttet)
+   Snitt utbytteprosent y:     3.70 %
+   Snitt R = y * (1 - rho):    1.301 %
+   Median R:                   0.611 %
+   Papirenes vanlige natt:     0.130 %
+   R minus vanlig natt:        1.171 %
+   Null, 2000 trekk:            95 % terskel 0.112 %, baand -0.141 til 0.135
+
+   Kostnad 0.20 % tur-retur
+   NETTO per handel:           0.971 %   (95 % 0.700 til 1.248)
+   Andel positive:             62.1 %
+
+3. PER AAR (minst 5 hendelser)
+
+   2004    5 hendelser    -0.06 %
+   2005    7 hendelser    -0.69 %
+   2006    7 hendelser     0.28 %
+   2007    6 hendelser     0.42 %
+   2008    8 hendelser     0.81 %
+   2009    5 hendelser     0.54 %
+   2010    7 hendelser     1.26 %
+   2011   10 hendelser     0.37 %
+   2012    7 hendelser     0.10 %
+   2013    7 hendelser    -0.22 %
+   2014   12 hendelser    -0.39 %
+   2015   12 hendelser    -0.27 %
+   2016   13 hendelser     0.12 %
+   2017   14 hendelser     0.34 %
+   2018   14 hendelser     0.15 %
+   2019   13 hendelser     0.20 %
+   2020   13 hendelser     0.59 %
+   2021   18 hendelser     2.23 %
+   2022   22 hendelser     3.16 %
+   2023   25 hendelser     4.31 %
+   2024   26 hendelser     2.79 %
+   2025   30 hendelser     0.09 %
+   2026   30 hendelser    -0.46 %
+
+   Positive aar: 74 % (17 av 23)
+
+
+4. DOMMEN, MOT K6 SKREVET FOER KJOERING
+
+   positiv etter kostnad:        JA
+   over nullbaandet:             JA
+   nedre 95 % over null:         JA
+   minst 60 % positive aar:      JA
+
+   K6: BESTOD
+
+   Svaret er: bare paa de stoerste navnene, og bare saa tynt som
+   tallet sier, 0.97 % per handel foer skatt.
+
+   Tallene fra runde én skal uansett aldri brukes.

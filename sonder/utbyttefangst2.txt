@@ -1,0 +1,101 @@
+SONDE: UTBYTTEFANGST PAA NORSKE AKSJER, RUNDE TO
+Kriteriene staar oeverst i filen, skrevet foer kjoering.
+Frodes filter: hendelser med utbytte over 15 % av kursen er ute.
+
+1. DATA
+
+   Euronext-listen: 286 papirer, henter ...
+      150 av 286, 90 med utbytte
+      225 av 286, 135 med utbytte
+   183 papirer hentet og lagret
+   183 papirer med utbytte, 74 med ekte aapningskurs (over 80 % av dagene)
+
+
+2. D1 (STRAMMET): LIGGER FALLET PAA YAHOOS DATO, OG ER DET STORT NOK?
+
+   forskyvning         n   median rho   snitt |gap|
+   dag -1           1256        -0.07         0.93 %
+   dag 0            1256         0.49         2.10 %
+   dag +1           1253        -0.04         1.00 %
+
+   Median rho paa dag 0, med Frodes filter: 0.49
+   Kravet skrevet foer kjoering:            0.70 til 1.15
+   D1: FEILET
+
+
+3. D2: HVOR MANGE HENDELSER ER FYSISK UMULIGE?
+
+   Utbytte over 3 % av kursen:              463 hendelser
+   ... av dem med nattbevegelse under 0,5 %: 60 = 13.0 %
+   Kravet skrevet foer kjoering:             under 10 %
+   D2: FEILET
+
+
+4. FORDELINGEN AV rho: ÉN KLYNGE ELLER TO?
+
+   rho                              n   andel
+   under -0,2                     257   20.5 %
+   -0,2 til 0,2 (intet fall)      235   18.7 %
+   0,2 til 0,5                    140   11.1 %
+   0,5 til 0,8                    202   16.1 %
+   0,8 til 1,2 (som teorien)      275   21.9 %
+   over 1,2                       138   11.0 %
+
+
+5. HVOR LIGGER DET STOERSTE FALLET I VINDUET?
+
+   dag          n   andel   (0 = Yahoos dato er riktig)
+   -10         41    3.3 %
+   -8          46    3.7 %
+   -7          49    3.9 %
+   -5          60    4.8 %
+   -4          40    3.2 %
+   -3          43    3.4 %
+   -2          43    3.4 %
+   -1         133   10.6 %
+   0          342   27.2 %
+   +1          41    3.3 %
+   +2          53    4.2 %
+   +3          33    2.6 %
+   +5          45    3.6 %
+   +6          41    3.3 %
+   +7          38    3.0 %
+   +8          41    3.3 %
+
+   Paa dag 0: 27.2 %
+
+
+6. rho PER PAPIR: ER BLANDINGEN MELLOM ELLER INNAD I PAPIRER?
+
+   43 papirer med minst 8 hendelser
+   Papirer med median rho under 0,3:  11
+   ... mellom 0,3 og 0,7:             18
+   ... over 0,7 (som teorien):        14
+   Median spredning INNAD i papirer:  0.74
+   Er spredningen innad stor, er blandingen per hendelse, ikke per papir,
+   og da kan ingen utvelgelse av «gode» papirer redde sonden.
+
+   papir           n  median rho
+   OKEA.OL         8       -0.27
+   AHTS.OL        72       -0.18
+   HSHP.OL        35       -0.00
+   BWO.OL         45       -0.00
+   KCC.OL         31       -0.00
+   NORAM.OL       49       -0.00
+   ...
+   DNB.OL         22        0.85
+   PLSV.OL        10        0.86
+   EQNR.OL        63        0.90
+   TOM.OL         27        2.00
+
+
+7. DOMMEN, MOT BESLUTNINGSREGELEN SKREVET FOER KJOERING
+
+   D1 FEILET, D2 FEILET.
+   Beslutningsregelen sier at dette er en DATAFEIL og ikke et resultat.
+   Strategien er IKKE maalt, og tallene fra runde én skal ikke brukes.
+   Det som trengs er ex-datoer fra en uavhengig kilde, ikke Yahoos.
+
+   Til opplysning, og dette er ALTSAA IKKE ET RESULTAT:
+      snitt R med Frodes filter: 1.571 % paa 1256 hendelser
+      median rho:                0.49

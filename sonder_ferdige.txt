@@ -148,3 +148,6 @@ sonde_kjor_observabler
 sonde_kjor_volregime_storrelse
 sonde_kjor_volinngang
 sonde_kjor_volinngang2
+sonde_kjor_utbyttefangst
+sonde_kjor_utbyttefangst2
+sonde_kjor_utbyttefangst3
