@@ -1,7 +1,7 @@
 Ukentlig oppdatering av Syklusbordet. Kjør dette selv, uten å stille spørsmål. Svar på norsk.
 
 BAKGRUNN
-Syklusbordet er et dashbord som følger hvor lavt hvert sykliske segment ligger mot sin egen realprishistorikk. Det er publisert som artifact på https://claude.ai/artifact/5fSPzKWdZhhV1vWB6DNZbF og leser dataene sine fra sin egen database (samlingen "segments", ett dokument per segment, dokument-id = segmentets id, og samlingen "marked" med dokumentene "vix", "dollar", "endringer", "helse", "gass_b", "laks_biomasse", "regime", "uran_kontrakt" og "handel").
+Syklusbordet er et dashbord som følger hvor lavt hvert sykliske segment ligger mot sin egen realprishistorikk. Det er publisert som artifact på https://claude.ai/artifact/5fSPzKWdZhhV1vWB6DNZbF og leser dataene sine fra sin egen database (samlingen "segments", ett dokument per segment, dokument-id = segmentets id, og samlingen "marked" med dokumentene "vix", "dollar", "endringer", "helse", "gass_b", "laks_biomasse", "regime", "uran_kontrakt", "handel", "indekser_d", "tilstand", "volpersentil", "tilbudsfrys" og "aksjefrys").
 
 Dataene produseres av en GitHub Actions-arbeidsflyt i det offentlige repoet frdmid/syklusbordet-data, som kjører natt til onsdag. Jobben din er kun å flytte dem fra repoet inn i databasen. Du skal IKKE publisere siden på nytt: siden leser databasen ved innlasting, så en databaseskriving er nok.
 
@@ -48,14 +48,14 @@ SLIK GJØR DU DET
 
    UNNGÅ DOBBEL OPPFØRING. Før du skriver til ukeloggen, les dokumentet og se om det alt finnes en oppføring for denne uken, altså en med samme dato som "laget" i data.json. Finnes den, skriv ingenting til loggen, gi én linje i rapporten om at uken alt er ført, og avslutt. Dette er det som hindrer at forsøket kl. 13:15 fører uken en gang til.
 
-4. LES DATABASEN. ArtifactData, action "list", collection "segments", og så collection "marked", begge med out_dir så innholdet havner i filer og ikke i konteksten. Versjonsnummeret for hvert dokument står i svaret fra "list", ikke nødvendigvis inne i filene: noter det derfra, du trenger det i punkt 6. Et dokument som ikke finnes fra før skrives uten if_version. Blir out_dir avvist der du kjører, bruk en annen mappe; får du den ikke til, les uten out_dir, men da bare marked (de ni er små) og hent versjonene for segmentene med "list" uten å gjengi innholdet.
+4. LES DATABASEN. ArtifactData, action "list", collection "segments", og så collection "marked", begge med out_dir så innholdet havner i filer og ikke i konteksten. Versjonsnummeret for hvert dokument står i svaret fra "list", ikke nødvendigvis inne i filene: noter det derfra, du trenger det i punkt 6. Et dokument som ikke finnes fra før skrives uten if_version. Blir out_dir avvist der du kjører, bruk en annen mappe; får du den ikke til, les uten out_dir, men da bare marked (de fjorten er små) og hent versjonene for segmentene med "list" uten å gjengi innholdet.
 
 5. KONTROLLER AT INGENTING MISTER INNHOLD. For hvert dokument i data.json: har dokumentet i databasen felter på toppnivå som fila mangler, skal du legge de gamle verdiene inn i fila før du skriver, og si i rapporten hvilket dokument og hvilke felter det gjaldt. Det skal normalt ikke skje: `bevar()` i bygg.py gjør den samme jobben mot forrige ukes fil, og 18.11.2026 var feltene like i alle 35 dokumentene. Skjer det likevel, betyr det at databasen har noe arbeidsflyten ikke lenger skriver, og det skal ikke forsvinne i stillhet.
 
    Les også feltene "avvist" og "bevart" i data.json. De er bygg.py sin egen rapport: "avvist" er dokumentene som ikke besto kravene og derfor ikke ligger i fila (dokumentet i databasen blir stående urørt), "bevart" er feltene bygg.py måtte legge tilbake. Begge skal med i rapporten med dokument og grunn. Et tomt "avvist" er det normale.
 
 6. SKRIV. Lag én fil per dokument med innholdet fra data.json: segmentene fra "segments" (dokument-id = nøkkelen) og markedspostene fra "marked" (dokument-id = nøkkelen). Skriv dem med ArtifactData, action "batch", med op "set", collection "segments" eller "marked", doc_id, file_path = filen, og if_version = versjonen du leste i punkt 4.
-   - hold hver batch under rundt 700 kB til sammen; 26 segmenter og ni markedsposter blir to batcher
+   - hold hver batch under rundt 700 kB til sammen; 26 segmenter og fjorten markedsposter blir to batcher
    - rør ALDRI marked/alu_tilbud. Det oppdateres for hånd av Cowork fra tall som ikke ligger i repoet. Nevn det ikke i rapporten.
    - feiler en batch på versjonskonflikt, les dokumentene på nytt og prøv én gang til. Feiler den igjen, si det og la være.
    - databasen skriver 85.0 som 85. Det er bare tallformat og ikke en endring.
@@ -63,6 +63,8 @@ SLIK GJØR DU DET
 7. KONTROLLER ETTERPÅ. Les marked/endringer med "get" på nytt. uke.ny_dato skal nå være lik "ny_dato" i data.json. Er den ikke det, si det tydelig i rapporten: da er ikke ukens tall på bordet.
 
 8. Rapporter kort, på norsk, i denne formen. Samme rapport føres også i prosjektdokumentet, se punkt 9. Alle tallene står i data.json: segmentene under "segments".<id>, markedspostene under "marked".<id>. Loggen står i index.json.
+
+   FJORTEN MARKEDSPOSTER, IKKE NI (oppdatert 26.12.2026). Fem er kommet til siden denne teksten ble skrevet: "indekser_d" (15.12), "tilstand" (23.12), "volpersentil" (25.12), "tilbudsfrys" og "aksjefrys" (26.12). De bygges i kjeden i shadow_challenger.py, ikke i GitHub-arbeidsflyten, og rekkefølgen der betyr noe: kontekst_tilbudsfrys MÅ gå før kontekst_aksjefrys, som leser tilbudsfrys.json, og begge før dashbord/bygg. Står en av dem i "avvist", si hvilken og hvorfor; feltet bæres da videre fra forrige uke.
    - "laget" i data.json, "index_oppdatert" regnet om til norsk tid, og hvor mange dokumenter som ble skrevet, eller at tallene alt lå der
    - endringer siden forrige uke: forrige og ny dato (marked.endringer.uke.forrige_dato og uke.ny_dato), alle skifter (uke.skifter) og de tre største endringene (uke.topp) med gammelt tall, nytt tall og endring i prosent
    - datahelse: regn status for radene i marked.helse etter regelen i toppen av helse.py i repoet (automatiske: grønn til slutten av neste periode pluss etterslep pluss 3 dager, gul til pluss 7, rød over; manuelle: rød når dagens dato er etter "grense"; rader med "status" beholder den). List de gule og røde med navn og siste observasjon, eller skriv at alle er grønne

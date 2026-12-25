@@ -376,3 +376,23 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+def kjor(lager, note=print):
+    """Kalt fra kjeden i shadow_challenger. MAA gaa FOER kontekst_aksjefrys,
+    som leser denne filen, og foer dashbord/bygg."""
+    try:
+        d = bygg()
+        if not d.get("rader"):
+            note("   kontekst tilbudsfrys.json: ingen rader, ikke skrevet")
+            return
+        tekst = json.dumps(d, ensure_ascii=False, indent=1) + "\n"
+        t, sha = lager.les("tilbudsfrys.json")
+        if t is None:
+            lager.opprett("tilbudsfrys.json", tekst)
+        elif t != tekst:
+            lager.erstatt("tilbudsfrys.json", tekst, sha)
+        note(f"   kontekst tilbudsfrys.json: skrevet, {len(d['rader'])} segmenter, "
+             f"{d.get('antall_traff')} med begge foetter")
+    except Exception as e:                                        # noqa: BLE001
+        note(f"   kontekst tilbudsfrys.json feilet: {type(e).__name__}: {str(e)[:80]}")

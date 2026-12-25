@@ -344,12 +344,54 @@ def _paa_dato(serie, dato, maks_dager=MAKS_SPREK_DAGER):
     return (beste if beste else (None, None))
 
 
+# En kurs eldre enn dette er ikke dagens kurs. Vakt satt 26.12.2026, etter at
+# Valaris sto med 78,14 dollar i feltet 24 dager etter at papiret sluttet aa
+# handles: Transocean fullfoerte oppkjoepet 1. desember, og Valaris leverte Form
+# 15-12G den 11. Feltet leste en frossen sluttkurs som om den var dagens, og
+# rangerte selskapet paa fjerdeplass. Samme feilklasse som de blandede
+# regnskapsperiodene: et tall som ser ferskt ut uten aa vaere det.
+MAKS_KURSALDER_DAGER = 5
+
+# Kjente forbehold per selskap, med dato. Hentet for haand, oppdateres ikke selv.
+# Dette fanger det vakten ikke kan: en selskapshendelse mellom balansedagen og i
+# dag gjoer teller og nevner til to forskjellige selskaper, og ingen enkelttag
+# hos SEC roeper det.
+MERKNADER = {
+    "RIG": {
+        "satt": "2026-12-26",
+        "tekst": (
+            "MIDT I EN FUSJON. Transocean fullfoerte oppkjoepet av Valaris 1. "
+            "desember 2026, byttforhold 15,235 Transocean-aksjer per "
+            "Valaris-aksje, og Valaris-eierne fikk 47 prosent av det samlede "
+            "selskapet. Balansen i feltet er per 30.09.2026 og er Transocean "
+            "ALENE: den mangler Valaris sine rigger. Aksjetallet 1 116 921 983 "
+            "er fra forsiden av tredjekvartalsrapporten levert 03.11.2026, "
+            "altsaa ogsaa foer closing, mens kursen er etter. Teller og nevner "
+            "er derfor to forskjellige selskaper, og EV mot driftsmidler paa "
+            "0,94 kan ikke etterproeves foer selskapet leverer en balanse etter "
+            "fusjonen, ventelig aarsrapporten i februar 2027."),
+        "ekstern_kontroll": (
+            "Evercore regnet i fusjonsdokumentet implisitt egenkapitalverdi per "
+            "Transocean-aksje til 4,25 til 5,39 dollar paa EV mot 2026-EBITDA og "
+            "3,18 til 4,21 paa 2027. Kursen 4,78 ligger INNE i det foerste "
+            "spennet og OVER det andre. Paa inntjening er aksjen altsaa ikke "
+            "billig, selv om den er billig mot bokfoerte driftsmidler. De to "
+            "maalene er uenige, og det skal staa."),
+    },
+}
+
+
 def _kurs(sym, idag):
     u = (f"https://query1.finance.yahoo.com/v8/finance/chart/{sym}"
          f"?range=5d&interval=1d")
     d = _hent(u, "Mozilla/5.0", 25)
     m = d["chart"]["result"][0]["meta"]
-    return m.get("regularMarketPrice"), m.get("currency")
+    alder = None
+    t = m.get("regularMarketTime")
+    if t:
+        sist = dt.datetime.fromtimestamp(t, dt.timezone.utc)
+        alder = (dt.datetime.now(dt.timezone.utc) - sist).days
+    return m.get("regularMarketPrice"), m.get("currency"), alder
 
 
 # NIVAAENE. Reglene staar her, og rekkefoelgen UTLEDES av maalte tall, saa
@@ -455,7 +497,11 @@ def _rerating(sym):
     if len(etter) < 24:
         # Valaris har bare seks maaneder hos Yahoo, trolig fordi papiret ble
         # byttet ved reorganiseringen. Da sies det, i stedet for aa regne.
-        return {"mangler": f"bare {len(etter)} maanedsbarer siden {BUNN_FRA_AAR}"}
+        # EGEN noekkel, ikke «mangler». Foerste versjon brukte «mangler», og
+        # rad.update overskrev da avnoteringsmeldingen for Valaris, saa feltet
+        # sa «bare 6 maanedsbarer» i stedet for «kursen er 24 dager gammel».
+        # Den viktigste beskjeden forsvant bak den minst viktige.
+        return {"rerating_mangler": f"bare {len(etter)} maanedsbarer siden {BUNN_FRA_AAR}"}
     bts, bunn = min(etter, key=lambda x: x[1])
     kurs = etter[-1][1]
     return {"bunn": round(bunn, 2),
@@ -485,23 +531,38 @@ def _forhold(seg):
             "hentet": TRANSAKSJONER["hentet"]}
 
 
-def bygg(note=print):
+def _segfrys(raa, note):
+    """Segmentenes tilbudsfryse, fra det feltet som alt maaler den."""
+    segfrys = {}
+    if not raa:
+        note("ADVARSEL: tilbudsfrys mangler, segmentfrysen blir tom. "
+             "kontekst_tilbudsfrys MAA kjoere foer denne.")
+        return segfrys
+    for r in raa.get("rader", []):
+        segfrys[r["id"]] = {"fryst": r.get("fryst"), "billig": r.get("billig"),
+                            "tilstand": r.get("tilstand"), "navn": r.get("navn")}
+    return segfrys
+
+
+def bygg(note=print, frys_raa=None, tillat_lokal=True):
     ua = _kontakt()
     note(f"SEC-klient: {ua.split()[0]} (kontakt lest, ikke skrevet inn)")
     idag = dt.datetime.now(OSLO).date()
 
-    # Segmentenes tilbudsfryse, fra det feltet som alt maaler den.
-    frys_sti = os.path.join(ROT, "marked", "tilbudsfrys.json")
-    segfrys = {}
-    if os.path.exists(frys_sti):
-        with open(frys_sti, encoding="utf-8") as f:
-            for r in json.load(f)["rader"]:
-                segfrys[r["id"]] = {"fryst": r.get("fryst"),
-                                    "billig": r.get("billig"),
-                                    "tilstand": r.get("tilstand"),
-                                    "navn": r.get("navn")}
-    else:
-        note("ADVARSEL: marked/tilbudsfrys.json mangler, segmentfrysen blir tom")
+    # Kjeden sender frysen inn fra lageret; kjoeres filen for haand, leses den
+    # lokalt. Begge veier maa virke, ellers kan feltet ikke proeves utenfor
+    # kjeden, og det var slik begge feilene i dag ble funnet.
+    # tillat_lokal er False naar kjeden kaller. Uten den falt feltet tilbake paa
+    # den lokale marked/tilbudsfrys.json da lageret ikke hadde filen, og leste da
+    # en kanskje gammel frys som om den var ukens. Motproeven 26.12.2026 viste
+    # nettopp det: frysen sto full selv med tomt lager. Samme feilklasse som de
+    # blandede regnskapsperiodene, saa fallbacket er stengt i kjeden.
+    if frys_raa is None and tillat_lokal:
+        frys_sti = os.path.join(ROT, "marked", "tilbudsfrys.json")
+        if os.path.exists(frys_sti):
+            with open(frys_sti, encoding="utf-8") as f:
+                frys_raa = json.load(f)
+    segfrys = _segfrys(frys_raa, note)
 
     # CIK-oppslaget. www.sec.gov godtar bare prosjektets egen kontakt.
     try:
@@ -618,9 +679,28 @@ def bygg(note=print):
             tall["aksjer"] = None
 
         try:
-            kurs, valuta = _kurs(tic, idag)
+            kurs, valuta, kursalder = _kurs(tic, idag)
         except Exception:
-            kurs, valuta = None, None
+            kurs, valuta, kursalder = None, None, None
+        rad["kursalder_dager"] = kursalder
+        if tic in MERKNADER:
+            rad["merknad"] = MERKNADER[tic]
+        if kursalder is not None and kursalder > MAKS_KURSALDER_DAGER:
+            # Papiret handles ikke lenger. Se MAKS_KURSALDER_DAGER: dette er
+            # vakten som fanger et avnotert selskap, som Valaris etter at
+            # Transocean fullfoerte oppkjoepet 1. desember 2026. Tallene regnes
+            # ikke, for en frossen sluttkurs mot dagens balanse er meningsloest.
+            rad["kurs"] = kurs
+            rad["valuta"] = valuta
+            rad["regnskap_per"] = eldste
+            rad["mangler"] = (f"kursen er {kursalder} dager gammel, så papiret "
+                              f"handles trolig ikke lenger. Selskapet kan være "
+                              f"avnotert eller kjøpt opp")
+            rad["kurs_for_gammel"] = True
+            rad["tilstand"] = "ufullstendig"
+            rader.append(rad)
+            note(f"   {tic:<5} HOPPET OVER: kurs {kursalder} dager gammel")
+            continue
         rad.update({"kurs": kurs, "valuta": valuta, "regnskap_per": eldste})
         if eldste:
             alder = (idag - dt.date.fromisoformat(eldste)).days
@@ -800,7 +880,8 @@ def bygg(note=print):
                     ("plass", "ticker", "navn", "virksomhet", "nivaa",
                      "nivaa_hvorfor", "ev_ppe", "pb", "gjeldsandel",
                      "x_fra_bunn", "bunn_mnd", "leveringstid_mnd", "skaar",
-                     "aktivalett", "bok_nullstilt", "forpliktelser_usikre")}
+                     "aktivalett", "bok_nullstilt", "forpliktelser_usikre",
+                     "merknad")}
                    for r in rader[:10]],
         "anker_toerrbulk": ANKER_TOERRBULK,
         "om": ("Feltet finner selskapene som sitter i segmentene "
@@ -868,3 +949,25 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+def kjor(lager, note=print):
+    """Kalt fra kjeden i shadow_challenger. MAA gaa etter kontekst_tilbudsfrys
+    og FOER dashbord/bygg, som tar aksjefrys.json med i data.json."""
+    try:
+        raa, _ = lager.les("tilbudsfrys.json")
+        d = bygg(note, frys_raa=json.loads(raa) if raa else None,
+                 tillat_lokal=False)
+        if not d.get("rader"):
+            note("   kontekst aksjefrys.json: ingen rader, ikke skrevet")
+            return
+        tekst = json.dumps(d, ensure_ascii=False, indent=1) + "\n"
+        t, sha = lager.les("aksjefrys.json")
+        if t is None:
+            lager.opprett("aksjefrys.json", tekst)
+        elif t != tekst:
+            lager.erstatt("aksjefrys.json", tekst, sha)
+        note(f"   kontekst aksjefrys.json: skrevet, {len(d['rader'])} selskaper, "
+             f"{len(d.get('utvalg') or [])} i utvalget")
+    except Exception as e:                                        # noqa: BLE001
+        note(f"   kontekst aksjefrys.json feilet: {type(e).__name__}: {str(e)[:80]}")

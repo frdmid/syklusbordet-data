@@ -326,7 +326,13 @@ def bygg(lager, naa=None, note=print):
               "laks_biomasse": "laks_biomasse.json", "regime": "regime.json",
               "uran_kontrakt": "uran_kontrakt.json", "handel": "handel.json",
               "indekser_d": "indekser_d.json", "tilstand": "tilstand.json",
-              "volpersentil": "volpersentil.json"}
+              "volpersentil": "volpersentil.json",
+              # Lagt til 26.12.2026. Manglet foerst, og da ville kilder[mid]
+              # gitt KeyError paa neste ukeskjoering, fordi id-ene var lagt i
+              # MARKED uten oppslag her. Fanget ved aa kjoere hele bygg(), ikke
+              # bare krav_marked, som var det eneste som var proevd.
+              "tilbudsfrys": "tilbudsfrys.json",
+              "aksjefrys": "aksjefrys.json"}
     for mid in MARKED:
         d = _les(lager, kilder[mid])
         grunn = "filen mangler" if d is None else krav_marked(mid, d, idag, idag_idx)

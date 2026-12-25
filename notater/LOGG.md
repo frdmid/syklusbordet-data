@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 26.12.2026 06:25.
+Sist oppdatert 26.12.2026 07:30.
 
 - **CHALLENGER FOR INDEKSENES D OG NY GRAF I DASHBORDET, 15.12.2026.**
   (Frodes bestillinger: «Lag en Challenger for D med 24 måneders holdetid»
@@ -1008,6 +1008,71 @@ For Cowork: ingenting å gjøre. Indikatoren er ikke koblet til ukentlig kjørin
 eller dashbordet; Frode avgjør om den skal dit.
 
 ---
+### 26.12.2026 07:30, Claude Code (Syklusbord-økten)
+
+**RUTINEN OPPDATERT, OG TO FEIL FUNNET SOM VILLE KNEKT UKESKJØRINGEN.** Frodes
+bestilling: «Oppdater rutinen», og underveis «sjekk dine tall opp mot offentlige
+artikler eller analyser».
+
+**FEIL 1, EN KRASJ JEG SELV INNFØRTE.** `kilder`-oppslaget i `dashbord/bygg.py`
+manglet `tilbudsfrys` og `aksjefrys`, selv om id-ene var lagt i `MARKED`. Da
+ville `kilder[mid]` gitt **KeyError** på neste ukeskjøring, og bordet fått ingen
+tall i det hele tatt. Jeg hadde bare prøvd `krav_marked` direkte, aldri hele
+`bygg()`. Rettet, og kontrollert at ingen id i MARKED står uten oppslag.
+
+**FEIL 2, ET STILLE FALLBACK PÅ GAMLE DATA.** `kjor` leser frysen fra lageret,
+men `bygg` falt tilbake på den lokale `marked/tilbudsfrys.json` når lageret ikke
+hadde den. Motprøven med tomt lager viste frysen **full** i stedet for tom.
+Samme feilklasse som de blandede regnskapsperiodene. Fallbacket er nå stengt i
+kjeden med `tillat_lokal=False`, og åpent bare for håndkjøring.
+
+**KJEDEN.** Ingen GitHub-arbeidsflyt kjører `dashbord/bygg.py` eller noen
+kontekstmodul; det gjør kjeden i `shadow_challenger.py`. Begge nye er lagt inn
+der med `kjor(lager, note)`:
+`... volpersentil -> tilbudsfrys -> aksjefrys -> handel -> ... -> dashbord/bygg`.
+Rekkefølgen er prøvd med et falskt lager, ikke antatt.
+
+**OG SÅ DET STORE FUNNET, fra kryssjekken mot offentlige kilder:**
+
+**Transocean fullførte oppkjøpet av Valaris 1. desember 2026.** Byttforhold
+15,235 Transocean-aksjer per Valaris-aksje, Valaris-eierne fikk 47 prosent.
+Bevisene i innleveringene: Valaris leverte **Form 15-12G 11.12**, altså
+avregistrering, og S-8 POS 01.12; Transocean leverte 8-K 01.12 og 8-A12G 02.12;
+Valaris sine Form 4-er klumper seg på 01.12.
+
+**Feltet mitt leste en frossen kurs som om den var dagens.** Valaris sto med
+78,14 dollar, **24 dager gammel**, og ble rangert på fjerdeplass blant ti. Ny
+vakt `MAKS_KURSALDER_DAGER = 5` kaster nå raden ut. Utvalget er ti uten Valaris.
+
+**OG TRANSOCEAN-TALLET KAN IKKE ETTERPRØVES NÅ.** Balansen er per 30.09.2026 og
+er Transocean alene, uten Valaris sine rigger. Aksjetallet 1 116 921 983 er fra
+forsiden av tredjekvartalsrapporten levert 03.11, altså også før closing, mens
+kursen er etter. Teller og nevner er to forskjellige selskaper. Kontrollert mot
+SEC: mitt aksjetall stemmer eksakt, og **det er nettopp problemet**. Står som
+`merknad` på raden. Ny balanse ventes i årsrapporten februar 2027.
+
+**DEN EKSTERNE KONTROLLEN FRODE BA OM, og den er uenig med feltet:** Evercore
+regnet i fusjonsdokumentet implisitt egenkapitalverdi per Transocean-aksje til
+**4,25 til 5,39 dollar** på EV mot 2026-EBITDA og **3,18 til 4,21** på 2027.
+Kursen 4,78 ligger **inne i** det første spennet og **over** det andre. På
+inntjening er aksjen altså ikke billig, selv om den er billig mot bokførte
+driftsmidler. De to målene er uenige, og det skal stå. Nettogjelden Evercore
+bruker, 4 807 millioner, er mindre enn mine 6 115, fordi de teller rentebærende
+gjeld og jeg teller alle forpliktelser. Det er to definisjoner, ikke et avvik.
+
+Også funnet: Transocean tok **3 036 millioner dollar i nedskrivning i 2025**, som
+forklarer fallet i driftsmidler fra 15 831 til 12 577. Boken er altså nedskrevet
+nylig også her, bare uten friskstart.
+
+**EN TREDJE, LITEN FEIL:** rerating-funksjonen skrev til nøkkelen `mangler` og
+overskrev avnoteringsmeldingen, så feltet sa «bare 6 månedsbarer» i stedet for
+«kursen er 24 dager gammel». Den viktigste beskjeden forsvant bak den minst
+viktige. Egen nøkkel nå.
+
+Filer: `kontekst_aksjefrys.py`, `kontekst_tilbudsfrys.py`, `shadow_challenger.py`,
+`dashbord/bygg.py`, `notater/onsdagsrutine_prompt_2026-11-18.txt`.
+**For Cowork: rutineteksten sier nå fjorten markedsposter, ikke ni.**
+
 ### 26.12.2026 06:25, Claude Code (Syklusbord-økten)
 
 **UTVALGET BYGGET INN I FELTET, UTLEDET OG IKKE VALGT.** Frodes bestilling:

@@ -157,8 +157,16 @@ def kjor(lager, rot, naa, note=print):
     # hver raavare er naa, maalt mot sin egen historikk. Den leser bare bordets
     # egen priser_mnd.csv og gjoer ingen nettkall, saa den kan ikke feile paa
     # henting. Maa gaa FOER dashbord/bygg, som tar volpersentil.json med.
+    # Fra 26.12.2026 ogsaa kontekst_tilbudsfrys og kontekst_aksjefrys (Frodes
+    # bestillinger «Den sammenhengen du fant her kan faa et eget felt» og «Bygg
+    # aksjefeltet»). REKKEFOELGEN MELLOM DEM BETYR NOE: aksjefrys leser
+    # tilbudsfrys.json for aa vite hvilke segmenter som er fryst, saa
+    # tilbudsfrys MAA gaa foerst. Begge FOER dashbord/bygg, som tar dem med i
+    # data.json. aksjefrys henter fra SEC og tar noen minutter; feiler den,
+    # baerer bygg forrige ukes felt videre som for de andre kontekstfilene.
     for navn in ("kontekst_laks", "kontekst_regime", "kontekst_uran", "kontekst_miners",
                  "kontekst_masse", "kontekst_tilstand", "kontekst_volpersentil",
+                 "kontekst_tilbudsfrys", "kontekst_aksjefrys",
                  "kontekst_handel",
                  "shadow_utfall", "miljo_logg", "dashbord/bygg", "ukerapport"):
         try:
