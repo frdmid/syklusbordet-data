@@ -63,6 +63,9 @@ import json
 import os
 import statistics as st
 import sys
+from zoneinfo import ZoneInfo
+
+OSLO = ZoneInfo("Europe/Oslo")
 
 ROT = os.path.dirname(os.path.abspath(__file__))
 
@@ -251,7 +254,8 @@ def main():
 
     sti = os.path.join(ROT, "sonder", "taalmodighet.json")
     with open(sti, "w", encoding="utf-8", newline="\n") as f:
-        json.dump({"laget": dt.datetime.now().strftime("%Y-%m-%d %H:%M"),
+        json.dump({"laget": dt.datetime.now(OSLO).strftime("%Y-%m-%d %H:%M"),
+                   "laget_tz": "Europe/Oslo",
                    "krav": {"k1": k1, "k2": k2, "k3": k3, "k4": k4, "k5": k5,
                             "bestaar": alle_ok},
                    "grupper": {k: {str(h): v[h] for h in HORISONTER}

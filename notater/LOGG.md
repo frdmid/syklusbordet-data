@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 26.12.2026 01:30.
+Sist oppdatert 26.12.2026 02:10.
 
 - **CHALLENGER FOR INDEKSENES D OG NY GRAF I DASHBORDET, 15.12.2026.**
   (Frodes bestillinger: «Lag en Challenger for D med 24 måneders holdetid»
@@ -1008,6 +1008,71 @@ For Cowork: ingenting å gjøre. Indikatoren er ikke koblet til ukentlig kjørin
 eller dashbordet; Frode avgjør om den skal dit.
 
 ---
+### 26.12.2026 02:10, Claude Code (Syklusbord-økten)
+
+**TILBUDSFRYS LAGT INN SOM KONTEKSTFELT I BORDET.** Frodes bestilling: «Legg
+inn som vakt», og deretter «et eget felt i syklusbordet som varsler når et
+shipping segment eller annen råvare beveger seg likt med mønsteret som ga
+avkastning på tørrbulk i 21 og tank i 22».
+
+**TO FØTTER, OG BEGGE MÅ STÅ OVER 60.** BILLIG: prisen eller raten lavt i sin
+egen historikk. FRYST: ingen bygger ny kapasitet. Begge tall går 0 til 100 der
+høyt betyr billig eller fryst, altså samme retning som bordets A, så feltet kan
+leses ved siden av A uten å snu fortegn.
+
+**TRE FAMILIER, SAMME TO FØTTER:**
+- **skip** fryst fra brukt femåring delt på nybygg (`shipping.json`, ukentlig
+  fra Fearnleys), billig fra ettårs timecharter mot egen historikk
+- **metall** fryst fra investeringer delt på avskrivninger, femårssnitt
+  (`b_capex.json`, samme tall som bordets B2), billig fra realprisens
+  utvidende persentil
+- **rigg** samme forhold for riggselskapene (`b_rigg.json`), billig fra
+  oljeservice-prisen
+
+**ANKRENE, altså slik mønsteret så ut da det betalte:** tørrbulk 2020 fryst 64
+billig 100, tank 2022 fryst 96 billig 92.
+
+**FØRSTE KJØRING, 13 linjer, INGEN TREFF:**
+
+| Linje | Råtall | Fryst | Billig | Tilstand |
+| --- | --- | --- | --- | --- |
+| Dypt vann (flytere) | 0,54 | **100** | 46 | fryst, men ikke billig |
+| Land | 0,75 | 82 | 46 | fryst, men ikke billig |
+| Grunt vann | 0,76 | 80 | 46 | fryst, men ikke billig |
+| Uran | 0,82 | 73 | 9 | fryst, men ikke billig |
+| Aluminium | 0,90 | 63 | 49 | fryst, men ikke billig |
+| Jernmalm | 1,78 | **0** | **85** | billig, men tilbudet svarer |
+| Suezmax | 1,61 | 0 | 4 | ingen av delene |
+| VLCC | 1,65 | 0 | 4 | ingen av delene |
+
+Jernmalm er billig NETTOPP fordi tilbudet svarer: 1,78 i capex mot
+avskrivninger er den høyeste i hele utvalget. Tank er speilbildet av 2022.
+Kamsarmax og Ultramax står «ufullstendig» fordi bulkratene i `shipping.json`
+slutter i 2023H1, og feltet nekter å kalle noe fryst uten fersk rate. Det er
+med vilje: VLCC i april 2020 hadde lavt forholdstall mens raten sto i 80 000
+dollar dagen, og falt 72 prosent.
+
+**EN EKTE TIDSFEIL FUNNET OG RETTET I MIN EGEN SONDE.** `tidskontroll.py` gikk
+fra 42 til 46 mulige tidsfeil etter gårsdagens arbeid. Søket viste at
+`sonde_kjor_taalmodighet.py` skrev tidsstempelet i resultatfilen med
+`dt.datetime.now()` uten tidssone, mot regel 5 i tid-i-finans. Rettet til
+`dt.datetime.now(OSLO)` med `laget_tz`, sonden kjørt på nytt, og tallet gikk
+til 45. De 45 som står igjen, er 18 eldre sonder, ingen av dem produksjon.
+Feltet og `dashbord/bygg.py` har null treff.
+
+**KONTROLLER:** `ast.parse` på begge filer OK. `krav_marked('tilbudsfrys', …)`
+godkjenner filen, og avviser både ukjent tilstand og under 8 linjer, prøvd
+begge veier. `tidskontroll.py --uten-nett`: ADVARSEL, 29 bestått, 0 feil, bare
+den kjente advarselen.
+
+Filer: `kontekst_tilbudsfrys.py` (ny), `dashbord/bygg.py` (MARKED, kommentar,
+`krav_marked`, `STEMPEL_OPPDATERT`), `sonde_kjor_taalmodighet.py` (tidsfeil),
+`sonder/taalmodighet.json`.
+**For Cowork: feltet skriver `marked/tilbudsfrys.json`, som IKKE er sporet i
+git, som resten av `marked/`. Rutinen må kjøre `py -X utf8
+kontekst_tilbudsfrys.py` før `dashbord/bygg.py`, ellers avvises bordet på at
+feltet mangler.**
+
 ### 26.12.2026 01:30, Claude Code (Syklusbord-økten)
 
 **TØRRBULKMØNSTERET FRA 2020 DEFINERT OG TESTET. DEN NAIVE VERSJONEN FALT, DEN
