@@ -82,7 +82,37 @@ SELSKAP = [
     ("WFRD", "Weatherford",     "rigg_land",  "Broenntjenester"),
     ("AA",   "Alcoa",           "aluminium",  "Aluminium"),
     ("CENX", "Century Aluminum", "aluminium", "Aluminium"),
+    # RAAVAREGRUVER, lagt til 26.12.2026 paa Frodes «test andre raavareaksjer i
+    # kapitulasjon som feks btu, labrador, champion». Bordet selv pekte paa
+    # jernmalm (A 84,2, D 78,3, D_aksjer 87,6) og kull.
+    #
+    # ADVARSEL OM MAALET: EV mot driftsmidler betyr IKKE det samme for en gruve
+    # som for en rigg. En rigg staar i boeker naer det den omsettes for. En
+    # gruves RESERVER staar ikke i balansen i det hele tatt: malmen under
+    # bakken er ikke en balansepost. Driftsmidler UNDERVURDERER derfor en
+    # gruves eiendeler, mens de for en rigg traff godt. Et tall over 1,0 for en
+    # gruve betyr altsaa ikke dyrt paa samme maate. Flagget staar i raden.
+    ("BTU",  "Peabody Energy",   "kull",      "Kull"),
+    ("ARLP", "Alliance Resource", "kull",     "Kull"),
+    ("HCC",  "Warrior Met Coal", "kull",      "Kull, metallurgisk"),
+    ("AMR",  "Alpha Metallurgical", "kull",   "Kull, metallurgisk"),
+    ("VALE", "Vale",             "jernmalm",  "Jernmalm"),
+    ("RIO",  "Rio Tinto",        "jernmalm",  "Jernmalm"),
+    ("BHP",  "BHP Group",        "jernmalm",  "Jernmalm"),
 ]
+
+# Selskaper der driftsmidler undervurderer eiendelene fordi reservene ikke
+# staar i balansen. EV/PPE leses ikke som «dyrt» for disse.
+GRUVER = {"BTU", "ARLP", "HCC", "AMR", "VALE", "RIO", "BHP"}
+
+# IKKE MAALBARE HERFRA, og det skal staa: Labrador Iron Ore Royalty (LIF.TO) og
+# Champion Iron (CIA.TO) rapporterer ikke til SEC. Tickerne CIA og LIF der er
+# Citizens Inc og Life360, altsaa helt andre selskaper, saa et oppslag paa dem
+# ville gitt tall fra feil foretak. Bordets egen tilbudsfrys har likevel
+# Champions investeringer gjennom en annen kilde, saa segmentet er daekket selv
+# om aksjen ikke er det. LIF.TO er dessuten et ROYALTY-selskap: eiendelene er en
+# eierandel i IOC og en bruttoroyalty, ikke fysiske anlegg, saa EV mot
+# driftsmidler ville vaert meningsloest for den uansett.
 
 # ---------------------------------------------------------------------------
 # TRANSAKSJONER: brukt mot ny kapasitet, det direkte maalet. Hentet for haand
@@ -205,6 +235,23 @@ ANKER_TOERRBULK = {
                "Star Bulk gikk fra 5,09 til 24,04 dollar, altsaa 4,7 ganger."),
 }
 
+# IFRS-navn for de samme begrepene. Vale, Rio Tinto og BHP tagger her.
+# «Equity» i IFRS inkluderer minoritetsinteresser, som us-gaap sin
+# StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest, mens
+# EquityAttributableToOwnersOfParent svarer til StockholdersEquity. Paret er
+# satt opp slik at de to begrepene holdes fra hverandre ogsaa her, av samme
+# grunn som for Nabors: blandes de, teller minoritetsinteresser som gjeld.
+IFRS_NAVN = {
+    "StockholdersEquity": "EquityAttributableToOwnersOfParent",
+    "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest": "Equity",
+    "PropertyPlantAndEquipmentNet": "PropertyPlantAndEquipment",
+    "PropertyPlantAndEquipmentGross": "PropertyPlantAndEquipment",
+    "Liabilities": "Liabilities",
+    "CashAndCashEquivalentsAtCarryingValue": "CashAndCashEquivalents",
+    "Assets": "Assets",
+    "AssetsNoncurrent": "NoncurrentAssets",
+}
+
 SEC_TAGS = {
     # TO egenkapitalbegreper, med vilje, fordi de svarer paa hver sin ting.
     # «egenkapital» er aksjonaerenes del og brukes til pris mot bok.
@@ -305,19 +352,51 @@ def _sec_serie(cik, tags, ua, foerste_vinner=False):
     # som hadde noe data var feil: Alcoa og Helmerich foerer StockholdersEquity
     # bare aarlig, mens kvartalstallet staar under varianten med
     # minoritetsinteresser. Da sto begge uten pris mot bok selv om tallet fantes.
+    # TO NAVNEROM, lagt til 26.12.2026. Vale, Rio Tinto og BHP foerer regnskap
+    # etter IFRS og tagger under «ifrs-full», ikke «us-gaap». Foerste kjoering
+    # med gruvene ga nan for alle tre. Aarsaken var IKKE at tallene manglet:
+    # Vale har ogsaa us-gaap-tagger, men serien STOPPER i 2012, fra den gang
+    # selskapet avstemte mot us-gaap. Modulen hentet altsaa en fjorten aar
+    # gammel balanse, og MAKS_ALDER_DAGER kastet den. Vakten gjorde jobben sin
+    # og hindret at et 2012-tall ble presentert som dagens. Loesningen er aa
+    # proeve begge navnerom og la ferskeste data vinne, ikke aa myke opp vakten.
+    # TO NAVNEROM. Vale, Rio Tinto og BHP foerer regnskap etter IFRS og tagger
+    # under «ifrs-full», ikke «us-gaap». Foerste kjoering med gruvene ga nan for
+    # alle tre. Aarsaken var IKKE at tallene manglet: Vale HAR us-gaap-tagger,
+    # men serien STOPPER i 2012, fra den gang selskapet avstemte mot us-gaap.
+    # Modulen hentet altsaa en fjorten aar gammel balanse, og MAKS_ALDER_DAGER
+    # kastet den. Vakten gjorde jobben sin; loesningen er aa hente IFRS i
+    # tillegg, ikke aa myke opp vakten.
+    #
+    # FOERSTE FORSOEK PAA DETTE VAR EN REGRESJON, og den er verdt aa huske:
+    # datoene ble sammenlignet FOER skjemafilteret. En serie med en fersk
+    # dato fra et skjema som ikke godtas kunne da vinne, og etter filtrering sto
+    # den tom. Transocean og Alcoa mistet alle tall, og utvalget endret seg uten
+    # at noe var galt med selskapene. Nu filtreres hver serie FOERST, og bare
+    # filtrerte serier sammenlignes.
+    SKJEMA = ("10-K", "10-Q", "20-F", "6-K", "40-F")
     beste, beste_tag = {}, None
     for tag in tags:
-        try:
-            d = _hent(f"https://data.sec.gov/api/xbrl/companyconcept/CIK{cik}"
-                      f"/us-gaap/{tag}.json", ua, 30)
-        except Exception:
+        kandidater = []
+        for rom in ("us-gaap", "ifrs-full"):
+            navn = IFRS_NAVN.get(tag) if rom == "ifrs-full" else tag
+            if not navn:
+                continue
+            try:
+                d = _hent(f"https://data.sec.gov/api/xbrl/companyconcept/CIK{cik}"
+                          f"/{rom}/{navn}.json", ua, 30)
+            except Exception:
+                continue
+            # 20-F, 6-K og 40-F maa vaere med: Seadrill og Borr Drilling er
+            # utenlandske utstedere og leverer ikke 10-K.
+            f = {x["end"]: x["val"] for x in d.get("units", {}).get("USD", [])
+                 if x.get("form") in SKJEMA}
+            if f:
+                kandidater.append(f)
+        if not kandidater:
             continue
-        # 20-F, 6-K og 40-F maa vaere med: Seadrill og Borr Drilling er
-        # utenlandske utstedere og leverer ikke 10-K.
-        ut = {}
-        for x in d.get("units", {}).get("USD", []):
-            if x.get("form") in ("10-K", "10-Q", "20-F", "6-K", "40-F"):
-                ut[x["end"]] = x["val"]
+        # Ferskeste FILTRERTE serie vinner, ogsaa mellom navnerommene.
+        ut = max(kandidater, key=max)
         if not ut:
             continue
         if foerste_vinner:
@@ -683,6 +762,11 @@ def bygg(note=print, frys_raa=None, tillat_lokal=True):
         except Exception:
             kurs, valuta, kursalder = None, None, None
         rad["kursalder_dager"] = kursalder
+        if tic in GRUVER:
+            rad["gruve"] = True
+            rad["ev_ppe_advarsel"] = (
+                "reservene staar ikke i balansen, saa driftsmidler "
+                "undervurderer eiendelene. EV/PPE over 1,0 betyr ikke dyrt her")
         if tic in MERKNADER:
             rad["merknad"] = MERKNADER[tic]
         if kursalder is not None and kursalder > MAKS_KURSALDER_DAGER:
@@ -881,7 +965,7 @@ def bygg(note=print, frys_raa=None, tillat_lokal=True):
                      "nivaa_hvorfor", "ev_ppe", "pb", "gjeldsandel",
                      "x_fra_bunn", "bunn_mnd", "leveringstid_mnd", "skaar",
                      "aktivalett", "bok_nullstilt", "forpliktelser_usikre",
-                     "merknad")}
+                     "merknad", "gruve", "ev_ppe_advarsel")}
                    for r in rader[:10]],
         "anker_toerrbulk": ANKER_TOERRBULK,
         "om": ("Feltet finner selskapene som sitter i segmentene "

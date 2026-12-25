@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 26.12.2026 09:25.
+Sist oppdatert 26.12.2026 10:40.
 
 - **CHALLENGER FOR INDEKSENES D OG NY GRAF I DASHBORDET, 15.12.2026.**
   (Frodes bestillinger: «Lag en Challenger for D med 24 måneders holdetid»
@@ -1008,6 +1008,106 @@ For Cowork: ingenting å gjøre. Indikatoren er ikke koblet til ukentlig kjørin
 eller dashbordet; Frode avgjør om den skal dit.
 
 ---
+### 26.12.2026 10:40, Claude Code (Syklusbord-økten)
+
+**TO TESTER PÅ FRODES BESTILLING: «Test riggverdiene. Og test andre råvareaksjer
+i kapitulasjon som feks btu, labrador, champion».**
+
+## TEST 1: STIGER RIGGVERDIENE?
+
+**FØRSTE FORSØK FORKASTET PÅ DATAKVALITET, ikke på tesen.**
+`RevenueRemainingPerformanceObligation` ga Noble 97 musd i kontraktsreserve.
+Selskapets egen lysbildeserie sier **6 700**. Taggen fanger en delmengde, trolig
+mobiliseringsinntekt. Serien ble forkastet, og regelen står: **hver serie
+kontrolleres mot et kjent offentlig tall før den brukes.**
+
+Andre forsøk målte omsetning per rigg, som lot seg kontrollere: Transocean 2025
+på 3 965 musd mot ventet 3 700 (+7,2 %), Noble 3 286 mot 3 000 (+9,5 %). Begge
+innenfor 15 prosent, altså godkjent.
+
+| Tick | 2022 | 2023 | 2024 | 2025 |
+| --- | --- | --- | --- | --- |
+| RIG | 38 | 42 | 52 | 58 |
+| NE | 47 | 86 | 102 | 110 |
+| SDRL | - | 77 | 67 | 73 |
+| BORR | 14 | 25 | 33 | 33 |
+
+Stigende, men **kraftig avtagende**: Noble fra +83 % til +18,6 % til +7,4 %,
+Borr flat på +1,0 %.
+
+**2026 AVGJØR, og der snur bildet.** Ni måneder mot ni måneder:
+
+| Tick | 2025 | 2026 | |
+| --- | --- | --- | --- |
+| RIG | 2 922 | 2 984 | +2,1 % |
+| NE | 2 521 | 2 234 | **-11,4 %** |
+| SDRL | 816 | 961 | +17,8 % |
+| **Sum** | **6 259** | **6 179** | **-1,28 %** |
+
+**MITT FORHÅNDSREGISTRERTE KRITERIUM VAR DÅRLIG VALGT, og det skal stå.** Jeg
+skrev «flertallet av selskapene», og 2 mot 1 gir formelt BESTÅTT. Men tellingen
+veier Noble likt med Seadrill, og Noble er tre ganger større. **Aggregatet
+FALLER 1,28 prosent.** Riktig lesning: riggverdiene stiger ikke nå, de har
+flatet ut. Kriteriet burde vært skrevet på aggregatet.
+
+## TEST 2: RÅVAREAKSJER I KAPITULASJON
+
+**BORDET SVARER SELV, og det avviser begge Frodes kandidater.**
+
+| Segment | A | Ad | D | capex/avskr. | frys | tilstand |
+| --- | --- | --- | --- | --- | --- | --- |
+| Jernmalm | 84,2 | 70,4 | 78,3 | **1,777** | **0,0** | billig, men tilbudet svarer |
+| Kull | 23,2 | 66,6 | 24,9 | 1,011 | 48,6 | billig, men tilbudet svarer |
+| Dypt vann | 46,3 | 98,4 | - | **0,54** | **100** | begge føtter |
+
+**Jernmalm er billig uten frys.** Selskapene investerer 1,78 ganger
+avskrivningene, altså bygger de hardt. Det er NØYAKTIG tinn-fellen: tinn lå
+under tiendepersentilen i 182 sammenhengende måneder og ga **-9,3 %**.
+Kapitulasjonen er ekte (D 78,3, D_aksjer 87,6), men den andre foten mangler, og
+det var den foten som bar tørrbulk 2021.
+
+**Kull er ikke engang billig på råpris**, A 23,2. Bare den detrenderte foten sier
+66,6, som uansett er under terskelen på 80. BTU står altså på «ingen av delene».
+
+**MÅLTE AKSJER** (gruver lagt til i feltet, med IFRS-støtte):
+
+| Tick | Kurs | P/B | EV/PPE | PPE-del | Gjeld |
+| --- | --- | --- | --- | --- | --- |
+| BTU | 16,94 | **0,64** | 1,18 | 0,54 | 0,52 |
+| VALE | 9,71 | 0,94 | 1,75 | 0,50 | 0,62 |
+| RIO | 78,29 | 1,58 | 1,82 | 0,65 | 0,38 |
+
+**TO FORBEHOLD SOM MÅ STÅ:**
+1. **EV/PPE betyr ikke det samme for en gruve.** Reservene står ikke i balansen,
+   så driftsmidler UNDERVURDERER eiendelene. Over 1,0 betyr ikke dyrt her. Eget
+   flagg `gruve` og `ev_ppe_advarsel` i raden.
+2. **Gruvene er forankret på 2025-12-31**, ikke 30.09.2026 som borerne, fordi
+   driftsmidlene bare tagges årlig. Et år gammel balanse mot dagens kurs.
+
+**LABRADOR OG CHAMPION KAN IKKE MÅLES HERFRA.** De rapporterer ikke til SEC.
+Tickerne CIA og LIF der er **Citizens Inc og Life360**, altså helt andre
+selskaper, så et oppslag ville gitt tall fra feil foretak. Bordets tilbudsfrys
+har likevel Champions investeringer gjennom en annen kilde, så segmentet er
+dekket selv om aksjen ikke er det. LIF.TO er dessuten et ROYALTY-selskap:
+eiendelene er en eierandel i IOC og en bruttoroyalty, ikke fysiske anlegg, så
+EV mot driftsmidler ville vært meningsløst for den uansett.
+
+## EN REGRESJON JEG INNFØRTE OG RETTET
+
+Første IFRS-forsøk **ødela de fungerende selskapene**: Transocean og Alcoa mistet
+alle tall, og utvalget endret seg uten at noe var galt med dem. Årsaken: jeg
+sammenlignet datoer FØR skjemafilteret, så en serie med fersk dato fra et skjema
+som ikke godtas kunne vinne og stå tom etter filtrering. Nå filtreres hver serie
+først, og bare filtrerte serier sammenlignes. De opprinnelige ti er tilbake med
+identiske skår.
+
+Også verdt å merke: Vale HAR us-gaap-tagger, men serien **stopper i 2012**.
+Modulen hentet en fjorten år gammel balanse, og `MAKS_ALDER_DAGER` kastet den.
+**Vakten gjorde jobben sin.** Løsningen var å hente IFRS i tillegg, ikke å myke
+opp vakten.
+
+Filer: `kontekst_aksjefrys.py` (`GRUVER`, `IFRS_NAVN`, syv gruver i `SELSKAP`).
+
 ### 26.12.2026 09:25, Claude Code (Syklusbord-økten)
 
 **SEADRILL PINNET NED. TREFFET FORSVANT.** Frodes bestilling: «Pinn ned Seadrill»,
