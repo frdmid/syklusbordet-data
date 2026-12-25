@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 25.12.2026 23:10.
+Sist oppdatert 25.12.2026 23:55.
 
 - **CHALLENGER FOR INDEKSENES D OG NY GRAF I DASHBORDET, 15.12.2026.**
   (Frodes bestillinger: «Lag en Challenger for D med 24 måneders holdetid»
@@ -1008,6 +1008,80 @@ For Cowork: ingenting å gjøre. Indikatoren er ikke koblet til ukentlig kjørin
 eller dashbordet; Frode avgjør om den skal dit.
 
 ---
+### 25.12.2026 23:55, Claude Code (Syklusbord-økten)
+
+**DATOKONTROLL AV ALLE SEKS REGLENE ETTER UTBYTTEFEILEN. INGEN HAR SAMME FEIL,
+MEN ÉN TING GJELDER NESTEN ALLE.** Frodes bestilling: «Kontroller de andre
+reglene.» Ny sonde `sonde_kjor_datokontroll_regler.py`, kriterier skrevet før
+kjøring, resultat i `sonder/datokontroll_regler.json`.
+
+Et nattsignal har ingen bevaringslov slik et utbytte har, så spørsmålet ble
+stilt i to deler: **hvor ligger samvariasjonen i tid**, målt mot fire vinduer i
+papiret, og **placebo-forskyvning** av handelsdagen til −2, −1, 0, +1 og +2.
+
+**FUNN ÉN: ingen regel er feildatert slik utbyttefangsten var.** Ingen av dem
+har avkastningen på forrige dags økt, altså før signalvinduet åpner.
+
+**FUNN TO: åpningen tar mesteparten av signalet i fem av seks regler.**
+Korrelasjon mot gapet (lukk til åpning, som regelen IKKE kan handle) mot
+korrelasjon mot økten (åpning til lukk, som den handler):
+
+| Regel | Gapet | Økten | Forhold |
+| --- | --- | --- | --- |
+| DRAM.DE (perp) | 0,755 | 0,148 | 5,1x |
+| NHY.OL (CME-alu) | 0,464 | 0,173 | 2,7x |
+| NOD.OL (perp) | 0,405 | 0,104 | 3,9x |
+| NHY.OL (Shanghai) | 0,306 | 0,165 | 1,9x |
+| TGS.OL (Brent) | 0,152 | 0,040 | 3,8x |
+| **AQ.ST (perp)** | **0,152** | **0,322** | **0,5x** |
+
+Dette er ikke en feil: reglene handler åpning til lukk med vilje. Men det sier
+hva de er. Signalet er stort sett alt priset inn når børsen åpner, og regelen
+høster en rest. Det forklarer hvorfor marginene er tynne.
+
+**AQ.ST er det eneste unntaket, og det er økonomisk sammenhengende.** Papiret
+er en svensk mellomstor aksje, og åpningsauksjonen priser ikke nattbevegelsen
+fullt ut. Forskyvningen er ren: 72,5 % treff og +0,811 % (t = +3,57) på dag 0,
+mot +0,134 % på dag −1 og −0,086 % på dag +1.
+
+**FUNN TRE: Shanghai-regelen består, og er den best etterprøvde på bordet.**
+482 handler, en skarp topp nøyaktig på dag 0:
+
+| Skift | Handler | Treff | Netto | t |
+| --- | --- | --- | --- | --- |
+| −2 | 481 | 42,8 % | −0,292 % | −3,14 |
+| −1 | 481 | 51,1 % | +0,152 % | +1,60 |
+| **0** | **482** | **61,4 %** | **+0,551 %** | **+5,88** |
+| +1 | 481 | 47,4 % | −0,003 % | −0,03 |
+| +2 | 481 | 48,9 % | +0,017 % | +0,19 |
+
+**FUNN FIRE: TGS er den svake, og sonden var først for hard mot den.** Sonden
+dømte den FEILDATERT, men den dommen hvilte på 134 handler fra hele historikken,
+og regelen gjelder bare etter 07.12.2026, da amerikanske børser gikk til
+23/5-handel. Det står i koden fra før. Det reelle bildet:
+
+- Brent-signalet utløses på **91 % av dagene** (134 av 148). Det er knapt et
+  filter.
+- Korrelasjon mot økten regelen handler: **0,040**. Praktisk talt null.
+- Over hele historikken tjener en umulig dag −1 mer enn dag 0: +0,147 % mot
+  +0,023 %. Bare lange: +0,326 % mot +0,132 %.
+- I perioden regelen faktisk gjelder for er det **12 handler**: +0,307 % på dag
+  0 mot +0,133 % på dag −1. Riktig retning, men ingen bevisverdi.
+
+Regelen er altså ikke feildatert, den er **ikke målbar ennå, og den lengre
+historikken taler mot den**. Koden sa selv at den «bygger paa svaert faa
+handler» og at sammenhengen med TGS var svak før 23/5.
+
+**FUNN FEM: fire av seks regler har for få handler til at kontrollen avgjør
+noe.** DRAM.DE 43, NOD.OL 51, AQ.ST 51, NHY.OL (CME) 30. Terskelen i sonden var
+60. Det er ikke en innvending mot reglene, det er grunnen til at kravet om 30
+nye handler finnes.
+
+Verken reglene eller bordet er endret av sonden. Det er Frodes valg.
+
+Filer: `sonde_kjor_datokontroll_regler.py` (ny), `sonder/datokontroll_regler.json`
+(ny), `sonder_ferdige.txt`, `notater/LOGG.md`.
+
 ### 25.12.2026 23:10, Claude Code (Syklusbord-økten)
 
 **ÅRENE 2021 TIL 2024 I UTBYTTESTUDIEN ER BOKFØRINGSFEIL. RUNDE FIRE VAR FOR

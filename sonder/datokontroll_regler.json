@@ -1,0 +1,306 @@
+{
+ "laget": "2026-12-25 13:06",
+ "om": "Datokontroll etter utbyttefeilen 25.12.2026",
+ "regler": [
+  {
+   "id": "hydro_shfe",
+   "papir": "NHY.OL",
+   "signal": "shfe",
+   "dager": 2106,
+   "korr": {
+    "oekt_m1": 0.067,
+    "gap": 0.306,
+    "oekt_0": 0.165,
+    "oekt_p1": 0.015
+   },
+   "skift": {
+    "-2": {
+     "handler": 481,
+     "treff": 42.8,
+     "netto": -0.292,
+     "t": -3.14
+    },
+    "-1": {
+     "handler": 481,
+     "treff": 51.1,
+     "netto": 0.152,
+     "t": 1.6
+    },
+    "0": {
+     "handler": 482,
+     "treff": 61.4,
+     "netto": 0.551,
+     "t": 5.88
+    },
+    "1": {
+     "handler": 481,
+     "treff": 47.4,
+     "netto": -0.003,
+     "t": -0.03
+    },
+    "2": {
+     "handler": 481,
+     "treff": 48.9,
+     "netto": 0.017,
+     "t": 0.19
+    }
+   },
+   "k1": true,
+   "k2": false,
+   "k3": true,
+   "k4": true,
+   "for_faa": false,
+   "dom": "Effekten ligger i hovedsak i AAPNINGEN, ikke i oekten regelen handler"
+  },
+  {
+   "id": "dram",
+   "papir": "DRAM.DE",
+   "signal": "perp",
+   "dager": 132,
+   "korr": {
+    "oekt_m1": -0.121,
+    "gap": 0.755,
+    "oekt_0": 0.148,
+    "oekt_p1": -0.012
+   },
+   "skift": {
+    "-2": {
+     "handler": 42,
+     "treff": 38.1,
+     "netto": -0.121,
+     "t": -0.17
+    },
+    "-1": {
+     "handler": 43,
+     "treff": 39.5,
+     "netto": -0.318,
+     "t": -0.48
+    },
+    "0": {
+     "handler": 43,
+     "treff": 55.8,
+     "netto": 0.713,
+     "t": 1.28
+    },
+    "1": {
+     "handler": 43,
+     "treff": 48.8,
+     "netto": 0.268,
+     "t": 0.42
+    },
+    "2": {
+     "handler": 42,
+     "treff": 31.0,
+     "netto": -1.288,
+     "t": -1.8
+    }
+   },
+   "k1": true,
+   "k2": false,
+   "k3": true,
+   "k4": true,
+   "for_faa": true,
+   "dom": "FOR FAA HANDLER (43 av 60), kravene avgjoer ingenting"
+  },
+  {
+   "id": "nod",
+   "papir": "NOD.OL",
+   "signal": "perp",
+   "dager": 148,
+   "korr": {
+    "oekt_m1": 0.005,
+    "gap": 0.405,
+    "oekt_0": 0.104,
+    "oekt_p1": -0.136
+   },
+   "skift": {
+    "-2": {
+     "handler": 51,
+     "treff": 49.0,
+     "netto": -0.151,
+     "t": -0.54
+    },
+    "-1": {
+     "handler": 51,
+     "treff": 47.1,
+     "netto": 0.058,
+     "t": 0.17
+    },
+    "0": {
+     "handler": 51,
+     "treff": 47.1,
+     "netto": 0.153,
+     "t": 0.51
+    },
+    "1": {
+     "handler": 51,
+     "treff": 52.9,
+     "netto": -0.328,
+     "t": -1.21
+    },
+    "2": {
+     "handler": 50,
+     "treff": 50.0,
+     "netto": -0.047,
+     "t": -0.15
+    }
+   },
+   "k1": false,
+   "k2": false,
+   "k3": true,
+   "k4": false,
+   "for_faa": true,
+   "dom": "FOR FAA HANDLER (51 av 60), kravene avgjoer ingenting"
+  },
+  {
+   "id": "aq",
+   "papir": "AQ.ST",
+   "signal": "perp",
+   "dager": 147,
+   "korr": {
+    "oekt_m1": 0.006,
+    "gap": 0.152,
+    "oekt_0": 0.322,
+    "oekt_p1": -0.006
+   },
+   "skift": {
+    "-2": {
+     "handler": 51,
+     "treff": 35.3,
+     "netto": -0.614,
+     "t": -2.17
+    },
+    "-1": {
+     "handler": 51,
+     "treff": 58.8,
+     "netto": 0.134,
+     "t": 0.48
+    },
+    "0": {
+     "handler": 51,
+     "treff": 72.5,
+     "netto": 0.811,
+     "t": 3.57
+    },
+    "1": {
+     "handler": 51,
+     "treff": 41.2,
+     "netto": -0.086,
+     "t": -0.35
+    },
+    "2": {
+     "handler": 50,
+     "treff": 40.0,
+     "netto": -0.189,
+     "t": -0.78
+    }
+   },
+   "k1": true,
+   "k2": true,
+   "k3": true,
+   "k4": true,
+   "for_faa": true,
+   "dom": "FOR FAA HANDLER (51 av 60), kravene avgjoer ingenting"
+  },
+  {
+   "id": "hydro",
+   "papir": "NHY.OL",
+   "signal": "alu",
+   "dager": 404,
+   "korr": {
+    "oekt_m1": 0.14,
+    "gap": 0.464,
+    "oekt_0": 0.173,
+    "oekt_p1": -0.094
+   },
+   "skift": {
+    "-2": {
+     "handler": 30,
+     "treff": 36.7,
+     "netto": 0.141,
+     "t": 0.36
+    },
+    "-1": {
+     "handler": 30,
+     "treff": 53.3,
+     "netto": 0.52,
+     "t": 1.31
+    },
+    "0": {
+     "handler": 30,
+     "treff": 53.3,
+     "netto": 0.326,
+     "t": 0.81
+    },
+    "1": {
+     "handler": 30,
+     "treff": 40.0,
+     "netto": -0.574,
+     "t": -1.24
+    },
+    "2": {
+     "handler": 30,
+     "treff": 36.7,
+     "netto": -0.262,
+     "t": -0.87
+    }
+   },
+   "k1": true,
+   "k2": false,
+   "k3": false,
+   "k4": true,
+   "for_faa": true,
+   "dom": "FOR FAA HANDLER (30 av 60), kravene avgjoer ingenting"
+  },
+  {
+   "id": "tgs",
+   "papir": "TGS.OL",
+   "signal": "brent",
+   "dager": 148,
+   "korr": {
+    "oekt_m1": 0.164,
+    "gap": 0.152,
+    "oekt_0": 0.04,
+    "oekt_p1": 0.007
+   },
+   "skift": {
+    "-2": {
+     "handler": 134,
+     "treff": 44.0,
+     "netto": -0.067,
+     "t": -0.36
+    },
+    "-1": {
+     "handler": 134,
+     "treff": 51.5,
+     "netto": 0.147,
+     "t": 0.78
+    },
+    "0": {
+     "handler": 134,
+     "treff": 51.5,
+     "netto": 0.023,
+     "t": 0.13
+    },
+    "1": {
+     "handler": 133,
+     "treff": 43.6,
+     "netto": -0.07,
+     "t": -0.37
+    },
+    "2": {
+     "handler": 132,
+     "treff": 44.7,
+     "netto": -0.373,
+     "t": -2.09
+    }
+   },
+   "k1": false,
+   "k2": false,
+   "k3": false,
+   "k4": true,
+   "for_faa": false,
+   "dom": "FEILDATERT: avkastningen ligger ikke der regelen sier"
+  }
+ ]
+}
