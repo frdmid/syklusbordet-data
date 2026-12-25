@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 25.12.2026 19:10.
+Sist oppdatert 25.12.2026 21:40.
 
 - **CHALLENGER FOR INDEKSENES D OG NY GRAF I DASHBORDET, 15.12.2026.**
   (Frodes bestillinger: «Lag en Challenger for D med 24 måneders holdetid»
@@ -1008,6 +1008,91 @@ For Cowork: ingenting å gjøre. Indikatoren er ikke koblet til ukentlig kjørin
 eller dashbordet; Frode avgjør om den skal dit.
 
 ---
+### 25.12.2026 21:40, Claude Code (Syklusbord-økten)
+
+**UTBYTTEFANE I NATTSIGNALER, SJUENDE REGEL.** Frodes bestilling: «Lag
+vaktliste», «Legg vaktliste som et eget signal i nattest», «Legg store utbytter
+som egen fane som også tracker avkastning på samme måte som andre faner».
+
+**Ny fil `utbyttevakt.py`.** Bare standardbiblioteket, som samleren krever.
+Henter kommende ex-datoer fra stockanalysis.com for de 37 likvide papirene,
+regner utbytteprosent mot siste lukk, og finner kjøpsdagen.
+
+**Egen børskalender, testet mot fasit.** Kjøpet skjer siste handelsdag FØR
+ex-dato, og `_forrige_handelsdag` i samleren hopper bare over helg. Rundt påske
+og 17. mai gir det feil dag. Kalenderen med påskeregning ble kjørt mot 6841
+faktiske handelsdager fra kursene selv, 2000 til 2026:
+
+| Kontroll | Antall |
+| --- | --- |
+| kalenderen sa stengt, børsen var åpen | 15 |
+| **kalenderen sa åpen, børsen var stengt** | **0** |
+
+Null i den retningen som betyr noe for kjøpsdagen. De 15 ligger i 2005, 2006 og
+skjærtorsdag 2017, og er **utfyllingsrader hos Yahoo, ikke handel**:
+skjærtorsdag 2017 hadde 120 papirer med åpning = slutt = forrige slutt og null
+med ekte bevegelse. Langfredag 2026 har ingen rader i det hele tatt. Prøve:
+PUBLI med ex-dato 30.03.2027 får kjøpsdag 24.03.2027, fordi 25., 26. og 29.
+mars er stengt. Den naive logikken ville gitt 29. mars, tre handelsdager feil.
+
+**Registreringen, som de andre reglene:** `start` 25.12.2026, krav 30 handler,
+kostnad 0,073 % tur-retur (Nordnet Gold Norden). Filtrene er utbytte mellom 3 og
+15 % av kursen og bare den likvide halvparten, median daglig spenn under 3,05 %.
+`i_utvalget` er målt på nøyaktig denne snittflaten, 290 handler over 27 år og 31
+papirer: treff 81,0 %, netto +2,04 %, median +1,04 %, uten beste handel +2,00 %,
+og +1,89 % når papirets egen vanlige nattbevegelse trekkes fra. Per periode:
+2000-2019 +1,13 %, 2020-2024 +4,51 %, 2025-2026 +0,86 %.
+
+**Tre ting som måtte løses, og som er verdt å vite:**
+
+1. *Telleverket må huske.* stockanalysis gir bare de 20 siste utbyttene per
+   papir, så en gjennomført handel **faller ut av kilden** etter hvert. Uten
+   hukommelse ville telleverket gått bakover av seg selv. Handlene huskes
+   derfor med nøkkel papir + ex-dato, som `husk()` gjør for dagsradene, og en
+   husket handel skrives aldri om. Testet: bygget på nytt med et univers uten
+   de papirene, og alle fem handlene besto.
+2. *Dokumentgrensen.* Dokumentet var 92 % fullt (240 kB av 256 KiB) da fanen
+   kom. Vakten lagrer derfor bare hendelser framover, maks 25 som passerer og
+   5 som ikke gjør det, og maks 60 gjennomførte handler. Fullt gir det ca
+   14,5 kB mot 26,9 kB ledig.
+3. *Fanen feiler mykt, motsatt av de andre.* Svarer kilden ikke, får blokken
+   feltet `feil` og resten av dokumentet skrives som vanlig. Det er med vilje:
+   vakten er en **kalender**, ikke en måling simuleringene henger på.
+
+**Henting to ganger om dagen.** `MAKS_ALDER_TIMER` er 8, så 07:30 henter, 08:45
+og 08:55 gjenbruker, og 17:45 henter på nytt. Den siste er poenget: en handel
+gjort i går 16:20 og lukket i dag 09:00 blir først gjennomført når Yahoo har
+dagens åpning, og skal inn i telleverket samme kveld.
+
+**Siden:** `dashbord/dram.html` har ny `utbytteFane()` med egen tegning, fordi
+blokken verken har kurs, graf eller renters rente, og simuleringen har annen
+form. Testet i nettleser: fanen tegner, ingen feil i konsollen.
+
+**Rutinetekstene 08:45, 08:55 og 17:45** er oppdatert: sju blokker, nytt
+sjekkpunkt, egen rapporteringslinje, og en uttrykkelig beskjed om at **tom
+vaktliste er normalt og aldri skal meldes som feil.** 07:30 står urørt:
+`tidlig_varsel.py` leser bare direktesignaler, og et live-søk på 37 sider ville
+tatt minutter.
+
+**TILSTANDEN NÅ: vaktlisten er tom.** Bare tre annonserte ex-datoer i hele det
+likvide universet, og ingen over 3 %. Det er normalt: de store årlige utbyttene
+på Oslo Børs annonseres i februar og mars, med ex-dato i april og mai. Fanen
+står på 0 av 30 og fylles først til våren.
+
+**Stikkprøve som er verdt å merke seg:** de fem store hendelsene i 2026 i de
+største navnene (GJF, DNB, ORK, TEL to ganger) ga netto +1,29, +0,41, +0,35,
+−0,50 og +0,25 %, altså **+0,36 % i snitt**, ikke 2 %. Det stemmer med at
+effekten har krympet, og med at medianen er det realistiske tallet.
+
+Tidskontrollen: ADVARSEL, 29 bestått, 0 feil, bare den kjente advarselen om
+eldre sonder. Ingen ny tidsfeil.
+
+Filer: `utbyttevakt.py` (ny), `dram_dashbord.py`, `dashbord/dram.html`,
+`dashbord/dram_data.json`, `notater/rutiner/nattsignaler_{0845,0855,1745}.txt`,
+`notater/vaktliste_utbytte.md` (ny), `notater/LOGG.md`.
+**For Cowork: Nattsignaler har SJU blokker nå, ikke seks. Artifacten er IKKE
+publisert ennå, så siden viser fortsatt seks faner til den publiseres.**
+
 ### 25.12.2026 19:10, Claude Code (Syklusbord-økten)
 
 **UTBYTTEFANGST, RUNDE FIRE: EX-DATOENE ER VERIFISERT, OG SVARET FRA RUNDE TO

@@ -743,10 +743,112 @@ function aarstall(b){
   </div>`;
 }
 
+// UTBYTTEFANEN, 25.12.2026. Den har sin egen tegning fordi handelen gaar
+// MOTSATT vei av de andre: kjoep i sluttauksjonen 16:20 siste handelsdag foer
+// ex-dato, salg i aapningsauksjonen 09:00 paa ex-dato. Blokken har derfor
+// verken kurs, graf eller renters_rente, og simuleringen har en annen form.
+function utbytteFane(d, b){
+  const v = b.vakt || {}, t = b.teller || {}, s = b.simulering || {};
+  const iu = b.i_utvalget || {};
+  const dag = (v.kjop_i_dag || []), imorgen = (v.kjop_i_morgen || []);
+  const rad = h => `<tr>
+    <td>${h.ex_dato}</td><td>${h.kjop_dato}</td><td>${h.papir}</td>
+    <td>${fmt(h.belop, 4)}</td><td>${fmt(h.kurs, 2)}</td>
+    <td class="${h.passerer ? "pluss" : ""}">${fmt(h.y_pst, 2)} %</td>
+    <td>${h.passerer ? "ja" : "nei"}</td></tr>`;
+  const handel = h => `<tr>
+    <td>${h.ex_dato}</td><td>${h.papir}</td><td>${fmt(h.y_pst, 2)} %</td>
+    <td>${sg(h.gap_pst, 2)} %</td>
+    <td class="${h.netto_pst > 0 ? "pluss" : "minus"}">${sg(h.netto_pst, 2)} %</td></tr>`;
+  const pst = Math.min(100, Math.round(100 * (t.handler || 0) / (t.krav || 30)));
+  return `
+    <div class="ordre ${dag.length ? "gronn" : "graa"}">
+      <div class="l">Ordre i dag</div>
+      <div class="o">${dag.length
+        ? `KJØP ${dag.map(h => h.papir).join(", ")} i sluttauksjonen 16:20`
+        : "Ingen ordre i dag"}</div>
+      <div class="h">${dag.length
+        ? `${dag.map(h => `<b>${h.papir}</b>, utbytte ${fmt(h.y_pst, 2)} prosent, ex-dato
+           ${h.ex_dato}`).join(". ")}. Selges i åpningsauksjonen 09:00 på ex-dato.`
+        : "Ingen annonsert ex-dato som passerer filtrene har kjøpsdag i dag."}
+        ${imorgen.length ? `<br>I morgen: ${imorgen.map(h =>
+          `<b>${h.papir}</b> (${fmt(h.y_pst, 2)} prosent)`).join(", ")}.` : ""}</div>
+    </div>
+    <div class="kort">
+      <h3>Hva dette er</h3>
+      <div class="hva">Kurs faller på ex-dato fordi utbyttet forlater selskapet, men den
+        faller litt mindre enn utbyttet. Målt på 290 hendelser falt kursen 81 prosent av
+        utbyttet, og differansen er det regelen henter.
+        <br><b>Hva du gjør:</b> kjøper i sluttauksjonen 16:20 siste handelsdag før ex-dato
+        og selger i åpningsauksjonen 09:00 på ex-dato. Begge er auksjonskurser en ordre
+        faktisk kan treffe.
+        <br><b>Hva det koster:</b> ${fmt(b.maalt_med_kost_pst, 3)} prosent tur og retur
+        (${b.kost_kilde}). Spreaden kommer i tillegg, og ved 0,6 prosent samlet er de to
+        siste årene negative.
+        <br><b>Hva som kan gå galt:</b> ex-datoen kan være endret etter at listen ble
+        hentet, så kontroller den mot selskapets melding på NewsWeb. Og at åpningskursen
+        kan treffes i auksjonen er den ene utestede forutsetningen i hele målingen:
+        kontrollert er bare at åpningen avviker fra forrige lukk på minst 80 prosent av
+        dagene. Se på dybden selv før du legger inn ordre.</div>
+    </div>
+    <div class="kort">
+      <h3>Nye handler <span class="merke av">dette er dommen</span></h3>
+      <div class="teller">
+        <div class="stor">${t.handler || 0} av ${t.krav || 30}</div>
+        <div class="bar"><i style="width:${pst}%"></i></div>
+        <div class="u">Låst ${b.start}. ${t.handler
+          ? `Treff ${fmt(t.treffrate, 0)} prosent, netto ${sg(t.netto_snitt, 2)} prosent per handel.`
+          : "Ingen nye handler ennå."}
+          Ved rundt 25 kvalifiserende hendelser i året tar kravet over et år å innfri.</div>
+      </div>
+      ${(t.handler_liste || []).length ? `<div class="sim-w"><table class="sim-t">
+        <thead><tr><th>Ex-dato</th><th>Papir</th><th>Utbytte</th><th>Gap</th><th>Netto</th></tr></thead>
+        <tbody>${t.handler_liste.map(handel).join("")}</tbody></table></div>` : ""}
+    </div>
+    <div class="kort">
+      <h3>Vaktlisten</h3>
+      <div class="hva">${v.feil
+        ? `Kilden svarte ikke: ${v.feil}`
+        : (v.hendelser || []).length
+          ? `${v.antall_passerer} av ${v.hendelser.length} annonserte hendelser passerer
+             filtrene: utbytte mellom ${fmt(v.min_y_pst, 0)} og ${fmt(v.maks_y_pst, 0)} prosent
+             av kursen, og bare den likvide halvparten av papirene.`
+          : `Ingen annonserte ex-datoer framover. <b>Det er normalt.</b> De store årlige
+             utbyttene på Oslo Børs annonseres i februar og mars, etter årsresultatene, med
+             ex-dato i april og mai, så listen står tom mesteparten av året.`}
+        ${v.oppdatert ? `<br>Hentet ${v.oppdatert} norsk tid fra ${v.kilde || "stockanalysis.com"}.` : ""}</div>
+      ${(v.hendelser || []).length ? `<div class="sim-w"><table class="sim-t">
+        <thead><tr><th>Ex-dato</th><th>Kjøp 16:20</th><th>Papir</th><th>Utbytte</th>
+          <th>Kurs</th><th>I prosent</th><th>Passerer</th></tr></thead>
+        <tbody>${v.hendelser.map(rad).join("")}</tbody></table></div>
+        <div class="u">Utbytteprosenten er regnet mot siste lukk, ikke mot kursen dagen før
+          ex-dato, som ikke finnes ennå. Den endrer seg fram til handelsdagen.</div>` : ""}
+    </div>
+    <h2 class="sec">Simulering, i utvalget</h2>
+    <div class="kort">
+      <div class="hva">${s.om || ""}</div>
+      <div class="fanetopp">
+        <div>Handler<b>${iu.handler}</b>${iu.fra} til ${iu.til}, ${iu.papirer} papirer</div>
+        <div>Treff<b>${fmt(iu.treffrate, 1)} %</b></div>
+        <div>Snitt<b>${sg(iu.netto_snitt, 2)} %</b>median ${sg(iu.median_pst, 2)} %</div>
+        <div>Etter kontroll<b>${sg(iu.netto_snitt_kontroll, 2)} %</b>papirets vanlige natt trukket fra</div>
+        <div>Uten beste handel<b>${sg(iu.uten_beste_pst, 2)} %</b></div>
+      </div>
+      <div class="sim-w"><table class="sim-t">
+        <thead><tr><th>Periode</th><th>Handler</th><th>Treff</th><th>Netto</th></tr></thead>
+        <tbody>${(iu.per_periode || []).map(p => `<tr>
+          <td>${p.periode}</td><td>${p.handler}</td><td>${fmt(p.treffrate, 1)} %</td>
+          <td class="${p.netto_pst > 0 ? "pluss" : "minus"}">${sg(p.netto_pst, 2)} %</td>
+          </tr>`).join("")}</tbody></table></div>
+      <div class="u">${b.i_utvalget_om || ""}</div>
+    </div>`;
+}
+
 function fane(d){
   const el = document.getElementById("fane");
   if (VALGT === "signaler") { el.innerHTML = signalSide(d); return; }
   const b = (d.instrumenter || []).find(x => x.id === VALGT);
+  if (b && b.id === "utbytte") { el.innerHTML = utbytteFane(d, b); return; }
   if (!b) { el.innerHTML = "<div class='hva'>Ingen tall for dette papiret.</div>"; return; }
   const k = b.kurs || {};
   el.innerHTML = `

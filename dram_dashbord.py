@@ -41,6 +41,17 @@ import urllib.error
 import urllib.request
 from zoneinfo import ZoneInfo
 
+# Utbyttefanen, 25.12.2026. Egen modul fordi den har sin egen kilde og sin
+# egen handel: kjoep i sluttauksjonen 16:20 siste handelsdag FOER ex-dato og
+# salg i aapningsauksjonen paa ex-dato, altsaa motsatt vei av de andre
+# reglene, som kjoeper i aapningen og selger i lukk. Importen er pakket inn
+# fordi en feil i vakten aldri skal kunne hindre at nattsignalene skrives.
+try:
+    import utbyttevakt
+except Exception as _e:                      # pragma: no cover
+    utbyttevakt = None
+    print(f"  utbyttevakt utilgjengelig: {type(_e).__name__} {_e}", file=sys.stderr)
+
 PERP, DEX = "xyz:DRAM", "xyz"
 ETF_EU, ETF_US = "DRAM.DE", "DRAM"
 # De to registrerte reglene, med hver sin startdato og kostnad. Telleverket
@@ -1106,6 +1117,21 @@ def bygg():
             blokker.append({**{x: regel[x] for x in ("id", "papir", "navn", "boers",
                                                      "start", "krav", "i_utvalget")},
                             "feil": type(e).__name__})
+    # UTBYTTEFANEN, 25.12.2026. Den staar sist og er den sjuende blokken.
+    # Den henter selv, saa den faar forrige utgave av seg selv som hukommelse:
+    # ex-datoer endrer seg ikke i loepet av en dag, og de tre morgenrutinene
+    # skal ikke hente 37 papirer hver. Alt er pakket inn: feiler vakten, staar
+    # resten av dokumentet som det skal, og blokken faar feltet feil. Det er
+    # motsatt av de andre blokkene, med vilje, fordi vakten er en KALENDER og
+    # ikke en maaling simuleringene henger paa.
+    if utbyttevakt is not None:
+        try:
+            f_vakt = next((x.get("vakt") for x in (forrige.get("instrumenter") or [])
+                           if isinstance(x, dict) and x.get("id") == "utbytte"), None)
+            blokker.append(utbyttevakt.blokk(f_vakt))
+        except Exception as e:
+            print(f"  utbytte: {type(e).__name__} {e}", file=sys.stderr)
+
     # DAGRADENE LAGRES EN GANG, 15.12.2026. Foer sto de baade i hver blokk og
     # i dager paa toppnivaaet, og dokumentet var 461 kB mot databasens grense
     # paa 256 KiB per dokument. Siden bruker ikke radene i blokkene, bare
@@ -1120,7 +1146,8 @@ def bygg():
         "id": "dram",
         "laget": naa.strftime("%Y-%m-%d %H:%M"),
         "laget_tz": "Europe/Oslo",
-        "om": ("Tallene til Nattsignaler. Seks registrerte regler paa fire signaler. "
+        "om": ("Tallene til Nattsignaler. Sju registrerte regler paa fire signaler, "
+               "der utbyttefanen staar for seg og har sin egen kalenderkilde. "
                "Fylt av dram_dashbord.py. En publisert artifact faar ikke hente selv, "
                "saa alderen er alt siden er."),
         "eurnok": round(kurs_nok, 3),

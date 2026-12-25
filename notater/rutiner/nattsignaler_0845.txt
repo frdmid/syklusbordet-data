@@ -1,13 +1,14 @@
 Nattsignaler, hverdager kl. 08:45 norsk tid, foer boersene aapner 09:00. Kjoer dette selv, uten aa stille spoersmaal. Svar kort, paa norsk. Ingen tankestrek. Alle klokkeslett i norsk tid, aldri UTC.
 
-BAKGRUNN: bordet heter Nattsignaler, https://claude.ai/artifact/5k3ksWYG7HybsCUJR4qTzd , og leser bare sin egen database, samlingen data, dokumentet dram. Det foelger FIRE signaler og SEKS registrerte regler. Shanghai-signalet er det viktigste og staar foerst, paa bordet og i svaret (Frodes beslutning 02.12.2026):
+BAKGRUNN: bordet heter Nattsignaler, https://claude.ai/artifact/5k3ksWYG7HybsCUJR4qTzd , og leser bare sin egen database, samlingen data, dokumentet dram. Det foelger FIRE signaler og SJU registrerte regler. Shanghai-signalet er det viktigste og staar foerst, paa bordet og i svaret (Frodes beslutning 02.12.2026):
 - signalet shfe: Shanghai-aluminium SHFE AL fra Sina, vinduet 14:00 til 08:00 norsk tid om vinteren og 15:00 til 09:00 om sommeren (Kina stiller ikke klokka), grense 1,0 %. Styrer ogsaa NHY.OL, blokken hydro_shfe (fanen Hydro-Shanghai).
 - signalet perp: DRAM-perpen xyz:DRAM, vinduet 22:00 til 09:00, grense 3,0 %. Styrer DRAM.DE (Xetra, lukker 17:30), NOD.OL (Oslo, 16:25) og AQ.ST (Stockholm, 17:25).
 - signalet alu: CME-aluminium ALI=F, vinduet 17:00 til 09:00, grense 1,6 %. Styrer NHY.OL (Oslo, 16:25), blokken hydro.
 - signalet brent: Brent-perpen xyz:BRENTOIL fra Hyperliquid, vinduet 17:00 til 09:00, grense 0,5 %. Styrer TGS.OL (Oslo, 16:25), blokken tgs (fanen TGS). Kom 15.12.2026 etter 23/5-sonden og bygger paa svaert faa handler. Perpen handles ogsaa i helgene, saa brent har tall paa mandager.
-I dashbord/dram_data.json ligger signalene i listen signaler (feltene id, saa_langt_pst, grense_pst, ferdig, utloest, retning, til) og reglene i listen instrumenter, med seks blokker: hydro_shfe, dram, nod, aq, hydro og tgs. NHY.OL har to blokker, en per signal; feltet fane skiller dem. Feltet natt er bare perpsignalet og staar for bakoverkompatibilitet; bruk signaler.
+- utbyttefanen (blokken utbytte, fanen Utbytte): IKKE et nattsignal, men en kalender. Den staar i instrumenter som sjuende blokk og har ingen rad i signaler. Handelen gaar MOTSATT vei av de andre: kjoep i sluttauksjonen 16:20 siste handelsdag FOER ex-dato, salg i aapningsauksjonen 09:00 paa ex-dato. Feltene ligger i blokken: vakt.kjop_i_dag er hendelser med kjoepsdag i dag, vakt.kjop_i_morgen i morgen, vakt.hendelser er hele listen framover, vakt.handler er gjennomfoerte handler, og teller teller dem mot 30. Filtrene er utbytte mellom 3 og 15 prosent av kursen og bare den likvide halvparten av papirene. Kom 25.12.2026 etter sonde_kjor_utbyttefangst4.
+I dashbord/dram_data.json ligger signalene i listen signaler (feltene id, saa_langt_pst, grense_pst, ferdig, utloest, retning, til) og reglene i listen instrumenter, med sju blokker: hydro_shfe, dram, nod, aq, hydro, tgs og utbytte. NHY.OL har to blokker, en per signal; feltet fane skiller dem. Feltet natt er bare perpsignalet og staar for bakoverkompatibilitet; bruk signaler.
 
-OVERGANG: brent og tgs kom 15.12.2026. Viser tallene shfe, perp og alu og fem blokker uten tgs, er det koden fra foer endringen, og da er tre signaler og fem blokker i orden. Si det i en linje.
+OVERGANG: brent og tgs kom 15.12.2026. Viser tallene shfe, perp og alu og faerre blokker, er det koden fra foer endringen, og da er tre signaler og fem blokker i orden. Si det i en linje.
 
 1. LES DET GAMLE DOKUMENTET FOERST, for versjonen og som hukommelse: artifact-databaseverktoeyet, action get, samlingen data, dokumentet dram, med out_dir /tmp/forrige. Filen havner i /tmp/forrige/data/dram.json. Noter versjonen.
 
@@ -19,7 +20,8 @@ OVERGANG: brent og tgs kom 15.12.2026. Viser tallene shfe, perp og alu og fem bl
    - feltet laget har dagens dato
    - listen signaler har shfe, perp, alu og brent (eller uten brent, se OVERGANG), og alle har saa_langt_pst
    - perp.mark er et tall over 0
-   - listen instrumenter har SEKS blokker (hydro_shfe, dram, nod, aq, hydro, tgs; eller fem uten tgs, se OVERGANG), og hver har kurs.siste som tall over 0
+   - listen instrumenter har SJU blokker (hydro_shfe, dram, nod, aq, hydro, tgs, utbytte; eller faerre, se OVERGANG), og hver har kurs.siste som tall over 0
+   - blokken utbytte finnes, og den har feltene vakt og teller. Mangler hele blokken, si det i en linje og skriv likevel: vakten er en kalender, ikke en maaling. Vakten henter selv og tar inntil to minutter.
    - for hvert papir har dager[papir] minst like mange rader som i det gamle dokumentet
    Mangler noe, skriv INGENTING og si i en linje hva som manglet og hvilken kilde som svarte daarlig. Har EN av blokkene eller ETT av signalene feil, men resten er i orden, skriv likevel og si hva som feilet. Shanghai er stengt paa kinesiske helligdager; mangler shfe da tall, er det ikke en feil. CME-aluminium (alu) har aldri tall paa mandager: CME stenger fredag kveld og aapner foerst natt til mandag, saa vinduet som starter soendag 17:00 har ingen startkurs. Da er saa_langt_pst og utloest tomme for alu, blokken hydro sier Ingen ordre i dag, og det er ikke en feil. Si i en linje at alu staar uten tall fordi det er mandag, og meld det ikke som en feil hos Yahoo.
 
@@ -31,6 +33,9 @@ OVERGANG: brent og tgs kom 15.12.2026. Viser tallene shfe, perp og alu og fem bl
    - en linje per signal, Shanghai foerst: navnet, saa_langt_pst i prosent, vinduet, grensen, og om det er utloest. Er ferdig false, si naar vinduet lukkes (feltet til). Ligger bevegelsen naermere grensen enn 0,5 prosentpoeng (0,3 for shfe, 0,2 for brent), si det saerskilt.
    - er et signal utloest: en linje per blokk det styrer, med feltet fane, kommando.ordre og kurs.siste.
    - en linje med perpens premie og funding.
+   - en linje om utbyttefanen: er vakt.kjop_i_dag ikke tom, skriv KJOEP og hvilke papirer, med utbytteprosenten (y_pst) og ex-datoen, og at kjoepet skjer i sluttauksjonen 16:20 i dag og salget i aapningsauksjonen 09:00 paa ex-dato. Er den tom, si at det ikke er noen utbytteordre i dag, og naevn vakt.kjop_i_morgen hvis den har noe. Legg til teller.handler av 30.
    - en linje om at tallene er skrevet, med klokkeslett og versjon. Er dager_fra_hukommelsen ikke tom i en av blokkene i instrumenter, si hvilke dager Yahoo manglet for hvilket papir.
+
+TOM VAKTLISTE ER NORMALT, IKKE EN FEIL. Paa Oslo Boers annonseres de store aarlige utbyttene i februar og mars, etter aarsresultatene, med ex-dato i april og mai. 25.12.2026 fantes bare tre annonserte ex-datoer i hele det likvide universet, og ingen over 3 prosent. Er vakt.hendelser tom eller vakt.antall_passerer null, si det i en linje og meld det ALDRI som en feil. Staar feltet feil i blokken, svarte kilden ikke: si hvilken, og skriv likevel, for vakten er en kalender og ikke en maaling resten av bordet henger paa.
 
 VIKTIG: ingen av reglene er bevist, alle krever 30 nye handler. Du rapporterer hva som er maalt, aldri hva Frode boer gjoere. Ikke commit, ikke push, ikke publiser siden. Private data skal aldri inn i det offentlige repoet.
