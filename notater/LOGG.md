@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 26.12.2026 13:05.
+Sist oppdatert 26.12.2026 14:20.
 
 - **CHALLENGER FOR INDEKSENES D OG NY GRAF I DASHBORDET, 15.12.2026.**
   (Frodes bestillinger: «Lag en Challenger for D med 24 måneders holdetid»
@@ -1008,6 +1008,86 @@ For Cowork: ingenting å gjøre. Indikatoren er ikke koblet til ukentlig kjørin
 eller dashbordet; Frode avgjør om den skal dit.
 
 ---
+### 26.12.2026 14:20, Claude Code (Syklusbord-økten)
+
+**DE SISTE FEM PRØVD. SØKET ER FERDIG. OG BLY AVSLØRTE EN MANGEL I SELVE
+TESTEN.** Frodes bestilling: «Fortsett».
+
+## SINK AVVIST GRATIS
+
+Prisfoten er 16,8, altså under 60. **Et segment som ikke er billig kan ikke ha
+begge føtter uansett hvor fryst tilbudet er.** Frysen ble ikke målt. Det sparte
+en måling, og det bør være rekkefølgen generelt: sjekk prisfoten først.
+
+## FIRE MÅLT PÅ PRODUKSJONSVEKST
+
+`capex / avskrivninger` kan ikke brukes her: ingen av de fire har en SEC-kurv.
+Nikkel domineres av Indonesia, Glencore og Nornickel, palmeolje av asiatiske
+selskaper, te av Tata og McLeod Russel, bly er i hovedsak gjenvunnet. En kurv
+ville målt ett eller to selskaper, og nettopp den feilen avslørte seg i olje i
+dag. **Målet ble derfor global produksjonsvekst**, som følger regelen laksen ga:
+mål en strøm. Den dekker dessuten statlige og unoterte produsenter og er på det
+punktet bedre enn en capex-kurv.
+
+Omregning satt før tallene ble sett: 0 % vekst gir frys 100, 4 % gir 0.
+
+| Segment | Periode | Vekst/år | Frys | Prisfot | Dom |
+| --- | --- | --- | --- | --- | --- |
+| Nikkel | 2022-25 | **+5,73 %** | 0,0 | 79,2 | stryker |
+| Te | 2021-25 | +2,94 % | 26,4 | 90,9 | stryker |
+| Palmeolje | 2020-25 | +2,00 % | 50,0 | 63,5 | stryker |
+| **Bly, gruve** | 2021-25 | **+0,18 %** | **95,5** | 66,4 | **bestod først** |
+
+Nikkel er det motsatte av fryst: verdens gruveproduksjon gikk fra 3,3 til 3,9
+millioner tonn, og Indonesia alene fra 1,04 i 2021 til 2,6 i 2025.
+
+## BLY BESTOD, OG STRØK LIKEVEL
+
+Jeg hentet ILZSGs egen femårstabell fra pressemeldingen 24.02.2026, i tusen tonn,
+lest ut av PDF-en med `pdftotext`, ikke gjengitt fra hukommelsen:
+
+| | 2021 | 2022 | 2023 | 2024 | 2025 | Per år |
+| --- | --- | --- | --- | --- | --- | --- |
+| Gruve | 4 542 | 4 453 | 4 470 | 4 541 | 4 575 | **+0,18 %** |
+| Raffinert | 13 367 | 13 162 | 13 590 | 13 416 | 13 633 | +0,49 % |
+| **Etterspørsel** | 13 322 | 13 327 | 13 430 | 13 355 | 13 563 | **+0,45 %** |
+| **Lager** | 398 | 324 | 445 | 549 | 555 | **+39 % samlet** |
+
+**Tre grunner til at den stryker, alle fra ILZSGs egen tekst:**
+
+1. **Etterspørselen er like flat.** Tilbudet vokste 0,49 prosent i året,
+   etterspørselen 0,45. **Tilbudet vokste raskest.**
+2. **Lageret steg 39 prosent**, overskudd på 70 kt i 2025, og LME-prisen falt
+   5,3 prosent samme år. Et marked med voksende lager og fallende pris er ikke
+   stramt.
+3. **Skranken er ikke hard.** 67,4 prosent er gjenvunnet, og ILZSG skriver rett
+   ut at *«new secondary capacity was commissioned in 2025»* i Canada, Kina,
+   India, Mexico og Brasil. Et sekundærsmelteverk bygges på måneder. Gruvetallet
+   måler feil del av systemet, akkurat som biomasse gjorde for laks.
+
+## MANGELEN I TESTEN, OG DEN RAMMER OGSÅ DYPT VANN
+
+**De to føttene måler bare tilbud og pris. Ingen av dem ser på etterspørselen
+eller lageret.** Et segment kan derfor bestå begge føtter og likevel være et
+dårlig kjøp, fordi tilbudet står stille i et marked der ingen vil ha varen.
+
+Billigste rettelse er en **lagersjekk**: stigende lager betyr at tilbudet er
+større enn etterspørselen, uansett hva capex sier. Den er ikke bygget inn, fordi
+lagertall mangler for de fleste segmentene, men den bør bygges.
+
+**Og den rammer dypt vann også.** Omsetning per rigg steg 2022 til 2025, men
+aggregatet for Transocean, Noble og Seadrill **falt 1,28 prosent** de første ni
+månedene av 2026. Etterspørselssiden har sluttet å vokse der også. Frysen i dypt
+vann er ekte og lang, men **den betaler ikke av seg selv**.
+
+Dommer skrevet inn som `BLY_PROEVD` i `kontekst_tilbudsfrys.py`.
+
+## SØKET ER NÅ FERDIG
+
+Prøvd og strøket: tørrbulk, tank, jernmalm, kull, gull, kobber, uran, aluminium,
+olje, gass, urea, laks, nikkel, te, palmeolje, bly. Avvist på prisfoten: sink.
+**Dypt vann står alene, med forbeholdet over.**
+
 ### 26.12.2026 13:05, Claude Code (Syklusbord-økten)
 
 **LAKS PRØVD OG STRYKER. OG FEILEN AVSLØRTE EN REGEL SOM GJELDER HELE METODEN.**

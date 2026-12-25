@@ -186,6 +186,65 @@ def _tilstand(fryst, billig):
 
 # ------------------------------------------------------------------- skip
 # ---------------------------------------------------------------------------
+# BLY ER PROEVD OG STRYKER, OG FUNNET AVSLOERER EN MANGEL I SELVE TESTEN.
+# Dokumentert 26.12.2026.
+#
+# Bly BESTOD den mekaniske toforstesten. ILZSGs egen femaarstabell,
+# pressemelding 24.02.2026, i tusen tonn:
+#
+#   gruve          4 542  4 453  4 470  4 541  4 575   +0,18 % i aaret
+#   raffinert     13 367 13 162 13 590 13 416 13 633   +0,49 % i aaret
+#   etterspoersel 13 322 13 327 13 430 13 355 13 563   +0,45 % i aaret
+#   lager            398    324    445    549    555   +39 % samlet
+#
+# Gruveproduksjonen er altsaa SO GODT SOM FLAT i fem aar, frysskaar 95,5, og
+# prisfoten er 66,4. Begge foetter.
+#
+# MEN DEN STRYKER LIKEVEL, av tre grunner som alle staar i ILZSGs egen tekst:
+#   1. ETTERSPOERSELEN ER LIKE FLAT. Tilbudet vokste 0,49 prosent i aaret,
+#      etterspoerselen 0,45. Tilbudet vokste RASKEST. En frys betaler bare naar
+#      etterspoerselen vokser forbi et laast tilbud, slik den gjorde i toerrbulk
+#      2021. Her vokser ingen av dem.
+#   2. LAGERET STEG 39 PROSENT, fra 398 til 555 kt, og ILZSG melder overskudd
+#      paa 70 kt i 2025. LME-prisen falt 5,3 prosent samme aar. Et marked med
+#      voksende lager og fallende pris er ikke stramt, uansett hva
+#      tilbudsveksten sier.
+#   3. SKRANKEN ER IKKE HARD. 67,4 prosent av raffinert bly er GJENVUNNET, og
+#      ILZSG skriver rett ut at «new secondary capacity was commissioned in
+#      2025» i Canada, Kina, India, Mexico og Brasil. Et sekundaersmelteverk
+#      bygges paa maaneder, ikke fem aar. Gruvetallet maaler da feil del av
+#      systemet, akkurat som biomasse gjorde for laks.
+#
+# MANGELEN I TESTEN, som dette avdekker: DE TO FOETTENE MAALER BARE TILBUD OG
+# PRIS. Ingen av dem ser paa ETTERSPOERSELEN eller paa LAGERET. Et segment kan
+# derfor bestaa begge foetter og likevel vaere et daarlig kjoep, fordi tilbudet
+# staar stille i et marked der ingen vil ha varen.
+#
+# BILLIGSTE RETTELSE er en LAGERSJEKK: stigende lager betyr at tilbudet er
+# stoerre enn etterspoerselen, uansett hva capex sier. Den er ikke bygget inn
+# her, fordi lagertall ikke finnes for de fleste segmentene i bordet. Men den
+# boer bygges, og inntil da skal et treff leses med dette forbeholdet.
+#
+# OG DEN RAMMER DYPT VANN OGSAA. Omsetning per rigg steg 2022 til 2025, men
+# aggregatet for Transocean, Noble og Seadrill FALT 1,28 prosent de foerste ni
+# maanedene av 2026. Etterspoerselssiden har altsaa sluttet aa vokse ogsaa der.
+# Frysen i dypt vann er ekte og lang, men den betaler ikke av seg selv.
+BLY_PROEVD = {
+    "proevd": "2026-12-26",
+    "kilde": "ILZSG pressemelding 24.02.2026, tabellen «Annual data»",
+    "frys_paa_gruve": 95.5,
+    "frys_paa_raffinert": 87.7,
+    "prisfot": 66.4,
+    "tilbudsvekst_pst_aar": 0.49,
+    "etterspoerselsvekst_pst_aar": 0.45,
+    "lagerendring_pst": 39,
+    "dom": ("stryker trass i begge foetter: etterspoerselen er like flat som "
+            "tilbudet, lageret steg 39 prosent, og to tredjedeler er gjenvunnet "
+            "med ny sekundaerkapasitet satt i drift i 2025"),
+}
+
+
+# ---------------------------------------------------------------------------
 # LAKS ER PROEVD OG STRYKER. Dokumentert 26.12.2026 saa maalingen ikke gjentas.
 #
 # Laks saa ut som den beste kandidaten utenfor rigg: tilbudet er begrenset av
