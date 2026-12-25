@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 26.12.2026 19:30.
+Sist oppdatert 26.12.2026 20:15.
 
 - **CHALLENGER FOR INDEKSENES D OG NY GRAF I DASHBORDET, 15.12.2026.**
   (Frodes bestillinger: «Lag en Challenger for D med 24 måneders holdetid»
@@ -1008,6 +1008,68 @@ For Cowork: ingenting å gjøre. Indikatoren er ikke koblet til ukentlig kjørin
 eller dashbordet; Frode avgjør om den skal dit.
 
 ---
+### 26.12.2026 20:15, Claude Code (Syklusbord-økten)
+
+**Å GJØRE. Skrevet ved dagens slutt, på Frodes bestilling: «Skriv i logg hva som
+bør gjøres før vi tar kveld.»** Ingenting her haster i natt. Rekkefølgen er etter
+hva som faktisk kan gjøre skade eller gi feil tall, ikke etter hva som er
+morsomst.
+
+## 1. VENTER PÅ SVAR FRA FRODE
+
+- **Privat Gersemi-data ligger fortsatt i git-historikken.** Fra `b7d7390`, cirka
+  tre timer offentlig eksponering før det ble redigert bort i `4462c43`. Innholdet
+  er borte fra arbeidstreet, men står i historikken. Frode ble spurt om historien
+  skulle skrives om, og svarte ikke før samtalen gikk videre. **Dette er det
+  eneste punktet med en sikkerhetsside, og det bør avgjøres.**
+- **Skal rutinene melde fra om datovakten?** «Umulig dag»-varselet er bygget, men
+  ingen rutine rapporterer det. Spurt, ikke besvart.
+
+## 2. GIR FEIL ELLER MANGLENDE TALL
+
+- **Valaris dobbelttelles mot Transocean.** VAL står fortsatt i `SELSKAP` i
+  `kontekst_aksjefrys.py`, men ble fusjonert inn i Transocean 01.12.2026. Den
+  hoppes over i dag fordi kursen er for gammel, så utvalget er riktig, men det er
+  en tilfeldig grunn og ikke en villet. Bør enten fjernes eller merkes eksplisitt
+  som fusjonert.
+- **Fire gruveselskaper står som ufullstendige**, med kjente årsaker:
+  BHP (regnskapsåret slutter 30.06.2025, utenfor `MAKS_ALDER_DAGER`),
+  AMR (`PropertyPlantAndEquipmentNet` stopper 2020-03-31),
+  ARLP og HCC (HTTPError på companyfacts, ikke undersøkt).
+- **Transocean blir først sammenlignbar i februar 2027**, når årsrapporten for
+  2026 kommer. Da bør EV/PPE 0,94 erstattes med det sammenslåtte tallet, anslått
+  til 1,26, og `MERKNADER["RIG"]` oppdateres.
+
+## 3. SVAKHETER I DET SOM ER BYGGET I DAG
+
+- **Tredje fot svarer UKJENT for åtte av tretten segmenter.** For skip og de
+  fleste metaller finnes ingen etterspørselsserie i repoet. Det er den største
+  gjenstående svakheten i tilbudsfrys-feltet.
+- **Vaktens signal 2 leser bare Transoceans nyhetsside.** Noble, Seadrill og Borr
+  er ikke med: `investor.noble-corp.com` svarte ikke, `seadrill.com` ga 301. Bør
+  enten finne adresser som svarer, eller si tydeligere på siden at kilden dekker
+  ett av fire selskaper.
+
+## 4. BØR KONTROLLERES ONSDAG 30.12
+
+Første automatiske kjøring av edgesiden. **Sjekk at den faktisk ble publisert**,
+ikke bare at tallene ble skrevet i repoet. Punkt 10 i onsdagsrutinen er nytt og
+har aldri kjørt. Feiler det, står tallene riktig i `dashbord/edge.html` uansett,
+og siden kan publiseres for hånd.
+
+## 5. GAMMELT, IKKE HASTER
+
+Enheten i `protokoll_ad_regimer.md` paragraf 4. Grenen
+`claude/charming-cannon-q6cuxh` er fortsatt ikke flettet inn. `RuntimeWarning` i
+`sma_signaler`. Artifacten har ingen thumbnail.
+
+## IKKE GJØR DETTE
+
+Oljeservice skal stå som observasjon, tilstandsindikatoren kjøres bare på
+forespørsel, og det skal ikke bes om GitHub-token på nytt. Alle tre er Frodes
+beslutninger 23.12.2026. **2021 til 2024 skal aldri tilbake i `I_UTVALGET`** i
+utbyttefangsten: de årene var regnskapsfeil.
+
 ### 26.12.2026 19:30, Claude Code (Syklusbord-økten)
 
 **EDGESIDEN INN I ONSDAGSKJØRINGEN.** Frodes spørsmål: «Hva med å bare legge
