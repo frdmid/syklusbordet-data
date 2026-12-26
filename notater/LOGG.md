@@ -1012,6 +1012,20 @@ For Cowork: ingenting å gjøre. Indikatoren er ikke koblet til ukentlig kjørin
 eller dashbordet; Frode avgjør om den skal dit.
 
 ---
+### 26.12.2026 17:02, Claude Code (egen økt)
+
+**OUTOKUMPU LAGT INN PÅ EDGESIDEN MED DOMMEN «VENT».** Frodes bestilling, etter
+en gjennomgang av 54 nordiske råvareselskaper der ingen oppfylte alle fem
+kravene. Plass 8, bak trelast og foran UPM. Listen har nå 15 aksjer, og Borr
+står på plass 13. Outokumpus rapport per 30.09.2026 er søkt gjennom, ikke lest
+i sin helhet. Lånekrav er ikke funnet. Verste driftsår (2025, 79 mill. euro)
+er fra Yahoo, som bare dekker 2022 til 2025.
+
+Også vurdert, ikke lagt inn: Norske Skog (2 av 5, lånekrav og avdrag i 2027),
+Billerud, Stora Enso, SCA, Holmen og Elkem.
+
+Filer: `edge_liste.json`, `dashbord/edge.html`, `notater/LOGG.md`.
+
 ### 26.12.2026 15:09, Claude Code (egen økt)
 
 **NOBLE KONTROLLERT MOT KVARTALSRAPPORTEN.** Frodes bestilling: «Kontroller

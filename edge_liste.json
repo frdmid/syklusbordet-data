@@ -267,6 +267,43 @@
    }
   },
   {
+   "ticker": "OUT1V.HE",
+   "navn": "Outokumpu",
+   "segment": "Rustfritt stål",
+   "dom": "Vent",
+   "art": "",
+   "begge_foetter": false,
+   "lang_frys": false,
+   "verste_drift_m": 79,
+   "verste_aar": 2025,
+   "hvorfor": "Europas største produsent av rustfritt stål til under halvparten av bokført verdi. Investeringene var bare 65 prosent av avskrivningene i 2025, og en ny linje til 200 millioner euro i Tornio er satt på vent. EU har omtrent halvert de tollfrie importkvotene. Men Indonesia bygger fortsatt, så frysen er europeisk og ikke global.",
+   "gjeld": "Moderat. Netto 348 millioner euro, 1,3 ganger driftsresultatet (EBITDA), opp fra 1,1 på ett kvartal. Ventes å øke noe mot nyttår.",
+   "likviditet": "God. 1,1 milliarder euro, der 800 millioner er ubrukt kreditt. Fri kontantstrøm var minus 124 millioner i tredje kvartal.",
+   "soliditet": "God, med 59 prosent egenkapital. Rosatom skal ifølge medier ha gått til sak i Moskva, men Outokumpu avviser ansvar. Kvartalsrapporten sier ikke noe om lånekrav.",
+   "utloeser": "At kursen slutter å sette nye bunner, og at rapporten for fjerde kvartal viser at EU-tollen virker. Selskapet venter bare rundt 10 millioner euro i driftsresultat i kvartalet, mot 101 i det forrige.",
+   "tall": {
+    "kurs": 3.428,
+    "valuta": "EUR",
+    "pb": 0.47,
+    "ev_ppe": 1.89,
+    "gjeldsandel": 0.42,
+    "x_fra_bunn": 1.6,
+    "port_c": "åpen",
+    "kvartaler": null,
+    "trend": {
+     "status": "faller fortsatt",
+     "bunn_dager": 5,
+     "snitt_faller": true,
+     "mnd3_pst": -37,
+     "over_bunn_pst": 9,
+     "dato": "23.12.2026"
+    },
+    "omsetning_musd": 4.3,
+    "balanse": "2026-09-30",
+    "hentet": "26.12.2026"
+   }
+  },
+  {
    "ticker": "UPM.HE",
    "navn": "UPM",
    "segment": "Masse og papir",
