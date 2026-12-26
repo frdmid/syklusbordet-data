@@ -71,11 +71,11 @@
    "lang_frys": false,
    "verste_drift_m": 96,
    "verste_aar": 2025,
-   "hvorfor": "Trelastprisen er lavere enn i 93 prosent av månedene siden 1947, og bransjen stenger sagbruk. Selskapet har råd til å vente. Det faller på leveringstid: stansede sagbruk kan starte igjen ganske raskt.",
-   "gjeld": "Lav. Netto rundt 320 millioner dollar, 6 prosent av kapitalen. Største lån forfaller i 2029.",
-   "likviditet": "Best i trelast, 1,2 milliarder med ubrukt kredittlinje. Men driften siste tolv måneder var minus 78 millioner.",
-   "soliditet": "Sterk. Venter nedskrivning på 200 til 220 millioner i fjerde kvartal, rundt 4 prosent av egenkapitalen.",
-   "utloeser": "Lavere boliglånsrente i USA, og flere varige stengninger. Tollen er 20 prosent pluss 10, lavest av de fire.",
+   "hvorfor": "Trelastprisen er lavere enn i 93 prosent av månedene siden 1947, og bransjen stenger sagbruk. Aksjen står her fordi selskapet har råd til å vente, ikke fordi den er billigst. Uten goodwill og andre immaterielle verdier er P/B 1,27, ikke 0,88. Bare halve omsetningen er trelast, resten er mest byggeplater. Og stansede sagbruk kan starte igjen ganske raskt.",
+   "gjeld": "Lav og usikret, netto 6 prosent av kapitalen. Lånet på 500 millioner dollar forfaller i 2029, kredittlinjen i 2030. Men S&P har laveste karakter over søppelnivå, BBB minus, med negativ utsikt.",
+   "likviditet": "Best i trelast, 1,2 milliarder, men bare 203 millioner er kontanter, og lånet ble økt med 200 i september. Forrige vinter brukte driften 342 millioner på to kvartaler. Skjer det igjen, må kredittlinjen brukes.",
+   "soliditet": "Sterk, men krymper. Egenkapitalen falt 17 prosent på ett år. Det kommer nedskrivning på 200 til 220 millioner i fjerde kvartal, og 1,3 milliarder i goodwill på byggeplater kan også ryke. Tollen for 2025 fastsettes i 2027 og kan gi en ny regning.",
+   "utloeser": "Kontantstrømmen i fjerde og første kvartal, og om S&P nedgraderer. Tollen er 20 prosent pluss 10, lavest av de fire. Investeringene kuttes til 200 til 250 millioner i 2027.",
    "tall": {
     "kurs": 61.18,
     "valuta": "USD",
@@ -88,7 +88,8 @@
     "omsetning_musd": 8.9,
     "balanse": "2026-09-30",
     "hentet": "26.12.2026"
-   }
+   },
+   "port_note": "Blir fjerde kvartal like svakt som i fjor, er driften negativ i 2026. Da ville porten vært trang, med rundt 10 kvartaler."
   },
   {
    "ticker": "WEF.TO",

@@ -1012,6 +1012,21 @@ For Cowork: ingenting å gjøre. Indikatoren er ikke koblet til ukentlig kjørin
 eller dashbordet; Frode avgjør om den skal dit.
 
 ---
+### 26.12.2026 14:59, Claude Code (egen økt)
+
+**WEST FRASER KONTROLLERT MOT KVARTALSRAPPORTEN.** Frodes bestilling:
+«Kontroller West Fraser på samme måte». Hele rapporten per 02.10.2026 er hentet
+fra selskapet, og notene om gjeld, toll, tvister og hendelser etterpå er lest.
+Ingen enkelttvist som hos Seadrill. Nytt på kortet: S&P BBB minus med negativ
+utsikt, vinterforbruk på 342 mill. dollar, P/B 1,27 uten immaterielle verdier,
+port C trang hvis fjerde kvartal gjentar 2025. Grensene i lånekravene står ikke
+i rapportene. Rangeringen er uendret.
+
+**Gjelder hele listen:** P/B regnes med goodwill. Vilkåret «billig» er derfor
+snilt mot West Fraser (og Interfor, 1,6 uten). Regelen er ikke endret.
+
+Filer: `edge_liste.json`, `dashbord/edge.html`, `notater/LOGG.md`.
+
 ### 26.12.2026 14:55, Claude Code (egen økt)
 
 **PETROBRAS-KRAVET MOT SEADRILL RETTET PÅ EDGESIDEN.** Frodes bestilling:
