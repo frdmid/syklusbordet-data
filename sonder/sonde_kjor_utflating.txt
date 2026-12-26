@@ -1,0 +1,29 @@
+SONDE UTFLATING. 129 aksjer, 647 innslag, 45 aar (1977 til 2023).
+Ikke med: DOF.OL, X, TEREX
+Ventetid til utflating: median 57 handelsdager. Aldri innen 504: 0.
+
+horisont regel | sluttformue median  tap>30%  verste punkt median | mot R0 pp/aar [90 %]     verste punkt pp [90 %]  handler
+    252  R0  |  1.09 (snitt 1.28)   16 %    -28.7 % |  +0.0 [ +0.0  +0.0] 0/45 aar   +0.0 [ +0.0  +0.0]  1.0
+    252  R1  |  1.12 (snitt 1.25)   13 %    -22.6 % |  -7.8 [-10.4  -5.2] 3/45 aar   -1.1 [ -2.8  +0.8]  1.0
+    252  R2  |  1.03 (snitt 1.16)   13 %    -15.0 % |  -7.9 [-13.2  -2.1] 8/45 aar   +7.9 [ +4.8 +11.3]  2.7
+    504  R0  |  1.27 (snitt 1.62)   16 %    -35.4 % |  +0.0 [ +0.0  +0.0] 0/45 aar   +0.0 [ +0.0  +0.0]  1.0
+    504  R1  |  1.31 (snitt 1.59)   14 %    -28.3 % |  -3.9 [ -5.1  -2.6] 3/45 aar   -1.4 [ -3.1  +0.5]  1.0
+    504  R2  |  1.21 (snitt 1.44)   16 %    -21.6 % |  -5.8 [ -8.2  -3.2] 8/45 aar   +6.9 [ +3.4 +10.5]  3.6
+    756  R0  |  1.40 (snitt 1.91)   16 %    -39.2 % |  +0.0 [ +0.0  +0.0] 0/45 aar   +0.0 [ +0.0  +0.0]  1.0
+    756  R1  |  1.39 (snitt 1.89)   14 %    -31.3 % |  -2.6 [ -3.4  -1.8] 3/45 aar   -1.1 [ -2.7  +0.6]  1.0
+    756  R2  |  1.32 (snitt 1.70)   20 %    -25.0 % |  -5.2 [ -6.9  -3.3] 5/45 aar   +7.4 [ +4.3 +10.3]  3.8
+
+R1 mot tilfeldig venting: -2.6 mot -2.1 pp/aar, p 0.909. Verste punkt -36.5 mot -36.2 %, p 0.640 (vises)
+Foer 2009: verste punkt +8.8, avkastning -4.5 pp/aar. Fra 2009: +4.5 og -6.5.
+K1 risiko False | K2 pris False | K3 evne False | K4 holdbar True 
+DOM: holder ikke
+
+Nabogrenser for R2, 756 dager (vises, avgjoer ikke):
+   20 dager, snitt 50, stopp 3 %:  -4.4 pp/aar, verste punkt  +6.9, tap>30% 20 %
+   60 dager, snitt 50, stopp 3 %:  -4.9 pp/aar, verste punkt  +9.7, tap>30% 18 %
+   40 dager, snitt 100, stopp 3 %:  -5.4 pp/aar, verste punkt  +8.1, tap>30% 17 %
+   40 dager, snitt 50, stopp 10 %:  -5.2 pp/aar, verste punkt  +6.5, tap>30% 19 %
+   40 dager, snitt 50, stopp ingen:  -4.6 pp/aar, verste punkt  +3.5, tap>30% 14 %
+
+Per aar (innslag, R2 mot R0 pp/aar, verste punkt pp):
+   1977:1 -13/-19  1978:2 -9/-3  1979:1 -18/-21  1981:1 +3/+33  1982:16 -2/+8  1984:8 -14/-2  1985:1 +24/+37  1986:8 -7/+10  1987:6 -5/-7  1988:5 -9/+9  1989:2 -12/+6  1990:10 -4/+10  1991:6 -10/+2  1992:4 -10/+2  1993:3 -1/+16  1994:2 -6/+3  1995:6 -0/+8  1996:2 -3/+25  1997:12 -2/+12  1998:27 -3/+13  1999:7 +8/+23  2000:21 -9/-5  2001:21 -5/+9  2002:11 -2/+14  2003:10 -7/+1  2004:3 -9/+3  2005:3 -12/+1  2006:2 -15/+10  2007:7 +5/+27  2008:88 +11/+38  2009:8 -3/+5  2010:5 -7/-8  2011:41 -9/-7  2012:16 -2/+6  2013:9 -17/+9  2014:15 -7/+5  2015:43 -2/+18  2016:23 -5/-6  2017:10 -2/+14  2018:37 -6/+10  2019:25 -6/+15  2020:61 -8/+6  2021:8 -13/-0  2022:35 -7/+4  2023:15 -3/-3

@@ -154,3 +154,5 @@ sonde_kjor_utbyttefangst3
 sonde_kjor_utbyttefangst4
 sonde_kjor_datokontroll_regler.py
 sonde_kjor_taalmodighet.py
+sonde_kjor_utflating
+sonde_kjor_utflating_status

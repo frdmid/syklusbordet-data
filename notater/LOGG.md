@@ -18,7 +18,7 @@ under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
 Sist oppdatert 26.12.2026 20:15.
 
 - **EDGESIDENS LISTE LIGGER I `edge_liste.json` (26.12.2026).** Tekst og
-  rekkefølge for hånd, tall fra Yahoo i ukekjeden. Se innslaget.
+  rekkefølge for hånd, tall og trendstatus fra Yahoo i ukekjeden. Se innslagene.
 - **EDGESIDEN HAR EN HÅNDFYLT DEL (26.12.2026).** Platinagruver og raffinerier,
   «Vurdert, men passer ikke nå». Oppdateres ikke av `bygg_edge.py`.
 - **CHALLENGER FOR INDEKSENES D OG NY GRAF I DASHBORDET, 15.12.2026.**
@@ -1012,6 +1012,32 @@ For Cowork: ingenting å gjøre. Indikatoren er ikke koblet til ukentlig kjørin
 eller dashbordet; Frode avgjør om den skal dit.
 
 ---
+### 26.12.2026 15:05, Claude Code (egen økt)
+
+**INNGANGSREGEL TESTET OG FALT, TRENDSTATUS LAGT PÅ EDGESIDENS KORT.** Frodes
+bestilling: «Ja, test inngangsregelen og legg trendstatus på hvert kort», og så:
+«Jeg trenger ingen strenge regler [...] men indikasjoner på timing».
+
+- **`sonde_kjor_utflating.py`**, kriteriene committet før kjøring (5c4de9b). 129
+  sykliske aksjer, 647 halveringer, 1977 til 2023. Regelen (vent på utflating,
+  delt kjøp, stopp 3 % under bunnen) **holder ikke**: 5,2 pp dårligere i året,
+  verste punkt 7,4 pp bedre mot kravet 10, og ikke bedre enn tilfeldig venting
+  (p 0,91). Venting ga lavere kurs i 36 % av tilfellene. Unntaket er 2008.
+- **`sonde_kjor_utflating_status.py`**, utforskende, skrevet etterpå. Videre fall
+  på 20 % innen 126 dager: 48 % når aksjen faller, 38 % når den har flatet ut
+  (forskjell 9,6 pp, 90 % fra 0,2 til 17,2). Svakt: innen samme måned er
+  forskjellen 2,3 pp og usikker, og uten 2008 dekker intervallet null.
+  **Første måling hadde en feil**: lik vekt på kalenderår lot sammenligningen
+  kjenne årets forløp. Den står i utskriften, men svaret leses av «UTEN
+  AARSSKJEVHET».
+- Begge mangler selskaper som er tatt av børs.
+- Passer med `sonde_kjor_timing` fra september: å vente på trend lønte seg ikke.
+- `bygg_edge.py` har `trend()`, og statusen fornyes i ukekjeden. Den er en
+  advarsel, ikke et signal, og endrer ikke rangeringen.
+
+Filer: de to sondene med utskrift og JSON i `sonder/`, `sonder_ferdige.txt`,
+`bygg_edge.py`, `edge_liste.json`, `dashbord/edge.html`, `notater/LOGG.md`.
+
 ### 26.12.2026 14:59, Claude Code (egen økt)
 
 **WEST FRASER KONTROLLERT MOT KVARTALSRAPPORTEN.** Frodes bestilling:

@@ -201,12 +201,45 @@ def port_c(kont, drift, rente, gjeld, ek, i_drift):
     return port, kv
 
 
+def trend(d):
+    """Indikasjon paa om fallet har flatet ut, fra dagsbarer. Samme to
+    kjennetegn som i sonde_kjor_utflating_status.py. En advarsel mot aa kjoepe
+    midt i et fall, ikke et kjoepssignal: regelen falt i sonden."""
+    tz = ZoneInfo(d["meta"]["exchangeTimezoneName"])
+    idag = dt.datetime.now(tz).date()
+    r = [(dt.datetime.fromtimestamp(t, tz).date(), c) for t, c in
+         zip(d["timestamp"], d["indicators"]["adjclose"][0]["adjclose"]) if c]
+    r = [z for z in r if z[0] < idag]              # dagen i dag er ikke ferdig
+    p = [c for _, c in r]
+    if len(p) < 252:
+        raise ValueError("for faa dagskurser til trend")
+    aar = p[-252:]
+    alder = aar[::-1].index(min(aar))
+    snitt = lambda o: sum(p[len(p) - o - 50:len(p) - o]) / 50
+    ny, ned = alder < 40, snitt(0) < snitt(10)
+    return {"status": "faller fortsatt" if ny and ned else "blandet" if ny or ned else "flatet ut",
+            "bunn_dager": alder, "snitt_faller": ned, "mnd3_pst": round(100 * (p[-1] / p[-64] - 1)),
+            "over_bunn_pst": round(100 * (p[-1] / min(aar) - 1)), "dato": f"{r[-1][0]:%d.%m.%Y}"}
+
+
+def trend_html(t):
+    n, m = t["bunn_dager"], t["mnd3_pst"]
+    bunn = ("Ny årsbunn siste handelsdag" if n == 0 else
+            f"Årsbunnen er {n} handelsdag{'er' if n > 1 else ''} gammel")
+    ord_ = "og" if (n < 40) == t["snitt_faller"] else "men"
+    kl = {"flatet ut": " lapp-ja", "faller fortsatt": " lapp-nei"}.get(t["status"], "")
+    bev = "Uendret" if m == 0 else f"{'Opp' if m > 0 else 'Ned'} {abs(m)} %"
+    return (f'<p class="port"><span class="lapp{kl}">Trend: {t["status"]}</span> {bunn}, {ord_} '
+            f'50-dagerssnittet {"faller" if t["snitt_faller"] else "faller ikke"}. {bev} på tre måneder, '
+            f'{t["over_bunn_pst"]} % over årsbunnen.</p>')
+
+
 def tall(x):
     """Ferske tall for en aksje. Kaster ved feil; kalleren beholder de gamle."""
     t = x["ticker"]
     naa_s = int(dt.datetime.now(OSLO).timestamp())
     m = _kurs(t, f"period1=1514764800&period2={naa_s}&interval=1mo")
-    d = _kurs(t, "range=1mo&interval=1d")
+    d = _kurs(t, "range=2y&interval=1d")
     typer = ",".join(p + f for p in ("annual", "quarterly") for f in YF)
     r = _hent("https://query1.finance.yahoo.com/ws/fundamentals-timeseries/v1/finance/"
               f"timeseries/{t}?type={typer}&period1=1600000000&period2={naa_s}"
@@ -238,12 +271,13 @@ def tall(x):
     mv = kurs * _fx(kval, val) * g["OrdinarySharesNumber"]
     c = [p for p in m["indicators"]["quote"][0]["close"] if p]
     q = d["indicators"]["quote"][0]
-    oms = sorted(a * b for a, b in zip(q["close"], q["volume"]) if a and b)
+    oms = sorted(a * b for a, b in zip(q["close"][-22:], q["volume"][-22:]) if a and b)
     port, kv = port_c(kont, 1e6 * x["verste_drift_m"], abs(g.get("InterestExpense", 0)),
                       gj, ek, t in RENTER_I_DRIFT)
     return {"kurs": kurs, "valuta": kval, "pb": round(mv / ek, 2),
             "ev_ppe": round((mv + fo - kont_ev) / ppe, 2), "gjeldsandel": round(fo / ei, 2),
             "x_fra_bunn": round(kurs / min(c), 1), "port_c": port, "kvartaler": kv,
+            "trend": trend(d),
             "omsetning_musd": round(oms[len(oms) // 2] * _fx(kval, "USD") / 1e6, 1),
             "balanse": dato, "hentet": f"{dt.datetime.now(OSLO):%d.%m.%Y}"}
 
@@ -291,6 +325,7 @@ def liste(note=print):
       <div><dt>Omsatt per dag</dt><dd>{rod(_n(ml, 1 if ml < 10 else 0) + ' mill. $', ml < 1)}</dd></div>
     </dl>
     <p>{x['hvorfor']}</p>
+    {trend_html(t['trend']) if t.get('trend') else ''}
     <p class="port"><span class="lapp {kl}">Port C {t['port_c']}</span> {hvorfor[0].upper() + hvorfor[1:]}.{merk}</p>
     <ul>
       <li><b>Gjeld:</b> {x['gjeld']}</li>

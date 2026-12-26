@@ -1,0 +1,45 @@
+
+ALLE: 10439 maalinger, 45 aar med alle tre
+   FLATET  n  3187  faller 20 % til: 41.8 % (alle 38.2)  126 d  +3.8 %  252 d +10.3 %
+   DELVIS  n  2990  faller 20 % til: 42.2 % (alle 41.0)  126 d  +7.0 %  252 d +12.6 %
+   FALLER  n  4262  faller 20 % til: 38.2 % (alle 47.9)  126 d +13.3 %  252 d +18.6 %
+   FALLER minus FLATET: videre fall pp -3.6 [-8.4 +1.0], 126 d +9.5 [+5.0 +14.3], 252 d +8.3 [+2.0 +14.7]. Mer videre fall i 17 av 45 aar
+
+foer 2009: 3522 maalinger, 28 aar med alle tre
+   FLATET  n   890  faller 20 % til: 40.2 % (alle 43.5)  126 d  +3.4 %  252 d  +8.5 %
+   DELVIS  n  1059  faller 20 % til: 42.0 % (alle 44.1)  126 d  +5.8 %  252 d +11.5 %
+   FALLER  n  1573  faller 20 % til: 36.8 % (alle 52.4)  126 d +14.4 %  252 d +18.1 %
+   FALLER minus FLATET: videre fall pp -3.4 [-9.7 +2.9], 126 d +11.0 [+5.1 +17.8], 252 d +9.7 [+0.6 +19.2]. Mer videre fall i 10 av 28 aar
+
+fra 2009: 6917 maalinger, 17 aar med alle tre
+   FLATET  n  2297  faller 20 % til: 44.5 % (alle 36.2)  126 d  +4.4 %  252 d +13.2 %
+   DELVIS  n  1931  faller 20 % til: 42.6 % (alle 39.3)  126 d  +8.9 %  252 d +14.4 %
+   FALLER  n  2689  faller 20 % til: 40.6 % (alle 45.2)  126 d +11.5 %  252 d +19.3 %
+   FALLER minus FLATET: videre fall pp -4.0 [-11.0 +2.8], 126 d +7.1 [+1.1 +13.2], 252 d +6.0 [-1.0 +14.0]. Mer videre fall i 7 av 17 aar
+
+SVINGNINGER, rolige: 3480 maalinger, 31 aar med alle tre
+   FLATET  n   949  faller 20 % til: 41.4 % (alle 40.4)  126 d  -3.5 %  252 d  +6.7 %
+   DELVIS  n  1105  faller 20 % til: 40.3 % (alle 36.6)  126 d  +1.7 %  252 d  +9.1 %
+   FALLER  n  1426  faller 20 % til: 35.4 % (alle 41.6)  126 d  +6.4 %  252 d  +7.6 %
+   FALLER minus FLATET: videre fall pp -6.1 [-12.7 +0.8], 126 d +9.9 [+5.2 +14.3], 252 d +0.9 [-6.2 +7.5]. Mer videre fall i 12 av 31 aar
+
+SVINGNINGER, middels: 3479 maalinger, 28 aar med alle tre
+   FLATET  n  1090  faller 20 % til: 44.2 % (alle 36.7)  126 d  +6.5 %  252 d +12.3 %
+   DELVIS  n  1004  faller 20 % til: 41.7 % (alle 40.0)  126 d  +7.6 %  252 d +16.1 %
+   FALLER  n  1385  faller 20 % til: 42.9 % (alle 50.3)  126 d +10.7 %  252 d +21.0 %
+   FALLER minus FLATET: videre fall pp -1.3 [-7.0 +4.2], 126 d +4.2 [-1.4 +9.8], 252 d +8.6 [+0.4 +16.6]. Mer videre fall i 12 av 28 aar
+
+SVINGNINGER, urolige: 3480 maalinger, 26 aar med alle tre
+   FLATET  n  1148  faller 20 % til: 51.7 % (alle 37.9)  126 d  +7.9 %  252 d +20.4 %
+   DELVIS  n   881  faller 20 % til: 54.8 % (alle 47.6)  126 d +12.2 %  252 d +18.2 %
+   FALLER  n  1451  faller 20 % til: 46.1 % (alle 51.8)  126 d +23.4 %  252 d +41.0 %
+   FALLER minus FLATET: videre fall pp -5.6 [-12.4 +1.0], 126 d +15.5 [+3.5 +28.4], 252 d +20.6 [+7.6 +33.4]. Mer videre fall i 12 av 26 aar
+
+UTEN AARSSKJEVHET, FALLER minus FLATET
+   alle               SAMLET videre fall +9.6 pp [+0.2 +17.2], 252 d snitt log -3.6 [-8.4 +2.4] | SAMME MND (174 mnd) videre fall +2.3 [-3.0 +7.1], 252 d -4.4 [-11.5 +2.9]
+   foer 2009          SAMLET videre fall +9.0 pp [-2.0 +17.1], 252 d snitt log +7.7 [-1.8 +16.4] | SAMME MND (54 mnd) videre fall +5.6 [-3.7 +13.5], 252 d +5.9 [-7.9 +19.3]
+   fra 2009           SAMLET videre fall +9.0 pp [-3.5 +17.9], 252 d snitt log -8.2 [-14.3 +0.4] | SAMME MND (120 mnd) videre fall +0.2 [-5.5 +5.7], 252 d -11.1 [-18.0 -3.8]
+   uten 2008          SAMLET videre fall +7.2 pp [-1.8 +14.3], 252 d snitt log -4.9 [-9.6 +1.0] | SAMME MND (171 mnd) videre fall +2.5 [-2.7 +7.4], 252 d -4.9 [-12.3 +3.0]
+   uten 2008 og 2020  SAMLET videre fall +7.3 pp [-2.6 +14.9], 252 d snitt log -6.1 [-10.7 +0.1] | SAMME MND (163 mnd) videre fall +2.2 [-3.2 +7.3], 252 d -4.1 [-11.7 +3.8]
+
+KONTROLL av R1 i hovedsonden: kurs ved innslag delt paa kurs ved utflating, median 0.94, billigere aa vente i 36 % av innslagene. Etter aar: 1982:0.98 1990:0.98 1997:0.96 1998:1.00 2000:0.91 2001:0.99 2002:0.94 2003:0.94 2008:1.35 2011:0.83 2012:0.85 2014:1.07 2015:0.97 2016:0.92 2017:0.90 2018:0.88 2019:0.94 2020:0.85 2022:0.90 2023:0.95

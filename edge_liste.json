@@ -27,7 +27,15 @@
     "x_fra_bunn": 2.2,
     "port_c": "stengt",
     "kvartaler": 4.6,
-    "omsetning_musd": 21.1,
+    "trend": {
+     "status": "blandet",
+     "bunn_dager": 251,
+     "snitt_faller": true,
+     "mnd3_pst": 0,
+     "over_bunn_pst": 38,
+     "dato": "24.12.2026"
+    },
+    "omsetning_musd": 21.2,
     "balanse": "2026-09-30",
     "hentet": "26.12.2026"
    }
@@ -56,6 +64,14 @@
     "x_fra_bunn": 1.9,
     "port_c": "åpen",
     "kvartaler": null,
+    "trend": {
+     "status": "blandet",
+     "bunn_dager": 250,
+     "snitt_faller": true,
+     "mnd3_pst": -1,
+     "over_bunn_pst": 56,
+     "dato": "24.12.2026"
+    },
     "omsetning_musd": 48.1,
     "balanse": "2026-09-30",
     "hentet": "26.12.2026"
@@ -85,7 +101,15 @@
     "x_fra_bunn": 3.2,
     "port_c": "åpen",
     "kvartaler": null,
-    "omsetning_musd": 8.9,
+    "trend": {
+     "status": "blandet",
+     "bunn_dager": 152,
+     "snitt_faller": true,
+     "mnd3_pst": -14,
+     "over_bunn_pst": 5,
+     "dato": "24.12.2026"
+    },
+    "omsetning_musd": 9.5,
     "balanse": "2026-09-30",
     "hentet": "26.12.2026"
    },
@@ -116,6 +140,14 @@
     "x_fra_bunn": 1.4,
     "port_c": "stengt",
     "kvartaler": 1.2,
+    "trend": {
+     "status": "blandet",
+     "bunn_dager": 250,
+     "snitt_faller": true,
+     "mnd3_pst": -17,
+     "over_bunn_pst": 43,
+     "dato": "24.12.2026"
+    },
     "omsetning_musd": 0.3,
     "balanse": "2026-09-30",
     "hentet": "26.12.2026"
@@ -146,6 +178,14 @@
     "x_fra_bunn": 1.9,
     "port_c": "åpen",
     "kvartaler": 17.6,
+    "trend": {
+     "status": "blandet",
+     "bunn_dager": 251,
+     "snitt_faller": true,
+     "mnd3_pst": -13,
+     "over_bunn_pst": 23,
+     "dato": "24.12.2026"
+    },
     "omsetning_musd": 1.7,
     "balanse": "2026-09-30",
     "hentet": "26.12.2026"
@@ -175,7 +215,15 @@
     "x_fra_bunn": 7.1,
     "port_c": "åpen",
     "kvartaler": null,
-    "omsetning_musd": 288.4,
+    "trend": {
+     "status": "blandet",
+     "bunn_dager": 251,
+     "snitt_faller": true,
+     "mnd3_pst": -11,
+     "over_bunn_pst": 19,
+     "dato": "24.12.2026"
+    },
+    "omsetning_musd": 296.8,
     "balanse": "2026-09-30",
     "hentet": "26.12.2026"
    }
@@ -204,6 +252,14 @@
     "x_fra_bunn": 2.1,
     "port_c": "stengt",
     "kvartaler": 1.5,
+    "trend": {
+     "status": "flatet ut",
+     "bunn_dager": 250,
+     "snitt_faller": false,
+     "mnd3_pst": -9,
+     "over_bunn_pst": 60,
+     "dato": "24.12.2026"
+    },
     "omsetning_musd": 1.5,
     "balanse": "2026-09-30",
     "hentet": "26.12.2026"
@@ -233,7 +289,15 @@
     "x_fra_bunn": 1.0,
     "port_c": "åpen",
     "kvartaler": null,
-    "omsetning_musd": 24.6,
+    "trend": {
+     "status": "faller fortsatt",
+     "bunn_dager": 4,
+     "snitt_faller": true,
+     "mnd3_pst": -14,
+     "over_bunn_pst": 3,
+     "dato": "23.12.2026"
+    },
+    "omsetning_musd": 26.0,
     "balanse": "2026-09-30",
     "hentet": "26.12.2026"
    }
@@ -262,7 +326,15 @@
     "x_fra_bunn": 1.5,
     "port_c": "åpen",
     "kvartaler": null,
-    "omsetning_musd": 59.2,
+    "trend": {
+     "status": "faller fortsatt",
+     "bunn_dager": 1,
+     "snitt_faller": true,
+     "mnd3_pst": -16,
+     "over_bunn_pst": 2,
+     "dato": "24.12.2026"
+    },
+    "omsetning_musd": 59.4,
     "balanse": "2026-09-30",
     "hentet": "26.12.2026"
    }
@@ -302,6 +374,14 @@
     "x_fra_bunn": 2.3,
     "port_c": "åpen",
     "kvartaler": null,
+    "trend": {
+     "status": "faller fortsatt",
+     "bunn_dager": 21,
+     "snitt_faller": true,
+     "mnd3_pst": -28,
+     "over_bunn_pst": 5,
+     "dato": "24.12.2026"
+    },
     "omsetning_musd": 0.2,
     "balanse": "2026-09-30",
     "hentet": "26.12.2026"
@@ -331,7 +411,15 @@
     "x_fra_bunn": 1.2,
     "port_c": "åpen",
     "kvartaler": null,
-    "omsetning_musd": 258.9,
+    "trend": {
+     "status": "faller fortsatt",
+     "bunn_dager": 21,
+     "snitt_faller": true,
+     "mnd3_pst": -29,
+     "over_bunn_pst": 4,
+     "dato": "24.12.2026"
+    },
+    "omsetning_musd": 270.6,
     "balanse": "2026-09-30",
     "hentet": "26.12.2026"
    }
@@ -361,7 +449,15 @@
     "x_fra_bunn": 6.2,
     "port_c": "stengt",
     "kvartaler": 4.4,
-    "omsetning_musd": 37.3,
+    "trend": {
+     "status": "blandet",
+     "bunn_dager": 34,
+     "snitt_faller": false,
+     "mnd3_pst": 15,
+     "over_bunn_pst": 54,
+     "dato": "24.12.2026"
+    },
+    "omsetning_musd": 38.0,
     "balanse": "2026-09-30",
     "hentet": "26.12.2026"
    }
@@ -391,6 +487,14 @@
     "x_fra_bunn": 1.0,
     "port_c": "åpen",
     "kvartaler": null,
+    "trend": {
+     "status": "faller fortsatt",
+     "bunn_dager": 7,
+     "snitt_faller": true,
+     "mnd3_pst": -20,
+     "over_bunn_pst": 5,
+     "dato": "24.12.2026"
+    },
     "omsetning_musd": 1.0,
     "balanse": "2026-06-30",
     "hentet": "26.12.2026"
@@ -420,6 +524,14 @@
     "x_fra_bunn": 1.3,
     "port_c": "åpen",
     "kvartaler": null,
+    "trend": {
+     "status": "faller fortsatt",
+     "bunn_dager": 6,
+     "snitt_faller": true,
+     "mnd3_pst": -10,
+     "over_bunn_pst": 11,
+     "dato": "24.12.2026"
+    },
     "omsetning_musd": 49.3,
     "balanse": "2026-09-30",
     "hentet": "26.12.2026"
