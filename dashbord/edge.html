@@ -9,7 +9,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Edgen min i sykliske aksjer</title>
-<meta name="claude:search" content="En referanseside for en traders egen edge i sykliske råvareaksjer: tålmodighet og risktoleranse. Siden definerer edgen operasjonelt, lister de fire vilkårene en situasjon må oppfylle for å passe den, og rangerer aktuelle aksjer etter hvor nær de kommer kravet, med P/B, EV/PPE, gjeldsandel og hvor langt papiret har gått fra syklusbunnen. Oppdateres månedlig.">
+<meta name="claude:search" content="En referanseside for en traders egen edge i sykliske råvareaksjer: tålmodighet og risktoleranse. Siden definerer edgen operasjonelt, lister de fire vilkårene en situasjon må oppfylle for å passe den, og rangerer aktuelle aksjer etter hvor nær de kommer kravet, med P/B, EV/PPE, gjeldsandel og hvor langt papiret har gått fra syklusbunnen. Har også en del om platinagruver og raffinerier som er vurdert, men ikke passer nå. Oppdateres månedlig.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -292,12 +292,148 @@ a{color:var(--aksent)}
   <!--/VAKT-->
 </section>
 
+<!-- VURDERT FOR HAAND 26.12.2026 paa Frodes bestilling. Ligger utenfor merkene
+     til bygg_edge.py med vilje: ukekjeden fyller ikke disse tallene. -->
+<section id="vurdert">
+  <div class="tekst">
+  <h2>Vurdert, men passer ikke nå</h2>
+  <p>Platinagruver og raffinerier er målt mot de samme vilkårene. Ingen av dem
+  består. De står her så de kan tas opp igjen når tallene endrer seg.</p>
+
+  <h3>Platinagruver</h3>
+  <p><b>Prisen er ikke lav nok, og ventetiden har ingen kjent slutt.</b> Platina
+  står på 41 av 100 rått og 50 detrendert, mot kravet på 60. Tilbudet er tregt:
+  Northams siste sjakt tok fem og et halvt år, og bransjerådet WPIC venter flat
+  gruveproduksjon til 2030. Men etterspørselen fra bilindustrien faller, og for
+  palladium venter WPIC overskudd hvert år fra 2027 til 2030.</p>
+  </div>
+  <div class="ramme">
+  <table>
+    <thead>
+      <tr>
+        <th>Aksje</th><th>Selskap</th><th>P/B</th><th>EV/PPE</th>
+        <th>Gjeld</th><th>Fra bunn</th><th>Inv./avskr.</th><th>Dom</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="tic"><span class="pil pil-3"></span>THS</td>
+        <td>Tharisa</td><td>0,40</td><td>0,68</td>
+        <td>0,34</td><td>2,3&times;</td><td>1,86</td>
+        <td><span class="lapp lapp-nei">Bygger ny gruve</span></td>
+      </tr>
+      <tr>
+        <td class="tic"><span class="pil pil-3"></span>NPH</td>
+        <td>Northam</td><td>2,41</td><td>2,59</td>
+        <td><span class="mot">0,40</span></td><td>2,7&times;</td><td>3,44</td>
+        <td><span class="lapp lapp-nei">Bygger mest</span></td>
+      </tr>
+      <tr>
+        <td class="tic"><span class="pil pil-3"></span>IMP</td>
+        <td>Impala</td><td>1,49</td><td>2,82</td>
+        <td>0,27</td><td><span class="mot">10,6&times;</span></td><td>0,80</td>
+        <td><span class="lapp lapp-nei">Alt gått</span></td>
+      </tr>
+      <tr>
+        <td class="tic"><span class="pil pil-3"></span>SBSW</td>
+        <td>Sibanye-Stillwater</td><td>1,86</td><td>2,60</td>
+        <td><span class="mot">0,63</span></td><td>3,4&times;</td><td>2,17</td>
+        <td><span class="lapp lapp-nei">Ikke billig</span></td>
+      </tr>
+      <tr>
+        <td class="tic"><span class="pil pil-3"></span>VAL (JSE)</td>
+        <td>Valterra</td><td>2,88</td><td>3,24</td>
+        <td><span class="mot">0,41</span></td><td>3,7&times;</td><td>2,11</td>
+        <td><span class="lapp lapp-nei">Ikke billig</span></td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="tekst">
+  <p class="liten"><b>Tharisa</b> ser billigst ut, men balansen er fra før
+  obligasjonslånet på 300 millioner dollar til Karo-gruven. Med lånet blir
+  gjeldsandelen rundt 0,46. <b>Sibanye-Stillwater</b> kan få rundt 14 prosent
+  flere aksjer etter innkallingen av den konvertible obligasjonen i desember.
+  Utfallet er ikke bekreftet, og tallene er før utvanning.</p>
+  <p><b>Tas opp igjen når</b> detrendert platina er over 80 og prosjekter stoppes
+  i stedet for å startes. For Sibanye-Stillwater også når kursen er rundt 4,7 til
+  5,1 dollar, altså P/B nær 1,1.</p>
+
+  <h3>Raffinerier</h3>
+  <p><b>Tilbudssiden er bedre, men etterspørselen har alt snudd.</b> Realmarginen
+  er 31 dollar fatet mot en median på 23, og den var 75 i september. Den står på
+  24 av 100 rått og 58 detrendert. Flere amerikanske selskaper investerer lite,
+  men verden får likevel rundt 770&nbsp;000 fat per dag i ny nettokapasitet i 2027,
+  ifølge IEA i juni.</p>
+  </div>
+  <div class="ramme">
+  <table>
+    <thead>
+      <tr>
+        <th>Aksje</th><th>Selskap</th><th>P/B</th><th>EV/PPE</th>
+        <th>Gjeld</th><th>Fra bunn</th><th>Inv./avskr.</th><th>Dom</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="tic"><span class="pil pil-3"></span>PKN</td>
+        <td>Orlen</td><td>0,98</td><td>1,57</td>
+        <td><span class="mot">0,50</span></td><td>3,3&times;</td><td>2,10</td>
+        <td><span class="lapp lapp-nei">Bygger</span></td>
+      </tr>
+      <tr>
+        <td class="tic"><span class="pil pil-3"></span>PBF</td>
+        <td>PBF Energy</td><td>0,91</td><td>2,05</td>
+        <td><span class="mot">0,53</span></td><td><span class="mot">13,0&times;</span></td><td>1,06</td>
+        <td><span class="lapp lapp-nei">Alt gått</span></td>
+      </tr>
+      <tr>
+        <td class="tic"><span class="pil pil-3"></span>NESTE</td>
+        <td>Neste</td><td>1,77</td><td>2,64</td>
+        <td><span class="mot">0,51</span></td><td>2,6&times;</td><td>0,99</td>
+        <td><span class="lapp">Mye fornybart</span></td>
+      </tr>
+      <tr>
+        <td class="tic"><span class="pil pil-3"></span>DINO</td>
+        <td>HF Sinclair</td><td>1,30</td><td>3,03</td>
+        <td><span class="mot">0,43</span></td><td>4,8&times;</td><td>0,57</td>
+        <td><span class="lapp lapp-nei">Ikke billig</span></td>
+      </tr>
+      <tr>
+        <td class="tic"><span class="pil pil-3"></span>VLO</td>
+        <td>Valero</td><td>3,64</td><td>4,79</td>
+        <td><span class="mot">0,54</span></td><td>9,5&times;</td><td>0,25</td>
+        <td><span class="lapp lapp-nei">Ikke billig</span></td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="tekst">
+  <p class="liten">Sonden 08.12.2026 tok ikke raffinering inn på Syklusbordet.
+  Marginen var høyere tolv måneder etter 10 av 11 bunnsoner, men aksjene steg
+  bare i 7 av 11. Neste måles dårlig av bensin- og dieselmarginen, fordi mye av
+  satsingen er fornybart drivstoff.</p>
+  <p><b>Tas opp igjen når</b> realmarginen er under rundt 15 dollar, som i 2020,
+  nedleggelsene er større enn ny kapasitet globalt, og aksjene er under tre
+  ganger bunnen.</p>
+  <p class="liten"><b>Tallene i denne delen</b> er hentet for hånd 26.12.2026 og
+  oppdateres ikke automatisk. <b>Inv./avskr.</b> er investeringer delt på
+  avskrivninger siste hele regnskapsår; over 1,0 betyr at selskapet bruker mer
+  enn det sliter ned. Regnskapstall fra Yahoo: raffineriene per 30.09.2026,
+  platinagruvene per 30.06.2026, Tharisa per 31.03.2026. En gruves malmreserver
+  står ikke i balansen, så EV/PPE er mindre treffsikkert der. Raffinerimarginen
+  er beregnet fra amerikanske terminpriser siden 2000, to deler bensin og én del
+  diesel, og noen måneder i 2026 mangler.</p>
+  </div>
+</section>
+
 <footer>
   <p><!--NESTE--><b>Oppdateres månedlig.</b> Neste oppdatering januar 2027.<!--/NESTE-->
   Tallene mellom oppdateringene står stille; vakten går hver uke og varsler i
   ukeloggen hvis noe brekker.</p>
   <p><b>Kilder.</b> Balansetall fra selskapenes egne SEC-rapporteringer, alle
-  forankret 30.09.2026 unntatt gruveselskapene, som er 31.12.2025. Riggpriser fra
+  forankret 30.09.2026 unntatt gruveselskapene, som er 31.12.2025. Platinagruver
+  og raffinerier har egne kilder, oppgitt i sin del. Riggpriser fra
   faktiske transaksjoner i 2024 til 2026. Prisfot og frys fra Syklusbordets egne
   serier. Reprising målt på månedsbarer fra syklusbunnen etter 2018.</p>
   <p><b>Dette er ikke en handleliste.</b> Ingen av vilkårene er bevist, og

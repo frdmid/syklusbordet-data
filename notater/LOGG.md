@@ -17,6 +17,8 @@ Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
 Sist oppdatert 26.12.2026 20:15.
 
+- **EDGESIDEN HAR EN HÅNDFYLT DEL (26.12.2026).** Platinagruver og raffinerier,
+  «Vurdert, men passer ikke nå». Oppdateres ikke av `bygg_edge.py`.
 - **CHALLENGER FOR INDEKSENES D OG NY GRAF I DASHBORDET, 15.12.2026.**
   (Frodes bestillinger: «Lag en Challenger for D med 24 måneders holdetid»
   og «Lag en egen graf for indeksenes D i dashbordet. Historikk fra 1990».)
@@ -1008,6 +1010,17 @@ For Cowork: ingenting å gjøre. Indikatoren er ikke koblet til ukentlig kjørin
 eller dashbordet; Frode avgjør om den skal dit.
 
 ---
+### 26.12.2026 14:41, Claude Code (egen økt)
+
+**PLATINAGRUVER OG RAFFINERIER PÅ EDGESIDEN.** Frodes bestilling: «Legg inn
+platinagruver og raffinerier på edge-siden». Ny del, «Vurdert, men passer ikke
+nå», nederst i `dashbord/edge.html`. Ingen av dem består. Tallene er hentet for
+hånd (Yahoo, WPIC, IEA) og ligger **utenfor** merkene til `bygg_edge.py`, så
+ukekjeden verken fyller eller overskriver dem. De må oppdateres for hånd.
+Tidspunktet er klokka på maskinen; innslaget under har et senere klokkeslett.
+
+Filer: `dashbord/edge.html`, `notater/LOGG.md`. Artifacten er publisert.
+
 ### 26.12.2026 20:15, Claude Code (Syklusbord-økten)
 
 **Å GJØRE. Skrevet ved dagens slutt, på Frodes bestilling: «Skriv i logg hva som
