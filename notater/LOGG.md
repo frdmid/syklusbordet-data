@@ -17,6 +17,8 @@ Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
 Sist oppdatert 26.12.2026 20:15.
 
+- **EDGESIDENS LISTE LIGGER I `edge_liste.json` (26.12.2026).** Tekst og
+  rekkefølge for hånd, tall fra Yahoo i ukekjeden. Se innslaget.
 - **EDGESIDEN HAR EN HÅNDFYLT DEL (26.12.2026).** Platinagruver og raffinerier,
   «Vurdert, men passer ikke nå». Oppdateres ikke av `bygg_edge.py`.
 - **CHALLENGER FOR INDEKSENES D OG NY GRAF I DASHBORDET, 15.12.2026.**
@@ -1010,6 +1012,30 @@ For Cowork: ingenting å gjøre. Indikatoren er ikke koblet til ukentlig kjørin
 eller dashbordet; Frode avgjør om den skal dit.
 
 ---
+### 26.12.2026 14:53, Claude Code (egen økt)
+
+**LISTEN PÅ EDGESIDEN LAGET PÅ NYTT.** Frodes bestilling: «Vurder alle nærmere
+og lag listen på nytt. Legg til et tekstfelt for hver aksje», med risiko ved
+gjeld, likviditet og soliditet, og port C. 14 aksjer, trelast er ny.
+
+- **Rekkefølge, dom og tekst er håndvurdert** og ligger i `edge_liste.json`.
+  Tallene (P/B, EV/PPE, gjeld, fra bunn, omsetning, port C) hentes fra Yahoo av
+  `bygg_edge.py` i ukekjeden. Teksten og dommen endrer seg IKKE av seg selv.
+  Uten `marked/`: `python3 bygg_edge.py --bare-listen`.
+- **Feil rettet:** siden kalte gjeld «andel av eiendeler», mens tabellen delte på
+  forpliktelser pluss markedsverdi. Listen deler nå på eiendeler for alle. Noble
+  går da fra 0,30 til 0,40 og oppfyller tre vilkår, ikke fire. `aksjefrys` har
+  fortsatt den gamle definisjonen, og `vurder()` der er ikke rørt.
+- **Port C** følger `port_fra` (prøvd mot den, samme svar i fem tilfeller), men
+  med kontanter fra siste kvartal. Seadrill er stengt på tall fra før konkursen.
+  Trelastselskapene Western, Canfor og Interfor har bare fire år historikk (2022 til 2025) fra Yahoo.
+  Dette endrer ikke `c_manuell.json` eller `c_overlevelse.json`.
+- Kilder: kvartalsrapporter for tredje kvartal 2026, Tharisas årsregnskap
+  30.09.2026, FRED WPU0811 (trelast A 93, lineært detrendert 83).
+
+Filer: `bygg_edge.py`, `edge_liste.json` (ny), `dashbord/edge.html`,
+`notater/LOGG.md`. Artifacten er oppdatert.
+
 ### 26.12.2026 14:41, Claude Code (egen økt)
 
 **PLATINAGRUVER OG RAFFINERIER PÅ EDGESIDEN.** Frodes bestilling: «Legg inn

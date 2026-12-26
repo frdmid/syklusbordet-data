@@ -9,7 +9,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Edgen min i sykliske aksjer</title>
-<meta name="claude:search" content="En referanseside for en traders egen edge i sykliske råvareaksjer: tålmodighet og risktoleranse. Siden definerer edgen operasjonelt, lister de fire vilkårene en situasjon må oppfylle for å passe den, og rangerer aktuelle aksjer etter hvor nær de kommer kravet, med P/B, EV/PPE, gjeldsandel og hvor langt papiret har gått fra syklusbunnen. Har også en del om platinagruver og raffinerier som er vurdert, men ikke passer nå. Oppdateres månedlig.">
+<meta name="claude:search" content="En referanseside for en traders egen edge i sykliske råvareaksjer: tålmodighet og risktoleranse. Siden definerer edgen operasjonelt, lister de fire vilkårene en situasjon må oppfylle for å passe den, og rangerer fjorten aksjer med en forklaring på plasseringen, nøkkeltall, port C og risiko ved gjeld, likviditet og soliditet. Har også en del om platinagruver og raffinerier som er vurdert, men ikke passer nå. Oppdateres månedlig.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -97,6 +97,20 @@ td.tic{font-family:var(--vis);font-weight:600}
   border:1px solid var(--kant);color:var(--dempet);white-space:nowrap}
 .lapp-ja{border-color:var(--god);color:var(--god)}
 .lapp-nei{border-color:var(--mot);color:var(--mot)}
+.aksje{background:var(--flate);border:1px solid var(--kant);border-radius:7px;
+  padding:16px 18px 12px;margin:14px 0}
+.aksje-naer{border-color:var(--god)}
+.aksje header{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
+.aksje h3{margin:0;font-size:1.12rem;flex:1 1 210px}
+.aksje h3 small{font-weight:500;font-size:.82rem;color:var(--dempet)}
+.plass{font-family:var(--vis);font-weight:700;font-size:1.3rem;color:var(--aksent);min-width:1.3em}
+.aksje dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px 14px;
+  margin:12px 0;padding:10px 0;border-block:1px solid var(--kant)}
+.aksje dt{font-size:.8rem;color:var(--dempet)}
+.aksje dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums}
+.aksje p,.aksje ul{max-width:74ch}
+.aksje ul{margin:.6em 0;padding-left:1.1em}
+.aksje li{margin:.3em 0}
 .varselboks{margin:22px 0;padding:15px 18px;border:1px solid var(--mot);
   border-left-width:3px;border-radius:0 6px 6px 0;background:var(--flate)}
 .varselboks h3{margin-top:0;color:var(--mot)}
@@ -121,7 +135,7 @@ a{color:var(--aksent)}
 <header class="tekst">
   <div class="topp">
     <span class="merke">Syklusbordet · arbeidsnotat</span>
-    <span class="liten" id="forankring"><!--FORANKRING-->Tall forankret 30.09.2026. Sist oppdatert 25.12.2026. Siden oppdateres månedlig.<!--/FORANKRING--></span>
+    <span class="liten" id="forankring"><!--FORANKRING-->Tall forankret 30.09.2026. Sist oppdatert 26.12.2026. Siden oppdateres månedlig.<!--/FORANKRING--></span>
   </div>
   <h1>Edgen min i sykliske aksjer</h1>
   <p class="ingress">Hva edgen er, hvilke situasjoner som passer den, og hvilke
@@ -170,106 +184,337 @@ a{color:var(--aksent)}
 </section>
 
 <section>
-  <h2 class="tekst">Aksjene nærmest kravet</h2>
-  <p class="tekst">Rangert etter hvor mange av vilkårene selskapet og segmentet
-  oppfyller, ikke etter hvor billig aksjen ser ut. <b>Tallene er råtall, ikke en
-  skåre.</b> Les dem selv.</p>
-  <div class="ramme">
-  <table>
-    <thead>
-      <tr>
-        <th>Aksje</th><th>Segment</th><th>P/B</th><th>EV/PPE</th>
-        <th>Gjeld</th><th>Fra bunn</th><th>Leveringstid</th><th>Dom</th>
-      </tr>
-    </thead>
-    <tbody>
+  <h2 class="tekst">Listen</h2>
+  <p class="tekst">Fjorten aksjer, vurdert for en trader som tåler risiko og kan
+  vente. <b>Rekkefølgen er en vurdering, ikke en poengsum.</b> Antall vilkår
+  teller, men gjeld og hvor lenge selskapet tåler å vente avgjør når det er jevnt.</p>
+  <p class="tekst"><b>Port C</b> viser hvor mange kvartaler kontantene holder hvis
+  selskapets verste år kommer igjen. Åpen er 16 eller mer, eller positiv drift
+  selv da. Trang er 8 til 16. Stengt er under 8: da kan du ha rett om syklusen og
+  likevel bli utvannet. Porten ser ikke kredittlinjer og lånekrav.</p>
 <!--TABELL-->
-      <tr class="rad-naer">
-        <td class="tic"><span class="pil pil-1"></span>SDRL</td>
-        <td>Dypt vann</td><td>0,99</td><td>1,11</td>
-        <td>0,28</td><td>2,2&times;</td><td>5 år</td>
-        <td><span class="lapp lapp-ja">Nærmest</span></td>
-      </tr>
-      <tr class="rad-naer">
-        <td class="tic"><span class="pil pil-1"></span>NE</td>
-        <td>Dypt vann</td><td>1,56</td><td>1,67</td>
-        <td>0,30</td><td><span class="god">1,9&times;</span></td><td>5 år</td>
-        <td><span class="lapp lapp-ja">Nærmest</span></td>
-      </tr>
-      <tr>
-        <td class="tic"><span class="pil pil-2"></span>RIG</td>
-        <td>Dypt vann</td><td>0,63</td><td>0,94</td>
-        <td><span class="mot">0,55</span></td><td>7,1&times;</td><td>5 år</td>
-        <td><span class="lapp">Fusjon</span></td>
-      </tr>
-      <tr>
-        <td class="tic"><span class="pil pil-2"></span>VALE</td>
-        <td>Jernmalm</td><td>0,94</td><td>1,75</td>
-        <td><span class="mot">0,62</span></td><td><span class="god">1,2&times;</span></td><td>4 år</td>
-        <td><span class="lapp lapp-nei">Tilbudet svarer</span></td>
-      </tr>
-      <tr>
-        <td class="tic"><span class="pil pil-2"></span>RIO</td>
-        <td>Jernmalm</td><td>1,58</td><td>1,82</td>
-        <td>0,38</td><td><span class="god">1,7&times;</span></td><td>4 år</td>
-        <td><span class="lapp lapp-nei">Tilbudet svarer</span></td>
-      </tr>
-      <tr>
-        <td class="tic"><span class="pil pil-2"></span>TDW</td>
-        <td>Dypt vann</td><td>2,53</td><td>2,93</td>
-        <td>0,26</td><td><span class="mot">15,0&times;</span></td><td>5 år</td>
-        <td><span class="lapp lapp-nei">Alt gått</span></td>
-      </tr>
-      <tr>
-        <td class="tic"><span class="pil pil-2"></span>OII</td>
-        <td>Dypt vann</td><td>2,73</td><td>9,41</td>
-        <td>0,32</td><td><span class="mot">11,4&times;</span></td><td>5 år</td>
-        <td><span class="lapp">Eier lite</span></td>
-      </tr>
-      <tr>
-        <td class="tic"><span class="pil pil-3"></span>BORR</td>
-        <td>Grunt vann</td><td>1,54</td><td>1,23</td>
-        <td><span class="mot">0,62</span></td><td>6,2&times;</td><td>30 mnd</td>
-        <td><span class="lapp lapp-nei">For kort frys</span></td>
-      </tr>
-      <tr>
-        <td class="tic"><span class="pil pil-3"></span>HP</td>
-        <td>Land</td><td>1,64</td><td>2,11</td>
-        <td><span class="mot">0,49</span></td><td>2,4&times;</td><td>6 mnd</td>
-        <td><span class="lapp lapp-nei">Ingen frys</span></td>
-      </tr>
-      <tr>
-        <td class="tic"><span class="pil pil-3"></span>PTEN</td>
-        <td>Land</td><td>1,36</td><td>2,43</td>
-        <td>0,36</td><td>4,7&times;</td><td>6 mnd</td>
-        <td><span class="lapp lapp-nei">Ingen frys</span></td>
-      </tr>
+  <p class="liten tekst">Rekkefølge og tekst vurdert 26.12.2026. Tallene hentet 26.12.2026.</p>
+  <article class="aksje aksje-naer">
+    <header><span class="plass">1</span>
+      <h3>Seadrill <small>SDRL · Dypt vann</small></h3>
+      <span class="lapp lapp-ja">Nærmest</span></header>
+    <dl>
+      <div><dt>Vilkår</dt><dd>5 av 5</dd></div>
+      <div><dt>P/B</dt><dd>0,99</dd></div>
+      <div><dt>EV/PPE</dt><dd>1,25</dd></div>
+      <div><dt>Gjeld</dt><dd>0,32</dd></div>
+      <div><dt>Fra bunn</dt><dd>2,2&times;</dd></div>
+      <div><dt>Omsatt per dag</dt><dd>21 mill. $</dd></div>
+    </dl>
+    <p>Oppfyller alle fem vilkårene, som eneste aksje. Et nytt boreskip tar fem år, og ingen bestiller. Mot riggenes salgsverdi er selskapet priset til 0,78 til 1,16 av flåten.</p>
+    <p class="port"><span class="lapp lapp-nei">Port C stengt</span> Kassen holder 4,6 kvartaler i et år som 2020. 2020 var før konkursen i 2021, med en helt annen gjeld. Regelen har for få år etterpå til å måle dagens selskap.</p>
+    <ul>
+      <li><b>Gjeld:</b> Lav. Netto 244 millioner dollar, og lånene forfaller i 2031 og 2034.</li>
+      <li><b>Likviditet:</b> God. 506 millioner i kontanter inkludert bundne midler, og kredittlinje på 300. Tredje kvartal ga 195 i drift, men de tre kvartalene før var negative.</li>
+      <li><b>Soliditet:</b> Her ligger den skjulte risikoen. Petrobras krever rundt 213 millioner i dagbøter, eller alternativt rundt 825 i erstatning. Det siste er nesten en tredel av egenkapitalen, og ingenting er avsatt.</li>
+      <li><b>Følg med på:</b> Nye kontrakter for skipene som står mellom oppdrag, og en avklaring med Petrobras.</li>
+    </ul>
+    <p class="liten">Kurs 45,43 USD. Balanse per 30.09.2026.</p>
+  </article>
+  <article class="aksje">
+    <header><span class="plass">2</span>
+      <h3>Noble <small>NE · Dypt vann</small></h3>
+      <span class="lapp lapp-ja">Kandidat</span></header>
+    <dl>
+      <div><dt>Vilkår</dt><dd>3 av 5</dd></div>
+      <div><dt>P/B</dt><dd>1,56</dd></div>
+      <div><dt>EV/PPE</dt><dd>1,67</dd></div>
+      <div><dt>Gjeld</dt><dd><span class="mot">0,40</span></dd></div>
+      <div><dt>Fra bunn</dt><dd>1,9&times;</dd></div>
+      <div><dt>Omsatt per dag</dt><dd>48 mill. $</dd></div>
+    </dl>
+    <p>Samme frys som Seadrill, men større og bredere, med ordrereserve på 6,7 milliarder dollar. Aksjen har gått minst av riggselskapene. Den faller på pris mot eiendeler og så vidt på gjeld, men står foran trelast fordi leveringstiden er kjernen i edgen.</p>
+    <p class="port"><span class="lapp lapp-ja">Port C åpen</span> Positiv drift også i verste år, 2020.</p>
+    <ul>
+      <li><b>Gjeld:</b> Moderat og økende. Netto 1 551 millioner, 1,9 ganger driftsresultatet (EBITDA), opp fra 1,7 på ett kvartal.</li>
+      <li><b>Likviditet:</b> Utbyttet koster rundt 320 millioner i året. Fri kontantstrøm siste tolv måneder var rundt 100. Differansen lånes eller tas av kassen.</li>
+      <li><b>Soliditet:</b> Grei, men egenkapitalen tæres av underskudd på 117 millioner i siste kvartal og av utbyttet.</li>
+      <li><b>Følg med på:</b> Selskapet venter løft i andre halvår 2027. Et kuttet utbytte kan gi et bedre kjøpspunkt.</li>
+    </ul>
+    <p class="liten">Kurs 41,84 USD. Balanse per 30.09.2026.</p>
+  </article>
+  <article class="aksje">
+    <header><span class="plass">3</span>
+      <h3>West Fraser <small>WFG · Trelast</small></h3>
+      <span class="lapp lapp-ja">Kandidat</span></header>
+    <dl>
+      <div><dt>Vilkår</dt><dd>3 av 5</dd></div>
+      <div><dt>P/B</dt><dd>0,88</dd></div>
+      <div><dt>EV/PPE</dt><dd>1,92</dd></div>
+      <div><dt>Gjeld</dt><dd>0,27</dd></div>
+      <div><dt>Fra bunn</dt><dd><span class="mot">3,2&times;</span></dd></div>
+      <div><dt>Omsatt per dag</dt><dd>8,9 mill. $</dd></div>
+    </dl>
+    <p>Trelastprisen er lavere enn i 93 prosent av månedene siden 1947, og bransjen stenger sagbruk. Selskapet har råd til å vente. Det faller på leveringstid: stansede sagbruk kan starte igjen ganske raskt.</p>
+    <p class="port"><span class="lapp lapp-ja">Port C åpen</span> Positiv drift også i verste år, 2025.</p>
+    <ul>
+      <li><b>Gjeld:</b> Lav. Netto rundt 320 millioner dollar, 6 prosent av kapitalen. Største lån forfaller i 2029.</li>
+      <li><b>Likviditet:</b> Best i trelast, 1,2 milliarder med ubrukt kredittlinje. Men driften siste tolv måneder var minus 78 millioner.</li>
+      <li><b>Soliditet:</b> Sterk. Venter nedskrivning på 200 til 220 millioner i fjerde kvartal, rundt 4 prosent av egenkapitalen.</li>
+      <li><b>Følg med på:</b> Lavere boliglånsrente i USA, og flere varige stengninger. Tollen er 20 prosent pluss 10, lavest av de fire.</li>
+    </ul>
+    <p class="liten">Kurs 61,18 USD. Balanse per 30.09.2026.</p>
+  </article>
+  <article class="aksje">
+    <header><span class="plass">4</span>
+      <h3>Western Forest <small>WEF · Trelast</small></h3>
+      <span class="lapp lapp-ja">Kandidat</span></header>
+    <dl>
+      <div><dt>Vilkår</dt><dd>4 av 5</dd></div>
+      <div><dt>P/B</dt><dd>0,34</dd></div>
+      <div><dt>EV/PPE</dt><dd>1,26</dd></div>
+      <div><dt>Gjeld</dt><dd>0,34</dd></div>
+      <div><dt>Fra bunn</dt><dd>1,4&times;</dd></div>
+      <div><dt>Omsatt per dag</dt><dd><span class="mot">0,3 mill. $</span></dd></div>
+    </dl>
+    <p>Billigst i trelast og lite gått. Tollen falt fra 35,2 til 24,8 prosent i oktober. Den står under West Fraser fordi den er svært liten og knapt tjener penger.</p>
+    <p class="port"><span class="lapp lapp-nei">Port C stengt</span> Kassen holder 1,2 kvartaler i et år som 2023. Med skogsalget i november blir det 7,8 kvartaler, så vidt under grensen på 8. Kredittlinjen teller ikke i regelen.</p>
+    <ul>
+      <li><b>Gjeld:</b> Svært lav. Skogsalget på 80 millioner kanadiske dollar i november ga netto kontanter.</li>
+      <li><b>Likviditet:</b> Bare 15 millioner i kassen per september, resten av 261 er kredittlinje til juli 2028. Aksjen er tynt omsatt, så det kan bli dyrt å komme ut.</li>
+      <li><b>Soliditet:</b> God på papiret, men tolloppgjøret koster rundt 33 millioner amerikanske dollar i fjerde kvartal.</li>
+      <li><b>Følg med på:</b> At sagbrukene Cowichan Bay og Chemainus starter igjen med lønnsomhet.</li>
+    </ul>
+    <p class="liten">Kurs 15,21 CAD. Balanse per 30.09.2026.</p>
+  </article>
+  <article class="aksje">
+    <header><span class="plass">5</span>
+      <h3>Canfor <small>CFP · Trelast</small></h3>
+      <span class="lapp">Høy risiko</span></header>
+    <dl>
+      <div><dt>Vilkår</dt><dd>3 av 5</dd></div>
+      <div><dt>P/B</dt><dd>0,69</dd></div>
+      <div><dt>EV/PPE</dt><dd>1,62</dd></div>
+      <div><dt>Gjeld</dt><dd><span class="mot">0,49</span></dd></div>
+      <div><dt>Fra bunn</dt><dd>1,9&times;</dd></div>
+      <div><dt>Omsatt per dag</dt><dd>1,7 mill. $</dd></div>
+    </dl>
+    <p>Størst tollettelse av de fire, fra 47,6 til 31,1 prosent. Aksjen er priset til 0,7 av bokført egenkapital. Driften har snudd til pluss i år. Gjelden holder den under de to over.</p>
+    <p class="port"><span class="lapp lapp-ja">Port C åpen</span> Kassen holder 17,6 kvartaler i et år som 2025. Så vidt over grensen på 16 kvartaler.</p>
+    <ul>
+      <li><b>Gjeld:</b> Høyere enn det ser ut. Selskapet oppgir netto 364 millioner kanadiske dollar, men da er tollånet holdt utenfor. Med det er tallet rundt 850.</li>
+      <li><b>Likviditet:</b> 1,1 milliarder tilgjengelig, men 478 millioner av gjelden er kortsiktig.</li>
+      <li><b>Soliditet:</b> Svekket av tap og nedlagt massefabrikk. Forpliktelsene er nær halvparten av eiendelene.</li>
+      <li><b>Følg med på:</b> Første hele kvartal med lavere toll, altså første kvartal 2027.</li>
+    </ul>
+    <p class="liten">Kurs 13,79 CAD. Balanse per 30.09.2026.</p>
+  </article>
+  <article class="aksje">
+    <header><span class="plass">6</span>
+      <h3>Transocean <small>RIG · Dypt vann</small></h3>
+      <span class="lapp">Fusjon</span></header>
+    <dl>
+      <div><dt>Vilkår</dt><dd>3 av 5</dd></div>
+      <div><dt>P/B</dt><dd>0,63</dd></div>
+      <div><dt>EV/PPE</dt><dd>0,94</dd></div>
+      <div><dt>Gjeld</dt><dd><span class="mot">0,44</span></dd></div>
+      <div><dt>Fra bunn</dt><dd><span class="mot">7,1&times;</span></dd></div>
+      <div><dt>Omsatt per dag</dt><dd>288 mill. $</dd></div>
+    </dl>
+    <p>Sterkest utslag hvis dagratene stiger, og samme frys som Seadrill. Den står lavere fordi mye av oppgangen er tatt, og fordi tallene er fra før Valaris-fusjonen 1. desember.</p>
+    <p class="port"><span class="lapp lapp-ja">Port C åpen</span> Positiv drift også i verste år, 2023.</p>
+    <ul>
+      <li><b>Gjeld:</b> Høyest i gruppen, rundt 5 milliarder dollar. Ledelsen vil ned til 1,5 ganger driftsresultatet på to år.</li>
+      <li><b>Likviditet:</b> Tilstrekkelig ifølge S&P, som hevet kredittkarakteren til B+. Et lån på 763 millioner skal håndteres i 2027.</li>
+      <li><b>Soliditet:</b> Bedre etter fusjonen, som ble betalt med 1,06 milliarder nye aksjer. Du eier en mindre del av et større selskap.</li>
+      <li><b>Følg med på:</b> Samlede tall og prognose for 2027 i februar. Før det er regnestykket et anslag.</li>
+    </ul>
+    <p class="liten">Kurs 4,78 USD. Balanse per 30.09.2026.</p>
+  </article>
+  <article class="aksje">
+    <header><span class="plass">7</span>
+      <h3>Interfor <small>IFP · Trelast</small></h3>
+      <span class="lapp">Høy risiko</span></header>
+    <dl>
+      <div><dt>Vilkår</dt><dd>3 av 5</dd></div>
+      <div><dt>P/B</dt><dd>0,72</dd></div>
+      <div><dt>EV/PPE</dt><dd>1,89</dd></div>
+      <div><dt>Gjeld</dt><dd><span class="mot">0,56</span></dd></div>
+      <div><dt>Fra bunn</dt><dd>2,1&times;</dd></div>
+      <div><dt>Omsatt per dag</dt><dd>1,5 mill. $</dd></div>
+    </dl>
+    <p>Mest gearet mot høyere trelastpris. Tollen falt 10,4 prosentpoeng i oktober, og driften har vært positiv hvert kvartal i år. Gjelden gjør dette til et veddemål på timing.</p>
+    <p class="port"><span class="lapp lapp-nei">Port C stengt</span> Kassen holder 1,5 kvartaler i et år som 2025.</p>
+    <ul>
+      <li><b>Gjeld:</b> Høy. Netto 788 millioner kanadiske dollar, nesten like mye som hele børsverdien.</li>
+      <li><b>Likviditet:</b> Bare 21 millioner i kassen. Resten av 462 er trekkrettigheter, så du er avhengig av bankene.</li>
+      <li><b>Soliditet:</b> Svakest i trelast. Tolloppgjøret koster rundt 75 millioner amerikanske dollar i fjerde kvartal. En emisjon er en reell mulighet hvis prisen faller igjen.</li>
+      <li><b>Følg med på:</b> Salg av hogstrettigheter og eiendom som senker gjelden.</li>
+    </ul>
+    <p class="liten">Kurs 13,21 CAD. Balanse per 30.09.2026.</p>
+  </article>
+  <article class="aksje">
+    <header><span class="plass">8</span>
+      <h3>UPM <small>UPM · Masse og papir</small></h3>
+      <span class="lapp">Vent</span></header>
+    <dl>
+      <div><dt>Vilkår</dt><dd>1 av 5</dd></div>
+      <div><dt>P/B</dt><dd>1,10</dd></div>
+      <div><dt>EV/PPE</dt><dd>2,52</dd></div>
+      <div><dt>Gjeld</dt><dd><span class="mot">0,42</span></dd></div>
+      <div><dt>Fra bunn</dt><dd>1,0&times;</dd></div>
+      <div><dt>Omsatt per dag</dt><dd>25 mill. $</dd></div>
+    </dl>
+    <p>Masseprisen er lav, aksjen ligger på bunnen, og investeringene er kuttet kraftig. Men Brasil og Kina bygger store anlegg mot 2029, så bransjen er ikke fryst.</p>
+    <p class="port"><span class="lapp lapp-ja">Port C åpen</span> Positiv drift også i verste år, 2022.</p>
+    <ul>
+      <li><b>Gjeld:</b> Moderat. Netto 3,0 milliarder euro, 2,1 ganger driftsresultatet. Målet er under 2.</li>
+      <li><b>Likviditet:</b> God. Rundt 1 milliard i fri kontantstrøm siste tolv måneder, og lite kortsiktig gjeld.</li>
+      <li><b>Soliditet:</b> Sterk. Dette er listens tryggeste ventekandidat, men også en av dem med minst utslag.</li>
+      <li><b>Følg med på:</b> Prosjekter i Brasil eller Kina som utsettes eller stoppes.</li>
+    </ul>
+    <p class="liten">Kurs 21,10 EUR. Balanse per 30.09.2026.</p>
+  </article>
+  <article class="aksje">
+    <header><span class="plass">9</span>
+      <h3>Westlake <small>WLK · Kjemi</small></h3>
+      <span class="lapp">Vent</span></header>
+    <dl>
+      <div><dt>Vilkår</dt><dd>2 av 5</dd></div>
+      <div><dt>P/B</dt><dd>0,83</dd></div>
+      <div><dt>EV/PPE</dt><dd>1,66</dd></div>
+      <div><dt>Gjeld</dt><dd><span class="mot">0,52</span></dd></div>
+      <div><dt>Fra bunn</dt><dd>1,5&times;</dd></div>
+      <div><dt>Omsatt per dag</dt><dd>59 mill. $</dd></div>
+    </dl>
+    <p>Den mest solide veien inn i kjemi. Selskapet stenger anlegg og leverer på kostnadskutt. S&P venter ikke bedre marginer i bransjen før 2028, så det er tidlig.</p>
+    <p class="port"><span class="lapp lapp-ja">Port C åpen</span> Positiv drift også i verste år, 2009.</p>
+    <ul>
+      <li><b>Gjeld:</b> Moderat. 5,1 milliarder dollar brutto mot 2,0 i kontanter og rentepapirer, spredt over lang tid.</li>
+      <li><b>Likviditet:</b> God. Tåler flere svake år.</li>
+      <li><b>Soliditet:</b> Grei, men store nedskrivninger viser at bokført verdi ikke er et sikkert gulv.</li>
+      <li><b>Følg med på:</b> At Kina slutter å bygge, eller at Europa stenger raskere.</li>
+    </ul>
+    <p class="liten">Kurs 56,43 USD. Balanse per 30.09.2026.</p>
+  </article>
+  <article class="aksje">
+    <header><span class="plass">10</span>
+      <h3>Tharisa <small>THS · Platinagruver</small></h3>
+      <span class="lapp lapp-nei">Bygger</span></header>
+    <dl>
+      <div><dt>Vilkår</dt><dd>2 av 5</dd></div>
+      <div><dt>P/B</dt><dd>0,38</dd></div>
+      <div><dt>EV/PPE</dt><dd>0,73</dd></div>
+      <div><dt>Gjeld</dt><dd><span class="mot">0,47</span></dd></div>
+      <div><dt>Fra bunn</dt><dd>2,3&times;</dd></div>
+      <div><dt>Omsatt per dag</dt><dd><span class="mot">0,2 mill. $</span></dd></div>
+    </dl>
+    <p>Billigst mot bokført egenkapital av gruvene. Rabatten er betaling for byggerisiko i Zimbabwe, ikke for et fryst tilbud. Derfor passer den ikke edgen din, selv om den er billig.</p>
+    <p class="port"><span class="lapp lapp-ja">Port C åpen</span> Positiv drift også i verste år, 2025.</p>
+    <ul>
+      <li><b>Gjeld:</b> Har økt kraftig. Gjelden er 463 millioner dollar etter obligasjonen på 300 til Karo-gruven, med 11 prosent rente.</li>
+      <li><b>Likviditet:</b> 124 millioner i fri kasse. Ytterligere 288 er låst til Karo.</li>
+      <li><b>Soliditet:</b> Forpliktelsene steg fra 32 til 47 prosent av eiendelene på ett år.</li>
+      <li><b>Følg med på:</b> At Karo leveres på tid og budsjett.</li>
+    </ul>
+    <p class="liten">Kurs 89,00 pence. Balanse per 30.09.2026.</p>
+  </article>
+  <article class="aksje">
+    <header><span class="plass">11</span>
+      <h3>Vale <small>VALE · Jernmalm</small></h3>
+      <span class="lapp lapp-nei">Tilbudet svarer</span></header>
+    <dl>
+      <div><dt>Vilkår</dt><dd>2 av 5</dd></div>
+      <div><dt>P/B</dt><dd>1,10</dd></div>
+      <div><dt>EV/PPE</dt><dd>1,85</dd></div>
+      <div><dt>Gjeld</dt><dd><span class="mot">0,56</span></dd></div>
+      <div><dt>Fra bunn</dt><dd>1,2&times;</dd></div>
+      <div><dt>Omsatt per dag</dt><dd>259 mill. $</dd></div>
+    </dl>
+    <p>Jernmalm er billig, og aksjen har knapt gått fra bunnen. Men gruveselskapene investerer 1,78 ganger avskrivningene. Det er tinnfellens form.</p>
+    <p class="port"><span class="lapp lapp-ja">Port C åpen</span> Positiv drift også i verste år, 2015.</p>
+    <ul>
+      <li><b>Gjeld:</b> Håndterbar. Rundt 16 milliarder dollar netto mot 9,5 i årlig drift.</li>
+      <li><b>Likviditet:</b> God.</li>
+      <li><b>Soliditet:</b> Grei, men erstatninger etter dambruddene og brasiliansk politikk er risiko du ikke får betalt ekstra for.</li>
+      <li><b>Følg med på:</b> At investeringene i bransjen faller under avskrivningene.</li>
+    </ul>
+    <p class="liten">Kurs 9,71 USD. Balanse per 30.09.2026.</p>
+  </article>
+  <article class="aksje">
+    <header><span class="plass">12</span>
+      <h3>Borr Drilling <small>BORR · Grunt vann</small></h3>
+      <span class="lapp lapp-nei">For kort frys</span></header>
+    <dl>
+      <div><dt>Vilkår</dt><dd>1 av 5</dd></div>
+      <div><dt>P/B</dt><dd>1,61</dd></div>
+      <div><dt>EV/PPE</dt><dd>1,35</dd></div>
+      <div><dt>Gjeld</dt><dd><span class="mot">0,75</span></dd></div>
+      <div><dt>Fra bunn</dt><dd><span class="mot">6,2&times;</span></dd></div>
+      <div><dt>Omsatt per dag</dt><dd>37 mill. $</dd></div>
+    </dl>
+    <p>Jackups tar to og et halvt år å bygge, så frysen er kortere. Aksjen har gått mye, og gjelden er høy. Dette er et rent veddemål på dagrater.</p>
+    <p class="port"><span class="lapp lapp-nei">Port C stengt</span> Kassen holder 4,4 kvartaler i et år som 2017. 2017 var oppstartsåret. Uten det blir 2019 verste år, og porten trang.</p>
+    <ul>
+      <li><b>Gjeld:</b> Svært høy. Netto rundt 2,3 milliarder dollar, omtrent 8 ganger driftsresultatet.</li>
+      <li><b>Likviditet:</b> 453 millioner inkludert kredittlinje. De store lånene forfaller først i 2032 og 2034.</li>
+      <li><b>Soliditet:</b> Svak. Tåler 2027, men har lite å gå på i 2028 hvis ratene ikke stiger. Da er utvanning sannsynlig.</li>
+      <li><b>Følg med på:</b> Høyere rater på kontraktene som fornyes i 2027.</li>
+    </ul>
+    <p class="liten">Kurs 4,81 USD. Balanse per 30.09.2026.</p>
+  </article>
+  <article class="aksje">
+    <header><span class="plass">13</span>
+      <h3>Ibstock <small>IBST · Britisk murstein</small></h3>
+      <span class="lapp lapp-nei">Lånekrav i fare</span></header>
+    <dl>
+      <div><dt>Vilkår</dt><dd>2 av 5</dd></div>
+      <div><dt>P/B</dt><dd>0,78</dd></div>
+      <div><dt>EV/PPE</dt><dd>1,41</dd></div>
+      <div><dt>Gjeld</dt><dd><span class="mot">0,51</span></dd></div>
+      <div><dt>Fra bunn</dt><dd>1,0&times;</dd></div>
+      <div><dt>Omsatt per dag</dt><dd>1,0 mill. $</dd></div>
+    </dl>
+    <p>Aksjen ligger på bunnen, og britisk boligbygging er svært svak. Men bransjen har ledige ovner som kan startes igjen, og banken kan komme før oppgangen.</p>
+    <p class="port"><span class="lapp lapp-ja">Port C åpen</span> Positiv drift også i verste år, 2025. Porten er åpen, men ser ikke lånekrav. Her er det de som teller.</p>
+    <ul>
+      <li><b>Gjeld:</b> Kritisk. 2,5 ganger driftsresultatet i juni mot et lånekrav på maks 3,0. Med årets prognose på rundt 45 millioner pund og uendret gjeld blir det omtrent 3,4.</li>
+      <li><b>Likviditet:</b> Svak. Under 10 millioner pund i kassen i juni.</li>
+      <li><b>Soliditet:</b> En emisjon eller et salg er sannsynlig. Jefferies advarer om brudd på lånekravet. Kjøp heller etter en emisjon enn før.</li>
+      <li><b>Følg med på:</b> Emisjon eller salg av leirevirksomheten. Støtten til førstegangskjøpere starter i april 2027.</li>
+    </ul>
+    <p class="liten">Kurs 70,55 pence. Balanse per 30.06.2026.</p>
+  </article>
+  <article class="aksje">
+    <header><span class="plass">14</span>
+      <h3>Olin <small>OLN · Kjemi</small></h3>
+      <span class="lapp lapp-nei">For mye gjeld</span></header>
+    <dl>
+      <div><dt>Vilkår</dt><dd>2 av 5</dd></div>
+      <div><dt>P/B</dt><dd>0,97</dd></div>
+      <div><dt>EV/PPE</dt><dd>2,94</dd></div>
+      <div><dt>Gjeld</dt><dd><span class="mot">0,77</span></dd></div>
+      <div><dt>Fra bunn</dt><dd>1,3&times;</dd></div>
+      <div><dt>Omsatt per dag</dt><dd>49 mill. $</dd></div>
+    </dl>
+    <p>Ligger nær bunnen og investerer lite. Men gjelden er høy før kjemibunnen er passert, og fusjonen med Huntsman ventes sluttført 4. januar. Du vet ikke helt hva du kjøper.</p>
+    <p class="port"><span class="lapp lapp-ja">Port C åpen</span> Positiv drift også i verste år, 2010.</p>
+    <ul>
+      <li><b>Gjeld:</b> Svært høy. 5,2 ganger driftsresultatet, opp fra 3,7 ved nyttår. Fjerde kvartal ventes enda svakere.</li>
+      <li><b>Likviditet:</b> 1,3 milliarder dollar tilgjengelig, det meste er kredittlinje.</li>
+      <li><b>Soliditet:</b> Svak. Forpliktelsene er over tre firedeler av eiendelene.</li>
+      <li><b>Følg med på:</b> Samlet balanse etter fusjonen, og over 400 millioner i lovede besparelser.</li>
+    </ul>
+    <p class="liten">Kurs 14,65 USD. Balanse per 30.09.2026.</p>
+  </article>
 <!--/TABELL-->
-    </tbody>
-  </table>
-  </div>
-  <p class="liten tekst"><b>Kolonnene:</b> <b>P/B</b> er pris mot bokført
-  egenkapital. <b>EV/PPE</b> er hele kapitalstrukturen delt på bokført verdi av
-  driftsmidler; under 1,0 betyr at alt selskapet skylder og er verdt til sammen
-  prises under bokført verdi av riggene. <b>Gjeld</b> er forpliktelser som andel
-  av eiendeler. <b>Fra bunn</b> er hvor mange ganger aksjen har gått fra
-  syklusbunnen etter 2018, altså hvor mye av reprisingen som allerede har
-  skjedd.</p>
-</section>
-
-<section class="tekst">
-  <h2>Hvorfor Seadrill og Noble, og hva som skiller dem</h2>
-  <p><b>Seadrill</b> er billigst mot eiendelene som faktisk omsettes. Flåten på
-  15 eide enheter er kontrollert mot selskapets egen tabell i årsrapporten, og
-  mot transaksjonspriser er hele selskapet priset til 0,78 til 1,16 av flåtens
-  verdi. Lavest gjeld av alle. Forbeholdet: boken ble nullstilt i 2019, så P/B
-  0,99 måles mot en nedskrevet bok.</p>
-  <p><b>Noble</b> er minst repriset, 1,9 ganger fra bunnen mot Transoceans 7,1.
-  Men det er også Noble som viser svekkelsen tydeligst: omsetningen falt 11,4
-  prosent i 2026 og ordrereserven med.</p>
-  <p><b>Transocean</b> er billigst på bok, men tallene er fra før
-  Valaris-fusjonen 1. desember 2026. Sammenslått blir EV/PPE 1,26, ikke 0,94.
-  Gjelden er høyest i gruppen. Ikke sammenlignbar før årsrapporten i februar.</p>
+  <p class="liten tekst"><b>Tallene:</b> <b>Vilkår</b> er prisen lav og tilbudet
+  fryst, minst fire års leveringstid, billig mot eiendelene, gjeld under 0,40 og
+  under tre ganger bunnen. <b>P/B</b> er pris mot bokført egenkapital.
+  <b>EV/PPE</b> er børsverdi pluss forpliktelser minus kontanter, delt på bokførte
+  driftsmidler. <b>Gjeld</b> er forpliktelser delt på eiendeler. <b>Fra bunn</b> er
+  kursen delt på laveste månedsslutt siden 2018. <b>Omsatt per dag</b> er medianen
+  siste måned på den ene børsen. Rødt er en svakhet mot kravet.</p>
+  <h3>Tatt ut av listen</h3>
+  <p class="tekst">Rio Tinto, Tidewater, Oceaneering, Helmerich &amp; Payne og
+  Patterson-UTI sto på den forrige. Tilbudet svarer hos Rio. De to neste har gått
+  over ti ganger fra bunnen. Landrigger bygges på seks måneder, så der er det
+  ingenting å vente på.</p>
 </section>
 
 <section class="tekst">
@@ -350,9 +595,9 @@ a{color:var(--aksent)}
   </table>
   </div>
   <div class="tekst">
-  <p class="liten"><b>Tharisa</b> ser billigst ut, men balansen er fra før
-  obligasjonslånet på 300 millioner dollar til Karo-gruven. Med lånet blir
-  gjeldsandelen rundt 0,46. <b>Sibanye-Stillwater</b> kan få rundt 14 prosent
+  <p class="liten"><b>Tharisa</b> ser billigst ut, men tallene i tabellen er fra
+  mars, før obligasjonslånet på 300 millioner dollar til Karo-gruven. Ved
+  årsslutt i september var gjeldsandelen 0,47. Se listen over. <b>Sibanye-Stillwater</b> kan få rundt 14 prosent
   flere aksjer etter innkallingen av den konvertible obligasjonen i desember.
   Utfallet er ikke bekreftet, og tallene er før utvanning.</p>
   <p><b>Tas opp igjen når</b> detrendert platina er over 80 og prosjekter stoppes
@@ -432,14 +677,14 @@ a{color:var(--aksent)}
   Tallene mellom oppdateringene står stille; vakten går hver uke og varsler i
   ukeloggen hvis noe brekker.</p>
   <p><b>Kilder.</b> Balansetall fra selskapenes egne SEC-rapporteringer, alle
-  forankret 30.09.2026 unntatt gruveselskapene, som er 31.12.2025. Platinagruver
+  forankret 30.09.2026 unntatt gruveselskapene, som er 31.12.2025. Listen er
+  unntaket: tallene der er fra Yahoo, og datoen står på hver aksje. Platinagruver
   og raffinerier har egne kilder, oppgitt i sin del. Riggpriser fra
   faktiske transaksjoner i 2024 til 2026. Prisfot og frys fra Syklusbordets egne
   serier. Reprising målt på månedsbarer fra syklusbunnen etter 2018.</p>
   <p><b>Dette er ikke en handleliste.</b> Ingen av vilkårene er bevist, og
-  rekkefølgen er en vurdering, ikke en beregning. Fire selskaper mangler tall
-  fordi regnskapene ikke lot seg lese maskinelt: BHP, Alliance, Warrior og
-  Alpha.</p>
+  rekkefølgen er en vurdering, ikke en beregning. Kreditt, lånekrav og
+  rettstvister er lest for hånd og oppdateres ikke av seg selv.</p>
 </footer>
 
 </div>

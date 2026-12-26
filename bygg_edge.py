@@ -16,6 +16,8 @@
 import datetime as dt
 import json
 import os
+import sys
+import urllib.request
 from zoneinfo import ZoneInfo
 
 OSLO = ZoneInfo("Europe/Oslo")
@@ -146,13 +148,173 @@ def tabell(rs):
     return "\n".join(linjer)
 
 
+# ------------------------------------------------------------------ LISTEN
+# Fra 26.12.2026 (Frodes bestilling «lag listen på nytt», med tekstfelt per
+# aksje og port C). Rekkefoelge, dom og tekst staar i edge_liste.json og er
+# vurdert for haand. Tallene hentes fra Yahoo her, med ÉN definisjon for alle,
+# fordi flere av selskapene ikke rapporterer til SEC. Gjeld er forpliktelser
+# delt paa eiendeler. Den gamle tabellen delte paa forpliktelser pluss
+# markedsverdi, mens siden sa «andel av eiendeler».
+LISTE = os.path.join(ROT, "edge_liste.json")
+YF = ("StockholdersEquity", "TotalAssets", "TotalLiabilitiesNetMinorityInterest",
+      "NetPPE", "CashAndCashEquivalents", "TotalDebt", "OrdinarySharesNumber",
+      "InterestExpense")
+# Betalte renter er alt trukket i driften (US GAAP, eller IFRS der de vises
+# der). For de andre trekkes renten fra, som i c_manuell.port_fra. Ikke lest i
+# rapporten for UPM, Tharisa og Ibstock, men der endrer det ikke porten.
+RENTER_I_DRIFT = {"SDRL", "NE", "RIG", "WFG", "WLK", "OLN", "BORR", "VALE"}
+
+
+def _hent(u):
+    r = urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"})
+    with urllib.request.urlopen(r, timeout=25) as f:
+        return json.load(f)
+
+
+def _kurs(t, sporring):
+    return _hent(f"https://query1.finance.yahoo.com/v8/finance/chart/{t}?{sporring}"
+                 )["chart"]["result"][0]
+
+
+def _fx(fra, til):
+    """Hvor mye én enhet av fra er verdt i til. GBp er pence."""
+    del_ = 100 if fra == "GBp" else 1
+    fra = "GBP" if fra == "GBp" else fra
+    if fra == til:
+        return 1 / del_
+    return _kurs(f"{fra}{til}=X", "range=5d&interval=1d")["meta"]["regularMarketPrice"] / del_
+
+
+def port_c(kont, drift, rente, gjeld, ek, i_drift):
+    """Samme regel som c_manuell.port_fra: hvor mange kvartaler kontantene
+    holder hvis det verste helaaret kommer igjen. Forskjellen er at kontantene
+    her er fra siste kvartal, ikke siste aarsrapport."""
+    fri = drift - (0 if i_drift else rente or 0)
+    kv = None if fri >= 0 else round(kont / (-fri / 4), 1)
+    ng = (gjeld - kont) / ek if ek and ek > 0 and gjeld is not None else None
+    if kv is None or (kv >= 16 and (ng is None or ng < 1.5)):
+        port = "åpen"
+    else:
+        port = "trang" if kv >= 8 else "stengt"
+    if port == "åpen" and ng is not None and ng > 3:
+        port = "trang"
+    return port, kv
+
+
+def tall(x):
+    """Ferske tall for en aksje. Kaster ved feil; kalleren beholder de gamle."""
+    t = x["ticker"]
+    naa_s = int(dt.datetime.now(OSLO).timestamp())
+    m = _kurs(t, f"period1=1514764800&period2={naa_s}&interval=1mo")
+    d = _kurs(t, "range=1mo&interval=1d")
+    typer = ",".join(p + f for p in ("annual", "quarterly") for f in YF)
+    r = _hent("https://query1.finance.yahoo.com/ws/fundamentals-timeseries/v1/finance/"
+              f"timeseries/{t}?type={typer}&period1=1600000000&period2={naa_s}"
+              )["timeseries"]["result"]
+    v, val = {}, None
+    for rad in r:
+        n = rad["meta"]["type"][0]
+        f = n.replace("quarterly", "").replace("annual", "")
+        # Renten er alltid et helaar, som i regelen for port C.
+        if f == "InterestExpense" and n.startswith("quarterly"):
+            continue
+        for p in rad.get(n) or []:
+            if p and p["asOfDate"] > v.get(f, ("",))[0]:
+                v[f] = (p["asOfDate"], p["reportedValue"]["raw"])
+                if f == "TotalAssets":
+                    val = p["currencyCode"]
+    g = {f: b for f, (_, b) in v.items()}
+    dato = v["TotalAssets"][0]
+    kont = g.get("CashAndCashEquivalents", 0)
+    ek, ei, fo = g["StockholdersEquity"], g["TotalAssets"], g["TotalLiabilitiesNetMinorityInterest"]
+    ppe, gj, kont_ev = g["NetPPE"], g.get("TotalDebt"), kont
+    fa = x.get("fast")
+    if fa and fa["dato"] > dato:
+        ek, ei, fo, ppe, kont, kont_ev, gj = (1e6 * fa[k] for k in (
+            "egenkapital", "eiendeler", "forpliktelser", "ppe", "kontanter",
+            "kontanter_ev", "gjeld"))
+        dato, val = fa["dato"], fa["valuta"]
+    kurs, kval = m["meta"]["regularMarketPrice"], m["meta"]["currency"]
+    mv = kurs * _fx(kval, val) * g["OrdinarySharesNumber"]
+    c = [p for p in m["indicators"]["quote"][0]["close"] if p]
+    q = d["indicators"]["quote"][0]
+    oms = sorted(a * b for a, b in zip(q["close"], q["volume"]) if a and b)
+    port, kv = port_c(kont, 1e6 * x["verste_drift_m"], abs(g.get("InterestExpense", 0)),
+                      gj, ek, t in RENTER_I_DRIFT)
+    return {"kurs": kurs, "valuta": kval, "pb": round(mv / ek, 2),
+            "ev_ppe": round((mv + fo - kont_ev) / ppe, 2), "gjeldsandel": round(fo / ei, 2),
+            "x_fra_bunn": round(kurs / min(c), 1), "port_c": port, "kvartaler": kv,
+            "omsetning_musd": round(oms[len(oms) // 2] * _fx(kval, "USD") / 1e6, 1),
+            "balanse": dato, "hentet": f"{dt.datetime.now(OSLO):%d.%m.%Y}"}
+
+
+def antall_vilkaar(x):
+    t = x["tall"]
+    return sum((x["begge_foetter"], x["lang_frys"],
+                t["ev_ppe"] < BILLIG_EV_PPE or t["pb"] < BILLIG_PB,
+                t["gjeldsandel"] < LAV_GJELD, t["x_fra_bunn"] < LITE_GAATT))
+
+
+def liste(note=print):
+    """HTML for listen, og JSON-en med friske tall."""
+    with open(LISTE, encoding="utf-8") as f:
+        d = json.load(f)
+    ut = []
+    for nr, x in enumerate(d["aksjer"], 1):
+        try:
+            x["tall"] = tall(x)
+        except Exception as e:                                    # noqa: BLE001
+            note(f"   edge-listen: {x['ticker']} beholdt gamle tall: "
+                 f"{type(e).__name__}: {str(e)[:60]}")
+            if not x.get("tall"):
+                continue
+        t, n = x["tall"], antall_vilkaar(x)
+        rod = lambda s, paa: f'<span class="mot">{s}</span>' if paa else s
+        kl = {"åpen": "lapp-ja", "stengt": "lapp-nei"}.get(t["port_c"], "")
+        hvorfor = ("positiv drift også i verste år, " + str(x["verste_aar"])
+                   if t["kvartaler"] is None else
+                   f"kassen holder {_n(t['kvartaler'], 1)} kvartaler i et år som {x['verste_aar']}")
+        merk = f' {x["port_note"]}' if x.get("port_note") else ""
+        ml = t["omsetning_musd"]
+        bal = dt.date.fromisoformat(t["balanse"])
+        art = {"ja": " lapp-ja", "nei": " lapp-nei"}.get(x["art"], "")
+        ut.append(f"""  <article class="aksje{' aksje-naer' if x['dom'] == 'Nærmest' else ''}">
+    <header><span class="plass">{nr}</span>
+      <h3>{x['navn']} <small>{x['ticker'].split('.')[0]} · {x['segment']}</small></h3>
+      <span class="lapp{art}">{x['dom']}</span></header>
+    <dl>
+      <div><dt>Vilkår</dt><dd>{n} av 5</dd></div>
+      <div><dt>P/B</dt><dd>{_n(t['pb'])}</dd></div>
+      <div><dt>EV/PPE</dt><dd>{_n(t['ev_ppe'])}</dd></div>
+      <div><dt>Gjeld</dt><dd>{rod(_n(t['gjeldsandel']), t['gjeldsandel'] >= LAV_GJELD)}</dd></div>
+      <div><dt>Fra bunn</dt><dd>{rod(_n(t['x_fra_bunn'], 1) + '&times;', t['x_fra_bunn'] >= LITE_GAATT)}</dd></div>
+      <div><dt>Omsatt per dag</dt><dd>{rod(_n(ml, 1 if ml < 10 else 0) + ' mill. $', ml < 1)}</dd></div>
+    </dl>
+    <p>{x['hvorfor']}</p>
+    <p class="port"><span class="lapp {kl}">Port C {t['port_c']}</span> {hvorfor[0].upper() + hvorfor[1:]}.{merk}</p>
+    <ul>
+      <li><b>Gjeld:</b> {x['gjeld']}</li>
+      <li><b>Likviditet:</b> {x['likviditet']}</li>
+      <li><b>Soliditet:</b> {x['soliditet']}</li>
+      <li><b>Følg med på:</b> {x['utloeser']}</li>
+    </ul>
+    <p class="liten">Kurs {_n(t['kurs'])} {t['valuta'].replace('GBp', 'pence')}. Balanse per {bal:%d.%m.%Y}.</p>
+  </article>""")
+    hode = (f'  <p class="liten tekst">Rekkefølge og tekst vurdert {d["vurdert"]}. '
+            f'Tallene hentet {d["aksjer"][0]["tall"]["hentet"]}.</p>\n')
+    return hode + "\n".join(ut), json.dumps(d, ensure_ascii=False, indent=1) + "\n"
+
+
 def bytt(s, merke, nytt):
     a, b = f"<!--{merke}-->", f"<!--/{merke}-->"
     i, j = s.index(a) + len(a), s.index(b)
     return s[:i] + nytt + s[j:]
 
 
-def bygg(kilde=None):
+LISTE_NY = {}
+
+
+def bygg(kilde=None, note=print):
     """kilde er sidens HTML. None betyr les fra disk. Teksten maa inn utenfra
     fordi kjeden skriver gjennom lageret, ikke til disk."""
     rs, a, v = rader()
@@ -166,7 +328,8 @@ def bygg(kilde=None):
     s = bytt(s, "FORANKRING",
              f"Tall forankret {forankret}. Sist oppdatert "
              f"{naa:%d.%m.%Y}. Siden oppdateres månedlig.")
-    s = bytt(s, "TABELL", "\n" + tabell(rs) + "\n")
+    h, LISTE_NY["json"] = liste(note)
+    s = bytt(s, "TABELL", "\n" + h + "\n")
 
     niv, d = v.get("nivaa"), v.get("dom", "")
     klasse = "god" if niv == "rolig" else "mot"
@@ -205,18 +368,31 @@ def kjor(lager, note=print):
         if gammel is None:
             note(f"   edge-siden: {FIL} finnes ikke i lageret, ikke skrevet")
             return
-        s, rs, niv = bygg(gammel)
-        naer = [z["r"]["ticker"] for z in rs if z["dom"] == "Nærmest"]
+        s, rs, niv = bygg(gammel, note)
+        d = json.loads(LISTE_NY["json"])["aksjer"]
+        naer = [x["ticker"] for x in d if x["dom"] == "Nærmest"]
+        # De friske tallene lagres, saa neste uke har noe aa falle tilbake paa.
+        gl, lsha = lager.les("edge_liste.json")
+        if gl is not None and gl != LISTE_NY["json"]:
+            lager.erstatt("edge_liste.json", LISTE_NY["json"], lsha)
         if s != gammel:
             lager.erstatt(FIL, s, sha)
         note(f"   edge-siden: {'oppdatert' if s != gammel else 'uendret'}, "
-             f"{len(rs)} aksjer, naermest: {', '.join(naer) or 'ingen'}. "
+             f"{len(d)} aksjer, naermest: {', '.join(naer) or 'ingen'}. "
              f"Vakt: {niv}. Publiseres av onsdagsrutinen.")
     except Exception as e:                                        # noqa: BLE001
         note(f"   edge-siden feilet: {type(e).__name__}: {str(e)[:80]}")
 
 
 def main():
+    if "--bare-listen" in sys.argv:
+        # Naar marked/ mangler, som i en fersk klone: bare listen fornyes.
+        h, j = liste()
+        s = bytt(open(SIDE, encoding="utf-8").read(), "TABELL", "\n" + h + "\n")
+        open(SIDE, "w", encoding="utf-8").write(s)
+        open(LISTE, "w", encoding="utf-8").write(j)
+        print("EDGE-LISTEN fornyet")
+        return
     rs, niv, endret = skriv()
     print(f"EDGE-SIDEN: {'oppdatert' if endret else 'uendret'}  "
           f"(vakt: {niv})")
