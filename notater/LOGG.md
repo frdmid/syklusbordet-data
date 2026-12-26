@@ -1012,6 +1012,18 @@ For Cowork: ingenting å gjøre. Indikatoren er ikke koblet til ukentlig kjørin
 eller dashbordet; Frode avgjør om den skal dit.
 
 ---
+### 26.12.2026 14:55, Claude Code (egen økt)
+
+**PETROBRAS-KRAVET MOT SEADRILL RETTET PÅ EDGESIDEN.** Frodes bestilling:
+«Kontroller Petrobras-kravet i kvartalsrapporten til Seadrill». Kortet sa at
+Petrobras krever 825 millioner dollar av Seadrill som alternativ. Det er rettet
+mot Sete-selskapene; Seadrill har solidaransvar hvis det blir idømt. 213
+millioner i dagbøter er kravet mot Seadrill Brazil. Lest i sin helhet: note 13 i
+10-Q per 31.03.2026. For 30.09.2026 er bare utdrag og et sammendrag lest, fordi
+sec.gov avviser automatiske kall. Rangeringen er uendret.
+
+Filer: `edge_liste.json`, `dashbord/edge.html`, `notater/LOGG.md`.
+
 ### 26.12.2026 14:53, Claude Code (egen økt)
 
 **LISTEN PÅ EDGESIDEN LAGET PÅ NYTT.** Frodes bestilling: «Vurder alle nærmere
