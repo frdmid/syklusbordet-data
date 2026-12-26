@@ -50,11 +50,11 @@
    "lang_frys": true,
    "verste_drift_m": 273,
    "verste_aar": 2020,
-   "hvorfor": "Samme frys som Seadrill, men større og bredere, med ordrereserve på 6,7 milliarder dollar. Aksjen har gått minst av riggselskapene. Den faller på pris mot eiendeler og så vidt på gjeld, men står foran trelast fordi leveringstiden er kjernen i edgen.",
-   "gjeld": "Moderat og økende. Netto 1 551 millioner, 1,9 ganger driftsresultatet (EBITDA), opp fra 1,7 på ett kvartal.",
-   "likviditet": "Utbyttet koster rundt 320 millioner i året. Fri kontantstrøm siste tolv måneder var rundt 100. Differansen lånes eller tas av kassen.",
-   "soliditet": "Grei, men egenkapitalen tæres av underskudd på 117 millioner i siste kvartal og av utbyttet.",
-   "utloeser": "Selskapet venter løft i andre halvår 2027. Et kuttet utbytte kan gi et bedre kjøpspunkt.",
+   "hvorfor": "Samme frys som Seadrill, men større og bredere, med ordrereserve på 6,7 milliarder dollar. Aksjen har gått minst av riggselskapene. Den faller på pris mot eiendeler og så vidt på gjeld, men står foran trelast fordi leveringstiden er kjernen i edgen. Mærsk-familiens A.P. Møller Holding kjøpte mer i desember, til rundt 39 til 40 dollar, og eier 20 prosent.",
+   "gjeld": "Moderat og økende. Netto 1 551 millioner, 1,9 ganger driftsresultatet (EBITDA), opp fra 1,7 på ett kvartal. Banklånekravet er maks 3,0. Ingen forfall før 2030. S&P har BB minus med stabil utsikt, altså høyrente.",
+   "likviditet": "980 millioner, der 337 er kontanter. Utbyttet er ikke dekket: hittil i år ga driften 562, mens investeringer tok 500 og utbytte 243. Salg av rigger for 216 og kassen dekket resten.",
+   "soliditet": "God, og uten store tvister. Men skatten er tung: 133 millioner i tredje kvartal mot 16 i resultat før skatt. Noble har også lånt Borr 150 millioner med pant i tre rigger. Borr har utsatt renten én gang, og Noble vil selge lånet.",
+   "utloeser": "Om fri kontantstrøm snur i andre halvår 2027, slik selskapet venter. Boreskipet Stanley Lafosse blir trolig ledig rundt nyttår, et halvt år før planen. Et kuttet utbytte kan gi et bedre kjøpspunkt.",
    "tall": {
     "kurs": 41.84,
     "valuta": "USD",
@@ -75,7 +75,8 @@
     "omsetning_musd": 48.1,
     "balanse": "2026-09-30",
     "hentet": "26.12.2026"
-   }
+   },
+   "port_note": "Porten måler bare driften, ikke investeringer og utbytte. Det er de som tærer på kassen her."
   },
   {
    "ticker": "WFG",

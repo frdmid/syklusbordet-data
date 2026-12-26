@@ -1012,6 +1012,20 @@ For Cowork: ingenting å gjøre. Indikatoren er ikke koblet til ukentlig kjørin
 eller dashbordet; Frode avgjør om den skal dit.
 
 ---
+### 26.12.2026 15:09, Claude Code (egen økt)
+
+**NOBLE KONTROLLERT MOT KVARTALSRAPPORTEN.** Frodes bestilling: «Kontroller
+Noble på samme måte». 10-Q per 30.09.2026 er hentet fra selskapets side: balanse,
+kontantstrøm, gjeld, tvister, ordrereserve og likviditet er lest. Ingen stor
+tvist. Nytt på kortet: utbyttet er dekket av riggsalg og kasse, høy skatt, lån på
+150 mill. dollar til Borr som Noble vil selge, Stanley Lafosse ledig tidligere,
+lånekrav 3,0. Lånekravet og S&P (BB minus, 01.06.2026) er fra søk, ikke lest i
+originalen. Rangeringen er uendret.
+
+**Kobling i listen:** Noble er kreditor til Borr, som står på plass 12.
+
+Filer: `edge_liste.json`, `dashbord/edge.html`, `notater/LOGG.md`.
+
 ### 26.12.2026 15:05, Claude Code (egen økt)
 
 **INNGANGSREGEL TESTET OG FALT, TRENDSTATUS LAGT PÅ EDGESIDENS KORT.** Frodes
