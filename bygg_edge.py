@@ -162,7 +162,8 @@ YF = ("StockholdersEquity", "TotalAssets", "TotalLiabilitiesNetMinorityInterest"
 # Betalte renter er alt trukket i driften (US GAAP, eller IFRS der de vises
 # der). For de andre trekkes renten fra, som i c_manuell.port_fra. Ikke lest i
 # rapporten for UPM, Tharisa og Ibstock, men der endrer det ikke porten.
-RENTER_I_DRIFT = {"SDRL", "NE", "RIG", "WFG", "WLK", "OLN", "BORR", "VALE"}
+RENTER_I_DRIFT = {"SDRL", "NE", "RIG", "WFG", "WLK", "OLN", "BORR", "VALE",
+                  "NOL.OL"}
 
 
 def _hent(u):
@@ -267,6 +268,8 @@ def tall(x):
             "egenkapital", "eiendeler", "forpliktelser", "ppe", "kontanter",
             "kontanter_ev", "gjeld"))
         dato, val = fa["dato"], fa["valuta"]
+        # Etter en emisjon er antall aksjer hos Yahoo ogsaa for gammelt.
+        g["OrdinarySharesNumber"] = fa.get("aksjer", g["OrdinarySharesNumber"])
     kurs, kval = m["meta"]["regularMarketPrice"], m["meta"]["currency"]
     mv = kurs * _fx(kval, val) * g["OrdinarySharesNumber"]
     c = [p for p in m["indicators"]["quote"][0]["close"] if p]

@@ -1,6 +1,6 @@
 {
  "_om": "Listen paa edgesiden. Rekkefoelge, dom og tekst er vurdert for haand; tallene hentes av bygg_edge.py. verste_drift_m er laveste helaars driftskontantstroem i regnskapsvaluta, millioner. Kildene staar i loggen 26.12.2026.",
- "vurdert": "26.12.2026",
+ "vurdert": "28.12.2026",
  "aksjer": [
   {
    "ticker": "SDRL",
@@ -12,17 +12,17 @@
    "lang_frys": true,
    "verste_drift_m": -420,
    "verste_aar": 2020,
-   "hvorfor": "Oppfyller alle fem vilkårene, som eneste aksje. Et nytt boreskip tar fem år, og ingen bestiller. Mot riggenes salgsverdi er selskapet priset til 0,78 til 1,16 av flåten.",
+   "hvorfor": "Oppfyller alle fem vilkårene. Det gjør også Northern Ocean, men Seadrill har langt bedre økonomi. Et nytt boreskip tar fem år, og ingen bestiller. Mot riggenes salgsverdi er selskapet priset til 0,78 til 1,16 av flåten.",
    "gjeld": "Lav. Netto 244 millioner dollar, og lånene forfaller i 2031 og 2034.",
    "likviditet": "God. 506 millioner i kontanter inkludert bundne midler, og kredittlinje på 300. Tredje kvartal ga 195 i drift, men de tre kvartalene før var negative.",
    "soliditet": "God, men med en uavklart tvist. Petrobras krever rundt 213 millioner i dagbøter for tre skip som aldri ble bygget, og beløpet kan øke. Et alternativt krav på rundt 825 er rettet mot Sete-selskapene, ikke mot Seadrill, men Seadrill er medansvarlig hvis det blir idømt. Seadrill bestrider alt og har ikke avsatt noe. Petrobras er også største kunde, med 39 prosent av omsetningen.",
    "utloeser": "Nye kontrakter for skipene som står mellom oppdrag. Meklingen med Petrobras: til den er ferdig, har Petrobras lovet å ikke trekke kravet fra betalingene.",
    "port_note": "2020 var før konkursen i 2021, med en helt annen gjeld. Regelen har for få år etterpå til å måle dagens selskap.",
    "tall": {
-    "kurs": 45.43,
+    "kurs": 45.72,
     "valuta": "USD",
-    "pb": 0.99,
-    "ev_ppe": 1.25,
+    "pb": 1.0,
+    "ev_ppe": 1.26,
     "gjeldsandel": 0.32,
     "x_fra_bunn": 2.2,
     "port_c": "stengt",
@@ -35,9 +35,9 @@
      "over_bunn_pst": 38,
      "dato": "24.12.2026"
     },
-    "omsetning_musd": 21.2,
+    "omsetning_musd": 21.1,
     "balanse": "2026-09-30",
-    "hentet": "26.12.2026"
+    "hentet": "28.12.2026"
    }
   },
   {
@@ -56,10 +56,10 @@
    "soliditet": "God, og uten store tvister. Men skatten er tung: 133 millioner i tredje kvartal mot 16 i resultat før skatt. Noble har også lånt Borr 150 millioner med pant i tre rigger. Borr har utsatt renten én gang, og Noble vil selge lånet.",
    "utloeser": "Om fri kontantstrøm snur i andre halvår 2027, slik selskapet venter. Boreskipet Stanley Lafosse blir trolig ledig rundt nyttår, et halvt år før planen. Et kuttet utbytte kan gi et bedre kjøpspunkt.",
    "tall": {
-    "kurs": 41.84,
+    "kurs": 42.16,
     "valuta": "USD",
-    "pb": 1.56,
-    "ev_ppe": 1.67,
+    "pb": 1.57,
+    "ev_ppe": 1.68,
     "gjeldsandel": 0.4,
     "x_fra_bunn": 1.9,
     "port_c": "åpen",
@@ -74,7 +74,7 @@
     },
     "omsetning_musd": 48.1,
     "balanse": "2026-09-30",
-    "hentet": "26.12.2026"
+    "hentet": "28.12.2026"
    },
    "port_note": "Porten måler bare driften, ikke investeringer og utbytte. Det er de som tærer på kassen her."
   },
@@ -94,10 +94,10 @@
    "soliditet": "Sterk, men krymper. Egenkapitalen falt 17 prosent på ett år. Det kommer nedskrivning på 200 til 220 millioner i fjerde kvartal, og 1,3 milliarder i goodwill på byggeplater kan også ryke. Tollen for 2025 fastsettes i 2027 og kan gi en ny regning.",
    "utloeser": "Kontantstrømmen i fjerde og første kvartal, og om S&P nedgraderer. Tollen er 20 prosent pluss 10, lavest av de fire. Investeringene kuttes til 200 til 250 millioner i 2027.",
    "tall": {
-    "kurs": 61.18,
+    "kurs": 61.03,
     "valuta": "USD",
-    "pb": 0.88,
-    "ev_ppe": 1.92,
+    "pb": 0.87,
+    "ev_ppe": 1.91,
     "gjeldsandel": 0.27,
     "x_fra_bunn": 3.2,
     "port_c": "åpen",
@@ -110,9 +110,9 @@
      "over_bunn_pst": 5,
      "dato": "24.12.2026"
     },
-    "omsetning_musd": 9.5,
+    "omsetning_musd": 8.9,
     "balanse": "2026-09-30",
-    "hentet": "26.12.2026"
+    "hentet": "28.12.2026"
    },
    "port_note": "Blir fjerde kvartal like svakt som i fjor, er driften negativ i 2026. Da ville porten vært trang, med rundt 10 kvartaler."
   },
@@ -151,7 +151,7 @@
     },
     "omsetning_musd": 0.3,
     "balanse": "2026-09-30",
-    "hentet": "26.12.2026"
+    "hentet": "28.12.2026"
    }
   },
   {
@@ -189,7 +189,7 @@
     },
     "omsetning_musd": 1.7,
     "balanse": "2026-09-30",
-    "hentet": "26.12.2026"
+    "hentet": "28.12.2026"
    }
   },
   {
@@ -208,12 +208,12 @@
    "soliditet": "Bedre etter fusjonen, som ble betalt med 1,06 milliarder nye aksjer. Du eier en mindre del av et større selskap.",
    "utloeser": "Samlede tall og prognose for 2027 i februar. Før det er regnestykket et anslag.",
    "tall": {
-    "kurs": 4.78,
+    "kurs": 4.84,
     "valuta": "USD",
-    "pb": 0.63,
+    "pb": 0.64,
     "ev_ppe": 0.94,
     "gjeldsandel": 0.44,
-    "x_fra_bunn": 7.1,
+    "x_fra_bunn": 7.2,
     "port_c": "åpen",
     "kvartaler": null,
     "trend": {
@@ -224,9 +224,9 @@
      "over_bunn_pst": 19,
      "dato": "24.12.2026"
     },
-    "omsetning_musd": 296.8,
+    "omsetning_musd": 288.4,
     "balanse": "2026-09-30",
-    "hentet": "26.12.2026"
+    "hentet": "28.12.2026"
    }
   },
   {
@@ -263,7 +263,57 @@
     },
     "omsetning_musd": 1.5,
     "balanse": "2026-09-30",
-    "hentet": "26.12.2026"
+    "hentet": "28.12.2026"
+   }
+  },
+  {
+   "ticker": "NOL.OL",
+   "navn": "Northern Ocean",
+   "segment": "Dypt vann",
+   "dom": "Høy risiko",
+   "art": "",
+   "begge_foetter": true,
+   "lang_frys": true,
+   "verste_drift_m": -53,
+   "verste_aar": 2022,
+   "hvorfor": "Oppfyller alle fem vilkårene, men står likevel her fordi selskapet kan gå tom for penger. Det eier én moderne rigg, Deepsea Mira, som har ligget uten arbeid siden 2. juli. Neste kontrakt, for Shell i Karibia, starter i april 2027. Dette er et veddemål på én rigg og én kunde.",
+   "gjeld": "Lav mot eiendelene. 100 millioner dollar i lån etter refinansieringen i oktober, uten avdrag før forfall i desember 2028. Långiveren Sterna er knyttet til hovedeieren Hemen.",
+   "likviditet": "Svak. Kassen var 10 millioner dollar 30. september og rundt 70 etter emisjonene. Selskapet bruker anslagsvis opp mot 30 i kvartalet så lenge riggen ligger stille. Det blir knapt fram til april, og det koster også å gjøre riggen klar og flytte den.",
+   "soliditet": "God på papiret, men styret omtaler vesentlig tvil om videre drift. Selskapet har tapt penger hvert år siden 2022. En ny emisjon er en reell mulighet.",
+   "utloeser": "Om Shell bruker opsjonen på ett år til, som løfter kontrakten fra 70 til rundt 226 millioner dollar. Styret venter at det vil dempe tvilen. Følg også med på om oppstarten i april holder. Emisjonskursen i oktober var 6,50 kroner.",
+   "port_note": "I 2022 eide selskapet to rigger. Balansen er 30. september, justert for emisjonene i oktober og desember før kostnader.",
+   "fast": {
+    "eiendeler": 508.3,
+    "forpliktelser": 151.2,
+    "egenkapital": 357.1,
+    "ppe": 427.084,
+    "kontanter": 71.4,
+    "kontanter_ev": 71.4,
+    "gjeld": 100.0,
+    "aksjer": 411043450,
+    "valuta": "USD",
+    "dato": "2026-10-06"
+   },
+   "tall": {
+    "kurs": 6.72,
+    "valuta": "NOK",
+    "pb": 0.78,
+    "ev_ppe": 0.84,
+    "gjeldsandel": 0.3,
+    "x_fra_bunn": 1.6,
+    "port_c": "stengt",
+    "kvartaler": 5.4,
+    "trend": {
+     "status": "faller fortsatt",
+     "bunn_dager": 26,
+     "snitt_faller": true,
+     "mnd3_pst": -10,
+     "over_bunn_pst": 5,
+     "dato": "23.12.2026"
+    },
+    "omsetning_musd": 0.0,
+    "balanse": "2026-10-06",
+    "hentet": "28.12.2026"
    }
   },
   {
@@ -282,9 +332,9 @@
    "soliditet": "God, med 59 prosent egenkapital. Rosatom skal ifølge medier ha gått til sak i Moskva, men Outokumpu avviser ansvar. Kvartalsrapporten sier ikke noe om lånekrav.",
    "utloeser": "At kursen slutter å sette nye bunner, og at rapporten for fjerde kvartal viser at EU-tollen virker. Selskapet venter bare rundt 10 millioner euro i driftsresultat i kvartalet, mot 101 i det forrige.",
    "tall": {
-    "kurs": 3.428,
+    "kurs": 3.412,
     "valuta": "EUR",
-    "pb": 0.47,
+    "pb": 0.46,
     "ev_ppe": 1.89,
     "gjeldsandel": 0.42,
     "x_fra_bunn": 1.6,
@@ -300,7 +350,7 @@
     },
     "omsetning_musd": 4.3,
     "balanse": "2026-09-30",
-    "hentet": "26.12.2026"
+    "hentet": "28.12.2026"
    }
   },
   {
@@ -319,9 +369,9 @@
    "soliditet": "Sterk. Dette er listens tryggeste ventekandidat, men også en av dem med minst utslag.",
    "utloeser": "Prosjekter i Brasil eller Kina som utsettes eller stoppes.",
    "tall": {
-    "kurs": 21.1,
+    "kurs": 21.03,
     "valuta": "EUR",
-    "pb": 1.1,
+    "pb": 1.09,
     "ev_ppe": 2.52,
     "gjeldsandel": 0.42,
     "x_fra_bunn": 1.0,
@@ -335,9 +385,9 @@
      "over_bunn_pst": 3,
      "dato": "23.12.2026"
     },
-    "omsetning_musd": 26.0,
+    "omsetning_musd": 24.6,
     "balanse": "2026-09-30",
-    "hentet": "26.12.2026"
+    "hentet": "28.12.2026"
    }
   },
   {
@@ -356,9 +406,9 @@
    "soliditet": "Grei, men store nedskrivninger viser at bokført verdi ikke er et sikkert gulv.",
    "utloeser": "At Kina slutter å bygge, eller at Europa stenger raskere.",
    "tall": {
-    "kurs": 56.43,
+    "kurs": 56.56,
     "valuta": "USD",
-    "pb": 0.83,
+    "pb": 0.84,
     "ev_ppe": 1.66,
     "gjeldsandel": 0.52,
     "x_fra_bunn": 1.5,
@@ -372,9 +422,9 @@
      "over_bunn_pst": 2,
      "dato": "24.12.2026"
     },
-    "omsetning_musd": 59.4,
+    "omsetning_musd": 59.2,
     "balanse": "2026-09-30",
-    "hentet": "26.12.2026"
+    "hentet": "28.12.2026"
    }
   },
   {
@@ -422,7 +472,7 @@
     },
     "omsetning_musd": 0.2,
     "balanse": "2026-09-30",
-    "hentet": "26.12.2026"
+    "hentet": "28.12.2026"
    }
   },
   {
@@ -441,10 +491,10 @@
    "soliditet": "Grei, men erstatninger etter dambruddene og brasiliansk politikk er risiko du ikke får betalt ekstra for.",
    "utloeser": "At investeringene i bransjen faller under avskrivningene.",
    "tall": {
-    "kurs": 9.71,
+    "kurs": 9.621,
     "valuta": "USD",
-    "pb": 1.1,
-    "ev_ppe": 1.85,
+    "pb": 1.09,
+    "ev_ppe": 1.84,
     "gjeldsandel": 0.56,
     "x_fra_bunn": 1.2,
     "port_c": "åpen",
@@ -457,9 +507,9 @@
      "over_bunn_pst": 4,
      "dato": "24.12.2026"
     },
-    "omsetning_musd": 270.6,
+    "omsetning_musd": 258.9,
     "balanse": "2026-09-30",
-    "hentet": "26.12.2026"
+    "hentet": "28.12.2026"
    }
   },
   {
@@ -479,10 +529,10 @@
    "utloeser": "Høyere rater på kontraktene som fornyes i 2027.",
    "port_note": "2017 var oppstartsåret. Uten det blir 2019 verste år, og porten trang.",
    "tall": {
-    "kurs": 4.81,
+    "kurs": 4.841,
     "valuta": "USD",
-    "pb": 1.61,
-    "ev_ppe": 1.35,
+    "pb": 1.62,
+    "ev_ppe": 1.36,
     "gjeldsandel": 0.75,
     "x_fra_bunn": 6.2,
     "port_c": "stengt",
@@ -495,9 +545,9 @@
      "over_bunn_pst": 54,
      "dato": "24.12.2026"
     },
-    "omsetning_musd": 38.0,
+    "omsetning_musd": 37.3,
     "balanse": "2026-09-30",
-    "hentet": "26.12.2026"
+    "hentet": "28.12.2026"
    }
   },
   {
@@ -535,7 +585,7 @@
     },
     "omsetning_musd": 1.0,
     "balanse": "2026-06-30",
-    "hentet": "26.12.2026"
+    "hentet": "28.12.2026"
    }
   },
   {
@@ -554,7 +604,7 @@
    "soliditet": "Svak. Forpliktelsene er over tre firedeler av eiendelene.",
    "utloeser": "Samlet balanse etter fusjonen, og over 400 millioner i lovede besparelser.",
    "tall": {
-    "kurs": 14.65,
+    "kurs": 14.62,
     "valuta": "USD",
     "pb": 0.97,
     "ev_ppe": 2.94,
@@ -572,7 +622,7 @@
     },
     "omsetning_musd": 49.3,
     "balanse": "2026-09-30",
-    "hentet": "26.12.2026"
+    "hentet": "28.12.2026"
    }
   }
  ]

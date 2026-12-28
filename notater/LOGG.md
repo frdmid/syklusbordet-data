@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 26.12.2026 20:15.
+Sist oppdatert 28.12.2026 15:50.
 
 - **EDGESIDENS LISTE LIGGER I `edge_liste.json` (26.12.2026).** Tekst og
   rekkefølge for hånd, tall og trendstatus fra Yahoo i ukekjeden. Se innslagene.
@@ -1012,6 +1012,27 @@ For Cowork: ingenting å gjøre. Indikatoren er ikke koblet til ukentlig kjørin
 eller dashbordet; Frode avgjør om den skal dit.
 
 ---
+### 28.12.2026 15:50, Claude Code (egen økt)
+
+**NORTHERN OCEAN LAGT INN PÅ EDGESIDEN MED DOMMEN «HØY RISIKO».** Frodes
+bestilling: «Legg inn northern i oversikt». Plass 8, bak trelast og foran
+Outokumpu. Oppfyller alle fem vilkårene, men kassen er knapp fram til riggen
+starter for Shell i april 2027, og styret omtaler vesentlig tvil om videre
+drift. Rapporten per 30.09.2026 er lest. Listen har nå 16 aksjer, og Borr står
+på plass 14. Teksten på Seadrill sier ikke lenger «som eneste aksje».
+
+**Balansen er justert for hånd (`fast`):** 30.09.2026 pluss emisjonene på 71,7
+og 1,5 mill. dollar, før kostnader, og minus 11,7 i renter gjort opp ved
+refinansieringen. Forbruket etter 30.09 er ikke trukket fra. Yahoo tar over når
+balansen per 31.12.2026 kommer. Verste driftsår (2022) er fra Yahoo, 2022 til 2025.
+
+**`bygg_edge.py`:** `fast` kan nå ha `aksjer`, for selskaper med ny emisjon, og
+NOL.OL er lagt i `RENTER_I_DRIFT` fordi selskapet fører etter US GAAP.
+
+Også vurdert, ikke lagt inn: BW Offshore (2 av 5) og norsk oljeservice ellers.
+
+Filer: `edge_liste.json`, `bygg_edge.py`, `dashbord/edge.html`, `notater/LOGG.md`.
+
 ### 26.12.2026 17:02, Claude Code (egen økt)
 
 **OUTOKUMPU LAGT INN PÅ EDGESIDEN MED DOMMEN «VENT».** Frodes bestilling, etter
