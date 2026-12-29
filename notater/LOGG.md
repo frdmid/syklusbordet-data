@@ -15,11 +15,11 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 28.12.2026 15:50.
+Sist oppdatert 29.12.2026 09:48.
 
 - **EDGESIDENS LISTE LIGGER I `edge_liste.json` (26.12.2026).** Tekst og
   rekkefølge for hånd, tall og trendstatus fra Yahoo i ukekjeden. Se innslagene.
-- **EDGESIDEN HAR EN HÅNDFYLT DEL (26.12.2026).** Platinagruver og raffinerier,
+- **EDGESIDEN HAR HÅNDFYLTE DELER.** Porteføljen, og platinagruver og raffinerier,
   «Vurdert, men passer ikke nå». Oppdateres ikke av `bygg_edge.py`.
 - **CHALLENGER FOR INDEKSENES D OG NY GRAF I DASHBORDET, 15.12.2026.**
   (Frodes bestillinger: «Lag en Challenger for D med 24 måneders holdetid»
@@ -1012,6 +1012,17 @@ For Cowork: ingenting å gjøre. Indikatoren er ikke koblet til ukentlig kjørin
 eller dashbordet; Frode avgjør om den skal dit.
 
 ---
+### 29.12.2026 09:48, Claude Code (egen økt)
+
+**PORTEFØLJE LAGT INN PÅ EDGESIDEN.** Frodes bestilling: «Legg inn porteføljen
+på edge-siden». Ny seksjon rett etter listen: 30 prosent av hele porteføljen,
+18 nå, 9 som venter og 3 i reserve, med vekt per aksje, regneeksempler for tap
+og holdepunkter. **Seksjonen er håndfylt** og røres ikke av `bygg_edge.py`.
+Korrelasjonene er ukesavkastning i kroner, 156 uker til 25.12.2026, fra Yahoo.
+Rettet også «Femten aksjer» til «Seksten» i ingressen til listen.
+
+Filer: `dashbord/edge.html`, `notater/LOGG.md`.
+
 ### 28.12.2026 15:50, Claude Code (egen økt)
 
 **NORTHERN OCEAN LAGT INN PÅ EDGESIDEN MED DOMMEN «HØY RISIKO».** Frodes
