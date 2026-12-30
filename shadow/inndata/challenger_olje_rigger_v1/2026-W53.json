@@ -1,0 +1,9 @@
+{
+ "run_id": "challenger_olje_rigger_v1|2026-W53|2026-12-30 05:53:54",
+ "filer_git_blob_sha": {
+  "shadow/snapshots/champion_v1_1/2026-W53.csv": "9ed3be5cf4da13dd32a3f356005996ed01241215"
+ },
+ "kodefiler_sha256": {
+  "challengers/olje_rigger.py": "a9363dbbed0685757828aeecc3430560e00fe47e8eaf5d7da71e954378913868"
+ }
+}
