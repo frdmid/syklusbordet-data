@@ -1,0 +1,84 @@
+{
+ "id": "tilstand",
+ "oppdatert": "2026-12-30 05:57",
+ "oppdatert_norsk": "2026-12-30 06:57",
+ "terskel_syklus": 0.3,
+ "terskel_kort": 0.08,
+ "markeder": [
+  {
+   "marked": "S&P 500",
+   "symbol": "^GSPC",
+   "kurs": 7393.4,
+   "siste": "2026-12",
+   "syklus": {
+    "retning": "OPP",
+    "ord": "langvarig opptur",
+    "alder": 208,
+    "bekreftet": "2009-08",
+    "endring": 624.4,
+    "skifte": 5694.03,
+    "median_bein": 27
+   },
+   "kort": {
+    "retning": "OPP",
+    "ord": "langvarig opptur",
+    "alder": 18,
+    "bekreftet": "2025-06",
+    "endring": 19.2,
+    "skifte": 7095.2,
+    "median_bein": 8
+   }
+  },
+  {
+   "marked": "Oslo OBX",
+   "symbol": "OBX.OL",
+   "kurs": 2099.59,
+   "siste": "2026-12",
+   "syklus": {
+    "retning": "OPP",
+    "ord": "langvarig opptur",
+    "alder": 211,
+    "bekreftet": "2009-05",
+    "endring": 690.2,
+    "skifte": 1555.41,
+    "median_bein": 38
+   },
+   "kort": {
+    "retning": "OPP",
+    "ord": "ung opptur",
+    "alder": 4,
+    "bekreftet": "2026-08",
+    "endring": 2.8,
+    "skifte": 1938.17,
+    "median_bein": 5
+   }
+  },
+  {
+   "marked": "Gull",
+   "symbol": "GULL",
+   "kurs": 3821.0,
+   "siste": "2026-11",
+   "syklus": {
+    "retning": "OPP",
+    "ord": "moden opptur",
+    "alder": 87,
+    "bekreftet": "2019-08",
+    "endring": 154.7,
+    "skifte": 3718.91,
+    "median_bein": 45
+   },
+   "kort": {
+    "retning": "NED",
+    "ord": "ung nedtur",
+    "alder": 6,
+    "bekreftet": "2026-05",
+    "endring": -16.7,
+    "skifte": 4139.24,
+    "median_bein": 8
+   }
+  }
+ ],
+ "hva": "Hvilket bein de store markedene står i, og hvor gammelt det er. Bakgrunn for å lese bordet, ikke et signal.",
+ "merknad": "Syklus bruker 30 logpoeng, som gir vendepunkter på 1987, dotcom og finanskrisen. Kort bruker 8 logpoeng og fanger svingninger innenfor syklusen. Alderen måles mot seriens egen medianbeinlengde på samme terskel, så «moden» betyr det samme på begge skalaer. Beinet regnes fra måneden vendingen ble bekreftet, ikke fra ytterpunktet selv: det er det et kausalt mål kan vite.",
+ "kilder": "S&P 500 og Oslo OBX: Yahoo. Gull: bordets egen serie priser_mnd.csv, fordi GC=F har 44 hull."
+}
