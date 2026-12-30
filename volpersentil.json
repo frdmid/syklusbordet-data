@@ -1,0 +1,228 @@
+{
+ "oppdatert": "2026-12-30 06:57",
+ "siste_maaned": "2026-11",
+ "vindu_mnd": 12,
+ "hva": "Hvor urolig hver råvare er nå, målt mot sin egen historikk. Sier ingenting om retning og endrer ingen skår.",
+ "bruk": "Bruk feltet til REKKEFØLGE når flere signaler konkurrerer om samme kapital, og til et lite vektskift innenfor vekten du likevel hadde tenkt. Ikke som filter: å droppe de rolige inngangene koster halvparten av handlene for rundt 5 prosentpoeng på medianen.",
+ "horisont": "Forskjellen handler om TEMPO, ikke om total avkastning. Målt 25.12.2026 på sju horisonter: nesten ingenting på 6 og 12 måneder (+0,4 og +1,5 prosentpoeng), topp på 24 måneder (+10,5), fortsatt der på 36 og 48, og BORTE på 60 måneder, der rolige gir +19,8 % og urolige +18,4 %. De møtes altså. En rolig bunn er ikke en dårlig bunn, den er en LANGSOM bunn. Har du fem år, spiller uroen liten rolle; har du to til fire, spiller den en rolle.",
+ "styrke": "Fem uavhengige kutt peker samme vei, alle mellom rho +0,08 og +0,17. Men effekten er ikke bred: bare 18 av 33 aksjeserier har positiv sammenheng, tegntest p = 0,36. Liten og ekte nok til å rangere etter, for liten til å styre på.",
+ "upaalitelige": [
+  "Henry Hub",
+  "Kakao",
+  "Brent",
+  "WTI",
+  "Laks",
+  "Jernmalm"
+ ],
+ "ikke_vedvarende": [
+  "Henry Hub",
+  "Kakao",
+  "Brent",
+  "WTI"
+ ],
+ "ukjent": [
+  "Laks",
+  "Jernmalm"
+ ],
+ "merknad": "Volatiliteten ved en måned bruker bare de 12 månedene FØR, og persentilen måles mot råvarens egen historikk. Persentilen har bare prognoseinnhold der volatiliteten er VEDVARENDE, og der skilles det mellom to ting. I Henry Hub, Kakao, Brent, WTI er det MÅLT at uroen ikke henger sammen fra år til år, med nok data til å si det. I Laks, Jernmalm er serien for kort til å avgjøre: der betyr merket «vi vet ikke», ikke «det virker ikke». Jernmalm har bare 16 tolvmånedersvinduer, og da kan ikke målingen skille 0,04 fra gullets 0,42. I begge gruppene skal tallet leses, men ikke handles på. Forskjellen er at «ukjent» kan bli «vedvarende» når serien blir lengre. Ingen anbefalt vekt står her, av samme grunn som i tilstandsfeltet: et råd på et dashbord ser ut som belegg. Kilde: bordets egen serie priser_mnd.csv, ingen nye kilder.",
+ "raavarer": [
+  {
+   "segment": "henryhub",
+   "navn": "Henry Hub",
+   "persentil": 99.0,
+   "vol_12m": 33.83,
+   "ord": "uvanlig urolig",
+   "vedvarende": "nei",
+   "paalitelig": false,
+   "siste": "2026-11",
+   "maaneder": 346
+  },
+  {
+   "segment": "kakao",
+   "navn": "Kakao",
+   "persentil": 98.0,
+   "vol_12m": 14.6,
+   "ord": "uvanlig urolig",
+   "vedvarende": "nei",
+   "paalitelig": false,
+   "siste": "2026-11",
+   "maaneder": 550
+  },
+  {
+   "segment": "brent",
+   "navn": "Brent",
+   "persentil": 97.0,
+   "vol_12m": 23.36,
+   "ord": "uvanlig urolig",
+   "vedvarende": "nei",
+   "paalitelig": false,
+   "siste": "2026-11",
+   "maaneder": 462
+  },
+  {
+   "segment": "wti",
+   "navn": "WTI",
+   "persentil": 95.0,
+   "vol_12m": 16.6,
+   "ord": "uvanlig urolig",
+   "vedvarende": "nei",
+   "paalitelig": false,
+   "siste": "2026-11",
+   "maaneder": 478
+  },
+  {
+   "segment": "ttf",
+   "navn": "TTF",
+   "persentil": 89.0,
+   "vol_12m": 16.43,
+   "ord": "mer urolig enn vanlig",
+   "vedvarende": "ja",
+   "paalitelig": true,
+   "siste": "2026-11",
+   "maaneder": 310
+  },
+  {
+   "segment": "tinn",
+   "navn": "Tinn",
+   "persentil": 84.0,
+   "vol_12m": 6.53,
+   "ord": "mer urolig enn vanlig",
+   "vedvarende": "ja",
+   "paalitelig": true,
+   "siste": "2026-11",
+   "maaneder": 790
+  },
+  {
+   "segment": "gold",
+   "navn": "Gull",
+   "persentil": 83.0,
+   "vol_12m": 5.44,
+   "ord": "mer urolig enn vanlig",
+   "vedvarende": "ja",
+   "paalitelig": true,
+   "siste": "2026-11",
+   "maaneder": 651
+  },
+  {
+   "segment": "aluminium",
+   "navn": "Aluminium",
+   "persentil": 78.0,
+   "vol_12m": 5.44,
+   "ord": "mer urolig enn vanlig",
+   "vedvarende": "ja",
+   "paalitelig": true,
+   "siste": "2026-11",
+   "maaneder": 550
+  },
+  {
+   "segment": "laks",
+   "navn": "Laks",
+   "persentil": 63.0,
+   "vol_12m": 7.92,
+   "ord": "mer urolig enn vanlig",
+   "vedvarende": "ukjent",
+   "paalitelig": false,
+   "siste": "2026-11",
+   "maaneder": 238
+  },
+  {
+   "segment": "uran",
+   "navn": "Uran",
+   "persentil": 59.0,
+   "vol_12m": 5.75,
+   "ord": "normal uro",
+   "vedvarende": "ja",
+   "paalitelig": true,
+   "siste": "2026-11",
+   "maaneder": 454
+  },
+  {
+   "segment": "nikkel",
+   "navn": "Nikkel",
+   "persentil": 58.0,
+   "vol_12m": 6.29,
+   "ord": "normal uro",
+   "vedvarende": "ja",
+   "paalitelig": true,
+   "siste": "2026-11",
+   "maaneder": 550
+  },
+  {
+   "segment": "kull",
+   "navn": "Kull",
+   "persentil": 50.0,
+   "vol_12m": 5.72,
+   "ord": "normal uro",
+   "vedvarende": "ja",
+   "paalitelig": true,
+   "siste": "2026-11",
+   "maaneder": 310
+  },
+  {
+   "segment": "oljeservice",
+   "navn": "Oljeservice",
+   "persentil": 48.0,
+   "vol_12m": 1.0,
+   "ord": "normal uro",
+   "vedvarende": "ja",
+   "paalitelig": true,
+   "siste": "2026-11",
+   "maaneder": 479
+  },
+  {
+   "segment": "kobber",
+   "navn": "Kobber",
+   "persentil": 32.0,
+   "vol_12m": 3.85,
+   "ord": "roligere enn vanlig",
+   "vedvarende": "ja",
+   "paalitelig": true,
+   "siste": "2026-11",
+   "maaneder": 790
+  },
+  {
+   "segment": "sink",
+   "navn": "Sink",
+   "persentil": 26.0,
+   "vol_12m": 3.48,
+   "ord": "roligere enn vanlig",
+   "vedvarende": "ja",
+   "paalitelig": true,
+   "siste": "2026-11",
+   "maaneder": 790
+  },
+  {
+   "segment": "palmeolje",
+   "navn": "Palmeolje",
+   "persentil": 22.0,
+   "vol_12m": 3.72,
+   "ord": "roligere enn vanlig",
+   "vedvarende": "ja",
+   "paalitelig": true,
+   "siste": "2026-11",
+   "maaneder": 790
+  },
+  {
+   "segment": "jernmalm",
+   "navn": "Jernmalm",
+   "persentil": 7.0,
+   "vol_12m": 3.81,
+   "ord": "uvanlig rolig",
+   "vedvarende": "ukjent",
+   "paalitelig": false,
+   "siste": "2026-11",
+   "maaneder": 190
+  },
+  {
+   "segment": "bly",
+   "navn": "Bly",
+   "persentil": 6.0,
+   "vol_12m": 2.65,
+   "ord": "uvanlig rolig",
+   "vedvarende": "ja",
+   "paalitelig": true,
+   "siste": "2026-11",
+   "maaneder": 790
+  }
+ ]
+}
