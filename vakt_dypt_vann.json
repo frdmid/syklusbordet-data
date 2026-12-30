@@ -1,0 +1,64 @@
+{
+ "id": "vakt_dypt_vann",
+ "navn": "Vakt: det som kan drepe dypt vann-casen",
+ "oppdatert": "2026-12-30 06:59",
+ "oppdatert_tz": "Europe/Oslo",
+ "nivaa": "rolig",
+ "dom": "rolig: omsetningen stiger 4.4 prosent",
+ "signal1_dagrater": {
+  "baerere": [
+   "NE",
+   "SDRL"
+  ],
+  "snitt_endring_pst": 4.4,
+  "terskel_advarsel": -15.0,
+  "terskel_alarm": -25.0,
+  "rader": {
+   "NE": {
+    "siste": "2026-09-30",
+    "siste_musd": 729,
+    "fjor": "2025-09-30",
+    "fjor_musd": 798,
+    "endring_pst": -8.7,
+    "per_rigg_musd": 24.3,
+    "per_rigg_fjor_musd": 26.6,
+    "cik": "0001895262"
+   },
+   "SDRL": {
+    "siste": "2026-09-30",
+    "siste_musd": 329,
+    "fjor": "2025-09-30",
+    "fjor_musd": 280,
+    "endring_pst": 17.5,
+    "per_rigg_musd": 21.9,
+    "per_rigg_fjor_musd": 18.7,
+    "cik": "0001737706"
+   },
+   "RIG": {
+    "siste": "2026-09-30",
+    "siste_musd": 937,
+    "fjor": "2025-09-30",
+    "fjor_musd": 1028,
+    "endring_pst": -8.9,
+    "per_rigg_musd": null,
+    "per_rigg_fjor_musd": null,
+    "per_rigg_mangler": "flaatetallet 68 gjelder fra 2026-12-01, men kvartalet er foer. Prosentendringen staar, per-rigg utelates",
+    "cik": "0001451505"
+   }
+  },
+  "om": "omsetning per rigg er dagraten gjennom utnyttelsen. Transocean staar utenfor snittet fordi Valaris-fusjonen 01.12.2026 gjoer aar mot aar til en maaling av fusjonen"
+ },
+ "signal2_reaktiveringer": {
+  "kilder": [
+   {
+    "kilde": "Transocean",
+    "naadd": true,
+    "treff": [],
+    "merknad": "ingen reaktiveringsord paa siden"
+   }
+  ],
+  "om": "grov kilde: ord paa selskapenes nyhetssider. Capex fra SEC ble proevd og forkastet, fordi Noble og Borr ikke rapporterer noen capex-tagg i XBRL"
+ },
+ "mangler": [],
+ "kilde": "SEC XBRL for omsetning, selskapenes nyhetssider for reaktiveringer"
+}
