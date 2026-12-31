@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 31.12.2026 09:04.
+Sist oppdatert 01.01.2027 00:32.
 
 - **EDGESIDENS LISTE LIGGER I `edge_liste.json` (26.12.2026).** Tekst og
   rekkefølge for hånd, tall og trendstatus fra Yahoo i ukekjeden. Se innslagene.
@@ -1012,6 +1012,17 @@ For Cowork: ingenting å gjøre. Indikatoren er ikke koblet til ukentlig kjørin
 eller dashbordet; Frode avgjør om den skal dit.
 
 ---
+### 01.01.2027 00:32, Claude Code (egen økt)
+
+**OLIN ER BYTTET TIL OHN PÅ EDGESIDEN.** Frodes bestilling: «Bytt olin til onh nå.
+Så er det gjort». Kortet heter nå OlinHuntsman (OHN). Yahoo har ingen kurs for OHN
+før fusjonen er gjennomført, så `bygg_edge.py` prøver OHN først og bruker
+`ticker_gammel` (OLN) til den nye gir komplette tall. Bytte av ticker 05.01.2027
+trenger ikke gjøres for hånd. **Må fortsatt gjøres:** teksten og gjelden vurderes
+på nytt når den første samlede balansen kommer.
+
+Filer: `bygg_edge.py`, `edge_liste.json`, `dashbord/edge.html`, `notater/LOGG.md`.
+
 ### 31.12.2026 09:04, Claude Code (egen økt)
 
 **TRE NYE LINJER PÅ HVERT KORT PÅ EDGESIDEN.** Frodes bestilling: «Ja», på

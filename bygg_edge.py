@@ -372,6 +372,17 @@ def antall_vilkaar(x):
                 t["gjeldsandel"] < LAV_GJELD, t["x_fra_bunn"] < LITE_GAATT))
 
 
+def tall_ny_ticker(x):
+    """Som tall(), men proever «ticker_gammel» saa lenge den nye tickeren ikke
+    gir komplette tall. Ved en fusjon kommer kursen flere dager foer resten."""
+    try:
+        return tall(x)
+    except Exception:                                             # noqa: BLE001
+        if not x.get("ticker_gammel"):
+            raise
+        return tall(dict(x, ticker=x["ticker_gammel"]))
+
+
 def liste(note=print):
     """HTML for listen, og JSON-en med friske tall."""
     with open(LISTE, encoding="utf-8") as f:
@@ -379,7 +390,7 @@ def liste(note=print):
     ut = []
     # Fire om gangen: 16 aksjer etter tur tok over 20 sekunder.
     with ThreadPoolExecutor(4) as e:
-        jobber = [e.submit(tall, x) for x in d["aksjer"]]
+        jobber = [e.submit(tall_ny_ticker, x) for x in d["aksjer"]]
     for nr, (x, jobb) in enumerate(zip(d["aksjer"], jobber), 1):
         try:
             x["tall"] = jobb.result()
