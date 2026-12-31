@@ -1,6 +1,6 @@
 {
  "_om": "Listen paa edgesiden. Rekkefoelge, dom og tekst er vurdert for haand; tallene hentes av bygg_edge.py. verste_drift_m er laveste helaars driftskontantstroem i regnskapsvaluta, millioner. Kildene staar i loggen 26.12.2026.",
- "vurdert": "28.12.2026",
+ "vurdert": "31.12.2026",
  "aksjer": [
   {
    "ticker": "SDRL",
@@ -19,25 +19,37 @@
    "utloeser": "Nye kontrakter for skipene som står mellom oppdrag. Meklingen med Petrobras: til den er ferdig, har Petrobras lovet å ikke trekke kravet fra betalingene.",
    "port_note": "2020 var før konkursen i 2021, med en helt annen gjeld. Regelen har for få år etterpå til å måle dagens selskap.",
    "tall": {
-    "kurs": 45.65,
+    "kurs": 45.18,
     "valuta": "USD",
-    "pb": 1.0,
-    "ev_ppe": 1.25,
+    "penger": {
+     "fri_pst": 1.4,
+     "utbytte_pst": 0.0,
+     "aksjer_pst": -1.4,
+     "dato": "2026-09-30"
+    },
+    "pb": 0.99,
+    "ev_ppe": 1.24,
     "gjeldsandel": 0.32,
     "x_fra_bunn": 2.2,
     "port_c": "stengt",
     "kvartaler": 4.6,
     "trend": {
      "status": "blandet",
-     "bunn_dager": 251,
+     "bunn_dager": 243,
      "snitt_faller": true,
-     "mnd3_pst": 0,
-     "over_bunn_pst": 38,
-     "dato": "28.12.2026"
+     "mnd3_pst": 1,
+     "over_bunn_pst": 34,
+     "dato": "30.12.2026"
     },
     "omsetning_musd": 21.1,
     "balanse": "2026-09-30",
-    "hentet": "29.12.2026"
+    "hentet": "31.12.2026"
+   },
+   "neste": {
+    "dato": "2027-02-28",
+    "naar": "Slutten av februar 2027",
+    "sikker": false,
+    "hva": "Rapporten for fjerde kvartal, og om driften var positiv for andre kvartal på rad. Meklingen med Petrobras er forsinket og har ingen dato."
    }
   },
   {
@@ -54,29 +66,41 @@
    "gjeld": "Moderat og økende. Netto 1 551 millioner, 1,9 ganger driftsresultatet (EBITDA), opp fra 1,7 på ett kvartal. Banklånekravet er maks 3,0. Ingen forfall før 2030. S&P har BB minus med stabil utsikt, altså høyrente.",
    "likviditet": "980 millioner, der 337 er kontanter. Utbyttet er ikke dekket: hittil i år ga driften 562, mens investeringer tok 500 og utbytte 243. Salg av rigger for 216 og kassen dekket resten.",
    "soliditet": "God, og uten store tvister. Men skatten er tung: 133 millioner i tredje kvartal mot 16 i resultat før skatt. Noble har også lånt Borr 150 millioner med pant i tre rigger. Borr har utsatt renten én gang, og Noble vil selge lånet.",
-   "utloeser": "Om fri kontantstrøm snur i andre halvår 2027, slik selskapet venter. Boreskipet Stanley Lafosse blir trolig ledig rundt nyttår, et halvt år før planen. Et kuttet utbytte kan gi et bedre kjøpspunkt.",
+   "utloeser": "Om fri kontantstrøm snur i andre halvår 2027, slik selskapet venter. Boreskipet Stanley Lafosse blir ledig rundt nyttår, et halvt år før planen, uten nytt oppdrag. Et kuttet utbytte kan gi et bedre kjøpspunkt.",
    "tall": {
-    "kurs": 42.39,
+    "kurs": 41.33,
     "valuta": "USD",
-    "pb": 1.58,
-    "ev_ppe": 1.69,
+    "penger": {
+     "fri_pst": 1.5,
+     "utbytte_pst": 4.9,
+     "aksjer_pst": 0.5,
+     "dato": "2026-09-30"
+    },
+    "pb": 1.54,
+    "ev_ppe": 1.66,
     "gjeldsandel": 0.4,
     "x_fra_bunn": 1.9,
     "port_c": "åpen",
     "kvartaler": null,
     "trend": {
      "status": "blandet",
-     "bunn_dager": 251,
+     "bunn_dager": 250,
      "snitt_faller": true,
-     "mnd3_pst": 1,
-     "over_bunn_pst": 58,
-     "dato": "28.12.2026"
+     "mnd3_pst": 0,
+     "over_bunn_pst": 53,
+     "dato": "30.12.2026"
     },
-    "omsetning_musd": 48.1,
+    "omsetning_musd": 44.1,
     "balanse": "2026-09-30",
-    "hentet": "29.12.2026"
+    "hentet": "31.12.2026"
    },
-   "port_note": "Porten måler bare driften, ikke investeringer og utbytte. Det er de som tærer på kassen her."
+   "port_note": "Porten måler bare driften, ikke investeringer og utbytte. Det er de som tærer på kassen her.",
+   "neste": {
+    "dato": "2027-02-20",
+    "naar": "Midten av februar 2027",
+    "sikker": false,
+    "hva": "Rapporten for fjerde kvartal, og om boreskipet Stanley Lafosse får arbeid. Kontrakten går ut rundt nyttår, og Noble har varslet oppsigelser fra februar."
+   }
   },
   {
    "ticker": "WFG",
@@ -94,27 +118,39 @@
    "soliditet": "Sterk, men krymper. Egenkapitalen falt 17 prosent på ett år. Det kommer nedskrivning på 200 til 220 millioner i fjerde kvartal, og 1,3 milliarder i goodwill på byggeplater kan også ryke. Tollen for 2025 fastsettes i 2027 og kan gi en ny regning.",
    "utloeser": "Kontantstrømmen i fjerde og første kvartal, og om S&P nedgraderer. Tollen er 20 prosent pluss 10, lavest av de fire. Investeringene kuttes til 200 til 250 millioner i 2027.",
    "tall": {
-    "kurs": 61.37,
+    "kurs": 59.4,
     "valuta": "USD",
-    "pb": 0.88,
-    "ev_ppe": 1.92,
+    "penger": {
+     "fri_pst": -9.8,
+     "utbytte_pst": 2.1,
+     "aksjer_pst": -0.2,
+     "dato": "2026-09-30"
+    },
+    "pb": 0.85,
+    "ev_ppe": 1.88,
     "gjeldsandel": 0.27,
-    "x_fra_bunn": 3.2,
+    "x_fra_bunn": 3.1,
     "port_c": "åpen",
     "kvartaler": null,
     "trend": {
      "status": "blandet",
-     "bunn_dager": 153,
+     "bunn_dager": 155,
      "snitt_faller": true,
      "mnd3_pst": -14,
-     "over_bunn_pst": 5,
-     "dato": "28.12.2026"
+     "over_bunn_pst": 2,
+     "dato": "30.12.2026"
     },
-    "omsetning_musd": 8.9,
+    "omsetning_musd": 8.7,
     "balanse": "2026-09-30",
-    "hentet": "29.12.2026"
+    "hentet": "31.12.2026"
    },
-   "port_note": "Blir fjerde kvartal like svakt som i fjor, er driften negativ i 2026. Da ville porten vært trang, med rundt 10 kvartaler."
+   "port_note": "Blir fjerde kvartal like svakt som i fjor, er driften negativ i 2026. Da ville porten vært trang, med rundt 10 kvartaler.",
+   "neste": {
+    "dato": "2027-02-20",
+    "naar": "Midten av februar 2027",
+    "sikker": false,
+    "hva": "Rapporten for fjerde kvartal, som viser om vinteren tærer like mye på kassen som i fjor."
+   }
   },
   {
    "ticker": "WEF.TO",
@@ -133,25 +169,37 @@
    "utloeser": "At sagbrukene Cowichan Bay og Chemainus starter igjen med lønnsomhet.",
    "port_note": "Med skogsalget i november blir det 7,8 kvartaler, så vidt under grensen på 8. Kredittlinjen teller ikke i regelen.",
    "tall": {
-    "kurs": 15.21,
+    "kurs": 15.02,
     "valuta": "CAD",
+    "penger": {
+     "fri_pst": -29.2,
+     "utbytte_pst": 0.0,
+     "aksjer_pst": 0.0,
+     "dato": "2026-09-30"
+    },
     "pb": 0.34,
-    "ev_ppe": 1.26,
+    "ev_ppe": 1.25,
     "gjeldsandel": 0.34,
     "x_fra_bunn": 1.4,
     "port_c": "stengt",
     "kvartaler": 1.2,
     "trend": {
-     "status": "blandet",
-     "bunn_dager": 250,
-     "snitt_faller": true,
-     "mnd3_pst": -17,
-     "over_bunn_pst": 43,
-     "dato": "24.12.2026"
+     "status": "flatet ut",
+     "bunn_dager": 251,
+     "snitt_faller": false,
+     "mnd3_pst": -18,
+     "over_bunn_pst": 41,
+     "dato": "30.12.2026"
     },
     "omsetning_musd": 0.3,
     "balanse": "2026-09-30",
-    "hentet": "29.12.2026"
+    "hentet": "31.12.2026"
+   },
+   "neste": {
+    "dato": "2027-02-28",
+    "naar": "Tidlig i 2027",
+    "sikker": false,
+    "hva": "Om sagbrukene Chemainus og Cowichan Bay starter igjen. Begge er stengt ut 2026, og selskapet har ikke gitt noen dato."
    }
   },
   {
@@ -171,8 +219,14 @@
    "utloeser": "Første hele kvartal med lavere toll, altså første kvartal 2027.",
    "port_note": "Så vidt over grensen på 16 kvartaler.",
    "tall": {
-    "kurs": 13.79,
+    "kurs": 13.66,
     "valuta": "CAD",
+    "penger": {
+     "fri_pst": -1.4,
+     "utbytte_pst": 0.0,
+     "aksjer_pst": 0.8,
+     "dato": "2026-09-30"
+    },
     "pb": 0.69,
     "ev_ppe": 1.62,
     "gjeldsandel": 0.49,
@@ -183,13 +237,19 @@
      "status": "blandet",
      "bunn_dager": 251,
      "snitt_faller": true,
-     "mnd3_pst": -13,
-     "over_bunn_pst": 23,
-     "dato": "24.12.2026"
+     "mnd3_pst": -14,
+     "over_bunn_pst": 18,
+     "dato": "30.12.2026"
     },
     "omsetning_musd": 1.7,
     "balanse": "2026-09-30",
-    "hentet": "29.12.2026"
+    "hentet": "31.12.2026"
+   },
+   "neste": {
+    "dato": "2027-03-15",
+    "naar": "Tidlig i mars 2027",
+    "sikker": false,
+    "hva": "Rapporten for fjerde kvartal. Tollettelsen synes først fullt ut i kvartalet etter."
    }
   },
   {
@@ -208,26 +268,40 @@
    "soliditet": "Bedre etter fusjonen, som ble betalt med 1,06 milliarder nye aksjer. Du eier en mindre del av et større selskap.",
    "utloeser": "Samlede tall og prognose for 2027 i februar. Før det er regnestykket et anslag.",
    "tall": {
-    "kurs": 4.88,
+    "kurs": 4.64,
     "valuta": "USD",
-    "pb": 0.64,
-    "ev_ppe": 0.95,
+    "penger": {
+     "fri_pst": 15.4,
+     "utbytte_pst": 0.0,
+     "aksjer_pst": 1.5,
+     "dato": "2026-09-30"
+    },
+    "pb": 0.61,
+    "ev_ppe": 0.92,
     "gjeldsandel": 0.44,
-    "x_fra_bunn": 7.3,
+    "x_fra_bunn": 6.9,
     "port_c": "åpen",
     "kvartaler": null,
     "trend": {
      "status": "blandet",
-     "bunn_dager": 251,
+     "bunn_dager": 250,
      "snitt_faller": true,
-     "mnd3_pst": -8,
-     "over_bunn_pst": 21,
-     "dato": "28.12.2026"
+     "mnd3_pst": -11,
+     "over_bunn_pst": 12,
+     "dato": "30.12.2026"
     },
-    "omsetning_musd": 288.4,
+    "omsetning_musd": 259.3,
     "balanse": "2026-09-30",
-    "hentet": "29.12.2026"
-   }
+    "hentet": "31.12.2026"
+   },
+   "neste": {
+    "dato": "2027-02-28",
+    "naar": "Februar 2027",
+    "sikker": true,
+    "hva": "Første rapport med Valaris, og første prognose for det samlede selskapet."
+   },
+   "kontant_note": "Gjelder selskapet før fusjonen.",
+   "aksjer_note": "Fusjonen 1. desember ga i tillegg 1,06 milliarder nye aksjer."
   },
   {
    "ticker": "IFP.TO",
@@ -243,27 +317,39 @@
    "gjeld": "Høy. Netto 788 millioner kanadiske dollar, nesten like mye som hele børsverdien.",
    "likviditet": "Bare 21 millioner i kassen. Resten av 462 er trekkrettigheter, så du er avhengig av bankene.",
    "soliditet": "Svakest i trelast. Tolloppgjøret koster rundt 75 millioner amerikanske dollar i fjerde kvartal. En emisjon er en reell mulighet hvis prisen faller igjen.",
-   "utloeser": "Salg av hogstrettigheter og eiendom som senker gjelden.",
+   "utloeser": "Salg av hogstrettigheter, eiendom og stengte sagbruk som senker gjelden.",
    "tall": {
-    "kurs": 13.21,
+    "kurs": 12.73,
     "valuta": "CAD",
-    "pb": 0.72,
-    "ev_ppe": 1.89,
+    "penger": {
+     "fri_pst": 0.4,
+     "utbytte_pst": 0.0,
+     "aksjer_pst": 27.8,
+     "dato": "2026-09-30"
+    },
+    "pb": 0.69,
+    "ev_ppe": 1.87,
     "gjeldsandel": 0.56,
-    "x_fra_bunn": 2.1,
+    "x_fra_bunn": 2.0,
     "port_c": "stengt",
     "kvartaler": 1.5,
     "trend": {
      "status": "flatet ut",
-     "bunn_dager": 250,
+     "bunn_dager": 246,
      "snitt_faller": false,
-     "mnd3_pst": -9,
-     "over_bunn_pst": 60,
-     "dato": "24.12.2026"
+     "mnd3_pst": -12,
+     "over_bunn_pst": 51,
+     "dato": "30.12.2026"
     },
-    "omsetning_musd": 1.5,
+    "omsetning_musd": 1.3,
     "balanse": "2026-09-30",
-    "hentet": "29.12.2026"
+    "hentet": "31.12.2026"
+   },
+   "neste": {
+    "dato": "2027-03-31",
+    "naar": "Første kvartal 2027",
+    "sikker": true,
+    "hva": "Salget av to stengte sagbruk i Ontario til BMI skal etter planen sluttføres. Det trenger godkjenning fra myndighetene."
    }
   },
   {
@@ -295,26 +381,44 @@
     "dato": "2026-10-06"
    },
    "tall": {
-    "kurs": 6.8,
+    "kurs": 6.84,
     "valuta": "NOK",
+    "penger": {
+     "fri_pst": -25.9,
+     "utbytte_pst": 0.0,
+     "aksjer_pst": 35.6,
+     "dato": "2026-09-30"
+    },
     "pb": 0.79,
-    "ev_ppe": 0.85,
+    "ev_ppe": 0.84,
     "gjeldsandel": 0.3,
     "x_fra_bunn": 1.6,
     "port_c": "stengt",
     "kvartaler": 5.4,
     "trend": {
-     "status": "faller fortsatt",
-     "bunn_dager": 27,
-     "snitt_faller": true,
-     "mnd3_pst": -10,
-     "over_bunn_pst": 4,
-     "dato": "28.12.2026"
+     "status": "blandet",
+     "bunn_dager": 28,
+     "snitt_faller": false,
+     "mnd3_pst": -6,
+     "over_bunn_pst": 6,
+     "dato": "29.12.2026"
     },
     "omsetning_musd": 0.0,
     "balanse": "2026-10-06",
-    "hentet": "29.12.2026"
-   }
+    "hentet": "31.12.2026"
+   },
+   "neste": {
+    "dato": "2027-02-26",
+    "naar": "26. februar 2027",
+    "sikker": true,
+    "hva": "Rapporten for fjerde kvartal. Bruker Shell opsjonen før den tid, venter styret at tvilen om videre drift dempes."
+   },
+   "kontant_fast": {
+    "fri": -72.7,
+    "utbytte": 0,
+    "dato": "2026-09-30"
+   },
+   "aksjer_note": "Emisjonene i høst var på 6,50 kroner."
   },
   {
    "ticker": "OUT1V.HE",
@@ -332,8 +436,14 @@
    "soliditet": "God, med 59 prosent egenkapital. Rosatom skal ifølge medier ha gått til sak i Moskva, men Outokumpu avviser ansvar. Kvartalsrapporten sier ikke noe om lånekrav.",
    "utloeser": "At kursen slutter å sette nye bunner, og at rapporten for fjerde kvartal viser at EU-tollen virker. Selskapet venter bare rundt 10 millioner euro i driftsresultat i kvartalet, mot 101 i det forrige.",
    "tall": {
-    "kurs": 3.472,
+    "kurs": 3.486,
     "valuta": "EUR",
+    "penger": {
+     "fri_pst": 0.6,
+     "utbytte_pst": 5.4,
+     "aksjer_pst": 0.0,
+     "dato": "2026-09-30"
+    },
     "pb": 0.47,
     "ev_ppe": 1.9,
     "gjeldsandel": 0.42,
@@ -342,15 +452,26 @@
     "kvartaler": null,
     "trend": {
      "status": "faller fortsatt",
-     "bunn_dager": 6,
+     "bunn_dager": 7,
      "snitt_faller": true,
-     "mnd3_pst": -35,
-     "over_bunn_pst": 10,
-     "dato": "28.12.2026"
+     "mnd3_pst": -33,
+     "over_bunn_pst": 11,
+     "dato": "29.12.2026"
     },
-    "omsetning_musd": 4.3,
+    "omsetning_musd": 4.2,
     "balanse": "2026-09-30",
-    "hentet": "29.12.2026"
+    "hentet": "31.12.2026"
+   },
+   "neste": {
+    "dato": "2027-02-17",
+    "naar": "17. februar 2027",
+    "sikker": true,
+    "hva": "Rapporten for fjerde kvartal, og om EU-tollen har begynt å virke."
+   },
+   "kontant_fast": {
+    "fri": 10,
+    "utbytte": 89,
+    "dato": "2026-09-30"
    }
   },
   {
@@ -369,25 +490,37 @@
    "soliditet": "Sterk. Dette er listens tryggeste ventekandidat, men også en av dem med minst utslag.",
    "utloeser": "Prosjekter i Brasil eller Kina som utsettes eller stoppes.",
    "tall": {
-    "kurs": 21.24,
+    "kurs": 21.37,
     "valuta": "EUR",
+    "penger": {
+     "fri_pst": 8.9,
+     "utbytte_pst": 7.0,
+     "aksjer_pst": 0.0,
+     "dato": "2026-09-30"
+    },
     "pb": 1.11,
-    "ev_ppe": 2.53,
+    "ev_ppe": 2.54,
     "gjeldsandel": 0.42,
     "x_fra_bunn": 1.0,
     "port_c": "åpen",
     "kvartaler": null,
     "trend": {
      "status": "faller fortsatt",
-     "bunn_dager": 5,
+     "bunn_dager": 6,
      "snitt_faller": true,
-     "mnd3_pst": -13,
+     "mnd3_pst": -12,
      "over_bunn_pst": 4,
-     "dato": "28.12.2026"
+     "dato": "29.12.2026"
     },
-    "omsetning_musd": 24.4,
+    "omsetning_musd": 24.1,
     "balanse": "2026-09-30",
-    "hentet": "29.12.2026"
+    "hentet": "31.12.2026"
+   },
+   "neste": {
+    "dato": "2027-02-04",
+    "naar": "4. februar 2027",
+    "sikker": true,
+    "hva": "Rapporten for fjerde kvartal, med forslag til utbytte."
    }
   },
   {
@@ -406,25 +539,37 @@
    "soliditet": "Grei, men store nedskrivninger viser at bokført verdi ikke er et sikkert gulv.",
    "utloeser": "At Kina slutter å bygge, eller at Europa stenger raskere.",
    "tall": {
-    "kurs": 57.12,
+    "kurs": 55.53,
     "valuta": "USD",
-    "pb": 0.84,
-    "ev_ppe": 1.67,
+    "penger": {
+     "fri_pst": 0.2,
+     "utbytte_pst": 3.8,
+     "aksjer_pst": -0.3,
+     "dato": "2026-09-30"
+    },
+    "pb": 0.82,
+    "ev_ppe": 1.65,
     "gjeldsandel": 0.52,
     "x_fra_bunn": 1.5,
     "port_c": "åpen",
     "kvartaler": null,
     "trend": {
      "status": "faller fortsatt",
-     "bunn_dager": 2,
+     "bunn_dager": 4,
      "snitt_faller": true,
-     "mnd3_pst": -14,
-     "over_bunn_pst": 3,
-     "dato": "28.12.2026"
+     "mnd3_pst": -10,
+     "over_bunn_pst": 1,
+     "dato": "30.12.2026"
     },
     "omsetning_musd": 59.2,
     "balanse": "2026-09-30",
-    "hentet": "29.12.2026"
+    "hentet": "31.12.2026"
+   },
+   "neste": {
+    "dato": "2027-02-23",
+    "naar": "23. februar 2027",
+    "sikker": false,
+    "hva": "Rapporten for fjerde kvartal. Datoen er fra kurssider, ikke fra selskapet."
    }
   },
   {
@@ -454,26 +599,45 @@
     "dato": "2026-09-30"
    },
    "tall": {
-    "kurs": 87.6,
+    "kurs": 86.0,
     "valuta": "GBp",
-    "pb": 0.38,
-    "ev_ppe": 0.72,
+    "penger": {
+     "fri_pst": -29.9,
+     "utbytte_pst": 3.7,
+     "aksjer_pst": 0.7,
+     "dato": "2026-09-30"
+    },
+    "pb": 0.37,
+    "ev_ppe": 0.71,
     "gjeldsandel": 0.47,
     "x_fra_bunn": 2.2,
     "port_c": "åpen",
     "kvartaler": null,
     "trend": {
      "status": "faller fortsatt",
-     "bunn_dager": 21,
+     "bunn_dager": 22,
      "snitt_faller": true,
-     "mnd3_pst": -28,
-     "over_bunn_pst": 5,
-     "dato": "24.12.2026"
+     "mnd3_pst": -30,
+     "over_bunn_pst": 3,
+     "dato": "29.12.2026"
     },
     "omsetning_musd": 0.2,
     "balanse": "2026-09-30",
-    "hentet": "29.12.2026"
-   }
+    "hentet": "31.12.2026"
+   },
+   "neste": {
+    "dato": "2027-12-31",
+    "naar": "Fjerde kvartal 2027",
+    "sikker": true,
+    "hva": "Første malm gjennom anlegget i Karo-gruven. Testkjøring er planlagt fra juli."
+   },
+   "kontant_fast": {
+    "fri": -96.5,
+    "utbytte": 11.851,
+    "dato": "2026-09-30",
+    "aksjer_pst": 0.7
+   },
+   "kontant_note": "Minuset er byggingen av Karo-gruven."
   },
   {
    "ticker": "VALE",
@@ -491,25 +655,37 @@
    "soliditet": "Grei, men erstatninger etter dambruddene og brasiliansk politikk er risiko du ikke får betalt ekstra for.",
    "utloeser": "At investeringene i bransjen faller under avskrivningene.",
    "tall": {
-    "kurs": 9.7,
+    "kurs": 9.47,
     "valuta": "USD",
-    "pb": 1.1,
-    "ev_ppe": 1.85,
+    "penger": {
+     "fri_pst": 8.5,
+     "utbytte_pst": 11.2,
+     "aksjer_pst": -0.3,
+     "dato": "2026-09-30"
+    },
+    "pb": 1.07,
+    "ev_ppe": 1.83,
     "gjeldsandel": 0.56,
-    "x_fra_bunn": 1.2,
+    "x_fra_bunn": 1.1,
     "port_c": "åpen",
     "kvartaler": null,
     "trend": {
      "status": "faller fortsatt",
-     "bunn_dager": 22,
+     "bunn_dager": 24,
      "snitt_faller": true,
      "mnd3_pst": -29,
-     "over_bunn_pst": 4,
-     "dato": "28.12.2026"
+     "over_bunn_pst": 1,
+     "dato": "30.12.2026"
     },
-    "omsetning_musd": 258.9,
+    "omsetning_musd": 254.0,
     "balanse": "2026-09-30",
-    "hentet": "29.12.2026"
+    "hentet": "31.12.2026"
+   },
+   "neste": {
+    "dato": "2027-02-18",
+    "naar": "18. februar 2027",
+    "sikker": true,
+    "hva": "Årsregnskapet for 2026."
    }
   },
   {
@@ -529,47 +705,66 @@
    "utloeser": "Høyere rater på kontraktene som fornyes i 2027.",
    "port_note": "2017 var oppstartsåret. Uten det blir 2019 verste år, og porten trang.",
    "tall": {
-    "kurs": 4.85,
+    "kurs": 4.66,
     "valuta": "USD",
-    "pb": 1.62,
-    "ev_ppe": 1.36,
+    "penger": {
+     "fri_pst": -11.3,
+     "utbytte_pst": 0.0,
+     "aksjer_pst": 8.1,
+     "dato": "2026-09-30"
+    },
+    "pb": 1.56,
+    "ev_ppe": 1.34,
     "gjeldsandel": 0.75,
-    "x_fra_bunn": 6.2,
+    "x_fra_bunn": 6.0,
     "port_c": "stengt",
     "kvartaler": 4.4,
     "trend": {
      "status": "blandet",
-     "bunn_dager": 35,
+     "bunn_dager": 37,
      "snitt_faller": false,
-     "mnd3_pst": 21,
-     "over_bunn_pst": 55,
-     "dato": "28.12.2026"
+     "mnd3_pst": 20,
+     "over_bunn_pst": 49,
+     "dato": "30.12.2026"
     },
-    "omsetning_musd": 37.3,
+    "omsetning_musd": 38.0,
     "balanse": "2026-09-30",
-    "hentet": "29.12.2026"
-   }
+    "hentet": "31.12.2026"
+   },
+   "neste": {
+    "dato": "2027-02-28",
+    "naar": "Februar 2027",
+    "sikker": false,
+    "hva": "Rapporten for fjerde kvartal. Selskapet har varslet et svakere første kvartal."
+   },
+   "kontant_note": "Kjøpet av rigger fra Noble er med."
   },
   {
    "ticker": "IBST.L",
    "navn": "Ibstock",
    "segment": "Britisk murstein",
-   "dom": "Lånekrav i fare",
+   "dom": "Presset av gjeld",
    "art": "nei",
    "begge_foetter": false,
    "lang_frys": false,
    "verste_drift_m": 40,
    "verste_aar": 2025,
-   "hvorfor": "Aksjen ligger på bunnen, og britisk boligbygging er svært svak. Men bransjen har ledige ovner som kan startes igjen, og banken kan komme før oppgangen.",
-   "gjeld": "Kritisk. 2,5 ganger driftsresultatet i juni mot et lånekrav på maks 3,0. Med årets prognose på rundt 45 millioner pund og uendret gjeld blir det omtrent 3,4.",
+   "hvorfor": "Aksjen ligger på bunnen, og britisk boligbygging er svært svak. Men bransjen har ledige ovner som kan startes igjen. Salget av leirevirksomheten i november gir banken mindre makt, men lånekravet er fortsatt risikoen.",
+   "gjeld": "Presset, men bedre enn i høst. 2,5 ganger driftsresultatet i juni mot et lånekrav på maks 3,0. Leirevirksomheten ble solgt for 50,1 millioner pund 17. november. Med årets prognose på rundt 45 millioner i driftsresultat blir det omtrent 2,2, mot 3,4 uten salget. Det er mitt anslag. Selskapet har ikke sagt hva pengene går til.",
    "likviditet": "Svak. Under 10 millioner pund i kassen i juni.",
-   "soliditet": "En emisjon eller et salg er sannsynlig. Jefferies advarer om brudd på lånekravet. Kjøp heller etter en emisjon enn før.",
-   "utloeser": "Emisjon eller salg av leirevirksomheten. Støtten til førstegangskjøpere starter i april 2027.",
+   "soliditet": "En emisjon er mindre sannsynlig etter salget, men ikke utelukket hvis murstein faller videre. Jefferies advarte om brudd på lånekravet før salget var kjent.",
+   "utloeser": "Gjelden ved nyttår og salget av murstein. Støtten til førstegangskjøpere starter i april 2027.",
    "port_note": "Porten er åpen, men ser ikke lånekrav. Her er det de som teller.",
    "tall": {
-    "kurs": 70.45,
+    "kurs": 71.1,
     "valuta": "GBp",
-    "pb": 0.78,
+    "penger": {
+     "fri_pst": -6.0,
+     "utbytte_pst": 4.2,
+     "aksjer_pst": 0.0,
+     "dato": "2026-06-30"
+    },
+    "pb": 0.79,
     "ev_ppe": 1.41,
     "gjeldsandel": 0.51,
     "x_fra_bunn": 1.0,
@@ -577,15 +772,21 @@
     "kvartaler": null,
     "trend": {
      "status": "faller fortsatt",
-     "bunn_dager": 7,
+     "bunn_dager": 8,
      "snitt_faller": true,
-     "mnd3_pst": -20,
+     "mnd3_pst": -17,
      "over_bunn_pst": 5,
-     "dato": "24.12.2026"
+     "dato": "29.12.2026"
     },
     "omsetning_musd": 1.0,
     "balanse": "2026-06-30",
-    "hentet": "29.12.2026"
+    "hentet": "31.12.2026"
+   },
+   "neste": {
+    "dato": "2027-01-31",
+    "naar": "Andre halvdel av januar 2027",
+    "sikker": false,
+    "hva": "Salgsmelding med gjelden ved nyttår. Den viser om salget av leirevirksomheten var nok."
    }
   },
   {
@@ -604,25 +805,37 @@
    "soliditet": "Svak. Forpliktelsene er over tre firedeler av eiendelene.",
    "utloeser": "Samlet balanse etter fusjonen, og over 400 millioner i lovede besparelser.",
    "tall": {
-    "kurs": 15.14,
+    "kurs": 13.88,
     "valuta": "USD",
-    "pb": 1.0,
-    "ev_ppe": 2.96,
+    "penger": {
+     "fri_pst": 14.0,
+     "utbytte_pst": 5.8,
+     "aksjer_pst": -0.1,
+     "dato": "2026-09-30"
+    },
+    "pb": 0.92,
+    "ev_ppe": 2.9,
     "gjeldsandel": 0.77,
-    "x_fra_bunn": 1.3,
+    "x_fra_bunn": 1.2,
     "port_c": "åpen",
     "kvartaler": null,
     "trend": {
      "status": "faller fortsatt",
-     "bunn_dager": 7,
+     "bunn_dager": 9,
      "snitt_faller": true,
-     "mnd3_pst": -5,
-     "over_bunn_pst": 15,
-     "dato": "28.12.2026"
+     "mnd3_pst": -9,
+     "over_bunn_pst": 5,
+     "dato": "30.12.2026"
     },
     "omsetning_musd": 49.3,
     "balanse": "2026-09-30",
-    "hentet": "29.12.2026"
+    "hentet": "31.12.2026"
+   },
+   "neste": {
+    "dato": "2027-01-04",
+    "naar": "4. januar 2027",
+    "sikker": true,
+    "hva": "Fusjonen med Huntsman ventes sluttført. Aksjen handles deretter som OHN fra 5. januar."
    }
   }
  ]

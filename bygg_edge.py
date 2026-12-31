@@ -18,6 +18,7 @@ import json
 import os
 import sys
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from zoneinfo import ZoneInfo
 
 OSLO = ZoneInfo("Europe/Oslo")
@@ -235,6 +236,81 @@ def trend_html(t):
             f'{t["over_bunn_pst"]} % over årsbunnen.</p>')
 
 
+# Tre opplysningslinjer paa hvert kort, bestilt av Frode 31.12.2026 etter
+# Marhelm-modellen. De er opplysninger og IKKE krav: de teller ikke i vilkaarene.
+KF = ("trailingFreeCashFlow", "trailingInterestPaidCFF", "trailingCashDividendsPaid",
+      "annualOrdinarySharesNumber", "quarterlyOrdinarySharesNumber")
+
+
+def penger(x, mv, aksjer):
+    """Fri kontantstroem og utbytte siste tolv maaneder, og endring i antall
+    aksjer paa et aar. mv er boersverdien i regnskapsvaluta.
+
+    Renter som foeres under finansiering (IFRS) trekkes fra, ellers ser trelast
+    bedre ut enn riggene. «kontant_fast» i edge_liste.json gaar foran Yahoo saa
+    lenge den er minst like ny; den er lest i rapporten."""
+    naa_s = int(dt.datetime.now(OSLO).timestamp())
+    r = _hent("https://query1.finance.yahoo.com/ws/fundamentals-timeseries/v1/finance/"
+              f"timeseries/{x['ticker']}?type={','.join(KF)}&period1=1600000000"
+              f"&period2={naa_s}")["timeseries"]["result"]
+    v = {}
+    for rad in r:
+        n = rad["meta"]["type"][0]
+        v[n] = {p["asOfDate"]: p["reportedValue"]["raw"] for p in rad.get(n) or [] if p}
+    fcf = v.get("trailingFreeCashFlow") or {}
+    dato = max(fcf, default="")
+    fri = fcf.get(dato)
+    if fri is not None:
+        fri -= abs(v.get("trailingInterestPaidCFF", {}).get(dato, 0))
+    utb = abs(v.get("trailingCashDividendsPaid", {}).get(dato, 0))
+    fa = x.get("kontant_fast")
+    if fa and fa["dato"] >= dato:
+        dato, fri, utb = fa["dato"], 1e6 * fa["fri"], 1e6 * fa["utbytte"]
+    if fri is None:
+        raise ValueError("mangler fri kontantstroem")
+    ant = {**v.get("annualOrdinarySharesNumber", {}), **v.get("quarterlyOrdinarySharesNumber", {})}
+    if fa and "aksjer_pst" in fa and fa["dato"] == dato:
+        return {"fri_pst": round(100 * fri / mv, 1), "utbytte_pst": round(100 * utb / mv, 1),
+                "aksjer_pst": fa["aksjer_pst"], "dato": dato}
+    siste = max(ant)
+    maal = dt.date.fromisoformat(siste) - dt.timedelta(days=365)
+    avstand = lambda d: abs((dt.date.fromisoformat(d) - maal).days)
+    foer = min(ant, key=avstand)
+    if avstand(foer) > 100:
+        raise ValueError("mangler antall aksjer for et aar siden")
+    return {"fri_pst": round(100 * fri / mv, 1), "utbytte_pst": round(100 * utb / mv, 1),
+            "aksjer_pst": round(100 * (aksjer / ant[foer] - 1), 1), "dato": dato}
+
+
+def penger_html(x):
+    k = x["tall"].get("penger")
+    if not k:
+        return ""
+    f, u, a = k["fri_pst"], k["utbytte_pst"], k["aksjer_pst"]
+    netto = round(u - a, 1)
+    pst = lambda z: ("minus " if z < 0 else "") + _n(abs(z), 1) + " %"
+    rod = lambda s, paa: f'<span class="mot">{s}</span>' if paa else s
+    dato = dt.date.fromisoformat(k["dato"])
+    aks = ("uendret antall aksjer" if abs(a) < 0.05 else
+           f"{_n(abs(a), 1)} % {'flere' if a > 0 else 'færre'} aksjer")
+    return (f'<li><b>Fri kontantstrøm:</b> {rod(pst(f), f < 0)} av børsverdien, tolv måneder til '
+            f'{dato:%d.%m.%Y}.{" " + x["kontant_note"] if x.get("kontant_note") else ""}</li>\n'
+            f'      <li><b>Til aksjonærene:</b> {rod(pst(netto), netto < 0)} netto. '
+            f'{"Utbytte " + pst(u) if u else "Ikke utbytte"}, og {aks} på ett år.'
+            f'{" " + x["aksjer_note"] if x.get("aksjer_note") else ""}</li>')
+
+
+def neste_html(x):
+    """En utloeser som er passert, merkes, saa den ikke blir staaende stille."""
+    u = x.get("neste")
+    if not u:
+        return ""
+    gammel = dt.date.fromisoformat(u["dato"]) < dt.datetime.now(OSLO).date()
+    lapp = ' <span class="lapp lapp-nei">Passert, må fornyes</span>' if gammel else ""
+    return (f'<li><b>Neste utløser:</b> {u["naar"]}{"" if u["sikker"] else " (ventet)"}.{lapp} '
+            f'{u["hva"]}</li>')
+
+
 def tall(x):
     """Ferske tall for en aksje. Kaster ved feil; kalleren beholder de gamle."""
     t = x["ticker"]
@@ -277,7 +353,11 @@ def tall(x):
     oms = sorted(a * b for a, b in zip(q["close"][-22:], q["volume"][-22:]) if a and b)
     port, kv = port_c(kont, 1e6 * x["verste_drift_m"], abs(g.get("InterestExpense", 0)),
                       gj, ek, t in RENTER_I_DRIFT)
-    return {"kurs": kurs, "valuta": kval, "pb": round(mv / ek, 2),
+    try:
+        pen = penger(x, mv, g["OrdinarySharesNumber"])
+    except Exception:                                             # noqa: BLE001
+        pen = (x.get("tall") or {}).get("penger")      # behold de gamle, de er datert
+    return {"kurs": kurs, "valuta": kval, "penger": pen, "pb": round(mv / ek, 2),
             "ev_ppe": round((mv + fo - kont_ev) / ppe, 2), "gjeldsandel": round(fo / ei, 2),
             "x_fra_bunn": round(kurs / min(c), 1), "port_c": port, "kvartaler": kv,
             "trend": trend(d),
@@ -297,9 +377,12 @@ def liste(note=print):
     with open(LISTE, encoding="utf-8") as f:
         d = json.load(f)
     ut = []
-    for nr, x in enumerate(d["aksjer"], 1):
+    # Fire om gangen: 16 aksjer etter tur tok over 20 sekunder.
+    with ThreadPoolExecutor(4) as e:
+        jobber = [e.submit(tall, x) for x in d["aksjer"]]
+    for nr, (x, jobb) in enumerate(zip(d["aksjer"], jobber), 1):
         try:
-            x["tall"] = tall(x)
+            x["tall"] = jobb.result()
         except Exception as e:                                    # noqa: BLE001
             note(f"   edge-listen: {x['ticker']} beholdt gamle tall: "
                  f"{type(e).__name__}: {str(e)[:60]}")
@@ -315,6 +398,8 @@ def liste(note=print):
         ml = t["omsetning_musd"]
         bal = dt.date.fromisoformat(t["balanse"])
         art = {"ja": " lapp-ja", "nei": " lapp-nei"}.get(x["art"], "")
+        if x.get("neste") and x["neste"]["dato"] < f"{dt.datetime.now(OSLO):%Y-%m-%d}":
+            note(f"   edge-listen: utloeseren for {x['ticker']} er passert, maa fornyes")
         ut.append(f"""  <article class="aksje{' aksje-naer' if x['dom'] == 'Nærmest' else ''}">
     <header><span class="plass">{nr}</span>
       <h3>{x['navn']} <small>{x['ticker'].split('.')[0]} · {x['segment']}</small></h3>
@@ -331,6 +416,8 @@ def liste(note=print):
     {trend_html(t['trend']) if t.get('trend') else ''}
     <p class="port"><span class="lapp {kl}">Port C {t['port_c']}</span> {hvorfor[0].upper() + hvorfor[1:]}.{merk}</p>
     <ul>
+      {penger_html(x)}
+      {neste_html(x)}
       <li><b>Gjeld:</b> {x['gjeld']}</li>
       <li><b>Likviditet:</b> {x['likviditet']}</li>
       <li><b>Soliditet:</b> {x['soliditet']}</li>

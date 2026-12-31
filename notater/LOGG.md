@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 29.12.2026 09:48.
+Sist oppdatert 31.12.2026 09:04.
 
 - **EDGESIDENS LISTE LIGGER I `edge_liste.json` (26.12.2026).** Tekst og
   rekkefølge for hånd, tall og trendstatus fra Yahoo i ukekjeden. Se innslagene.
@@ -1012,6 +1012,27 @@ For Cowork: ingenting å gjøre. Indikatoren er ikke koblet til ukentlig kjørin
 eller dashbordet; Frode avgjør om den skal dit.
 
 ---
+### 31.12.2026 09:04, Claude Code (egen økt)
+
+**TRE NYE LINJER PÅ HVERT KORT PÅ EDGESIDEN.** Frodes bestilling: «Ja», på
+forslaget om å låne tre søyler fra Marhelm-modellen. Fri kontantstrøm og hva som
+går til aksjonærene (utbytte minus vekst i antall aksjer) hentes av
+`bygg_edge.py`. Neste utløser fylles for hånd i feltet `neste` og merkes
+«Passert» når datoen er gått ut. **Linjene er opplysninger og teller ikke i de
+fem vilkårene.** Rangeringen er ikke endret.
+
+- Renter ført under finansiering trekkes fra kontantstrømmen, så IFRS og US GAAP
+  blir like. `kontant_fast` er lest i rapportene for Northern Ocean, Outokumpu
+  og Tharisa, der Yahoo mangler tall.
+- **Ibstock rettet:** leirevirksomheten ble solgt for 50,1 mill. pund 17.11.2026,
+  og kortet sa at salget gjensto. Anslått gjeld er 2,2 ganger driftsresultatet
+  ((151,3 minus 50,1) / 45), ikke 3,4. Dommen er nå «Presset av gjeld».
+- Listen hentes nå fire aksjer om gangen, 5 sekunder mot 21.
+- **Må gjøres:** Olin bytter ticker til OHN 05.01.2027. Etter det henter
+  skriptet ikke nye tall for OLN før tickeren og balansen er byttet.
+
+Filer: `bygg_edge.py`, `edge_liste.json`, `dashbord/edge.html`, `notater/LOGG.md`.
+
 ### 29.12.2026 09:48, Claude Code (egen økt)
 
 **PORTEFØLJE LAGT INN PÅ EDGESIDEN.** Frodes bestilling: «Legg inn porteføljen
