@@ -15,7 +15,7 @@ ord for ord, og blokken «Status nå» oppdateres. Eldre innslag ligger der.
 
 Oppdateres i SAMME commit som endringen, med samme regel som innslagene
 under. Er den eldre enn det nyeste innslaget, er den ikke til å stole på.
-Sist oppdatert 01.01.2027 00:32.
+Sist oppdatert 01.01.2027 11:18.
 
 - **EDGESIDENS LISTE LIGGER I `edge_liste.json` (26.12.2026).** Tekst og
   rekkefølge for hånd, tall og trendstatus fra Yahoo i ukekjeden. Se innslagene.
@@ -1012,6 +1012,26 @@ For Cowork: ingenting å gjøre. Indikatoren er ikke koblet til ukentlig kjørin
 eller dashbordet; Frode avgjør om den skal dit.
 
 ---
+### 01.01.2027 11:18, Claude Code (egen økt)
+
+**BELLWAY ER LAGT INN PÅ EDGESIDEN OG I PORTEFØLJEN.** Frodes bestilling: «Ja,
+legg inn Bellway på edge-siden og i porteføljen». Plass 5, dom «Kandidat», 4 av 5
+vilkår (leveringstiden er for kort). Vekt 1,5 prosent, tatt fra reserven, som nå
+er 1,5. Nå-kjøp er 19,5 prosent, ni venter.
+
+- Kilder: Bellways årsresultat 13.10.2026 og finanskalenderen. Verste drift er
+  minus 65,5 mill. pund (2024), målt siden 2020. Finanskrisen er ikke sjekket.
+- Korrelasjon, ukesavkastning i kroner over tre år (156 uker): SDRL 0,01, NE
+  minus 0,05, WFG 0,18, WEF minus 0,03, CFP 0,11, Outokumpu 0,21, UPM 0,16, WLK 0,06.
+- EV/PPE gjelder ikke for boligbyggere (tomtene er varelager). Nytt felt `uten_ppe`.
+- **CK Asset er kontrollert og forkastet:** boligsalg er 8 prosent av resultatet,
+  og 54 av 63 mill. kvadratfot utviklingstomter ligger i Kina. **JOE er
+  forkastet:** P/B 4,5 og 4,7 ganger bunnen.
+- Rettet: OHN manglet i `RENTER_I_DRIFT`, så port C ville blitt feil etter
+  tickerbyttet 05.01.2027.
+
+Filer: `bygg_edge.py`, `edge_liste.json`, `dashbord/edge.html`, `notater/LOGG.md`.
+
 ### 01.01.2027 00:32, Claude Code (egen økt)
 
 **OLIN ER BYTTET TIL OHN PÅ EDGESIDEN.** Frodes bestilling: «Bytt olin til onh nå.

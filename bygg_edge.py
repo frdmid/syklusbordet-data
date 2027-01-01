@@ -163,7 +163,7 @@ YF = ("StockholdersEquity", "TotalAssets", "TotalLiabilitiesNetMinorityInterest"
 # Betalte renter er alt trukket i driften (US GAAP, eller IFRS der de vises
 # der). For de andre trekkes renten fra, som i c_manuell.port_fra. Ikke lest i
 # rapporten for UPM, Tharisa og Ibstock, men der endrer det ikke porten.
-RENTER_I_DRIFT = {"SDRL", "NE", "RIG", "WFG", "WLK", "OLN", "BORR", "VALE",
+RENTER_I_DRIFT = {"BWY.L", "SDRL", "NE", "RIG", "WFG", "WLK", "OLN", "OHN", "BORR", "VALE",
                   "NOL.OL"}
 
 
@@ -418,7 +418,7 @@ def liste(note=print):
     <dl>
       <div><dt>Vilkår</dt><dd>{n} av 5</dd></div>
       <div><dt>P/B</dt><dd>{_n(t['pb'])}</dd></div>
-      <div><dt>EV/PPE</dt><dd>{_n(t['ev_ppe'])}</dd></div>
+      <div><dt>EV/PPE</dt><dd>{'Gjelder ikke' if x.get('uten_ppe') else _n(t['ev_ppe'])}</dd></div>
       <div><dt>Gjeld</dt><dd>{rod(_n(t['gjeldsandel']), t['gjeldsandel'] >= LAV_GJELD)}</dd></div>
       <div><dt>Fra bunn</dt><dd>{rod(_n(t['x_fra_bunn'], 1) + '&times;', t['x_fra_bunn'] >= LITE_GAATT)}</dd></div>
       <div><dt>Omsatt per dag</dt><dd>{rod(_n(ml, 1 if ml < 10 else 0) + ' mill. $', ml < 1)}</dd></div>
